@@ -2,9 +2,9 @@
   "schema": 1,
   "platform": "darwin",
   "arch": "arm64",
-  "version": "6.0.44",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.44-arm64/Mouse-Browser-6.0.44-mac-arm64.dmg",
-  "size": 132744234,
-  "digest": "sha256:c489a46d5fd32888533e91ccdaa4f069dc7b461a3c41d8b0d4cf2286e31bb375",
-  "publishedAt": "2026-11-28T05:14:08Z"
+  "version": "6.0.45",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.45-arm64/Mouse-Browser-6.0.45-mac-arm64.dmg",
+  "size": 132875239,
+  "digest": "sha256:b7bedf3b63fffdfab29f4c39733cc60d8bbe472bc7064c13518f898e9017518a",
+  "publishedAt": "2026-11-29T05:39:00Z"
 }
