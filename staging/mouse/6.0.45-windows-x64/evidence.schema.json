@@ -410,7 +410,7 @@
         14
       ],
       "privacyNativeHitRequired": true,
-      "accessibleLabel": "Эмодзи, масштаб, история, закладки, загрузки и скриншот"
+      "accessibleLabel": "\u042d\u043c\u043e\u0434\u0437\u0438, \u043c\u0430\u0441\u0448\u0442\u0430\u0431, \u0438\u0441\u0442\u043e\u0440\u0438\u044f, \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0438, \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0438 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442"
     },
     "documents": {
       "types": [
@@ -1423,10 +1423,10 @@
     "dependencies": {
       "mouse645-new-evidence.py": "20b92cad130182340c3272d6c98a5dcfae01909f5339e8fb2c1b4963033630c6",
       "mouse645-source.py": "12089aabfe67dfb311c0dc673d336ac3c0cbc010926d068df5fbec83d3cb7bc1",
-      "mouse645-source-files.json": "5da55a73f53bc5cb4dde88df82152ec7cc500735139a97a60f0389c81d28b0bb",
+      "mouse645-source-files.json": "c6e884fd78474b26154043a3d4aac5c38d1f4e4b647466b9b205dae74584f264",
       "mouse645-identity-evidence.py": "069e884d25441727d5ab317cb2ced3c345cec9eef9f197227750fe04e203d317",
       "mouse645-account-evidence.cjs": "00bc7ac9638f1aa25bd753c13cdabdf06a38d86b4647df51ac363fab24b93718",
-      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
+      "mouse645-polish-evidence.py": "7143de31c77e15cdf6f2ffae724b98c2646db546088a6d4f38728dd5ecbc5a52",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
@@ -1463,10 +1463,10 @@
     "dependencies": {
       "mouse645-new-evidence.py": "20b92cad130182340c3272d6c98a5dcfae01909f5339e8fb2c1b4963033630c6",
       "mouse645-source.py": "12089aabfe67dfb311c0dc673d336ac3c0cbc010926d068df5fbec83d3cb7bc1",
-      "mouse645-source-files.json": "5da55a73f53bc5cb4dde88df82152ec7cc500735139a97a60f0389c81d28b0bb",
+      "mouse645-source-files.json": "c6e884fd78474b26154043a3d4aac5c38d1f4e4b647466b9b205dae74584f264",
       "mouse645-identity-evidence.py": "069e884d25441727d5ab317cb2ced3c345cec9eef9f197227750fe04e203d317",
       "mouse645-account-evidence.cjs": "00bc7ac9638f1aa25bd753c13cdabdf06a38d86b4647df51ac363fab24b93718",
-      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
+      "mouse645-polish-evidence.py": "7143de31c77e15cdf6f2ffae724b98c2646db546088a6d4f38728dd5ecbc5a52",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
@@ -1581,7 +1581,7 @@
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f"
     },
-    "sha256": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
+    "sha256": "7143de31c77e15cdf6f2ffae724b98c2646db546088a6d4f38728dd5ecbc5a52",
     "sourceManifestAttemptBound": true
   },
   "x-current644SyncGate": {
@@ -1607,7 +1607,7 @@
     ],
     "dependencies": {
       "mouse645-sync-evidence.py": "4c2d60acc66fee6b467c922179ec34f5f3732f3d3d176bcbe797d9c8f7276a3f",
-      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
+      "mouse645-polish-evidence.py": "7143de31c77e15cdf6f2ffae724b98c2646db546088a6d4f38728dd5ecbc5a52",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
@@ -1673,7 +1673,7 @@
       "mouse645-windows-display-evidence.py": "bad7f16a60e544823bb5ca1cdef601d0e99e47a20af4caa41729a22878cb682d",
       "mouse645-performance-evidence.py": "f598b67bc46669c80292f2b44c7e30cd986eb1ecde093587675eaeb77c84b628",
       "mouse645-source.py": "12089aabfe67dfb311c0dc673d336ac3c0cbc010926d068df5fbec83d3cb7bc1",
-      "mouse645-source-files.json": "5da55a73f53bc5cb4dde88df82152ec7cc500735139a97a60f0389c81d28b0bb",
+      "mouse645-source-files.json": "c6e884fd78474b26154043a3d4aac5c38d1f4e4b647466b9b205dae74584f264",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-new-evidence.py": "20b92cad130182340c3272d6c98a5dcfae01909f5339e8fb2c1b4963033630c6",
       "mouse645-flash-evidence.py": "882b3d1a74164e61ea51d1a4a80e9b8c52ecbfcbc58339ff76380ca497fed934",
