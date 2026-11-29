@@ -1159,7 +1159,7 @@
   },
   "x-currentUpdateButtonGate": {
     "validator": "tools/mouse646-update-button-evidence.py",
-    "sha256": "f6693238f04aeaa8779e6db0ded7a1ff300f97519b080b1bfa845110033f3299",
+    "sha256": "f51331de3ab1ab46a6c1d26a6ec974f02664e04fcda1d39612175ba5425077f9",
     "sourceAndFreshInstalled": true,
     "savedReportAcceptedAsInput": false,
     "fromVersion": "6.0.45",
@@ -1175,7 +1175,8 @@
       "mouse-637-update-button.json",
       "mouse-637-update-button-native.json",
       "mouse-637-update-button-profile-write.json",
-      "mouse-637-update-button-profile-read.json"
+      "mouse-637-update-button-profile-read.json",
+      "mouse-637-keychain.json"
     ],
     "nativeReportFromVersion": "6.0.45"
   },
