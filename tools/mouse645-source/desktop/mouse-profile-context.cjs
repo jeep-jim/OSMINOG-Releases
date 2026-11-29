@@ -7,11 +7,25 @@ const GENERATION=/^[a-f0-9]{32}$/;
 function accountId(value){if(!Number.isSafeInteger(value)||value<1||value>999999999999999)throw Error('Некорректный Mouse ID');return value;}
 function directorySync(value){fs.mkdirSync(value,{recursive:true,mode:0o700});const s=fs.lstatSync(value);if(!s.isDirectory()||s.isSymbolicLink())throw Error('Unsafe Mouse profile directory');}
 function guestGeneration(value){if(value!==null&&(typeof value!=='string'||!GENERATION.test(value)))throw Error('Invalid Mouse guest generation');return value;}
-async function syncDirectory(value){const h=await fsp.open(value,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));try{if(!(await h.stat()).isDirectory())throw Error('Unsafe Mouse profile directory');await h.sync();}finally{await h.close();}}
+async function syncDirectory(value){
+ // Node cannot fsync a directory on Windows. Persist the file before rename;
+ // still reject symlink/reparse-point directory replacements.
+ if(process.platform==='win32'){
+  const stat=await fsp.lstat(value);
+  if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('Unsafe Mouse profile directory');
+  return;
+ }
+ const h=await fsp.open(value,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));
+ try{if(!(await h.stat()).isDirectory())throw Error('Unsafe Mouse profile directory');await h.sync();}
+ finally{await h.close();}
+}
 function readSelector(filename){
  let descriptor;
  try{
+  const before=fs.lstatSync(filename,{bigint:true});if(before.isSymbolicLink())throw Error('Unsafe Mouse profile selector');
   descriptor=fs.openSync(filename,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));const stat=fs.fstatSync(descriptor);
+  const opened=fs.fstatSync(descriptor,{bigint:true}),after=fs.lstatSync(filename,{bigint:true});
+  if(after.isSymbolicLink()||before.dev!==opened.dev||before.ino!==opened.ino||after.dev!==opened.dev||after.ino!==opened.ino)throw Error('Mouse profile selector changed while opening');
   if(!stat.isFile()||stat.size>1024)throw Error('Invalid active Mouse profile');
   const value=JSON.parse(fs.readFileSync(descriptor,'utf8'));
   if(!value||typeof value!=='object'||Array.isArray(value)||![1,2,3].includes(value.v))throw Error('Invalid Mouse profile selector');
@@ -32,11 +46,17 @@ function queueSelection(marker,action){
  const release=()=>{if(selections.get(marker)===work)selections.delete(marker);};void work.then(release,release);return work;
 }
 async function readPrivateJSON(filename,limit=1024*1024){
- let h;try{h=await fsp.open(filename,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));const s=await h.stat();if(!s.isFile()||s.size>limit)throw Error('Invalid private Mouse record');return JSON.parse(await h.readFile('utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}finally{if(h)await h.close();}
+ let h;try{
+  const before=await fsp.lstat(filename,{bigint:true});if(before.isSymbolicLink())throw Error('Unsafe private Mouse record');
+  h=await fsp.open(filename,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));
+  const opened=await h.stat({bigint:true}),after=await fsp.lstat(filename,{bigint:true});
+  if(after.isSymbolicLink()||before.dev!==opened.dev||before.ino!==opened.ino||after.dev!==opened.dev||after.ino!==opened.ino)throw Error('Private Mouse record changed while opening');
+  const s=await h.stat();if(!s.isFile()||s.size>limit)throw Error('Invalid private Mouse record');return JSON.parse(await h.readFile('utf8'));
+ }catch(e){if(e.code==='ENOENT')return null;throw e;}finally{if(h)await h.close();}
 }
 async function writePrivateJSON(filename,value){
  const dir=path.dirname(filename);directorySync(dir);const temporary=path.join(dir,'.mouse-'+randomBytes(16).toString('hex')+'.tmp');let h;
- try{h=await fsp.open(temporary,'wx',0o600);await h.writeFile(JSON.stringify(value));await h.sync();await h.close();h=null;await fsp.rename(temporary,filename);const d=await fsp.open(dir,'r');try{await d.sync();}finally{await d.close();}}
+ try{h=await fsp.open(temporary,'wx',0o600);await h.writeFile(JSON.stringify(value));await h.sync();await h.close();h=null;await fsp.rename(temporary,filename);await syncDirectory(dir);}
  finally{if(h)await h.close();await fsp.unlink(temporary).catch(e=>{if(e.code!=='ENOENT')throw e;});}
 }
 class MouseProfileContext{

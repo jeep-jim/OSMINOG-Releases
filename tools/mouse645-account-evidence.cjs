@@ -6,7 +6,8 @@ const {createHash} = require('node:crypto');
 const verifier = require('./mouse645-source/tools/mouse-645-account-verify.cjs');
 const manifest = require('./mouse645-source/tools/mouse-645-account-manifest.cjs');
 const sha = raw => createHash('sha256').update(raw).digest('hex');
-function verify(directory) {
+function verify(directory, platform = 'darwin', arch = 'arm64') {
+  assert.ok((platform === 'darwin' && arch === 'arm64') || (platform === 'win32' && arch === 'x64'));
   const inventory = new Map(); let total = 0;
   function read(name) {
     assert.match(name, /^mouse-645-account-[a-z0-9.-]+$/); assert.ok(!name.includes('..'));
@@ -19,17 +20,19 @@ function verify(directory) {
     return raw;
   }
   const accepted = verifier.verify(read);
+  assert.equal(accepted.platform, platform, 'Account evidence belongs to another platform');
+  assert.equal(accepted.arch, arch, 'Account evidence belongs to another architecture');
   accepted.artifacts = [...inventory.values()].sort((a, b) => a.file.localeCompare(b.file));
   const file = path.join(directory, 'mouse-645-account-acceptance.json'), stat = fs.lstatSync(file);
   assert.ok(stat.isFile() && !stat.isSymbolicLink() && stat.size <= 1024**2);
   assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), accepted,
     'Account receipt differs from independently verified raw evidence');
-  return {accepted, binding: manifest.bind(directory, 'darwin', 'arm64')};
+  return {accepted, binding: manifest.bind(directory, platform, arch)};
 }
 module.exports = {verify};
 if (require.main === module) {
   try {
-    assert.equal(process.argv.length, 3);
-    process.stdout.write(JSON.stringify(verify(path.resolve(process.argv[2]))) + '\n');
+    assert.ok(process.argv.length === 3 || process.argv.length === 5);
+    process.stdout.write(JSON.stringify(verify(path.resolve(process.argv[2]), process.argv[3], process.argv[4])) + '\n');
   } catch (error) { process.stderr.write('Mouse645 independent account rejection: ' + error.message + '\n'); process.exitCode = 1; }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import the reviewed645 fixture graph without flattening relative imports."""
 import base64
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import hashlib
 import json
 import os
@@ -23,7 +23,9 @@ def managed_root(value):
     # and /tmp) are allowed; the managed root itself must be a real directory.
     root = Path(value).absolute()
     info = root.lstat()
-    need(stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode), 'linked or invalid managed root: ' + str(root))
+    need(stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode)
+         and not getattr(info, 'st_file_attributes', 0) & 0x400,
+         'linked or invalid managed root: ' + str(root))
     return root.resolve(strict=True)
 
 
@@ -41,7 +43,8 @@ def guarded_path(root, name, *, allow_missing=False):
         except FileNotFoundError:
             need(allow_missing, 'missing managed file: ' + name)
             continue
-        need(not stat.S_ISLNK(info.st_mode), 'linked managed path component: ' + str(target))
+        need(not stat.S_ISLNK(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400,
+             'linked managed path component: ' + str(target))
         need(stat.S_ISDIR(info.st_mode) if index < len(parts) - 1 else stat.S_ISREG(info.st_mode),
              'invalid managed path component: ' + str(target))
     need(target.resolve(strict=not allow_missing).is_relative_to(root), 'resolved file escapes its managed root')
@@ -73,7 +76,109 @@ def parent_descriptor(root, name, *, create=False):
         os.close(descriptor)
 
 
+def windows_api():
+    """Open reparse points themselves and keep parents from being replaced."""
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                  wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    kernel.GetFileInformationByHandleEx.argtypes = [wintypes.HANDLE, ctypes.c_int,
+                                                   wintypes.LPVOID, wintypes.DWORD]
+    kernel.GetFileInformationByHandleEx.restype = wintypes.BOOL
+    kernel.GetFileType.argtypes = [wintypes.HANDLE]
+    kernel.GetFileType.restype = wintypes.DWORD
+    kernel.SetFileInformationByHandle.argtypes = [wintypes.HANDLE, ctypes.c_int,
+                                                 wintypes.LPVOID, wintypes.DWORD]
+    kernel.SetFileInformationByHandle.restype = wintypes.BOOL
+    return ctypes, wintypes, kernel
+
+
+@contextmanager
+def windows_handle(target, *, directory=False, write=False, delete=False):
+    ctypes, wintypes, kernel = windows_api()
+    # FILE_READ_ATTRIBUTES is required for the reparse/tag query even when the
+    # data operation is write-only; GENERIC_WRITE does not grant that right.
+    access = 0x80 | (0 if directory else (0x40000000 if write else 0x80000000))
+    if delete:
+        access |= 0x10000
+    # FILE_SHARE_DELETE is intentionally absent: all retained parent handles
+    # prevent a rename/reparse replacement until the final operation completes.
+    handle = kernel.CreateFileW(str(target), access, 3 if directory else 1,
+                                None, 4 if write else 3,
+                                0x00200000 | (0x02000000 if directory else 0), None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        attributes = (wintypes.DWORD * 2)()
+        if not kernel.GetFileInformationByHandleEx(handle, 9, attributes, ctypes.sizeof(attributes)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        need(not attributes[0] & 0x400 and bool(attributes[0] & 0x10) == directory
+             and kernel.GetFileType(handle) == 1, 'reparse point or invalid Windows managed handle')
+        yield handle, kernel
+    finally:
+        kernel.CloseHandle(handle)
+
+
+@contextmanager
+def windows_parent(root, name, *, create=False):
+    root = managed_root(root)
+    guarded_path(root, name, allow_missing=create)
+    parts = PurePosixPath(name).parts
+    with ExitStack() as locked:
+        locked.enter_context(windows_handle(root, directory=True))
+        parent = root
+        for part in parts[:-1]:
+            parent = parent / part
+            if create:
+                parent.mkdir(exist_ok=True)
+            locked.enter_context(windows_handle(parent, directory=True))
+        yield parent / parts[-1]
+
+
+def windows_read(root, name, limit):
+    import ctypes
+    with windows_parent(root, name) as target, windows_handle(target) as (handle, kernel):
+        kernel.GetFileSizeEx.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_longlong)]
+        kernel.GetFileSizeEx.restype = ctypes.c_int
+        length = ctypes.c_longlong()
+        if not kernel.GetFileSizeEx(handle, ctypes.byref(length)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        need(0 <= length.value <= limit, 'oversized Windows managed file: ' + name)
+        kernel.ReadFile.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
+                                     ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
+        kernel.ReadFile.restype = ctypes.c_int
+        buffer = ctypes.create_string_buffer(limit + 1)
+        count = ctypes.c_ulong()
+        if not kernel.ReadFile(handle, buffer, limit + 1, ctypes.byref(count), None):
+            raise ctypes.WinError(ctypes.get_last_error())
+        need(count.value <= limit and count.value == length.value, 'Windows managed file changed size: ' + name)
+        return buffer.raw[:count.value]
+
+
+def windows_write(root, name, raw):
+    import ctypes
+    with windows_parent(root, name, create=True) as target, windows_handle(target, write=True) as (handle, kernel):
+        kernel.SetEndOfFile.argtypes = [ctypes.c_void_p]
+        kernel.SetEndOfFile.restype = ctypes.c_int
+        if not kernel.SetEndOfFile(handle):
+            raise ctypes.WinError(ctypes.get_last_error())
+        kernel.WriteFile.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
+                                      ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
+        kernel.WriteFile.restype = ctypes.c_int
+        count = ctypes.c_ulong()
+        buffer = ctypes.create_string_buffer(raw)
+        if not kernel.WriteFile(handle, buffer, len(raw), ctypes.byref(count), None):
+            raise ctypes.WinError(ctypes.get_last_error())
+        need(count.value == len(raw), 'short Windows managed write: ' + name)
+
+
 def read_bytes(root, name, *, limit=8 * 1024**2):
+    if os.name == 'nt':
+        return windows_read(root, name, limit)
     with parent_descriptor(root, name) as (parent, leaf):
         descriptor = os.open(leaf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         with os.fdopen(descriptor, 'rb') as stream:
@@ -85,6 +190,8 @@ def read_bytes(root, name, *, limit=8 * 1024**2):
 
 
 def write_bytes(root, name, raw):
+    if os.name == 'nt':
+        return windows_write(root, name, raw)
     with parent_descriptor(root, name, create=True) as (parent, leaf):
         descriptor = os.open(leaf, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=parent)
         with os.fdopen(descriptor, 'wb') as stream:
@@ -94,6 +201,13 @@ def write_bytes(root, name, raw):
 
 
 def remove_file(root, name):
+    if os.name == 'nt':
+        import ctypes
+        with windows_parent(root, name) as target, windows_handle(target, delete=True) as (handle, kernel):
+            disposition = ctypes.c_byte(1)
+            if not kernel.SetFileInformationByHandle(handle, 4, ctypes.byref(disposition), ctypes.sizeof(disposition)):
+                raise ctypes.WinError(ctypes.get_last_error())
+        return
     with parent_descriptor(root, name) as (parent, leaf):
         os.unlink(leaf, dir_fd=parent)
 
@@ -120,7 +234,7 @@ def validate():
         checked(name)
 
 
-def fetch(api, source_repo, source, output):
+def fetch(api, source_repo, source, output, *, flat_helpers=None):
     validate()
     need(source_repo == 'jeep-jim/OSMINOG' and isinstance(source, str)
          and re.fullmatch('[a-f0-9]{40}', source), 'source repository or immutable commit differs')
@@ -128,7 +242,8 @@ def fetch(api, source_repo, source, output):
     # Reject a pre-existing child link before even the first import is written.
     for name in FILES:
         guarded_path(output, name, allow_missing=True)
-    for name in FLAT_HELPERS:
+    helpers = FLAT_HELPERS if flat_helpers is None else tuple(flat_helpers)
+    for name in helpers:
         guarded_path(output, name)
         guarded_path(output, 'tools/' + name, allow_missing=True)
     for name in FILES:
@@ -140,22 +255,22 @@ def fetch(api, source_repo, source, output):
         write_bytes(output, name, raw)
     # Old gates still read their flat source copies. The actual645 driver runs
     # from tools/, where ../desktop and ../services now retain source semantics.
-    for name in FLAT_HELPERS:
+    for name in helpers:
         raw = read_bytes(output, name)
         target = guarded_path(output, 'tools/' + name, allow_missing=True)
         if target.exists():
             need(read_bytes(output, 'tools/' + name) == raw, 'conflicting helper bytes: ' + name)
         else:
             write_bytes(output, 'tools/' + name, raw)
-    verify(output)
+    verify(output, flat_helpers=helpers)
 
 
-def verify(output):
+def verify(output, *, flat_helpers=None):
     output = managed_root(output)
     for name in FILES:
         need(read_bytes(output, name) == checked(name),
              'imported source graph changed: ' + name)
-    for name in FLAT_HELPERS:
+    for name in FLAT_HELPERS if flat_helpers is None else tuple(flat_helpers):
         need(read_bytes(output, 'tools/' + name) == read_bytes(output, name), 'structured legacy helper changed: ' + name)
 
 

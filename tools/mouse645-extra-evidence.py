@@ -54,6 +54,12 @@ POLISH_TOKENS = ('native643-mac-chrome-and-tab-shapes',
     'native643-search-suggestions-and-address-tools', 'native643-real-page-theme-and-restart')
 
 
+def polish_tokens(platform):
+    need(platform in ('darwin', 'win32'), 'unsupported native chrome target')
+    return POLISH_TOKENS if platform == 'darwin' else (
+        'native643-windows-chrome-and-tab-shapes', *POLISH_TOKENS[1:])
+
+
 SYNC_REQUIRED = ('mouse-644-sync-acceptance.json', 'mouse-644-sync.json',
     'mouse-644-sync-write.json', 'mouse-644-sync-processes.json',
     'mouse-644-sync-write.log', 'mouse-644-sync-read.log')
@@ -193,16 +199,19 @@ def verify_helper_bytes(output):
          'source644 native display-name verifier differs from independent publisher copy')
 
 
-def validate_644_contract(stage):
+def validate_644_contract(stage, platform='darwin', arch='arm64'):
+    need((platform, arch) in (('darwin', 'arm64'), ('win32', 'x64')), 'unsupported theme/filter evidence target')
     schema = json.loads((stage / 'evidence.schema.json').read_text())
     for key, module, dependencies, required, tokens, flags in (
         ('x-current644SyncGate', 'mouse645-sync-evidence.py', SYNC_DEPENDENCIES, SYNC_REQUIRED, SYNC_TOKENS,
          ('nativeDisplayPixels', 'nativeSettingsActions', 'conditionalRefreshAndFallback', 'privateAndRestart', 'sourceManifestAttemptBound')),
         ('x-current644BrandingGate', 'mouse645-branding-evidence.py', BRANDING_DEPENDENCIES, BRANDING_REQUIRED, BRANDING_TOKENS,
          ('nativeFinderAndBundleNames', 'allBundleLocalizations', 'actual644Update', 'stableBundleAndProfileIdentity', 'sourceManifestAttemptBound'))):
+        if platform == 'win32' and key == 'x-current644BrandingGate':
+            continue  # Finder/Bundle names are a Mac gate; Windows retains NSIS/AppID/executable checks.
         gate = schema[key]
         need(gate.get('validator') == 'tools/' + module and gate.get('sha256') == sha((TOOLS / module).read_bytes())
-             and gate.get('runtimeVersion') == VERSION and gate.get('platform') == 'darwin' and gate.get('arch') == 'arm64'
+             and gate.get('runtimeVersion') == VERSION and gate.get('platform') == platform and gate.get('arch') == arch
              and gate.get('sourceAndFreshInstalled') is True and gate.get('savedReportAcceptedAsInput') is False
              and all(gate.get(flag) is True for flag in flags), 'independent644 gate identity or behavior changed: ' + key)
         need(gate.get('dependencies') == {name: sha((TOOLS / name).read_bytes()) for name in dependencies}
@@ -211,7 +220,7 @@ def validate_644_contract(stage):
 
 
 def sync644(read, *, platform, arch, build=None):
-    need((platform, arch) == ('darwin', 'arm64'), '644 publication accepts only macOS arm64')
+    need((platform, arch) in (('darwin', 'arm64'), ('win32', 'x64')), 'unsupported theme/filter evidence target')
     accepted = runpy.run_path(str(TOOLS / 'mouse645-sync-evidence.py'))['verify'](
         read, expected_platform=platform, expected_arch=arch)
     raw = read('mouse-644-sync-acceptance.json')
@@ -230,24 +239,25 @@ def branding644(read, *, platform, arch, build=None):
         read, platform=platform, arch=arch, build=build)
 
 
-def validate_polish_contract(stage):
+def validate_polish_contract(stage, platform='darwin', arch='arm64'):
+    need((platform, arch) in (('darwin', 'arm64'), ('win32', 'x64')), 'unsupported chrome evidence target')
     contract = json.loads((stage / 'evidence.schema.json').read_text())['x-current643PolishGate']
     need(contract.get('validator') == 'tools/mouse645-polish-evidence.py'
          and contract.get('sha256') == sha((TOOLS / 'mouse645-polish-evidence.py').read_bytes())
          and contract.get('sourceAndFreshInstalled') is True and contract.get('savedReportAcceptedAsInput') is False
-         and contract.get('runtimeVersion') == VERSION and contract.get('platform') == 'darwin'
-         and contract.get('arch') == 'arm64'
+         and contract.get('runtimeVersion') == VERSION and contract.get('platform') == platform
+         and contract.get('arch') == arch
          and all(contract.get(key) is True for key in ('nativeDisplayPixels', 'realNativeClickAndDrag',
              'rootThemeSurfaceActiveTab', 'fixedSquareSeparators', 'realSearchAndAddressActions', 'pageThemeAndRestart',
              'sourceManifestAttemptBound')),
          'independent643 Mac polish validator identity or required behavior changed')
     need(contract.get('dependencies') == {name: sha((TOOLS / name).read_bytes()) for name in POLISH_DEPENDENCIES}
          and contract.get('required') == list(POLISH_REQUIRED)
-         and contract.get('featureTokens') == list(POLISH_TOKENS), 'independent643 Mac polish dependency/receipt contract changed')
+         and contract.get('featureTokens') == list(polish_tokens(platform)), 'independent643 chrome dependency/receipt contract changed')
 
 
 def polish(read, *, platform, arch, build=None):
-    need((platform, arch) == ('darwin', 'arm64'), '643 publication accepts only macOS arm64')
+    need((platform, arch) in (('darwin', 'arm64'), ('win32', 'x64')), 'unsupported chrome evidence target')
     accepted = runpy.run_path(str(TOOLS / 'mouse645-polish-evidence.py'))['verify'](
         read, expected_platform=platform, expected_arch=arch)
     original = read('mouse-643-polish-acceptance.json')
@@ -256,7 +266,7 @@ def polish(read, *, platform, arch, build=None):
         'report': {'file': 'mouse-643-polish.json', 'sha256': sha(read('mouse-643-polish.json'))},
         'processes': {'file': 'mouse-643-polish-processes.json', 'sha256': sha(read('mouse-643-polish-processes.json'))}}
     if build is not None:
-        need(set(POLISH_TOKENS) <= set(build.get('tests', [])), 'candidate manifest omits mandatory643 native Mac feature gates')
+        need(set(polish_tokens(platform)) <= set(build.get('tests', [])), 'candidate manifest omits mandatory643 native feature gates')
         need(build.get('polish643') == expected, 'candidate manifest does not bind the actual643 process/report/acceptance bytes')
     return accepted
 

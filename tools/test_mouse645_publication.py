@@ -35,6 +35,26 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def unready_plan(root):
+    """Exercise inactive contracts independently of the repository activation state."""
+    pins = {}
+    for platform, (folder, _module, _entry, _trigger) in PLAN['PLATFORMS'].items():
+        value = json.loads((ROOT / 'staging/mouse' / folder / 'pin.json').read_text())
+        value['ready'] = False
+        for key in PLAN['CLAIMS']:
+            if key in value:
+                value[key] = None
+        value['rtc'] = {key: None for key in RTC['FIELDS']}
+        for package in value.get('packages', {}).values() or [value['package']]:
+            package['size'] = None
+            package['sha256'] = None
+        stage = root / 'staging/mouse' / folder
+        stage.mkdir(parents=True)
+        (stage / 'pin.json').write_text(json.dumps(value))
+        pins[platform] = value
+    return pins
+
+
 def source_api(_repo, endpoint):
     prefix, source = endpoint.rsplit('?ref=', 1)
     assert source == 'a' * 40
@@ -87,21 +107,24 @@ def synthetic_rtc():
 
 class ActivationAndLineage(unittest.TestCase):
     def test_template_is_unready_and_performs_no_validation_or_network(self):
-        self.assertFalse(PLAN['publication_ready']('macos-arm64', load=lambda _: self.fail('unready template loaded a publisher')))
-        self.assertFalse((STAGE / 'PUBLISH_OWNER').exists())
-        self.assertTrue(all(PIN[key] is None for key in PLAN['CLAIMS']))
-        self.assertTrue(all(value is None for value in PIN['rtc'].values()))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); pins = unready_plan(root)
+            for platform, value in pins.items():
+                self.assertFalse(PLAN['publication_ready'](platform, root=root, load=lambda _: self.fail('unready template loaded a publisher')))
+                self.assertTrue(all(value.get(key) is None for key in PLAN['CLAIMS']))
+                self.assertTrue(all(item is None for item in value['rtc'].values()))
 
     def test_unready_claims_and_foreign_platforms_cannot_activate(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory); stage = root / 'staging/mouse/6.0.45-arm64'; stage.mkdir(parents=True)
+            root = Path(directory); original = unready_plan(root)['macos-arm64']
+            stage = root / 'staging/mouse/6.0.45-arm64'
             for mutation in [lambda p: p.update(source='a' * 40), lambda p: p['rtc'].update(artifact=1),
                              lambda p: p['packages']['Mouse-Browser-6.0.45-mac-arm64.dmg'].update(size=1)]:
-                value = copy.deepcopy(PIN); mutation(value); (stage / 'pin.json').write_text(json.dumps(value))
+                value = copy.deepcopy(original); mutation(value); (stage / 'pin.json').write_text(json.dumps(value))
                 with self.assertRaises(ValueError): PLAN['read_plan'](root)
-            (stage / 'pin.json').write_text(json.dumps(PIN)); (stage / 'PUBLISH_OWNER').write_text('unready')
+            (stage / 'pin.json').write_text(json.dumps(original)); (stage / 'PUBLISH_OWNER').write_text('unready')
             with self.assertRaises(ValueError): PLAN['read_plan'](root)
-        for platform in ('linux-x64', 'windows-x64', 'darwin-x64'):
+        for platform in ('linux-x64', 'darwin-x64'):
             with self.assertRaises(ValueError): PLAN['publication_ready'](platform)
 
     def test_all_predecessor_bytes_and_exact644_package_are_frozen(self):

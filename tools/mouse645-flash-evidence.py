@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind the separate real-RTC Mac job to the exact package source commit."""
+"""Bind each platform's real-RTC job to the exact package source commit."""
 import datetime
 import hashlib
 import json
@@ -28,6 +28,15 @@ STEPS = ('Check Apple Silicon runner', 'Transfer, account, profile and retained 
          'Native account and sidebar behavior contracts', 'Compile protected Keychain and retained native modules',
          'Real RTC transfer, consent, interruption and resume in two sandboxed Mouse windows',
          'Profile placement, signed owner ID, photo, persistence and incognito in native settings')
+WINDOWS_STEPS = ('Check Windows x64 runner', 'Transfer, account, profile and retained settings contracts',
+                 'Native account and sidebar behavior contracts',
+                 'Real RTC transfer, consent, interruption and resume in two sandboxed Mouse windows')
+
+
+def platform_contract(platform):
+    need(platform in ('darwin', 'win32'), 'unsupported RTC release platform')
+    return (('arm64', ARTIFACT, 'direct-transfer', STEPS) if platform == 'darwin' else
+            ('x64', 'mouse-flash-direct-transfer-windows-evidence', 'direct-transfer-windows', WINDOWS_STEPS))
 
 
 def need(value, message):
@@ -51,9 +60,10 @@ def validate_pin(pin):
     return value
 
 
-def contract():
+def contract(platform='darwin'):
+    arch, artifact, job, steps = platform_contract(platform)
     return {'validator': 'tools/mouse645-flash-evidence.py', 'sha256': sha(Path(__file__).read_bytes()),
-            'runtimeVersion': '6.0.45', 'platform': 'darwin', 'arch': 'arm64',
+            'runtimeVersion': '6.0.45', 'platform': platform, 'arch': arch,
             'sameSourceCommitAsPackages': True, 'exactSuccessfulAttemptAndJob': True,
             'sourceArtifactSHA256Bound': True, 'sourceOnly': True,
             'freshInstalledSidebarBoundSeparately': True, 'physicalUserDeviceVerified': False,
@@ -62,21 +72,23 @@ def contract():
             'sourceSmoke': 'tools/mouse-flash-rtc-smoke.cjs',
             'sourceSmokeSHA256': sha(SOURCE['checked']('tools/mouse-flash-rtc-smoke.cjs')),
             'sourceWorkflowSHA256': sha(SOURCE['checked']('.github/workflows/mouse-flash.yml')),
-            'artifactName': ARTIFACT, 'jobName': 'direct-transfer', 'requiredSteps': list(STEPS)}
+            'artifactName': artifact, 'jobName': job, 'requiredSteps': list(steps)}
 
 
-def validate_contract(stage):
-    need(json.loads((Path(stage) / 'evidence.schema.json').read_text()).get('x-direct645RTCGate') == contract(),
+def validate_contract(stage, platform='darwin'):
+    need(json.loads((Path(stage) / 'evidence.schema.json').read_text()).get('x-direct645RTCGate') == contract(platform),
          'reviewed direct-transfer gate changed')
 
 
-def verify(read):
+def verify(read, expected_platform='darwin', expected_arch='arm64'):
+    need((expected_platform, expected_arch) in (('darwin', 'arm64'), ('win32', 'x64')),
+         'unsupported exact RTC platform or architecture')
     blobs = {name: read(name) for name in FILES}
     need(all(isinstance(raw, bytes) and 0 < len(raw) <= 32 * 1024**2 for raw in blobs.values()), 'missing or oversized RTC evidence')
     facts = json.loads(blobs[FILES[0]])
-    need(facts.get('schema') == 1 and facts.get('status') == 'PASS' and facts.get('platform') == 'darwin'
-         and facts.get('architecture') == 'arm64' and isinstance(facts.get('electron'), str)
-         and re.fullmatch(r'\d+\.\d+\.\d+', facts['electron']), 'real macOS Electron RTC receipt is absent')
+    need(facts.get('schema') == 1 and facts.get('status') == 'PASS' and facts.get('platform') == expected_platform
+         and facts.get('architecture') == expected_arch and isinstance(facts.get('electron'), str)
+         and re.fullmatch(r'\d+\.\d+\.\d+', facts['electron']), 'real platform-bound Electron RTC receipt is absent')
     need(all(facts.get(key) is True for key in ('realRTCDataChannel', 'sandbox', 'contextIsolation', 'noRelay', 'stunClosedBeforeResumedPayload'))
          and facts.get('nodeIntegration') is False, 'RTC isolation or server-outage boundary differs')
     need(facts.get('discoveryImplementation') == 'production bounded STUN Binding, loopback binding for this test'
@@ -114,13 +126,13 @@ def verify(read):
     for name in FILES[2:]:
         image = pixels['decode_png'](blobs[name], name)
         need(image['width'] >= 400 and image['height'] >= 400, 'RTC window screenshot is incomplete')
-    return {'schema': 1, 'version': '6.0.45', 'status': 'PASS', 'platform': 'darwin', 'arch': 'arm64',
+    return {'schema': 1, 'version': '6.0.45', 'status': 'PASS', 'platform': expected_platform, 'arch': expected_arch,
             'sourceOnly': True, 'physicalUserDeviceVerified': False, 'fixtureBytes': total,
             'durableBeforeResume': facts['durableBeforeResume'], 'payloadAfterResume': facts['payloadBytesAfterResume'],
             'checks': list(CHECKS), 'artifacts': [{'file': name, 'bytes': len(blobs[name]), 'sha256': sha(blobs[name])} for name in FILES]}
 
 
-def verify_archive(file, digest):
+def verify_archive(file, digest, *, platform='darwin'):
     file = Path(file)
     need(file.is_file() and not file.is_symlink() and file.stat().st_size <= 128 * 1024**2
          and sha(file.read_bytes()) == digest, 'immutable RTC artifact ZIP differs')
@@ -132,11 +144,12 @@ def verify_archive(file, digest):
             path = PurePosixPath(row.filename)
             need(not path.is_absolute() and '..' not in path.parts and '\\' not in row.filename
                  and (row.external_attr >> 16) & 0o170000 != 0o120000 and row.file_size <= 32 * 1024**2, 'unsafe RTC artifact entry')
-        return verify(archive.read)
+        return verify(archive.read, expected_platform=platform, expected_arch=platform_contract(platform)[0])
 
 
-def import_source(module):
+def import_source(module, *, platform='darwin'):
     pin, api, output = module['PIN'], module['api'], module['OUT']
+    arch, artifact_name, job_name, required_steps = platform_contract(platform)
     rtc = validate_pin(pin)
     run = api(SOURCE_REPO, f'actions/runs/{rtc["run"]}/attempts/{rtc["attempt"]}')
     need(run.get('head_sha') == pin['source'] and run.get('id') == rtc['run']
@@ -144,15 +157,15 @@ def import_source(module):
          and run.get('conclusion') == 'success' and run.get('path') == '.github/workflows/mouse-flash.yml',
          'RTC workflow did not succeed on the exact package source')
     jobs = api(SOURCE_REPO, f'actions/runs/{rtc["run"]}/attempts/{rtc["attempt"]}/jobs?per_page=100')['jobs']
-    matches = [row for row in jobs if row.get('id') == rtc['job'] and row.get('name') == 'direct-transfer']
+    matches = [row for row in jobs if row.get('id') == rtc['job'] and row.get('name') == job_name]
     need(len(matches) == 1, 'exact RTC job is missing')
     job = matches[0]
     need((job.get('head_sha'), job.get('run_id'), job.get('run_attempt'), job.get('status'), job.get('conclusion'))
          == (pin['source'], rtc['run'], rtc['attempt'], 'completed', 'success'), 'RTC job provenance differs')
     steps = {row.get('name') for row in job.get('steps', []) if row.get('status') == 'completed' and row.get('conclusion') == 'success'}
-    need(set(STEPS) <= steps, 'a required native RTC/identity step did not pass')
+    need(set(required_steps) <= steps, 'a required native RTC/identity step did not pass')
     artifact = api(SOURCE_REPO, f'actions/artifacts/{rtc["artifact"]}')
-    need(artifact.get('id') == rtc['artifact'] and artifact.get('name') == ARTIFACT
+    need(artifact.get('id') == rtc['artifact'] and artifact.get('name') == artifact_name
          and artifact.get('expired') is False and artifact.get('digest') == 'sha256:' + rtc['archiveSHA256']
          and artifact.get('workflow_run', {}).get('id') == rtc['run']
          and artifact.get('workflow_run', {}).get('head_sha') == pin['source']
@@ -160,16 +173,17 @@ def import_source(module):
          'RTC artifact does not belong to its exact source run')
     stamp = lambda value: datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
     need(stamp(job['started_at']) <= stamp(artifact['created_at']) <= stamp(job['completed_at']), 'RTC artifact belongs to another job attempt')
-    file = output / ARCHIVE
+    file = output / (artifact_name + '.zip')
     with file.open('wb') as target:
         subprocess.run(['gh', 'api', f'repos/{SOURCE_REPO}/actions/artifacts/{rtc["artifact"]}/zip'], stdout=target, check=True, timeout=180)
-    result = verify_archive(file, rtc['archiveSHA256'])
+    result = verify_archive(file, rtc['archiveSHA256'], platform=platform)
     result['provenance'] = {'source': pin['source'], **rtc}
     (output / 'source645-flash-independent.json').write_text(json.dumps(result, indent=2) + '\n')
     print('MOUSE_645_SOURCE_REAL_RTC_ACCEPTANCE_PASS', flush=True)
     return result
 
 
-def before_publication(module):
+def before_publication(module, *, platform='darwin'):
     rtc = validate_pin(module['PIN'])
-    return verify_archive(module['OUT'] / ARCHIVE, rtc['archiveSHA256'])
+    return verify_archive(module['OUT'] / (platform_contract(platform)[1] + '.zip'),
+                          rtc['archiveSHA256'], platform=platform)

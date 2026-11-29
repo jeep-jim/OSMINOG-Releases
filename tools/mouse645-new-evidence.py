@@ -3,7 +3,7 @@
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import runpy
 import subprocess
@@ -32,9 +32,10 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def gate_contracts():
+def gate_contracts(platform='darwin', arch='arm64'):
+    need((platform, arch) in (('darwin', 'arm64'), ('win32', 'x64')), 'unsupported native evidence platform')
     dependencies = {name: sha((TOOLS / name).read_bytes()) for name in DEPENDENCIES}
-    common = {'runtimeVersion': '6.0.45', 'platform': 'darwin', 'arch': 'arm64',
+    common = {'runtimeVersion': '6.0.45', 'platform': platform, 'arch': arch,
               'sourceAndFreshInstalled': True, 'savedReportAcceptedAsInput': False,
               'sourceManifestAttemptBound': True, 'allRawArtifactsHashBound': True,
               'physicalUserDeviceVerified': False, 'dependencies': dependencies}
@@ -55,9 +56,9 @@ def gate_contracts():
                          'mouse-645-account-server.json']}}
 
 
-def validate_contract(stage):
+def validate_contract(stage, platform='darwin', arch='arm64'):
     schema = json.loads((Path(stage) / 'evidence.schema.json').read_text())
-    for key, expected in gate_contracts().items():
+    for key, expected in gate_contracts(platform, arch).items():
         need(schema.get(key) == expected, 'reviewed native gate contract differs: ' + key)
     SOURCE['validate']()
     raw = SOURCE['checked']('tools/mouse-645-verify.py').replace(
@@ -87,7 +88,7 @@ def inventory(read, receipt, pattern):
     return raw, accepted, files
 
 
-def identity(read, build=None):
+def identity(read, build=None, *, platform='darwin', arch='arm64'):
     receipt = 'mouse-645-acceptance.json'
     raw, accepted, files = inventory(read, receipt, r'mouse-645-[a-z0-9.-]+')
     consumed = set()
@@ -96,6 +97,8 @@ def identity(read, build=None):
         consumed.add(name)
         return files[name]
     verified = runpy.run_path(str(TOOLS / 'mouse645-identity-evidence.py'))['verify'](bound)
+    need((verified.get('platform'), verified.get('arch')) == (platform, arch),
+         'native UI evidence belongs to another platform')
     verified['artifacts'] = [{'file': name, 'bytes': len(files[name]), 'sha256': sha(files[name])}
                              for name in sorted(consumed)]
     need(consumed == set(files) and accepted == verified, 'UI acceptance differs from independently read native input/display bytes')
@@ -108,7 +111,7 @@ def identity(read, build=None):
     return accepted
 
 
-def account(read, build=None):
+def account(read, build=None, *, platform='darwin', arch='arm64'):
     receipt = 'mouse-645-account-acceptance.json'
     raw, accepted, files = inventory(read, receipt, r'mouse-645-account-[a-z0-9.-]+')
     SOURCE['validate']()
@@ -118,7 +121,7 @@ def account(read, build=None):
         for name, value in files.items():
             (target / name).write_bytes(value)
         env = {key: value for key, value in os.environ.items() if key not in ('GH_TOKEN', 'GITHUB_TOKEN')}
-        result = subprocess.run(['node', str(TOOLS / 'mouse645-account-evidence.cjs'), directory],
+        result = subprocess.run(['node', str(TOOLS / 'mouse645-account-evidence.cjs'), directory, platform, arch],
                                 capture_output=True, check=True, timeout=60, env=env)
         need(len(result.stdout) <= 2 * 1024**2, 'oversized account reader result')
         verified = json.loads(result.stdout)
@@ -129,5 +132,46 @@ def account(read, build=None):
     return accepted
 
 
-def both(read, build=None):
-    return identity(read, build), account(read, build)
+def windows_installation_binding(read):
+    """New native proofs must exercise the exact binary from retained NSIS acceptance."""
+    raw = read('mouse-windows-verification.json')
+    need(isinstance(raw, bytes) and 0 < len(raw) <= 4 * 1024**2, 'Windows installation evidence is missing')
+    installed = json.loads(raw)
+    need(installed.get('ok') is True and
+         (installed.get('version'), installed.get('platform'), installed.get('arch')) == ('6.0.45', 'win32', 'x64'),
+         'retained Windows installation did not pass')
+    binary = installed.get('checks', {}).get('installation', {})
+    digest, executable = binary.get('executableSha256'), binary.get('executable', '')
+    need(binary.get('exitCode') == 0 and isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest)
+         and PureWindowsPath(executable).is_absolute(), 'installed Windows binary is not identified')
+    wrapper_raw = read('mouse-645-windows.json')
+    need(isinstance(wrapper_raw, bytes) and 0 < len(wrapper_raw) <= 65536, 'Windows645 process wrapper is missing')
+    wrapper = json.loads(wrapper_raw)
+    need(wrapper.get('schema') == 1 and wrapper.get('version') == '6.0.45'
+         and (wrapper.get('status'), wrapper.get('platform'), wrapper.get('arch')) == ('PASS', 'win32', 'x64')
+         and wrapper.get('physicalUserDeviceVerified') is False
+         and wrapper.get('installedVerificationSha256') == sha(raw)
+         and wrapper.get('executableSha256') == digest
+         and PureWindowsPath(wrapper.get('executable', '')) == PureWindowsPath(executable),
+         'Windows645 proof is not bound to the exact retained installation')
+    for field, receipt, process_file in (
+        ('polish643', 'mouse-643-polish-acceptance.json', 'mouse-643-polish-processes.json'),
+        ('sync644', 'mouse-644-sync-acceptance.json', 'mouse-644-sync-processes.json'),
+        ('identity645', 'mouse-645-acceptance.json', 'mouse-645-processes.json'),
+        ('account645', 'mouse-645-account-acceptance.json', 'mouse-645-account-processes.json')):
+        processes = json.loads(read(process_file))
+        expected = ({**processes, 'acceptanceSha256': sha(read(receipt))}
+                    if field in ('polish643', 'sync644') else {'file': receipt, 'sha256': sha(read(receipt))})
+        need(wrapper.get(field) == expected,
+             'Windows645 acceptance receipt differs: ' + field)
+        need(processes.get('executableSha256') == digest
+             and PureWindowsPath(processes.get('executable', '')) == PureWindowsPath(executable),
+             'Windows645 native processes executed a different installed binary: ' + field)
+    return wrapper
+
+
+def both(read, build=None, *, platform='darwin', arch='arm64'):
+    result = identity(read, build, platform=platform, arch=arch), account(read, build, platform=platform, arch=arch)
+    if platform == 'win32':
+        windows_installation_binding(read)
+    return result

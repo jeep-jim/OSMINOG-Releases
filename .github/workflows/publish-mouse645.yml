@@ -1,10 +1,10 @@
-name: Publish verified Mouse 6.0.45 Mac only
+name: Publish verified Mouse 6.0.45 Mac arm64
 on:
   pull_request:
-    paths: ['tools/mouse645-*', 'tools/mouse645-source/**', 'tools/mouse-638-crx-proof.cjs', 'tools/test_mouse645_*', 'tools/fixtures/mouse645-*', '.github/workflows/publish-mouse645.yml', 'staging/mouse/6.0.45-arm64/**']
+    paths: ['tools/mouse645-*', 'tools/mouse645-source/**', 'tools/mouse-638-crx-proof.cjs', 'tools/test_mouse645_*', 'tools/fixtures/mouse645-*', '.github/workflows/publish-mouse645*.yml', 'staging/mouse/6.0.45-*/**']
   push:
     branches: [main]
-    paths: ['staging/mouse/6.0.45-arm64/PUBLISH_OWNER', 'staging/mouse/6.0.45-arm64/pin.json', '.github/workflows/publish-mouse645.yml']
+    paths: ['staging/mouse/6.0.45-arm64/PUBLISH_OWNER', 'staging/mouse/6.0.45-arm64/pin.json', 'staging/mouse/6.0.45-windows-x64/PUBLISH_OWNER', 'staging/mouse/6.0.45-windows-x64/pin.json', '.github/workflows/publish-mouse645.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,14 +20,14 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Verify frozen acceptance and Mac-only publication contracts
+      - name: Verify frozen acceptance and authorized platform publication contracts
         run: |
           python3 -m unittest discover -s tools -p "test_mouse645_*.py" -v
       - name: Compile current publisher and independent validators
         run: python3 -m py_compile tools/mouse645-*.py
       - name: Validate the unready or exact pinned candidate contract
         run: python3 tools/mouse645-release.py validate-template
-      - name: Require this exact authorized Mac candidate
+      - name: Require both exact native-tested Mac and Windows candidates
         id: publish_plan
         run: python3 tools/mouse645-publish-plan.py macos-arm64 >> "$GITHUB_OUTPUT"
   mouse-release:

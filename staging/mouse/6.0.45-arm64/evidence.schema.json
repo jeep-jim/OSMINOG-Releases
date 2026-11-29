@@ -410,7 +410,7 @@
         14
       ],
       "privacyNativeHitRequired": true,
-      "accessibleLabel": "\u042d\u043c\u043e\u0434\u0437\u0438, \u043c\u0430\u0441\u0448\u0442\u0430\u0431, \u0438\u0441\u0442\u043e\u0440\u0438\u044f, \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0438, \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0438 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442"
+      "accessibleLabel": "Эмодзи, масштаб, история, закладки, загрузки и скриншот"
     },
     "documents": {
       "types": [
@@ -762,7 +762,7 @@
       "mouse645-native-evidence.py": "6774f97c4d6d90c5fd578c82eddfa34eef217b1df5a21a30c329161de7b431de",
       "mouse645-library-evidence.py": "0309c44cebff7699a88f349c14884346c8b8cbec56ab1bd76c5794d0837cd8b1",
       "mouse645-search-removal-evidence.py": "b534a2f83b168cc89024a424cc41c9f2bb297a0fa65c5d558033d11e7abb96ad",
-      "mouse645-performance-evidence.py": "e9b56c75071191fcb93c7dbc6f0b0a5be11dec2326020a205154a6ee57e0acfd",
+      "mouse645-performance-evidence.py": "f598b67bc46669c80292f2b44c7e30cd986eb1ecde093587675eaeb77c84b628",
       "mouse645-agent-removal-evidence.py": "2d964cc2918e470d84d38ec35deca357b244fbe8e80fd79fd28ced70d5522659",
       "mouse645-pane-layout-evidence.py": "9af7b947eb92aff5a6c222f1bd85ca81203ed2acceb3504f3e2d6c25c06e0ea7",
       "mouse645-context-evidence.py": "5267e1759883eaa620cb4ac71cff96432463d2359860ede9cf1b9a56152c9e22",
@@ -915,7 +915,7 @@
     "nativeImagesIndependentlyDecoded": true,
     "profileAndLiveDocumentsPreserved": true,
     "physicalUserDeviceVerified": false,
-    "sha256": "e9b56c75071191fcb93c7dbc6f0b0a5be11dec2326020a205154a6ee57e0acfd",
+    "sha256": "f598b67bc46669c80292f2b44c7e30cd986eb1ecde093587675eaeb77c84b628",
     "medianAllowanceMs": 16.666666666666668,
     "baselineSwitchCaptures": 0
   },
@@ -1238,7 +1238,7 @@
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse-638-crx-proof.cjs": "5b0ac13325b55faa647f9d02c5c862db5e6e6e276fdef00b3c6788fff54dd829",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
     }
@@ -1275,7 +1275,7 @@
     ],
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f"
@@ -1295,7 +1295,7 @@
     ],
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f",
@@ -1346,7 +1346,7 @@
     ],
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f",
@@ -1407,7 +1407,7 @@
     ],
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f"
@@ -1445,17 +1445,17 @@
     ],
     "dependencies": {
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f"
     },
-    "sha256": "4485631e8f59ca9c10375465d10c0e8f0ad8ddc60d4380fe54836c60d2ac5f59",
+    "sha256": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
     "sourceManifestAttemptBound": true
   },
   "x-current644SyncGate": {
     "validator": "tools/mouse645-sync-evidence.py",
-    "sha256": "6c1d0c9671e4ca966f1c055f2eea774a25c34f1caf6ba00f612e3b9a67dcaeac",
+    "sha256": "4c2d60acc66fee6b467c922179ec34f5f3732f3d3d176bcbe797d9c8f7276a3f",
     "runtimeVersion": "6.0.45",
     "platform": "darwin",
     "arch": "arm64",
@@ -1475,10 +1475,10 @@
       "native644-private-isolation-and-restart"
     ],
     "dependencies": {
-      "mouse645-sync-evidence.py": "6c1d0c9671e4ca966f1c055f2eea774a25c34f1caf6ba00f612e3b9a67dcaeac",
-      "mouse645-polish-evidence.py": "4485631e8f59ca9c10375465d10c0e8f0ad8ddc60d4380fe54836c60d2ac5f59",
+      "mouse645-sync-evidence.py": "4c2d60acc66fee6b467c922179ec34f5f3732f3d3d176bcbe797d9c8f7276a3f",
+      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f"
@@ -1509,7 +1509,7 @@
     "dependencies": {
       "mouse645-branding.swift": "71d7ef10f97c908f68ed15926044ce7d9a987914dfaed5cbd27e7b27101132a7",
       "mouse645-branding-evidence.py": "1d29309ec8b6388164c81eb08e8eb125a45bfe03667cdf9d7e30006b1ad54ac9",
-      "mouse645-extra-evidence.py": "e606a43903a5ff4f86aa42e25b0c2f2912d44602dbe2b0dd75aae40b4a63b169",
+      "mouse645-extra-evidence.py": "ca82e4dd2b325a243d52fea65a6bd03ce29817a65675a1f58958a60d7c95a56b",
       "mouse645-current.py": "c55b253a3d82ca85e457323665acd9498afd319c6f71ce7d294d7e4a5e772a2f",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
@@ -1530,18 +1530,18 @@
     "allRawArtifactsHashBound": true,
     "physicalUserDeviceVerified": false,
     "dependencies": {
-      "mouse645-new-evidence.py": "6f74c9c67477b6b6db34f1a7d47f3dc5b9ff5ee0e60550200d3ecfad5c8d317d",
-      "mouse645-source.py": "28338f21c0b9f1592262b5b86420400f04d7abc8e1e7f353790f544fc1fa6412",
-      "mouse645-source-files.json": "e1355568b32e386ae68c67cbaa21e2ef3ed30f77cd0ec9eac58ac7db6783639a",
-      "mouse645-identity-evidence.py": "cb6d83697270f787e01b81d92a939351b7bfab75c207edb589608ba4a864b63e",
-      "mouse645-account-evidence.cjs": "a3c72beed90a2b22cfe0f22522c7cd08873ccaf08bbbc0329dc36bb44e733e0d",
-      "mouse645-polish-evidence.py": "4485631e8f59ca9c10375465d10c0e8f0ad8ddc60d4380fe54836c60d2ac5f59",
+      "mouse645-new-evidence.py": "20b92cad130182340c3272d6c98a5dcfae01909f5339e8fb2c1b4963033630c6",
+      "mouse645-source.py": "12089aabfe67dfb311c0dc673d336ac3c0cbc010926d068df5fbec83d3cb7bc1",
+      "mouse645-source-files.json": "bf29bf42b5900ee25d80a192a95149d686ded0a5d086e84178c64e3ab9d8d186",
+      "mouse645-identity-evidence.py": "069e884d25441727d5ab317cb2ced3c345cec9eef9f197227750fe04e203d317",
+      "mouse645-account-evidence.cjs": "00bc7ac9638f1aa25bd753c13cdabdf06a38d86b4647df51ac363fab24b93718",
+      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
     },
     "validator": "tools/mouse645-identity-evidence.py",
-    "sha256": "cb6d83697270f787e01b81d92a939351b7bfab75c207edb589608ba4a864b63e",
+    "sha256": "069e884d25441727d5ab317cb2ced3c345cec9eef9f197227750fe04e203d317",
     "featureTokens": [
       "native645-account-sidebar-and-lightweight-sync-disclosure",
       "native645-flash-sidebar-and-overlay-barrier",
@@ -1570,18 +1570,18 @@
     "allRawArtifactsHashBound": true,
     "physicalUserDeviceVerified": false,
     "dependencies": {
-      "mouse645-new-evidence.py": "6f74c9c67477b6b6db34f1a7d47f3dc5b9ff5ee0e60550200d3ecfad5c8d317d",
-      "mouse645-source.py": "28338f21c0b9f1592262b5b86420400f04d7abc8e1e7f353790f544fc1fa6412",
-      "mouse645-source-files.json": "e1355568b32e386ae68c67cbaa21e2ef3ed30f77cd0ec9eac58ac7db6783639a",
-      "mouse645-identity-evidence.py": "cb6d83697270f787e01b81d92a939351b7bfab75c207edb589608ba4a864b63e",
-      "mouse645-account-evidence.cjs": "a3c72beed90a2b22cfe0f22522c7cd08873ccaf08bbbc0329dc36bb44e733e0d",
-      "mouse645-polish-evidence.py": "4485631e8f59ca9c10375465d10c0e8f0ad8ddc60d4380fe54836c60d2ac5f59",
+      "mouse645-new-evidence.py": "20b92cad130182340c3272d6c98a5dcfae01909f5339e8fb2c1b4963033630c6",
+      "mouse645-source.py": "12089aabfe67dfb311c0dc673d336ac3c0cbc010926d068df5fbec83d3cb7bc1",
+      "mouse645-source-files.json": "bf29bf42b5900ee25d80a192a95149d686ded0a5d086e84178c64e3ab9d8d186",
+      "mouse645-identity-evidence.py": "069e884d25441727d5ab317cb2ced3c345cec9eef9f197227750fe04e203d317",
+      "mouse645-account-evidence.cjs": "00bc7ac9638f1aa25bd753c13cdabdf06a38d86b4647df51ac363fab24b93718",
+      "mouse645-polish-evidence.py": "3ec7ca73f3548a4d65a9e2069112af3defb2fdd7fd2e8382b0c9542b5a20393f",
       "mouse645-task-evidence.py": "093e11931ba3d7164a66f14a327cb6c8e1bf7b77747a7fecb6be6355f5e416d6",
       "mouse645-reuse.py": "7c17b58b81190378d37275d891dbf08ab164bc20ae23de930e43f312c25a3b87",
       "mouse645-frozen.json": "bca34a85dcf312658fd10e18927bc27add8eefe36b44ab8d9d9b50728dc49cea"
     },
     "validator": "tools/mouse645-account-evidence.cjs",
-    "sha256": "a3c72beed90a2b22cfe0f22522c7cd08873ccaf08bbbc0329dc36bb44e733e0d",
+    "sha256": "00bc7ac9638f1aa25bd753c13cdabdf06a38d86b4647df51ac363fab24b93718",
     "featureTokens": [
       "native645-real-account-profile-isolation-and-logout",
       "native645-cross-device-config-only-sync",
@@ -1626,7 +1626,7 @@
   },
   "x-direct645RTCGate": {
     "validator": "tools/mouse645-flash-evidence.py",
-    "sha256": "96c4d1d6716d8281480c5ffb354fe42718609492541cf4985f5def57e87aa9f1",
+    "sha256": "882b3d1a74164e61ea51d1a4a80e9b8c52ecbfcbc58339ff76380ca497fed934",
     "runtimeVersion": "6.0.45",
     "platform": "darwin",
     "arch": "arm64",
@@ -1646,8 +1646,8 @@
       "flash-complete.png"
     ],
     "sourceSmoke": "tools/mouse-flash-rtc-smoke.cjs",
-    "sourceSmokeSHA256": "e03782cd3ea4dee2348f694960e2cc3940275d889ef3ee734889588f2fdefbea",
-    "sourceWorkflowSHA256": "d2ea95555b0fd4c8ccda50f49a001728aea4e9c035feee854394034411ffaf99",
+    "sourceSmokeSHA256": "1ed018c05045fc7ac082134d5a630cc806df09c5e17d1888359a37307c7c335f",
+    "sourceWorkflowSHA256": "10b94dd721d069567ec150b03e1c3db1f6b405a4087ecd208175e725e21b72b7",
     "artifactName": "mouse-flash-direct-transfer-evidence",
     "jobName": "direct-transfer",
     "requiredSteps": [
