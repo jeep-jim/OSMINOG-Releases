@@ -307,6 +307,47 @@ class SettingsInputAllowance(unittest.TestCase):
 
 
 class StructuredSource(unittest.TestCase):
+    def test_ci_keychain_helper_is_source_bound_in_both_import_layouts(self):
+        helper = 'mouse-637-test-keychain.py'
+        source = 'a' * 40
+        raw = b'# synthetic dependency bytes, never native keychain acceptance\n'
+        blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        for module in ('mouse646-current.py', 'mouse646-windows-current.py'):
+            current = runpy.run_path(str(TOOLS / module))
+            self.assertEqual(current['HELPERS'].count(helper), 1)
+            fetch = current['fetch_helpers']
+            scope = fetch.__globals__
+            calls = []
+            def api(repo, endpoint):
+                self.assertEqual(repo, 'jeep-jim/OSMINOG')
+                calls.append(endpoint)
+                return {'type': 'file', 'encoding': 'base64',
+                        'content': base64.b64encode(raw).decode(), 'sha': blob}
+            with self.subTest(module=module), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)
+                # This test imports synthetic helper bytes. Only its synthetic
+                # legacy updater digest is substituted; production pins stay fixed.
+                with patch.dict(scope, {'PUBLISHED_UPDATER_BLOB': blob}):
+                    fetch(api, 'jeep-jim/OSMINOG', source, output)
+                self.assertEqual(calls.count('contents/tools/' + helper + '?ref=' + source), 1)
+                self.assertEqual((output / helper).read_bytes(), raw)
+                SOURCE['fetch'](source_api, 'jeep-jim/OSMINOG', source, output,
+                                flat_helpers=current['HELPERS'])
+                self.assertEqual((output / 'tools' / helper).read_bytes(), raw)
+                (output / 'tools' / helper).write_bytes(b'changed imported helper\n')
+                with self.assertRaisesRegex(ValueError, 'structured legacy helper changed'):
+                    SOURCE['verify'](output, flat_helpers=current['HELPERS'])
+            with self.subTest(module=module, corruption='Git blob'), tempfile.TemporaryDirectory() as directory:
+                def corrupt(repo, endpoint):
+                    value = api(repo, endpoint)
+                    if endpoint == 'contents/tools/' + helper + '?ref=' + source:
+                        value['sha'] = '0' * 40
+                    return value
+                with patch.dict(scope, {'PUBLISHED_UPDATER_BLOB': blob}):
+                    with self.assertRaisesRegex(ValueError, 'source helper Git blob differs'):
+                        fetch(corrupt, 'jeep-jim/OSMINOG', source, Path(directory))
+                self.assertFalse((Path(directory) / helper).exists())
+
     def test_import_preserves_tree_and_executes_real_http_sqlite_fixture(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

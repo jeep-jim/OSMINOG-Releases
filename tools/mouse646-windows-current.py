@@ -24,3 +24,6 @@ HELPERS += ('mouse-643-polish-run.py', 'mouse-643-polish-acceptance.py')
 
 #644 binds native website themes, filter subscriptions and installed display names.
 HELPERS += ('mouse-644-sync-run.py', 'mouse-644-sync-acceptance.py', 'mouse-644-branding.swift')
+
+# Shared update runners import this guarded CI-only context by sibling basename.
+HELPERS += ('mouse-637-test-keychain.py',)
