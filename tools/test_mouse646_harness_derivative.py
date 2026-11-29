@@ -23,10 +23,37 @@ def copy_contract(directory):
     root = Path(directory)
     names = set(D['RUNTIME_FILES']) | set(D['WINDOWS_FILES']) | {
         'tools/mouse646-source-files.json', 'staging/mouse/6.0.46-arm64/pin.json',
+        'tools/mouse646-account-evidence.cjs',
         'staging/mouse/6.0.46-arm64/PUBLISH_OWNER', 'staging/mouse/6.0.46-arm64/evidence.schema.json'}
     for name in names:
         target = root / name; target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
+    return root
+
+
+def pending_contract(directory):
+    """Create the accepted-base pending state even after the repository activates H."""
+    root = copy_contract(directory)
+    path = root / D['MANIFEST']
+    value = json.loads(path.read_text())
+    value.update(ready=False, actualMac=None)
+    path.write_text(json.dumps(value, indent=2) + '\n')
+    base, candidate = value['productBase'], D['BASE_CANDIDATE']
+    path = root / 'staging/mouse/6.0.46-arm64/pin.json'
+    pin = json.loads(path.read_text())
+    pin.update(source=base['source'], sourcePR=base['sourcePR'], sourceMerge=base['sourceMerge'],
+               run=candidate['run'], sourceAttempt=candidate['attempt'], sourceJob=candidate['job'],
+               artifact=candidate['artifact'], archiveSHA256=candidate['sha256'],
+               verificationArtifact=15311684510,
+               verificationSHA256='40098d584555aab3111fc2785fe0311043de4c18d1eb50359d89166b0cc1785b',
+               packages=copy.deepcopy(base['packages']),
+               rtc={'run': 46265455768, 'attempt': 1, 'job': 141354298183, 'artifact': 15311503881,
+                    'archiveSHA256': '127acfe5f31060d5f6605e4d66f157fb75aa7ef372de1eb275b72d48b63df5c0'})
+    path.write_text(json.dumps(pin, indent=2) + '\n')
+    path = root / 'staging/mouse/6.0.46-arm64/evidence.schema.json'
+    schema = json.loads(path.read_text())
+    schema['x-mac646HarnessDerivative'] = D['contract'](root)
+    path.write_text(json.dumps(schema, indent=2) + '\n')
     return root
 
 
@@ -81,7 +108,9 @@ def source_fixture():
 class ActivationBoundaries(unittest.TestCase):
     def test_pending_protocol_disables_both_publishers_without_loading_them(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = copy_contract(directory)
+            root = pending_contract(directory)
+            D['validate_contract'](root / 'staging/mouse/6.0.46-arm64')
+            self.assertFalse(D['definition'](root)['ready'])
             for platform in PLAN['PLATFORMS']:
                 self.assertFalse(PLAN['publication_ready'](platform, root=root,
                     load=lambda _: self.fail('pending definition executed a publisher')))
@@ -91,7 +120,7 @@ class ActivationBoundaries(unittest.TestCase):
 
     def test_default_mode_still_requires_the_same_source_for_both_platforms(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = copy_contract(directory); (root / D['MANIFEST']).unlink()
+            root = pending_contract(directory); (root / D['MANIFEST']).unlink()
             PLAN['read_plan'](root)
             path = root / 'staging/mouse/6.0.46-arm64/pin.json'
             pin = json.loads(path.read_text()); pin['source'] = D['REVIEWED_SOURCE']['source']
@@ -252,8 +281,9 @@ class PublicIdentitySeal(unittest.TestCase):
 class NativeReaderContinuity(unittest.TestCase):
     def test_source_account_recomputes_with_original_verifier_and_exact_mac_graph(self):
         original = runpy.run_path(str(TOOLS / 'mouse646-new-evidence.py'))
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as contract_directory:
             output = Path(directory)
+            root = pending_contract(contract_directory)
             script = "const fs=require('node:fs'),path=require('node:path');const f=require(process.argv[1]).envelope();for(const [n,b]of f.files)fs.writeFileSync(path.join(process.argv[3],n),b);require(process.argv[2]).finalize(process.argv[3]);"
             subprocess.run(['node', '-e', script, str(TOOLS / 'fixtures/mouse646-account-evidence.cjs'),
                             str(TOOLS / 'mouse646-source/tools/mouse-645-account-verify.cjs'), directory],
@@ -265,12 +295,12 @@ class NativeReaderContinuity(unittest.TestCase):
                 str(TOOLS / 'mouse646-source/tools/mouse-645-account-manifest.cjs'), directory], timeout=30))
             build = {'version': '6.0.46', 'platform': 'darwin', 'arch': 'arm64',
                      'source': D['REVIEWED_SOURCE']['source'], 'tests': list(original['ACCOUNT_TOKENS']), 'account645': binding}
-            self.assertEqual(D['source_account'](reader, build), accepted)
+            self.assertEqual(D['source_account'](reader, build, root=root), accepted)
             for change in [{'source': D['BASE']}, {'platform': 'win32', 'arch': 'x64'}, {'account645': {}}]:
                 with self.subTest(change=change), self.assertRaises(ValueError):
-                    D['source_account'](reader, {**build, **change})
+                    D['source_account'](reader, {**build, **change}, root=root)
             with self.assertRaisesRegex(ValueError, 'pending'):
-                D['account'](reader)
+                D['account'](reader, root=root)
             # Rehashing an untrusted event cannot turn it into native proof.
             name = 'mouse-645-account-00.json'; facts = json.loads(reader(name))
             facts['desktopSelection']['nativeInputs'][1]['events'][0]['trusted'] = False
@@ -279,7 +309,7 @@ class NativeReaderContinuity(unittest.TestCase):
             row = next(row for row in receipt['artifacts'] if row['file'] == name)
             row.update(bytes=len(reader(name)), sha256=D['sha'](reader(name)))
             (output / 'mouse-645-account-acceptance.json').write_text(json.dumps(receipt))
-            with self.assertRaises(subprocess.CalledProcessError): D['source_account'](reader, build)
+            with self.assertRaises(subprocess.CalledProcessError): D['source_account'](reader, build, root=root)
 
     def test_all_source_and_fresh_supplemental_callbacks_and_build_bindings_are_preserved(self):
         legacy = runpy.run_path(str(TOOLS / 'mouse646-extra-evidence.py'))

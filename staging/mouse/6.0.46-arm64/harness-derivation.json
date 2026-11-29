@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mode": "mac646-ci-harness-derivative-v1",
-  "ready": false,
+  "ready": true,
   "productBase": {
     "source": "3b6971d74985c83369549c075ff7d1d8f0c7d432",
     "sourcePR": 232,
@@ -30,7 +30,13 @@
     "tree": "1abb6cce7dcf5a054b276d204135f04437506bb9",
     "sourcePR": 233
   },
-  "actualMac": null,
+  "actualMac": {
+    "source": "ac28a51ccf8504d7788fe69679924fdd7ecd6869",
+    "sourcePR": 233,
+    "sourceMerge": "42dabec6a2e70e394d478179a09b90f49f261751",
+    "sourceTree": "1abb6cce7dcf5a054b276d204135f04437506bb9",
+    "pinSHA256": "0af65044e0a8147bb83764b0c45db7619befca5003c4b27d2771fefe82e210aa"
+  },
   "changedFiles": {
     "desktop/mouse-637-features-smoke.cjs": {
       "before": {

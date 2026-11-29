@@ -1703,12 +1703,12 @@
     "dependencies": {
       "tools/mouse646-harness-derivative.py": "eeb78a64893d523d4a8dc71a15b6ec1d82eb2ace26279a6aaa6df3c5a60fa92f",
       "tools/mouse646-harness-payload.py": "cd8e0401dc9aadfd7989cd939da51752d0a78b9deb9d10f14f9c3ab0102c729d",
-      "tools/test_mouse646_harness_derivative.py": "73f693ee32128b32739a3d5edb4cd45e3711a000b6c8962d4d6196497b5f92fa",
+      "tools/test_mouse646_harness_derivative.py": "b2a3656153a96cb9dfe28bc716df3a48e2735885211086b4d321e1873dcaa8c8",
       "tools/test_mouse646_harness_payload.py": "a4624232fa4325045adcb0194ac289bc03d40ea3abd179c1de2b54ac9ba81c0b",
       "tools/mouse646-publish-plan.py": "6caa0efc4f03c706e96e0b24ddafae244aefc381a8a010e529e24cf7fec7bea9",
       "tools/mouse646-release.py": "7610b6d82a3d6c515e02fa45dda64b4a5183fc1994546d4ebe3eff77a3dd92fe",
       ".github/workflows/publish-mouse646.yml": "ddde80fbc3d494ac48e211cca0bdfb8ac668148eb89b5d5f74dcd2149e70319c",
-      "staging/mouse/6.0.46-arm64/harness-derivation.json": "f81d2d9158d141fb09a3dee4c386162a55c8930b8f4d9e8ab5f7bda214620153",
+      "staging/mouse/6.0.46-arm64/harness-derivation.json": "092976dd3273e6643a5f2be3040e290ce7cc5539908717d10ede55931c61f452",
       "tools/mouse646-mac-harness-source/desktop/mouse-645-account-smoke.cjs": "e7a76bee35f1336b452149e47000444ca2e983f4cdb855067eb755f76d75bce4",
       "tools/mouse646-mac-harness-source/.github/workflows/mouse-flash.yml": "a45923651dd75c8d3dff4c60ddd0766a640685b05de6c3b94500e95a29b10f29"
     }
