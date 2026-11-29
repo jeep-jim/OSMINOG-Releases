@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Activate only the exact authorized Mac/Windows645 pair; leave Linux642 alone."""
+"""Activate the exact646 pair or its explicitly sealed Mac CI-harness derivative."""
 from contextlib import redirect_stdout
 import json
 from pathlib import Path
@@ -18,6 +18,11 @@ CLAIMS = ('source', 'sourceMerge', 'sourcePR', 'run', 'artifact', 'verificationA
           'sourceAttempt', 'sourceJob', 'archiveSHA256', 'verificationSHA256',
           'attempt', 'job', 'artifactSHA256', 'modernJob', 'modernArtifact', 'modernSHA256')
 PACKAGES = {'Mouse-Browser-6.0.46-mac-arm64.dmg', 'Mouse-Browser-6.0.46-mac-arm64.zip'}
+
+
+def derivative(root):
+    module = runpy.run_path(str(ROOT / 'tools/mouse646-harness-derivative.py'))
+    return module if module['configured'](root) else None
 
 
 def need(value, message):
@@ -49,7 +54,10 @@ def read_plan(root=ROOT):
             need(owner.is_file() and not owner.is_symlink() and owner.read_text(encoding='utf-8').strip() == trigger,
                  'ready pin lacks its exact owner trigger')
         pins[platform] = value
-    if all(pin['ready'] for pin in pins.values()):
+    mode = derivative(root)
+    if mode is not None:
+        mode['validate_plan'](root, pins)
+    if all(pin['ready'] for pin in pins.values()) and mode is None:
         for key in ('source', 'sourceMerge', 'sourcePR'):
             need(pins['macos-arm64'].get(key) == pins['windows-x64'].get(key),
                  'Mac and Windows must share the exact merged accepted source: ' + key)
@@ -59,6 +67,15 @@ def read_plan(root=ROOT):
 def publication_ready(platform, *, root=ROOT, load=runpy.run_path):
     need(platform in PLATFORMS, 'only macos-arm64 and windows-x64 are authorized')
     pins = read_plan(root)
+    mode = derivative(root)
+    if mode is not None:
+        # Windows646 is already published and sealed to3b. This mode can never
+        # schedule its publisher, including when a Mac pin/OWNER triggers it.
+        if not mode['validate_plan'](root, pins) or platform == 'windows-x64':
+            return False
+        with redirect_stdout(sys.stderr):
+            load(str(root / 'tools/mouse646-release.py'))['validate']()
+        return True
     if not all(pin['ready'] for pin in pins.values()):
         return False
     with redirect_stdout(sys.stderr):

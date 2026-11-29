@@ -8,6 +8,7 @@ _new645 = runpy.run_path(str(Path(__file__).with_name('mouse646-new-evidence.py'
 _source645 = runpy.run_path(str(Path(__file__).with_name('mouse646-source.py')))
 _services645 = runpy.run_path(str(Path(__file__).with_name('mouse646-readiness.py')))
 _rtc645 = runpy.run_path(str(Path(__file__).with_name('mouse646-flash-evidence.py')))
+_harness646 = runpy.run_path(str(Path(__file__).with_name('mouse646-harness-derivative.py')))
 _original638_import = import_candidate
 _original638_publish = publish
 _original638_validate_template = validate_template
@@ -39,8 +40,9 @@ def validate_template():
     _extra638['validate_contract'](STAGE)
     _new645['validate_contract'](STAGE)
     _services645['validate_contract'](STAGE)
-    _rtc645['validate_contract'](STAGE)
+    _harness646['validate_rtc_contract'](STAGE, _rtc645)
     _rtc645['validate_pin'](PIN)
+    _harness646['validate_contract'](STAGE)
 
 
 def validate():
@@ -49,16 +51,23 @@ def validate():
 
 
 def import_candidate():
+    _harness646['before_import'](globals())
     _original638_import()
-    _source645['fetch'](api, SOURCE, HEAD, OUT)
-    _extra638['import_extra'](globals(), 'darwin')
+    _harness646['after_import'](globals())
+    if _harness646['configured']():
+        _harness646['supplemental'](globals())
+    else:
+        _extra638['import_extra'](globals(), 'darwin')
     _rtc645['import_source'](globals())
 
 
 def publish():
     validate_template()
-    _source645['verify'](OUT)
-    _extra638['fresh'](globals(), 'darwin')
+    _harness646['before_phase'](globals(), 'publish')
+    if _harness646['configured']():
+        _harness646['supplemental'](globals(), fresh=True)
+    else:
+        _extra638['fresh'](globals(), 'darwin')
     _rtc645['before_publication'](globals())
     _services645['require_ready'](OUT, stage=STAGE, phase='publish')
     _original638_publish()
@@ -66,7 +75,7 @@ def publish():
 
 def channel():
     validate_template()
-    _source645['verify'](OUT)
+    _harness646['before_phase'](globals(), 'channel')
     _rtc645['before_publication'](globals())
     _services645['require_ready'](OUT, stage=STAGE, phase='channel')
     _original645_channel()

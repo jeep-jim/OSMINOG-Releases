@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "mode": "mac646-ci-harness-derivative-v1",
+  "ready": false,
+  "productBase": {
+    "source": "3b6971d74985c83369549c075ff7d1d8f0c7d432",
+    "sourcePR": 232,
+    "sourceMerge": "e8f14d233b665b8449fc4e1ad7843f2340a9e550",
+    "candidate": {
+      "artifact": 15312083679,
+      "size": 265308348,
+      "sha256": "c132a051bd90d1e44e6be7bffb7139bd780a7e0d90b5a77305602d31d46952b5",
+      "run": 46265460599,
+      "attempt": 1,
+      "job": 141354312162
+    },
+    "packages": {
+      "Mouse-Browser-6.0.46-mac-arm64.dmg": {
+        "size": 132898331,
+        "sha256": "fd94cab33bf4ce8bb7515242c5c85bbf1274ae0bee984739578186686eaa4970"
+      },
+      "Mouse-Browser-6.0.46-mac-arm64.zip": {
+        "size": 132948571,
+        "sha256": "5d6603ddb5be1978c9da1e14798cd4f3e4d69825e22b55f47c3140e0a4513711"
+      }
+    }
+  },
+  "reviewedSource": {
+    "source": "ac28a51ccf8504d7788fe69679924fdd7ecd6869",
+    "tree": "1abb6cce7dcf5a054b276d204135f04437506bb9",
+    "sourcePR": 233
+  },
+  "actualMac": null,
+  "changedFiles": {
+    "desktop/mouse-637-features-smoke.cjs": {
+      "before": {
+        "gitBlobSHA": "a12604d7b7988b3f34d9006ba69ee1a1cf434f71",
+        "sha256": "5d4837fddfdb3470b44d35dbb6b4b2df571318e6117ae94fb7ee796d3c880f7a",
+        "bytes": 45432,
+        "mode": "100644"
+      },
+      "after": {
+        "gitBlobSHA": "3108e398a2e7248a6303d373faa011e6cd8818e9",
+        "sha256": "4a22071ac6da73719fdd53ba50811d2a39de35a21a967a52bc6a9591e5851eab",
+        "bytes": 46144,
+        "mode": "100644"
+      }
+    },
+    "desktop/mouse-637-features-drag.test.cjs": {
+      "before": null,
+      "after": {
+        "gitBlobSHA": "b4e0d1a874932b709109d903ffd9be6da24d7628",
+        "sha256": "1217829406d637c8fff9c841fef59a9b8cfac4fd145fcd80ee17c42ec55d6b62",
+        "bytes": 9941,
+        "mode": "100644"
+      }
+    },
+    "desktop/mouse-645-account-smoke.cjs": {
+      "before": {
+        "gitBlobSHA": "2843d5d43ea630ec8eff1ca0f3ac0604ca37d5bd",
+        "sha256": "7dd30229d50778a3aaa16895d89f6607ecec6e5c2322e4c7ca53d4df6c087482",
+        "bytes": 69588,
+        "mode": "100644"
+      },
+      "after": {
+        "gitBlobSHA": "1be825bc2d62b1e45f78b51295a7f35057ffc0c7",
+        "sha256": "e7a76bee35f1336b452149e47000444ca2e983f4cdb855067eb755f76d75bce4",
+        "bytes": 76559,
+        "mode": "100644"
+      }
+    },
+    "desktop/mouse-645-account-input.test.cjs": {
+      "before": null,
+      "after": {
+        "gitBlobSHA": "33716df7e621ba88017984e15501c198ea5e2028",
+        "sha256": "16ae82add666030731f3ca5392fa367fc55b83adba51d6bc82df8d87243a7686",
+        "bytes": 12229,
+        "mode": "100644"
+      }
+    },
+    ".github/workflows/mouse-flash.yml": {
+      "before": {
+        "gitBlobSHA": "b343bf398aaf29a5aba5d05616e07c9429dad86d",
+        "sha256": "84005187b20988852a2389d39ea2658d329880beda14fca15280051538495710",
+        "bytes": 36783,
+        "mode": "100644"
+      },
+      "after": {
+        "gitBlobSHA": "5279c42ca211505cf9503373698937a0cd5c2b13",
+        "sha256": "a45923651dd75c8d3dff4c60ddd0766a640685b05de6c3b94500e95a29b10f29",
+        "bytes": 36825,
+        "mode": "100644"
+      }
+    }
+  },
+  "macSnapshots": {
+    "desktop/mouse-645-account-smoke.cjs": {
+      "file": "tools/mouse646-mac-harness-source/desktop/mouse-645-account-smoke.cjs",
+      "gitBlobSHA": "1be825bc2d62b1e45f78b51295a7f35057ffc0c7",
+      "sha256": "e7a76bee35f1336b452149e47000444ca2e983f4cdb855067eb755f76d75bce4",
+      "bytes": 76559,
+      "mode": "100644"
+    },
+    ".github/workflows/mouse-flash.yml": {
+      "file": "tools/mouse646-mac-harness-source/.github/workflows/mouse-flash.yml",
+      "gitBlobSHA": "5279c42ca211505cf9503373698937a0cd5c2b13",
+      "sha256": "a45923651dd75c8d3dff4c60ddd0766a640685b05de6c3b94500e95a29b10f29",
+      "bytes": 36825,
+      "mode": "100644"
+    }
+  },
+  "windows": {
+    "source": "3b6971d74985c83369549c075ff7d1d8f0c7d432",
+    "package": {
+      "name": "Mouse-Browser-6.0.46-Windows-x64.exe",
+      "size": 114883735,
+      "sha256": "28cd623f6d848f906940da88081ec26ced1d67a25520fb83fcc50158a42e4808"
+    },
+    "files": {
+      "staging/mouse/6.0.46-windows-x64/pin.json": "1d482b1216c52511bc2ed4a59410a6118d4b71a61ddf070a554d9b834a9b781e",
+      "staging/mouse/6.0.46-windows-x64/PUBLISH_OWNER": "1bb8d4dbcc734cb2ec620ba1daa47b2fc90d09de9bae66196bf977f211f6faca",
+      "staging/mouse/6.0.46-windows-x64/evidence.schema.json": "123bd1f9c4fea3c89b8bbabe5589f8573aec351d40e77b422aa2faae0b12cf9b",
+      "platforms/windows/mouse-x64/latest.json": "41d342f51dbb1d3394580ca8fe3133b858bd5db4277da6b5635956b4e4e50aef"
+    },
+    "publish": false
+  },
+  "priorFailures": [
+    {
+      "run": 46270981212,
+      "attempt": 1,
+      "job": 141372234567,
+      "artifact": 15314228731,
+      "archiveSHA256": "f3cd365b835d4c089de0fdc9a107a40050765974229bba7b017dcb72163a969d",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46270981212,
+      "attempt": 2,
+      "job": 141376374159,
+      "artifact": 15314877798,
+      "archiveSHA256": "fc9c87eecb36605a0911bc47363ce42ff8d351c3776195cb749e7920837ae4cf",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46270981212,
+      "attempt": 3,
+      "job": 141382298122,
+      "artifact": 15315683490,
+      "archiveSHA256": "3119fd5a1191dce77ce72416bb5617c58ef3a9dea657109981195f3155524dc0",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46270981212,
+      "attempt": 4,
+      "job": 141394823567,
+      "artifact": 15318000897,
+      "archiveSHA256": "134442811257af32bdf9a356de16cc5c2e25b5129d2eb7b97a751bbb72907352",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46279321764,
+      "attempt": 1,
+      "job": 141398306725,
+      "artifact": 15318407407,
+      "archiveSHA256": "989673d3d21edc08917e7fd7548d80c56cc04620ab443d3ee72314324743269e",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46279321764,
+      "attempt": 2,
+      "job": 141406571533,
+      "artifact": 15319026839,
+      "archiveSHA256": "a3cbbc10fe04584cac6bbf76a4a079b294bddeb6cb88a062dbbdfaeee36cd01e",
+      "conclusion": "failure"
+    }
+  ]
+}

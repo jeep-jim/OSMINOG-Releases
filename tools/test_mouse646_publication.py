@@ -162,7 +162,7 @@ class ActivationAndLineage(unittest.TestCase):
         old = (ROOT / '.github/workflows/publish-mouse645.yml').read_text()
         new = (ROOT / '.github/workflows/publish-mouse646.yml').read_text()
         self.assertIn('env -u GH_TOKEN python3 tools/mouse-verify.py', new)
-        self.assertIn('python3 ../tools/mouse646-source.py verify .', new)
+        self.assertIn('python3 ../tools/mouse646-harness-derivative.py verify-import .', new)
         for line in old.splitlines():
             if 'grep -' not in line: continue
             expected = line.replace('MOUSE_645_REAL_644_TO_645_', 'MOUSE_646_REAL_645_TO_646_').replace('MOUSE_645_REAL_629_TO_645_', 'MOUSE_646_REAL_629_TO_646_')
@@ -535,7 +535,8 @@ class PublicServices(unittest.TestCase):
 
 class Native645Evidence(unittest.TestCase):
     def test_contract_rejects_weakening_account_ui_and_public_prerequisites(self):
-        NEW['validate_contract'](STAGE); SERVICES['validate_contract'](STAGE); RTC['validate_contract'](STAGE)
+        NEW['validate_contract'](STAGE); SERVICES['validate_contract'](STAGE)
+        runpy.run_path(str(TOOLS / 'mouse646-harness-derivative.py'))['validate_rtc_contract'](STAGE, RTC)
         cases = [('x-current645AccountGate', 'installedProcesses', 2, NEW['validate_contract']),
                  ('x-current645IdentityGate', 'actualOSInputAndPixels', False, NEW['validate_contract']),
                  ('x-public645ServicesGate', 'beforeChannel', False, SERVICES['validate_contract']),
@@ -543,6 +544,8 @@ class Native645Evidence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             for key, field, value, verify in cases:
                 changed = copy.deepcopy(SCHEMA); changed[key][field] = value
+                if key == 'x-direct645RTCGate':
+                    changed[key] = RTC['contract'](); changed[key][field] = value
                 (Path(directory) / 'evidence.schema.json').write_text(json.dumps(changed))
                 with self.assertRaises(ValueError): verify(Path(directory))
 
@@ -692,6 +695,7 @@ class PublicationOrdering(unittest.TestCase):
             def service(*_args, **_kwargs): calls.append('services'); raise ValueError('HTTPS unavailable')
             replacements = {'validate_template': lambda: calls.append('contract'),
                             '_source645': {'verify': lambda _: calls.append('source')},
+                            '_harness646': {'before_phase': lambda *_: calls.append('source'), 'configured': lambda: False},
                             '_rtc645': {'before_publication': lambda _: calls.append('rtc')},
                             '_extra638': {'fresh': lambda *_: calls.append('native')},
                             '_services645': {'require_ready': service},
