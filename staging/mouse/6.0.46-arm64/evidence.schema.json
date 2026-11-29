@@ -1627,7 +1627,7 @@
   },
   "x-direct645RTCGate": {
     "validator": "tools/mouse646-flash-evidence.py",
-    "sha256": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+    "sha256": "9a7f5f08ca9f91a64ac1f595a721b6ddbf84ff70a0c0ce77b36d1691befcddec",
     "runtimeVersion": "6.0.46",
     "platform": "darwin",
     "arch": "arm64",
@@ -1646,6 +1646,22 @@
       "flash-receiving.png",
       "flash-complete.png"
     ],
+    "requiredPhases": [
+      "actual RTC handshake, matching code, device proofs, direct candidate pair",
+      "no file contents before receiver approval",
+      "default Downloads, green progress and continued receive while window is hidden",
+      "interrupted transfer preserves durable progress",
+      "fresh handshake after reopening both device stores",
+      "no file contents before receiver approval",
+      "resume transmits only missing payload, final hashes match, rendezvous offline",
+      "one-time session closes and completed checkpoints are removed",
+      "native Downloads events, green success, explicit session close and history deletion preserve received files"
+    ],
+    "defaultDownloadsWithoutPicker": true,
+    "transferContinuesWhileHidden": true,
+    "greenProgressAndSuccess": true,
+    "explicitCloseSession": true,
+    "historyDeletionPreservesReceivedFiles": true,
     "sourceSmoke": "tools/mouse-flash-rtc-smoke.cjs",
     "sourceSmokeSHA256": "eb7111681c7d6978e52538b7fb3c441f6e52a3f4392c212ed79710ce4c67c7eb",
     "sourceWorkflowSHA256": "84005187b20988852a2389d39ea2658d329880beda14fca15280051538495710",

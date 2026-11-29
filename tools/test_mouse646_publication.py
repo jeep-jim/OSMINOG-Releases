@@ -90,9 +90,12 @@ def synthetic_rtc():
     total = 48 * 1048576 + 173 + len('Mouse Flash — проверка прямой передачи\n'.encode())
     durable = 8 * 1048576
     checks = [{'name': name} for name in RTC['CHECKS']]
-    for i in (0, 3): checks[i]['candidateTypes'] = [{'state': 'connected', 'local': 'host', 'remote': 'srflx'}]
-    checks[1]['resume'] = False; checks[4]['resume'] = True
-    checks[2].update(durableBytes=durable, totalBytes=total)
+    for i in (0, 4): checks[i]['candidateTypes'] = [{'state': 'connected', 'local': 'host', 'remote': 'srflx'}]
+    checks[1]['resume'] = False; checks[5]['resume'] = True
+    checks[2].update(directory='owned downloads fixture', receiving={'color': 'rgb(102, 213, 141)', 'value': 0.125},
+                     hiddenBytes=2 * 1048576, pickerCalls=0)
+    checks[3].update(durableBytes=durable, totalBytes=total)
+    checks[8].update(completedFiles=3, success={'text': 'Файлы успешно получены', 'complete': True, 'color': 'rgb(102, 213, 141)'})
     facts = {'schema': 1, 'status': 'PASS', 'platform': 'darwin', 'architecture': 'arm64', 'electron': '35.1.0',
              'realRTCDataChannel': True, 'sandbox': True, 'contextIsolation': True, 'noRelay': True,
              'stunClosedBeforeResumedPayload': True, 'nodeIntegration': False,
@@ -562,13 +565,53 @@ class DirectRTC(unittest.TestCase):
         mutations = [lambda r: r.update(stunClosedBeforeResumedPayload=False),
                      lambda r: r.update(payloadBytesAfterResume=r['payloadBytes']),
                      lambda r: r['checks'][0]['candidateTypes'][0].update(local='relay'),
-                     lambda r: r['checks'][4].update(resume=False),
+                     lambda r: r['checks'][5].update(resume=False),
                      lambda r: r['firstConnection'].update(maxMessageBytes=65536),
                      lambda r: r['checks'].pop()]
         for mutate in mutations:
             changed = dict(files); facts = json.loads(changed['mouse-flash-rtc.json']); mutate(facts)
             changed['mouse-flash-rtc.json'] = json.dumps(facts).encode()
             with self.assertRaises(ValueError): RTC['verify'](changed.__getitem__)
+
+    def test_download_destination_hidden_receive_and_green_completion_are_mandatory(self):
+        files = synthetic_rtc(); accepted = RTC['verify'](files.__getitem__)
+        self.assertEqual(accepted['receivedWhileHiddenBytes'], 2 * 1048576)
+        self.assertEqual(accepted['destinationPickerCalls'], 0)
+        self.assertEqual(accepted['completedFiles'], 3)
+        self.assertTrue(accepted['explicitSessionCloseVerified'])
+        self.assertTrue(accepted['historyDeletionPreservesReceivedFiles'])
+        mutations = [
+            lambda r: r['checks'][2].update(directory='picked folder'),
+            lambda r: r['checks'][2].update(pickerCalls=1),
+            lambda r: r['checks'][2].update(pickerCalls=False),
+            lambda r: r['checks'][2].update(hiddenBytes=2 * 1048576 - 1),
+            lambda r: r['checks'][2].update(hiddenBytes=r['payloadBytes']),
+            lambda r: r['checks'][2].update(hiddenBytes=True),
+            lambda r: r['checks'][2]['receiving'].update(value=0),
+            lambda r: r['checks'][2]['receiving'].update(value=1),
+            lambda r: r['checks'][2]['receiving'].update(value=True),
+            lambda r: r['checks'][2]['receiving'].update(value=float('nan')),
+            lambda r: r['checks'][2]['receiving'].update(value=float('inf')),
+            lambda r: r['checks'][2]['receiving'].update(color='rgb(213, 102, 141)'),
+            lambda r: r['checks'][2]['receiving'].update(color='rgb(102, 999, 141)'),
+            lambda r: r['checks'][2]['receiving'].update(color='rgba(102, 213, 141, 0)'),
+            lambda r: r['checks'][8].update(completedFiles=2),
+            lambda r: r['checks'][8].update(completedFiles=True),
+            lambda r: r['checks'][8]['success'].update(text='Передача идёт'),
+            lambda r: r['checks'][8]['success'].update(complete=False),
+            lambda r: r['checks'][8]['success'].update(complete=1),
+            lambda r: r['checks'][8]['success'].update(color='rgb(102, 102, 102)'),
+            lambda r: r['checks'].pop(2),
+            lambda r: r['checks'].reverse(),
+        ]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                changed = dict(files); facts = json.loads(changed['mouse-flash-rtc.json']); mutate(facts)
+                changed['mouse-flash-rtc.json'] = json.dumps(facts).encode()
+                with self.assertRaises(ValueError): RTC['verify'](changed.__getitem__)
+        for name in RTC['CHECKS'][2], RTC['CHECKS'][8]:
+            changed = dict(files); changed['rtc.log'] = changed['rtc.log'].replace(('PASS ' + name + '\n').encode(), b'')
+            with self.subTest(missing_phase_log=name), self.assertRaises(ValueError): RTC['verify'](changed.__getitem__)
 
     def test_failure_log_and_missing_native_screenshot_cannot_pass(self):
         files = synthetic_rtc(); files['rtc.log'] += b'MOUSE_FLASH_REAL_RTC_FAIL bad\n'

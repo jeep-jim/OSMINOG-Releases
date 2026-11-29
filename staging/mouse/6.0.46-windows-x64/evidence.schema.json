@@ -1518,7 +1518,7 @@
   },
   "x-direct645RTCGate": {
     "validator": "tools/mouse646-flash-evidence.py",
-    "sha256": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+    "sha256": "9a7f5f08ca9f91a64ac1f595a721b6ddbf84ff70a0c0ce77b36d1691befcddec",
     "runtimeVersion": "6.0.46",
     "platform": "win32",
     "arch": "x64",
@@ -1537,6 +1537,22 @@
       "flash-receiving.png",
       "flash-complete.png"
     ],
+    "requiredPhases": [
+      "actual RTC handshake, matching code, device proofs, direct candidate pair",
+      "no file contents before receiver approval",
+      "default Downloads, green progress and continued receive while window is hidden",
+      "interrupted transfer preserves durable progress",
+      "fresh handshake after reopening both device stores",
+      "no file contents before receiver approval",
+      "resume transmits only missing payload, final hashes match, rendezvous offline",
+      "one-time session closes and completed checkpoints are removed",
+      "native Downloads events, green success, explicit session close and history deletion preserve received files"
+    ],
+    "defaultDownloadsWithoutPicker": true,
+    "transferContinuesWhileHidden": true,
+    "greenProgressAndSuccess": true,
+    "explicitCloseSession": true,
+    "historyDeletionPreservesReceivedFiles": true,
     "sourceSmoke": "tools/mouse-flash-rtc-smoke.cjs",
     "sourceSmokeSHA256": "eb7111681c7d6978e52538b7fb3c441f6e52a3f4392c212ed79710ce4c67c7eb",
     "sourceWorkflowSHA256": "84005187b20988852a2389d39ea2658d329880beda14fca15280051538495710",
@@ -1677,7 +1693,7 @@
       "mouse646-source-files.json": "0423662783ad653b280047b273bc7afa628c1bf6c2a7e3b170a2c02290151d7b",
       "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
       "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
-      "mouse646-flash-evidence.py": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+      "mouse646-flash-evidence.py": "9a7f5f08ca9f91a64ac1f595a721b6ddbf84ff70a0c0ce77b36d1691befcddec",
       "mouse646-readiness.py": "ab13b54fb94c3cde23beb446b33cc5a022762079b74975693aaa5de4198d2bfd"
     }
   }
