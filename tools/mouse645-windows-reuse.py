@@ -54,6 +54,7 @@ def target(name):
 def adapted_tree(name, *, current_native=False):
     tree = BASE['adapted_tree'](name, current_native=current_native)
     added_native_steps = set()
+    display_predecessor_changes = 0
     class Windows(ast.NodeTransformer):
         def visit_BinOp(self, node):
             node = self.generic_visit(node)
@@ -64,6 +65,7 @@ def adapted_tree(name, *, current_native=False):
             return node
 
         def visit_Constant(self, node):
+            nonlocal display_predecessor_changes
             if not isinstance(node.value, str):
                 return node
             value = node.value
@@ -81,6 +83,11 @@ def adapted_tree(name, *, current_native=False):
                     value = '642'
             if name == 'mouse637-performance-evidence.py':
                 value = value.replace('mouse644-task-evidence.py', 'mouse642-task-evidence.py')
+            if name == 'mouse637-windows-display-evidence.py' and value == '6.0.41':
+                # The retained Windows642 reader compared its published641
+                # predecessor. Windows645 actually runs published642 here.
+                display_predecessor_changes += 1
+                value = '6.0.42'
             return ast.copy_location(ast.Constant(value=value), node) if value != node.value else node
 
         def visit_Assign(self, node):
@@ -106,6 +113,8 @@ def adapted_tree(name, *, current_native=False):
     tree = Windows().visit(tree)
     if name == 'mouse632-windows-release.py' and added_native_steps != {'required_steps', 'modern_steps'}:
         raise ValueError('Both Windows native jobs must bind their new645 step')
+    if name == 'mouse637-windows-display-evidence.py' and display_predecessor_changes != 1:
+        raise ValueError('Expected one retained Windows display predecessor identity')
     return ast.fix_missing_locations(tree)
 
 

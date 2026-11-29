@@ -56,6 +56,36 @@ class Windows645Publication(unittest.TestCase):
         self.assertIn('tools/mouse-windows-verify.py', tree)
         self.assertIn('mouse645-windows-release', tree)
 
+    def test_display_binds_actual_published642_without_relaxing_geometry(self):
+        from test_mouse637_windows_display_evidence import fixture
+        files, report, receipt, encode = fixture()
+        checks = report['checks']
+        checks['versionUpgrade']['toVersion'] = '6.0.45'
+        name = 'mouse-631-upgrade/mouse-windows-smoke-read.json'
+        value = json.loads(files[name]); value['version'] = '6.0.45'
+        checks['versionUpgrade']['newReportSha256'] = encode(name, value)
+        receipt['version'] = '6.0.45'
+        checks['displayPreparation']['reportSha256'] = encode('mouse-637-display.json', receipt)
+        checks['updateFrom638'] = checks.pop('updateFrom636')
+        baseline = 'mouse-637-baseline-performance/mouse-631-stress-geometry.json'
+        current = 'mouse-631-stress-geometry.json'
+        for name, version in ((baseline, '6.0.42'), (current, '6.0.45')):
+            value = json.loads(files[name]); value['version'] = version; encode(name, value)
+        gate = runpy.run_path(str(TOOLS / 'mouse645-windows-display-evidence.py'))
+        result = gate['verify'](files.__getitem__, report)
+        self.assertTrue(result['ok'])
+        self.assertTrue(result['independentProcesses'])
+        for name, mutate in (
+                (baseline, lambda value: value.update(version='6.0.41')),
+                (current, lambda value: value.update(version='6.0.42')),
+                (baseline, lambda value: value['display']['bounds'].update(width=1024)),
+                (current, lambda value: value['display']['workArea'].update(height=859)),
+                (baseline, lambda value: value['display'].update(scaleFactor=1.25))):
+            changed = dict(files); value = json.loads(changed[name]); mutate(value)
+            changed[name] = json.dumps(value).encode()
+            with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                gate['verify'](changed.__getitem__, report)
+
     def test_publication_requires_both_platform_pins_and_same_source(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
