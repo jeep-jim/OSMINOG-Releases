@@ -1,24 +1,24 @@
 {
   "version": "6.0.46",
   "ready": true,
-  "source": "3b6971d74985c83369549c075ff7d1d8f0c7d432",
-  "run": 46265460599,
-  "artifact": 15312083679,
-  "archiveSHA256": "c132a051bd90d1e44e6be7bffb7139bd780a7e0d90b5a77305602d31d46952b5",
-  "verificationArtifact": 15311684510,
-  "verificationSHA256": "40098d584555aab3111fc2785fe0311043de4c18d1eb50359d89166b0cc1785b",
-  "sourcePR": 232,
-  "sourceMerge": "e8f14d233b665b8449fc4e1ad7843f2340a9e550",
+  "source": "ac28a51ccf8504d7788fe69679924fdd7ecd6869",
+  "run": 46285912007,
+  "artifact": 15320324557,
+  "archiveSHA256": "15ba1d1dcdaa19f45049442bf55c15765c223f3a0eede7436eed4da406cf1087",
+  "verificationArtifact": 15320852452,
+  "verificationSHA256": "8a7ee4cbcf8ae21313f2bf4f6dd686555768fa2ce933dd361f26098d60fe64d2",
+  "sourcePR": 233,
+  "sourceMerge": "42dabec6a2e70e394d478179a09b90f49f261751",
   "sourceAttempt": 1,
-  "sourceJob": 141354312162,
+  "sourceJob": 141418379407,
   "packages": {
     "Mouse-Browser-6.0.46-mac-arm64.dmg": {
-      "size": 132898331,
-      "sha256": "fd94cab33bf4ce8bb7515242c5c85bbf1274ae0bee984739578186686eaa4970"
+      "size": 132906840,
+      "sha256": "3891072a05cebe2e571f669150dfb0911b039942ec80e8465372e562a56c89cb"
     },
     "Mouse-Browser-6.0.46-mac-arm64.zip": {
-      "size": 132948571,
-      "sha256": "5d6603ddb5be1978c9da1e14798cd4f3e4d69825e22b55f47c3140e0a4513711"
+      "size": 132951504,
+      "sha256": "199395bc69b7c826fdb548e6cb3a0ca0f9d46e888135dbf21886bc87a4dea0de"
     }
   },
   "previous": {
@@ -47,10 +47,10 @@
     }
   },
   "rtc": {
-    "run": 46265455768,
+    "run": 46285902606,
     "attempt": 1,
-    "job": 141354298183,
-    "artifact": 15311503881,
-    "archiveSHA256": "127acfe5f31060d5f6605e4d66f157fb75aa7ef372de1eb275b72d48b63df5c0"
+    "job": 141418348036,
+    "artifact": 15319873739,
+    "archiveSHA256": "09c996e60c1f15863dd4c0fe46668e7b4704b30c14a93f9bdbc006f67c7ea7e0"
   }
 }
