@@ -33,7 +33,11 @@ jobs:
   mouse-release:
     if: github.event_name != 'pull_request' && needs.contract.outputs.publish == 'true'
     needs: contract
-    runs-on: macos-15
+    # Keep the accepted macOS15 source evidence and all failed publisher runs.
+    # Fresh macOS26 verification adds OS coverage; it does not claim to repair
+    # the observed macOS15 readback or performance failures. Pins, native
+    # helpers, deadlines and the same-run published45 comparison are unchanged.
+    runs-on: macos-26
     timeout-minutes: 100
     permissions:
       contents: write
@@ -50,6 +54,30 @@ jobs:
         with: {node-version: '22'}
       - name: Import exact merged native-tested packages
         run: python3 tools/mouse646-release.py import
+      - name: Record the fresh native verification environment
+        run: |
+          python3 - <<'PY'
+          import json, os, platform, subprocess
+          from pathlib import Path
+          pin = json.loads(Path('staging/mouse/6.0.46-arm64/pin.json').read_text())
+          def read(*command):
+              return subprocess.check_output(command, text=True, timeout=5).strip()
+          report = {
+              'schema': 1, 'scope': 'fresh-installed-publisher',
+              'runnerLabel': 'macos-26', 'platform': platform.system(),
+              'architecture': platform.machine(), 'macOS': read('/usr/bin/sw_vers', '-productVersion'),
+              'macOSBuild': read('/usr/bin/sw_vers', '-buildVersion'),
+              'imageOS': os.environ.get('ImageOS'), 'imageVersion': os.environ.get('ImageVersion'),
+              'source': pin['source'], 'publisherCommit': os.environ['GITHUB_SHA'],
+              'run': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'job': os.environ['GITHUB_JOB'],
+              'priorMacOS15FailuresRetained': True, 'macOS15FailureFixedClaimed': False,
+          }
+          Path('mouse646-release/mouse646-native-environment.json').write_text(json.dumps(report, indent=2) + '\n')
+          assert report['platform'] == 'Darwin' and report['architecture'] == 'arm64'
+          assert report['macOS'].split('.')[0] == '26'
+          print(json.dumps(report, indent=2))
+          PY
       - name: Verify installed DMG and actual previous-version replacement
         shell: bash
         run: |
