@@ -3,6 +3,7 @@
 import datetime
 import hashlib
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import runpy
@@ -19,11 +20,13 @@ FILES = ('mouse-flash-rtc.json', 'rtc.log', 'flash-receiving.png', 'flash-comple
 CHECKS = (
     'actual RTC handshake, matching code, device proofs, direct candidate pair',
     'no file contents before receiver approval',
+    'default Downloads, green progress and continued receive while window is hidden',
     'interrupted transfer preserves durable progress',
     'fresh handshake after reopening both device stores',
     'no file contents before receiver approval',
     'resume transmits only missing payload, final hashes match, rendezvous offline',
-    'one-time session closes and completed checkpoints are removed')
+    'one-time session closes and completed checkpoints are removed',
+    'native Downloads events, green success, explicit session close and history deletion preserve received files')
 STEPS = ('Check Apple Silicon runner', 'Transfer, account, profile and retained settings contracts',
          'Native account and sidebar behavior contracts', 'Compile protected Keychain and retained native modules',
          'Real RTC transfer, consent, interruption and resume in two sandboxed Mouse windows',
@@ -48,6 +51,14 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def green(value):
+    match = re.fullmatch(r'rgb\((\d{1,3}), (\d{1,3}), (\d{1,3})\)', value) if isinstance(value, str) else None
+    if not match:
+        return False
+    red, channel, blue = map(int, match.groups())
+    return max(red, channel, blue) <= 255 and channel > red and channel > blue
+
+
 def validate_pin(pin):
     value = pin.get('rtc')
     need(isinstance(value, dict) and set(value) == set(FIELDS), 'exact RTC provenance fields are missing')
@@ -69,6 +80,9 @@ def contract(platform='darwin'):
             'freshInstalledSidebarBoundSeparately': True, 'physicalUserDeviceVerified': False,
             'realRTCDataChannel': True, 'relayPermitted': False,
             'payloadAfterBrokerAndStunShutdown': True, 'required': list(FILES),
+            'requiredPhases': list(CHECKS), 'defaultDownloadsWithoutPicker': True,
+            'transferContinuesWhileHidden': True, 'greenProgressAndSuccess': True,
+            'explicitCloseSession': True, 'historyDeletionPreservesReceivedFiles': True,
             'sourceSmoke': 'tools/mouse-flash-rtc-smoke.cjs',
             'sourceSmokeSHA256': sha(SOURCE['checked']('tools/mouse-flash-rtc-smoke.cjs')),
             'sourceWorkflowSHA256': sha(SOURCE['checked']('.github/workflows/mouse-flash.yml')),
@@ -101,11 +115,28 @@ def verify(read, expected_platform='darwin', expected_arch='arm64'):
          and facts['payloadBytesAfterResume'] == total - facts['durableBeforeResume'], 'resume resent durable bytes or lost payload')
     checks = facts.get('checks')
     need(isinstance(checks, list) and [row.get('name') for row in checks] == list(CHECKS), 'required real-RTC phases are missing or reordered')
-    need(checks[1] == {'name': CHECKS[1], 'resume': False} and checks[4] == {'name': CHECKS[4], 'resume': True},
+    need(checks[1] == {'name': CHECKS[1], 'resume': False} and checks[5] == {'name': CHECKS[5], 'resume': True},
          'receiver consent was not tested before both payload streams')
-    need(checks[2] == {'name': CHECKS[2], 'durableBytes': facts['durableBeforeResume'], 'totalBytes': total},
+    need(checks[3] == {'name': CHECKS[3], 'durableBytes': facts['durableBeforeResume'], 'totalBytes': total},
          'durable resume checkpoint differs')
-    for index in (0, 3):
+    progress = checks[2]
+    need(set(progress) == {'name', 'directory', 'receiving', 'hiddenBytes', 'pickerCalls'}
+         and progress.get('directory') == 'owned downloads fixture'
+         and type(progress.get('pickerCalls')) is int and progress['pickerCalls'] == 0
+         and type(progress.get('hiddenBytes')) is int and 2 * 1048576 <= progress['hiddenBytes'] <= facts['durableBeforeResume'],
+         'default Downloads or continued hidden receive was not observed')
+    receiving = progress.get('receiving')
+    need(isinstance(receiving, dict) and set(receiving) == {'color', 'value'} and green(receiving['color'])
+         and type(receiving['value']) in (int, float) and math.isfinite(receiving['value'])
+         and 0 < receiving['value'] < 1, 'receiving progress was not green and active')
+    complete = checks[8]
+    success = complete.get('success')
+    need(set(complete) == {'name', 'completedFiles', 'success'}
+         and type(complete.get('completedFiles')) is int and complete['completedFiles'] == 3
+         and isinstance(success, dict) and set(success) == {'text', 'complete', 'color'}
+         and success.get('text') == 'Файлы успешно получены' and success.get('complete') is True and green(success.get('color')),
+         'native Downloads completion, success, explicit session close or retained-file history deletion was not proved')
+    for index in (0, 4):
         rows = checks[index].get('candidateTypes')
         need(isinstance(rows, list) and 1 <= len(rows) <= 8 and all(
              row.get('state') == 'connected' and row.get('local') in ('host', 'srflx', 'prflx')
@@ -129,6 +160,9 @@ def verify(read, expected_platform='darwin', expected_arch='arm64'):
     return {'schema': 1, 'version': '6.0.46', 'status': 'PASS', 'platform': expected_platform, 'arch': expected_arch,
             'sourceOnly': True, 'physicalUserDeviceVerified': False, 'fixtureBytes': total,
             'durableBeforeResume': facts['durableBeforeResume'], 'payloadAfterResume': facts['payloadBytesAfterResume'],
+            'receivedWhileHiddenBytes': progress['hiddenBytes'], 'destinationPickerCalls': progress['pickerCalls'],
+            'completedFiles': complete['completedFiles'], 'receiving': receiving, 'success': success,
+            'explicitSessionCloseVerified': True, 'historyDeletionPreservesReceivedFiles': True,
             'checks': list(CHECKS), 'artifacts': [{'file': name, 'bytes': len(blobs[name]), 'sha256': sha(blobs[name])} for name in FILES]}
 
 

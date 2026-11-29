@@ -55,11 +55,11 @@ def verify(read, *, platform='darwin', arch='arm64', build=None):
          and processes.get('executable') == installed['application'] + '/Contents/MacOS/Mouse Browser',
          'display-name check belongs to another executable than native644')
     need(update.get('ok') is True and update.get('version') == VERSION
-         and update.get('fromVersion') == '6.0.44' and update.get('toVersion') == VERSION
+         and update.get('fromVersion') == '6.0.45' and update.get('toVersion') == VERSION
          and update.get('platform') == platform and update.get('arch') == arch
          and update.get('oldInstallation', {}).get('target') == updated['application']
          and update.get('updatedDisplayName') == updated,
-         'display name after the actual644 update is unbound')
+         'display name after the actual645 update is unbound')
     if build is not None:
         need(build.get('displayName') == 'Mouse' and build.get('productName') == 'Mouse Browser'
              and build.get('branding') == installed and TOKEN in build.get('tests', []),

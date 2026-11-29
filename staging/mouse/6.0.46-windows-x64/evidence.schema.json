@@ -248,7 +248,7 @@
     "mouse-637-features.json": "6.0.46",
     "mouse-637-features-write.json": "6.0.46",
     "mouse-637-update-button.json": "6.0.46",
-    "mouse-637-update-button-profile-write.json": "6.0.42",
+    "mouse-637-update-button-profile-write.json": "6.0.45",
     "mouse-637-update-button-profile-read.json": "6.0.46",
     "mouse-637-agent-removal.json": "6.0.46"
   },
@@ -1424,7 +1424,7 @@
     "dependencies": {
       "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
       "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
-      "mouse646-source-files.json": "2f6b4fe5b8b88f135afa2bd7a670fcf63bc725f39bcc2d8e922a01223edc020e",
+      "mouse646-source-files.json": "0423662783ad653b280047b273bc7afa628c1bf6c2a7e3b170a2c02290151d7b",
       "mouse646-identity-evidence.py": "a0c15a3d0db1cde5cab5c5fac749f00ba4baa31035eada54ab095d05badaf9a1",
       "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
       "mouse646-polish-evidence.py": "ab0d690195d8a85dd7e4504d5b3ed3d25550ca7a98922056d65ee6e0d4446f84",
@@ -1464,7 +1464,7 @@
     "dependencies": {
       "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
       "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
-      "mouse646-source-files.json": "2f6b4fe5b8b88f135afa2bd7a670fcf63bc725f39bcc2d8e922a01223edc020e",
+      "mouse646-source-files.json": "0423662783ad653b280047b273bc7afa628c1bf6c2a7e3b170a2c02290151d7b",
       "mouse646-identity-evidence.py": "a0c15a3d0db1cde5cab5c5fac749f00ba4baa31035eada54ab095d05badaf9a1",
       "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
       "mouse646-polish-evidence.py": "ab0d690195d8a85dd7e4504d5b3ed3d25550ca7a98922056d65ee6e0d4446f84",
@@ -1518,7 +1518,7 @@
   },
   "x-direct645RTCGate": {
     "validator": "tools/mouse646-flash-evidence.py",
-    "sha256": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+    "sha256": "9a7f5f08ca9f91a64ac1f595a721b6ddbf84ff70a0c0ce77b36d1691befcddec",
     "runtimeVersion": "6.0.46",
     "platform": "win32",
     "arch": "x64",
@@ -1537,8 +1537,24 @@
       "flash-receiving.png",
       "flash-complete.png"
     ],
+    "requiredPhases": [
+      "actual RTC handshake, matching code, device proofs, direct candidate pair",
+      "no file contents before receiver approval",
+      "default Downloads, green progress and continued receive while window is hidden",
+      "interrupted transfer preserves durable progress",
+      "fresh handshake after reopening both device stores",
+      "no file contents before receiver approval",
+      "resume transmits only missing payload, final hashes match, rendezvous offline",
+      "one-time session closes and completed checkpoints are removed",
+      "native Downloads events, green success, explicit session close and history deletion preserve received files"
+    ],
+    "defaultDownloadsWithoutPicker": true,
+    "transferContinuesWhileHidden": true,
+    "greenProgressAndSuccess": true,
+    "explicitCloseSession": true,
+    "historyDeletionPreservesReceivedFiles": true,
     "sourceSmoke": "tools/mouse-flash-rtc-smoke.cjs",
-    "sourceSmokeSHA256": "c1b70f238e595bcde917a6929d68cc085126e305d3f8fb07d3978171794f478c",
+    "sourceSmokeSHA256": "eb7111681c7d6978e52538b7fb3c441f6e52a3f4392c212ed79710ce4c67c7eb",
     "sourceWorkflowSHA256": "84005187b20988852a2389d39ea2658d329880beda14fca15280051538495710",
     "artifactName": "mouse-flash-direct-transfer-windows-evidence",
     "jobName": "direct-transfer-windows",
@@ -1674,10 +1690,10 @@
       "mouse646-windows-display-evidence.py": "758546d57a4cafb6137a6ab3ff4f4d42449e719d297362c2ffcfb1484abf000a",
       "mouse646-performance-evidence.py": "c680878785717ce3bf32df7315ca807c3d81267ce3331ab960e024560e69965b",
       "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
-      "mouse646-source-files.json": "2f6b4fe5b8b88f135afa2bd7a670fcf63bc725f39bcc2d8e922a01223edc020e",
+      "mouse646-source-files.json": "0423662783ad653b280047b273bc7afa628c1bf6c2a7e3b170a2c02290151d7b",
       "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
       "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
-      "mouse646-flash-evidence.py": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+      "mouse646-flash-evidence.py": "9a7f5f08ca9f91a64ac1f595a721b6ddbf84ff70a0c0ce77b36d1691befcddec",
       "mouse646-readiness.py": "ab13b54fb94c3cde23beb446b33cc5a022762079b74975693aaa5de4198d2bfd"
     }
   }
