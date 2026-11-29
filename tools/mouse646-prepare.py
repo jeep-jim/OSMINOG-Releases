@@ -94,6 +94,7 @@ def prepare(source):
             method='verified package replacement; actual645 native updater-button flow separately mandatory')
         schema['x-currentUpdateButtonGate'].update(fromVersion='6.0.45', toVersion='6.0.46', nativeReportFromVersion='6.0.45',
             actualNativeButtons=['settings', 'check', 'download', 'install'])
+        schema['x-runtimeVersions']['mouse-637-update-button-profile-write.json'] = '6.0.45'
         schema['x-performanceGate']['publishedPredecessors'] = {platform: '6.0.45'}
         schema['x-public637Updater'].update(shippedSource=previous['source'], publishedPredecessor='6.0.45', runtimeVersion='6.0.46')
         schema.update(current['gate_contracts'](platform, arch))
