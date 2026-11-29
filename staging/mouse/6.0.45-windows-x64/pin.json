@@ -1,0 +1,50 @@
+{
+  "version": "6.0.45",
+  "ready": true,
+  "sourceBranch": "main",
+  "source": "457566a0c8776f9f8d745d6321fc8add4004a5a5",
+  "sourcePR": 230,
+  "sourceMerge": "4546fcc947d303659b853a932f53a4b091560238",
+  "run": 46223264767,
+  "attempt": 1,
+  "job": 141222497970,
+  "artifact": 15296215269,
+  "artifactSHA256": "aaf8047618a5b125b34b92e0461a38db2cc32e82ae0867bb959ddb2d3b038996",
+  "verificationArtifact": 15296041023,
+  "verificationSHA256": "37fd4559e36b8b748b91cff7ea6d83366d4bbbac91005146a4ffe3e691cb1650",
+  "package": {
+    "name": "Mouse-Browser-6.0.45-Windows-x64.exe",
+    "size": 114874372,
+    "sha256": "019f8c0a6cee295de847f1046b5695e4cbb00cec2e317168963359cb87d7506e"
+  },
+  "previous": {
+    "version": "6.0.29",
+    "source": "164462db8d81f614cce9c9a8ab5d1fed0e2b7381",
+    "package": {
+      "name": "Mouse-Browser-6.0.29-Windows-x64.exe",
+      "size": 125623123,
+      "sha256": "18bf6e78eb5519e37d2ceb0e45acd1ea88d8f519e715e1d94d2fbc3c476e2e9d"
+    },
+    "updaterBlobSHA": "a767aa6eb2c1953be6d3fe7d42f0ab277fe438d5"
+  },
+  "currentPrevious": {
+    "version": "6.0.42",
+    "source": "ac51d80d4190bce54d8cc5f7017359dcb8fa838c",
+    "updaterBlobSHA": "91ab363f926774825caf8055b2d3d81bf0d51264",
+    "package": {
+      "name": "Mouse-Browser-6.0.42-Windows-x64.exe",
+      "size": 113796046,
+      "sha256": "405309cf649fc46ed690726afc857ed391288408192923e555c70f8994e93b57"
+    }
+  },
+  "modernJob": 141229068272,
+  "modernArtifact": 15296292898,
+  "modernSHA256": "fd68da4d0bcfa0db0eae9622cc9a5b1c6639391e0230b2668a3159b6bf8098af",
+  "rtc": {
+    "run": 46223260523,
+    "attempt": 1,
+    "job": 141222484873,
+    "artifact": 15294573572,
+    "archiveSHA256": "6789395e6b4218243b79e1cd06c1da18abfb8890b80e344caa13749b05b5ab37"
+  }
+}
