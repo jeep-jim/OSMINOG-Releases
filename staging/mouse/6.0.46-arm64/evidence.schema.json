@@ -42,6 +42,7 @@
     "mouse-637-update-button-profile-write.json",
     "mouse-637-update-button-profile-read.json",
     "mouse-637-update-button-native.json",
+    "mouse-637-keychain.json",
     "mouse-637-agent-removal.json"
   ],
   "x-nativeMarkers": [
@@ -733,7 +734,7 @@
       "mouse646-download-evidence.py": "b2326502639982ad07df19f775cce3bd200bbeae759f75132aea36a6afc8c9ed",
       "mouse646-capture-evidence.py": "927abd24b2d09a2e30194edf4c32b1898ce8c21eb2c82bdc0cc62f9dcca7c788",
       "mouse646-focused-evidence.py": "353218f580b593d1083a28df41138cec3975b8c8f2d342331eedaf5dac1f4e4f",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-zoom-evidence.py": "45b35daab48774ba5a3415eee21ca77f8fc008735d5388dd1b3d04e455056022",
       "mouse646-agent-removal-adapter.py": "3d1b6560957ee728b8152445ed237aa43c193d6324b2e477cec0236aec887cee"
     }
@@ -766,7 +767,7 @@
       "mouse646-agent-removal-evidence.py": "01e7137f80f43254e054f1fd61221cb0ec088367d6132b97adbf9bec37be1de0",
       "mouse646-pane-layout-evidence.py": "9795c3ef2054edb51a3a7c06340c4c0c7788dc845a882034a5acec5af85fdc22",
       "mouse646-context-evidence.py": "1e76d5b01ba0e7304f6167d79f1c8f46cde1c4cc9b9039b2ccead89e3c9776c9",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-zoom-evidence.py": "45b35daab48774ba5a3415eee21ca77f8fc008735d5388dd1b3d04e455056022",
       "mouse646-agent-removal-adapter.py": "3d1b6560957ee728b8152445ed237aa43c193d6324b2e477cec0236aec887cee"
     },
@@ -1159,7 +1160,7 @@
   },
   "x-currentUpdateButtonGate": {
     "validator": "tools/mouse646-update-button-evidence.py",
-    "sha256": "f6693238f04aeaa8779e6db0ded7a1ff300f97519b080b1bfa845110033f3299",
+    "sha256": "8efd0a1dbe74053b10907134e65816278b40e352ad9d0151c086bc15f961c5c7",
     "sourceAndFreshInstalled": true,
     "savedReportAcceptedAsInput": false,
     "fromVersion": "6.0.45",
@@ -1175,7 +1176,8 @@
       "mouse-637-update-button.json",
       "mouse-637-update-button-native.json",
       "mouse-637-update-button-profile-write.json",
-      "mouse-637-update-button-profile-read.json"
+      "mouse-637-update-button-profile-read.json",
+      "mouse-637-keychain.json"
     ],
     "nativeReportFromVersion": "6.0.45"
   },
@@ -1240,7 +1242,7 @@
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse-638-crx-proof.cjs": "5b0ac13325b55faa647f9d02c5c862db5e6e6e276fdef00b3c6788fff54dd829",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
     }
   },
@@ -1277,7 +1279,7 @@
     "dependencies": {
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7"
     }
@@ -1297,7 +1299,7 @@
     "dependencies": {
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7",
       "mouse646-features-evidence.py": "f356f025264c744b9f82180778ee420f9c758c27bcba7b508eb37b1d512c84d7",
@@ -1348,7 +1350,7 @@
     "dependencies": {
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7",
       "mouse646-owner-contracts.py": "796e6f13a8678bac0c28d5bd5a28d3f9187d7ca5aeb641e60b9be1b9d762cffa",
@@ -1409,7 +1411,7 @@
     "dependencies": {
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7"
     },
@@ -1447,7 +1449,7 @@
     "dependencies": {
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7"
     },
@@ -1480,7 +1482,7 @@
       "mouse646-polish-evidence.py": "ab0d690195d8a85dd7e4504d5b3ed3d25550ca7a98922056d65ee6e0d4446f84",
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7"
     },
@@ -1512,7 +1514,7 @@
       "mouse646-branding-evidence.py": "365054a09576f3e9106892b4c66c89dba3ac7c19d2e9891cf9ceba8ef8dbdc57",
       "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
       "mouse646-current.py": "ff0099c4260bbea38f03ff2f81395c35987cf3f65dcdaabe6a5cfc654f40c2e7",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
     },
     "nativeFinderAndBundleNames": true,
@@ -1538,7 +1540,7 @@
       "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
       "mouse646-polish-evidence.py": "ab0d690195d8a85dd7e4504d5b3ed3d25550ca7a98922056d65ee6e0d4446f84",
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
     },
     "validator": "tools/mouse646-identity-evidence.py",
@@ -1578,7 +1580,7 @@
       "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
       "mouse646-polish-evidence.py": "ab0d690195d8a85dd7e4504d5b3ed3d25550ca7a98922056d65ee6e0d4446f84",
       "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
-      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-reuse.py": "be474ea1e9c87b43ec663877cd07e8e7fbfef6c7ced207f5e9aa33ff68d0ec7b",
       "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
     },
     "validator": "tools/mouse646-account-evidence.cjs",

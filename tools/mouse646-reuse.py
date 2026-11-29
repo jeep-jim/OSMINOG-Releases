@@ -79,13 +79,17 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
     tree = ast.parse(checked(name), filename=str(TOOLS / name)) if name in FROZEN else base['adapted_tree'](name, current_native=current_native)
     update_routes = 0
     zoom_phase_bindings = 0
+    keychain_required_bindings = 0
     class Identity(ast.NodeTransformer):
         in_zoom = False
+        in_mac_template = False
         def visit_FunctionDef(self, node):
-            before = self.in_zoom
+            before, before_template = self.in_zoom, self.in_mac_template
             self.in_zoom = name == 'mouse633-owner-feedback-evidence.py' and node.name == 'zoom_contract'
+            self.in_mac_template = (name == 'mouse637-release.py' and platform == 'darwin'
+                                    and node.name == 'validate_template')
             node = self.generic_visit(node)
-            self.in_zoom = before
+            self.in_zoom, self.in_mac_template = before, before_template
             return node
         def visit_Constant(self, node):
             if not isinstance(node.value, str):
@@ -130,9 +134,21 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
             return node
 
         def visit_Assign(self, node):
-            nonlocal zoom_phase_bindings
+            nonlocal zoom_phase_bindings, keychain_required_bindings
             node = self.generic_visit(node)
             names = [item.id for item in node.targets if isinstance(item, ast.Name)]
+            if self.in_mac_template and names == ['required']:
+                # Keep the entire frozen inventory, then add the one raw Mac
+                # CI-isolation receipt. No645 file or Windows inventory changes.
+                if not (isinstance(node.value, ast.BinOp) and isinstance(node.value.op, ast.BitOr)
+                        and isinstance(node.value.right, ast.Set)
+                        and any(isinstance(item, ast.Constant)
+                                and item.value == 'mouse-637-update-button-native.json'
+                                for item in node.value.right.elts)):
+                    raise ValueError('Frozen Mac update evidence inventory changed')
+                keychain_required_bindings += 1
+                node.value = ast.BinOp(left=node.value, op=ast.BitOr(),
+                                      right=ast.Set(elts=[ast.Constant(value='mouse-637-keychain.json')]))
             if self.in_zoom and names == ['data']:
                 original = ast.parse("value.get(phase, {})", mode='eval').body
                 if ast.dump(node.value) != ast.dump(original):
@@ -149,6 +165,8 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
         raise ValueError('Published645 update route must bind exactly one frozen three-button predicate')
     if name == 'mouse633-owner-feedback-evidence.py' and zoom_phase_bindings != 1:
         raise ValueError('Exactly one frozen zoom phase must bind the restored ruler')
+    if name == 'mouse637-release.py' and platform == 'darwin' and keychain_required_bindings != 1:
+        raise ValueError('Exactly one Mac template inventory must require the raw keychain receipt')
     return ast.fix_missing_locations(tree)
 
 
