@@ -1,24 +1,24 @@
 {
   "version": "6.0.46",
-  "ready": false,
-  "source": null,
-  "run": null,
-  "artifact": null,
-  "archiveSHA256": null,
-  "verificationArtifact": null,
-  "verificationSHA256": null,
-  "sourcePR": null,
-  "sourceMerge": null,
-  "sourceAttempt": null,
-  "sourceJob": null,
+  "ready": true,
+  "source": "3b6971d74985c83369549c075ff7d1d8f0c7d432",
+  "run": 46265460599,
+  "artifact": 15312083679,
+  "archiveSHA256": "c132a051bd90d1e44e6be7bffb7139bd780a7e0d90b5a77305602d31d46952b5",
+  "verificationArtifact": 15311684510,
+  "verificationSHA256": "40098d584555aab3111fc2785fe0311043de4c18d1eb50359d89166b0cc1785b",
+  "sourcePR": 232,
+  "sourceMerge": "e8f14d233b665b8449fc4e1ad7843f2340a9e550",
+  "sourceAttempt": 1,
+  "sourceJob": 141354312162,
   "packages": {
     "Mouse-Browser-6.0.46-mac-arm64.dmg": {
-      "size": null,
-      "sha256": null
+      "size": 132898331,
+      "sha256": "fd94cab33bf4ce8bb7515242c5c85bbf1274ae0bee984739578186686eaa4970"
     },
     "Mouse-Browser-6.0.46-mac-arm64.zip": {
-      "size": null,
-      "sha256": null
+      "size": 132948571,
+      "sha256": "5d6603ddb5be1978c9da1e14798cd4f3e4d69825e22b55f47c3140e0a4513711"
     }
   },
   "previous": {
@@ -47,10 +47,10 @@
     }
   },
   "rtc": {
-    "run": null,
-    "attempt": null,
-    "job": null,
-    "artifact": null,
-    "archiveSHA256": null
+    "run": 46265455768,
+    "attempt": 1,
+    "job": 141354298183,
+    "artifact": 15311503881,
+    "archiveSHA256": "127acfe5f31060d5f6605e4d66f157fb75aa7ef372de1eb275b72d48b63df5c0"
   }
 }
