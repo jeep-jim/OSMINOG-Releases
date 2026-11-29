@@ -1,0 +1,1684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mouse 6.0.46 Windows x64 independent installed evidence",
+  "$comment": "Mouse645 Windows x64 stage in the authorized Mac/Windows pair. Frozen earlier source/publisher/package history remains immutable. Source and fresh installed evidence must pass independently before publishing these exact packages and advancing this platform channel. Linux remains at642.",
+  "type": "object",
+  "required": [
+    "mouse-628-progress.json",
+    "mouse-628-borderless.json",
+    "mouse-628-motion.json",
+    "mouse-628-desktop-transition.json",
+    "mouse-629-swipe-tutorial.json",
+    "mouse-628-motion-trace.json",
+    "mouse-629-ui-regressions.json",
+    "mouse-630-feedback-evidence.json",
+    "mouse-630-wheel-pages.json",
+    "mouse-630-nora-foreground.json",
+    "mouse-631-native.json",
+    "mouse-631-task.json",
+    "mouse-631-stress.json",
+    "mouse-632-media.json",
+    "mouse-632-footer.json",
+    "mouse-632-documents.json",
+    "mouse-633-owner-feedback.json",
+    "mouse-637-upgrade.json",
+    "mouse-637-upgrade-write.json",
+    "mouse-637-upgrade-read.json",
+    "mouse-633-context-menu.json",
+    "mouse-636-retained-owner-feedback.json",
+    "mouse-634-download-widget.json",
+    "mouse-634-ai-download-widget.json",
+    "mouse-634-focused-chrome.json",
+    "mouse-636-owner-feedback.json",
+    "mouse-635-library.json",
+    "mouse-636-search-removal.json",
+    "mouse-637-performance.json",
+    "mouse-637-baseline-performance.json",
+    "mouse-636-desktop-transition.json",
+    "mouse-637-features.json",
+    "mouse-637-features-write.json",
+    "mouse-637-features-processes.json",
+    "mouse-637-update-button.json",
+    "mouse-637-update-button-profile-write.json",
+    "mouse-637-update-button-profile-read.json",
+    "mouse-637-update-button-native.json",
+    "mouse-637-agent-removal.json"
+  ],
+  "x-nativeMarkers": [
+    "MOUSE_628_PER_PANE_PROGRESS_NATIVE_PASS",
+    "MOUSE_628_BORDERLESS_NATIVE_PASS",
+    "MOUSE_628_NORA_CONTENT_FIT_NATIVE_PASS",
+    "MOUSE_628_OPEN_NORA_DESKTOP_SLIDE_NATIVE_PASS",
+    "MOUSE_628_BURROW_CONTENT_FIT_CONTROLS_PASS",
+    "MOUSE_643_ACTIVE_TAB_BOX_BOTH_THEMES_PASS",
+    "MOUSE_628_BORDERLESS_UPDATE_BADGE_BOTH_THEMES_PASS",
+    "MOUSE_630_DOWNLOAD_ACTIVITY_PASS",
+    "MOUSE_630_PRIVATE_DOWNLOAD_SCOPE_PASS",
+    "MOUSE_630_CAPTURE_FEEDBACK_PASS",
+    "MOUSE_629_TWO_FINGER_WHEEL_TUTORIAL_WRITE_PASS",
+    "MOUSE_629_TWO_FINGER_WHEEL_TUTORIAL_NATIVE_PASS",
+    "MOUSE_630_NATIVE_WHEEL_DESKTOPS_PASS",
+    "MOUSE_630_PAGE_SCROLL_PRESERVED_PASS",
+    "MOUSE_630_NORA_NATIVE_FOREGROUND_PASS",
+    "MOUSE_629_UI_REGRESSIONS_NATIVE_PASS",
+    "MOUSE_632_DOCUMENTS_VIEW_ONLY_PASS",
+    "MOUSE_632_FOOTER_LAYOUT_BOTH_THEMES_PASS",
+    "MOUSE_632_WEBSITE_OFFER_NEW_TAB_PASS",
+    "MOUSE_632_STATIONARY_MEDIA_PASS",
+    "MOUSE_633_OWNER_FEEDBACK_PASS",
+    "MOUSE_644_REAL_643_TO_644_PROFILE_PASS",
+    "MOUSE_633_NATIVE_CONTEXT_MENU_PASS",
+    "MOUSE_636_RETAINED_OWNER_FEEDBACK_PASS",
+    "MOUSE_637_FEATURES_WRITE_PASS",
+    "MOUSE_637_FEATURES_NATIVE_PASS",
+    "MOUSE_644_REAL_643_TO_644_UPDATE_BUTTON_PASS"
+  ],
+  "x-motionTraceGate": {
+    "validator": "tools/mouse646-motion-trace.py",
+    "algorithm": "mouse636-motion-trace-evidence-v1",
+    "maxTraceBytes": 75497472,
+    "inputFiles": [
+      "mouse-628-motion-trace.json",
+      "mouse-628-motion.json"
+    ],
+    "directIdentityLink": false,
+    "attribution": "temporal-correlation",
+    "savedReportAcceptedAsInput": false,
+    "sha256": "4dffea807e98388e32ce1a04b550aa81b6191850326360c508f61f4cc5ecb9e7",
+    "sourceAndFreshInstalled": true,
+    "baseValidator": {
+      "validator": "tools/mouse628-motion-trace.py",
+      "sha256": "76715b9ff5951e92bae4771da644341d3de988edce24dab0f6a4eb73aa7720a9",
+      "algorithm": "mouse628-motion-trace-evidence-v2"
+    },
+    "activationFinish": "Two exact same-group transform/opacity END and RUNNING-to-FINISHED events inside one renderer compositor ActivateAnimations, enclosed by one ActivateSyncTree with ACTIVATE main-frame provenance; original 20 ms completion correlation and all model/DOM/startup checks remain mandatory. No natural compositor finish is claimed."
+  },
+  "x-feedbackGate": {
+    "validator": "tools/mouse646-evidence.py",
+    "file": "mouse-630-feedback-evidence.json",
+    "runtimeVersion": "6.0.46",
+    "downloads": "actual Electron DownloadItem events",
+    "editorPixels": "BrowserWindow.capturePage",
+    "globalEditorInput": "synthetic fixture",
+    "copyAttempt": {
+      "required": true,
+      "path": "capture.copyAttempt",
+      "source": "one actual copy export and one BrowserWindow.capturePage during the natural CSS visibility plateau",
+      "copyExports": 1,
+      "nativeReadbacks": 1,
+      "barrierReason": "plateau",
+      "maxBarrierSamples": 128,
+      "rendererObservations": [
+        "barrier.before",
+        "after"
+      ],
+      "animation": {
+        "name": "mouse-capture-confirm",
+        "durationMs": 1400,
+        "playState": "running",
+        "currentTimeRangeMsInclusive": [
+          224,
+          1064
+        ],
+        "minimumOpacity": 0.99,
+        "sameRendererTimeOrigin": true,
+        "sameAnimationStartTime": true,
+        "monotonicSampleAndAnimationTimes": true,
+        "replayed": false,
+        "durationModified": false
+      },
+      "mainClock": "performance.now() with recorded mainTimeOrigin",
+      "mainClockOrder": [
+        "copyStartedAt",
+        "copyResolvedAt",
+        "requestedAt",
+        "receivedAt",
+        "afterSampledAt",
+        "encodedAt"
+      ],
+      "rendererAndMainClocksComparedSeparately": true,
+      "beforeFeedbackBoundTo": "capture.copied.feedback",
+      "nativeFrameBoundTo": "capture.copied.frame",
+      "pixelProof": "Exact export result, PNG SHA-256 and capture clocks, unchanged viewport, matching changedRegion and changedPixels, badge-to-bitmap geometry and independently recomputed PNG pixel differences",
+      "savedReportAcceptedAsInput": false
+    },
+    "savedReportAcceptedAsInput": false,
+    "sha256": "e164c915e623578ed219a89e8593f2a9e74ccffaab882a1c885002a9d0b87ca5"
+  },
+  "x-noraForegroundGate": {
+    "validator": "tools/mouse646-evidence.py",
+    "file": "mouse-630-nora-foreground.json",
+    "runtimeVersion": "6.0.46",
+    "visibility": "actual native page and clip Views",
+    "pixels": "OS display framebuffer plus exact window crop",
+    "savedReportAcceptedAsInput": false,
+    "fractionalLayout": {
+      "requiredCases": 1,
+      "theme": "light",
+      "panels": 7,
+      "windowWidth": 971,
+      "layoutContract": "integer-dom-native-endpoints-638",
+      "integerDOMPanes": 7,
+      "endpointRoundingDifferences": 0,
+      "bounds": "all DOM x/y/width/height are integers and exactly match actual native shared endpoints",
+      "snapshots": "seven decoded PNGs with independently checked bounds and SHA-256",
+      "identity": "same WebContents, URL, epoch, DOM marker, viewport, scroll and native root order before/during/after Nora"
+    },
+    "freshDisplayReadiness": {
+      "scope": "all eight settled-state OS display captures",
+      "timeoutMs": 4000,
+      "maxAttempts": 20,
+      "allRawAttemptFramesRetained": true,
+      "stabilitySnapshotsPerAttempt": 3,
+      "pixelTolerance": 2,
+      "regions": [
+        "Nora title",
+        "Nora actions",
+        "opaque fill",
+        "three original foreground probes"
+      ],
+      "animationReplayed": false
+    },
+    "sha256": "e164c915e623578ed219a89e8593f2a9e74ccffaab882a1c885002a9d0b87ca5"
+  },
+  "x-wheelGate": {
+    "validator": "tools/mouse646-evidence.py",
+    "files": [
+      "mouse-630-wheel-pages.json"
+    ],
+    "runtimeVersion": "6.0.46",
+    "recognizer": "horizontal-wheel-and-desktop-controls",
+    "packetSource": "trusted-wheel",
+    "surfaces": [
+      "page",
+      "control"
+    ],
+    "input": "native mouseWheel injection and trusted DOM events",
+    "horizontalThreshold": 112,
+    "controlThreshold": 64,
+    "quietMs": 280,
+    "cooldownMs": 420,
+    "pageScrollOwnershipPreserved": true,
+    "normalPrivateSessionsIsolated": true,
+    "physicalTwoFingerHardwareVerified": false,
+    "savedReportAcceptedAsInput": false,
+    "sha256": "e164c915e623578ed219a89e8593f2a9e74ccffaab882a1c885002a9d0b87ca5"
+  },
+  "x-motionMediaGate": {
+    "validator": "tools/mouse646-evidence.py",
+    "normal": false,
+    "requiresRestoredOriginalQuery": true,
+    "scopes": [
+      "Nora foreground",
+      "main capture editor",
+      "global capture editor"
+    ],
+    "reducedMotionExportRequiredInBothEditors": true,
+    "productOrOSPreferencesModified": false,
+    "sha256": "e164c915e623578ed219a89e8593f2a9e74ccffaab882a1c885002a9d0b87ca5"
+  },
+  "x-runtimeVersions": {
+    "mouse-628-progress.json": "6.0.46",
+    "mouse-628-borderless.json": "6.0.28",
+    "mouse-628-motion.json": "6.0.28",
+    "mouse-628-desktop-transition.json": "6.0.28",
+    "mouse-629-swipe-tutorial.json": "6.0.46",
+    "mouse-629-ui-regressions.json": "6.0.46",
+    "mouse-630-feedback-evidence.json": "6.0.46",
+    "mouse-630-wheel-pages.json": "6.0.46",
+    "mouse-630-nora-foreground.json": "6.0.46",
+    "mouse-631-native.json": "6.0.46",
+    "mouse-631-task.json": "6.0.46",
+    "mouse-631-stress.json": "6.0.46",
+    "mouse-632-media.json": "6.0.46",
+    "mouse-632-footer.json": "6.0.46",
+    "mouse-632-documents.json": "6.0.46",
+    "mouse-633-owner-feedback.json": "6.0.46",
+    "mouse-633-context-menu.json": "6.0.46",
+    "mouse-636-retained-owner-feedback.json": "6.0.46",
+    "mouse-634-download-widget.json": "6.0.46",
+    "mouse-634-ai-download-widget.json": "6.0.46",
+    "mouse-634-focused-chrome.json": "6.0.46",
+    "mouse-636-owner-feedback.json": "6.0.46",
+    "mouse-635-library.json": "6.0.46",
+    "mouse-636-search-removal.json": "6.0.46",
+    "mouse-637-performance.json": "6.0.46",
+    "mouse-637-baseline-performance.json": "6.0.46",
+    "mouse-636-desktop-transition.json": "6.0.46",
+    "mouse-637-features.json": "6.0.46",
+    "mouse-637-features-write.json": "6.0.46",
+    "mouse-637-update-button.json": "6.0.46",
+    "mouse-637-update-button-profile-write.json": "6.0.42",
+    "mouse-637-update-button-profile-read.json": "6.0.46",
+    "mouse-637-agent-removal.json": "6.0.46"
+  },
+  "x-gesture": {
+    "file": "mouse-629-swipe-tutorial.json",
+    "recognizer": "two-finger-or-wheel",
+    "source": "nora-wheel",
+    "physicalTrackpadVerified": false,
+    "validator": "tools/mouse646-ui-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "persistenceKey": "mouseDesktopWheelHintV2",
+    "sameHintAcrossNativeRestartRequired": true,
+    "normalPrivateLearningIsolated": true,
+    "savedReportAcceptedAsInput": false,
+    "sha256": "4c99ebf97e82875222d55e582d751a55f7e7f5afadb56c6d0aab78f71a236a03"
+  },
+  "x-uiRegressions": {
+    "file": "mouse-629-ui-regressions.json",
+    "baselineVersion": "6.0.27",
+    "paneCount": 7,
+    "separatorScenes": 4,
+    "noraThemes": 2,
+    "nativeSource": "globalCapture.acquire(display)",
+    "exactSeparatorPalette": {
+      "light": "#c7cfdf",
+      "dark": "#354357"
+    },
+    "scrollbarSource": "installed guest WebContents + bundled preload",
+    "scrollbarCaptureSource": "guest WebContents.capturePage",
+    "scrollbarNativeComposite": false,
+    "physicalTrackpadVerified": false,
+    "validator": "tools/mouse646-ui-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "nativeWheelScrolls": 12,
+    "trustedScrollEnds": 16,
+    "savedReportAcceptedAsInput": false,
+    "scrollbars": "hidden, native wheel and keyboard scrolling preserved",
+    "nativeKeyboardScrolls": 4,
+    "encapsulatedScrollCases": 8,
+    "sha256": "4c99ebf97e82875222d55e582d751a55f7e7f5afadb56c6d0aab78f71a236a03"
+  },
+  "x-noraTransitions": {
+    "file": "mouse-628-desktop-transition.json",
+    "schemaVersion": "6.0.28",
+    "tutorialFile": "mouse-629-swipe-tutorial.json",
+    "dispatchSource": "nora-wheel",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "directions": [
+      -1,
+      1
+    ],
+    "nativeIdentityViewportScrollPreserved": true,
+    "sharedNoraHoldRetained": true,
+    "inputAndTransitionRecordsBound": true,
+    "savedReportAcceptedAsInput": false
+  },
+  "x-taskStressGate": {
+    "validator": "tools/mouse646-task-evidence.py",
+    "sha256": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "inputFiles": [
+      "mouse-631-native.json",
+      "mouse-631-task.json",
+      "mouse-631-stress.json",
+      "mouse-632-media.json"
+    ],
+    "nativeMarkers": [
+      "MOUSE_631_TASK_ONLY_NATIVE_PASS",
+      "MOUSE_631_FIFTY_TABS_FIVE_DESKTOPS_NATIVE_PASS",
+      "MOUSE_631_INSTALLED_TASK_STRESS_PASS",
+      "MOUSE_632_STATIONARY_MEDIA_PASS"
+    ],
+    "sourceAndFreshInstalled": true,
+    "nativePixels": "independently decoded OS display PNGs with owner/DPI/bounds and SHA-256",
+    "savedReportAcceptedAsInput": false,
+    "stages": [
+      "taskOnly",
+      "fiftyTabs",
+      "stationaryMedia"
+    ],
+    "processBudgetMs": 350000
+  },
+  "x-ownerFeedbackGate": {
+    "validator": "tools/mouse646-feedback-evidence.py",
+    "sha256": "e8e83225d121667888ade36aadeb99de39ed5fc146c8bc5099f716826ab5cb16",
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "inputFiles": [
+      "mouse-632-media.json",
+      "mouse-632-footer.json",
+      "mouse-632-documents.json",
+      "mouse-623-verification.json",
+      "mouse-624-verification.json",
+      "mouse-633-owner-feedback.json",
+      "mouse-633-context-menu.json",
+      "mouse-629-ui-regressions.json",
+      "mouse-636-retained-owner-feedback.json",
+      "mouse-634-download-widget.json",
+      "mouse-634-ai-download-widget.json",
+      "mouse-634-focused-chrome.json",
+      "mouse-636-owner-feedback.json",
+      "mouse-635-library.json",
+      "mouse-637-agent-removal.json",
+      "mouse-636-search-removal.json",
+      "mouse-637-performance.json",
+      "mouse-637-baseline-performance.json",
+      "mouse-637-baseline-performance/mouse-631-native.json",
+      "mouse-637-baseline-performance/mouse-631-task.json",
+      "mouse-637-baseline-performance/mouse-631-stress.json",
+      "mouse-637-baseline-performance/mouse-632-media.json"
+    ],
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "footer": {
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "widths": [
+        800,
+        1100,
+        1440
+      ],
+      "brandLogicalSize": [
+        19,
+        17
+      ],
+      "standardIconLogicalSize": [
+        15,
+        15
+      ],
+      "centerBurrowRetained": true,
+      "logoOffersWebsite": true,
+      "documentsEntry": "Nora settings menu",
+      "rightmostControl": "settings-button",
+      "settingsCount": 1,
+      "closePaneCount": 0,
+      "left": [
+        "website"
+      ],
+      "libraryActions": [
+        "emoji",
+        "zoom",
+        "history",
+        "bookmarks",
+        "downloads",
+        "screenshot"
+      ],
+      "themeImmediatelyBeforeSettings": true,
+      "privacyPlacement": "toolbar upper left after macOS traffic-space",
+      "privacyIconLogicalSize": [
+        24,
+        14
+      ],
+      "privacyNativeHitRequired": true,
+      "accessibleLabel": "Эмодзи, масштаб, история, закладки, загрузки и скриншот"
+    },
+    "documents": {
+      "types": [
+        "pdf",
+        "docx",
+        "xlsx",
+        "text"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "ordinaryTabsAndPanels": true,
+      "editing": false,
+      "originalBytesUnchanged": true,
+      "pdfAnnotationOverlays": false,
+      "formats": [
+        "pdf",
+        "docx",
+        "xlsx",
+        "txt",
+        "md",
+        "csv",
+        "tsv",
+        "json"
+      ],
+      "sideBySideCaptureRequired": true
+    },
+    "media": {
+      "physicalMediaKeysVerified": false,
+      "externalMusicAccountVerified": false,
+      "scenarios": [
+        "native site next-button",
+        "automatic audio ended",
+        "registered MediaSession nexttrack callback",
+        "repeated title and media metadata burst"
+      ],
+      "unrelatedPaneMutations": 0,
+      "nativeGeometryChanges": 0
+    },
+    "workspaceReload": {
+      "pagesPreserved": true,
+      "layoutPreserved": true,
+      "distinctShellTimeOrigins": true,
+      "settingsReturnAndFullscreenRestored": true
+    }
+  },
+  "x-supersededContracts": {
+    "documentEditing": {
+      "versions": [
+        "6.0.25",
+        "6.0.27"
+      ],
+      "markers": [
+        "MOUSE_625_DOCUMENTS_NATIVE_EDIT_SAVE_PRESERVE_PASS"
+      ],
+      "replacement": "MOUSE_632_DOCUMENTS_VIEW_ONLY_PASS",
+      "proof": "mouse-632-documents.json"
+    },
+    "visibleScrollbars": {
+      "replacement": "hidden scrollbars with trusted native scrolling",
+      "proof": "mouse-629-ui-regressions.json"
+    },
+    "downloadHeaderStrip": {
+      "replacement": "16px bottom widget plus6px gap only while native transfer is active; exact viewport restored at terminal events",
+      "proof": "mouse-636-retained-owner-feedback.json"
+    },
+    "focusedBottomCorners": {
+      "replacement": "Expanded main/AI bottom radius0 and gap0; regular layout/top remain12/6",
+      "proof": "mouse-634-focused-chrome.json"
+    },
+    "plainFooterBackground": {
+      "replacement": "actual upper-toolbar gradient in both themes and with Nora open",
+      "proof": "mouse-634-focused-chrome.json"
+    },
+    "tileSearch": {
+      "replacement": "complete removal; ordinary address navigation remains",
+      "proof": "mouse-636-search-removal.json"
+    },
+    "ordinaryDesktopSnapshots": {
+      "replacement": "live native view switch with zero captures and measured predecessor comparison",
+      "proof": "mouse-637-performance.json"
+    },
+    "builtinAgent": {
+      "replacement": "Mouse Agent removed at the owner's direct request on 2026-11-22",
+      "proof": "mouse-637-agent-removal.json",
+      "runtimeIPCUIPackagedDependenciesAbsent": true,
+      "ordinaryAIWebsitesRetained": true,
+      "legacyProfilesPreservePages": true,
+      "historical636BaselineUnchanged": true
+    },
+    "solidDarkSettings": {
+      "replacement": "distinct dark/light translucent glass settings with visible borders, labeled vector categories and clear controls",
+      "proof": "mouse-640-settings-acceptance.json",
+      "retainedNativeDimAndClickThrough": true
+    }
+  },
+  "x-currentOwnerGate": {
+    "validator": "tools/mouse646-633-owner-evidence.py",
+    "sha256": "6c1119f7eff28e81d2edf0d35ce1695add3da3fdaeaf59a04f16987222c7f808",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-633-owner-feedback.json",
+    "processBudgetMs": 240000,
+    "nativeShellCaptures": 8,
+    "guestZoomCaptures": 8,
+    "fullDisplayCropPixelsRecomputed": true,
+    "settingsSections": 20,
+    "settingsToggles": 5,
+    "brandCaptionRemoval": {
+      "readbacks": [
+        "initial",
+        "afterReload"
+      ],
+      "controlCount": 0,
+      "footerText": "",
+      "footerIcon": true,
+      "settingsHeadingNonempty": true,
+      "settingsHeadingOmitsBrand": true,
+      "versionLabelToken": "v6.0.46",
+      "versionLabelOmitsBrand": true
+    },
+    "currentTargets": [
+      "win32-x64"
+    ],
+    "passwordStorageUnavailableMustRejectWrites": true,
+    "nativeContextReportRequired": true,
+    "zoomPresentation": {
+      "adapter": "tools/mouse646-zoom-evidence.py",
+      "settingsOpacity": 0.14,
+      "settingsRGB": [
+        202,
+        34,
+        133
+      ],
+      "popoverRGB": [
+        235,
+        40,
+        155
+      ],
+      "derivedFromBoundCaptureName": true,
+      "declaredPaletteMustMatch": true,
+      "unchangedRGBTolerance": 2,
+      "unchangedGeometryTolerance": 3,
+      "unchangedDensityRequirement": true
+    }
+  },
+  "x-currentUpgradeGate": {
+    "validator": "tools/mouse646-windows-upgrade-evidence.py",
+    "sha256": "8edf18fdaa483e0e847a3784a84e75440ef27631ba6a67fe36e2580c50458b5f",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "fromVersion": "6.0.45",
+    "toVersion": "6.0.46",
+    "method": "verified package replacement; actual645 native updater-button flow separately mandatory",
+    "oldPackage": {
+      "name": "Mouse-Browser-6.0.45-Windows-x64.exe",
+      "size": 114874372,
+      "sha256": "019f8c0a6cee295de847f1046b5695e4cbb00cec2e317168963359cb87d7506e"
+    },
+    "distinctNativeProcesses": true,
+    "retained629GateUnchanged": true
+  },
+  "x-currentContextGate": {
+    "validator": "tools/mouse646-context-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-633-context-menu.json",
+    "ownerBinding": {
+      "file": "mouse-633-owner-feedback.json",
+      "field": "contextMenu",
+      "rawSHA256": true,
+      "samePID": true,
+      "sameOriginalPages": true
+    },
+    "processBudgetMs": 60000,
+    "scenarios": [
+      "favorite-light",
+      "split-x",
+      "split-y",
+      "grid-2-y",
+      "grid-4",
+      "grid-12",
+      "private-favorite-dark"
+    ],
+    "nativeMenuObservation": "original Electron Menu.popup, show and close events",
+    "input": "trusted guest contextmenu from OS right-click; native menu keyboard selection",
+    "nativeDisplayCaptures": 6,
+    "pixelProof": "full original before/open OS frames; independently decoded SHA256, RGB difference, actual display/DPI and popup anchor",
+    "pixelDifferenceAloneAcceptedAsMenuProof": false,
+    "iconLogicalSize": [
+      16,
+      16
+    ],
+    "iconPNGSize": [
+      32,
+      32
+    ],
+    "privateBookmarksEphemeral": true,
+    "normalPagesPreserved": true,
+    "physicalUserDeviceVerified": false,
+    "sha256": "1e76d5b01ba0e7304f6167d79f1c8f46cde1c4cc9b9039b2ccead89e3c9776c9"
+  },
+  "x-workspaceGeometryGate": {
+    "validator": "tools/mouse646-workspace-evidence.py",
+    "sha256": "fa32ec997d7322d866f9f5708dac41a4717ad9af3b3be6b5b6cfb5a546fd2670",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-629-ui-regressions.json",
+    "supplement": "workspace633",
+    "currentTargets": [
+      "win32-x64"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "mainPaneScenes": 4,
+    "mainPanes": 7,
+    "aiScenes": 2,
+    "workspacePadding": {
+      "top": 6,
+      "right": 0,
+      "bottom": 6,
+      "left": 0
+    },
+    "dividerWidth": 6,
+    "allCornerRadii": 12,
+    "nativeDisplayCaptures": 6,
+    "legacyBottomCornerChecksRetained": true,
+    "pixelProof": "independently decoded original display and viewport pixels; fixed palette, all corners and interior witnesses",
+    "nativeCornerInputs": 4,
+    "nativeInputLocations": [
+      "main internal right painted cutout",
+      "AI internal left painted cutout"
+    ],
+    "pagesAndWindowRestored": true,
+    "linuxActualOwnedMappedMasksHaveEmptyInputShape": true,
+    "physicalUserDeviceVerified": false,
+    "outerPaneToStageCSSEndpointTolerance": 0.0625,
+    "roundedNativeOuterEndpointsMustMatch": true
+  },
+  "x-current634OwnerGate": {
+    "validator": "tools/mouse646-retained-owner-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-636-retained-owner-feedback.json",
+    "processBudgetMs": 240000,
+    "currentTargets": [
+      "win32-x64"
+    ],
+    "nativeProcessWrapperKey": "ownerRetained636",
+    "downloads": {
+      "placement": "bottom",
+      "height": 16,
+      "gap": 6,
+      "reservedHeight": 22,
+      "independentNativeOwners": 4,
+      "bothCompletedFilesPerPair": true,
+      "greenUnreadBadge": true,
+      "actualBytesAndItemEvents": true,
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    "aiPreview": {
+      "sameRightColumn": true,
+      "upperChatPreserved": true,
+      "lowerPreviewReused": true,
+      "mainTabsUnchanged": true,
+      "closeRestoresChat": true
+    },
+    "captureCorners": {
+      "targets": 4,
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "phases": [
+        "before",
+        "composed",
+        "after"
+      ],
+      "radius": 12,
+      "gap": 6,
+      "decodedProbesPerCapture": 89
+    },
+    "focusedChrome": {
+      "captureGroups": 8,
+      "regularGap": 6,
+      "regularRadius": 12,
+      "focusedBottomGap": 0,
+      "focusedBottomRadius": 0,
+      "topRadius": 12,
+      "topGap": 6,
+      "actualHeaderFooterPixelsCompared": true,
+      "noraOpenIncluded": true,
+      "measuredProbeWindow": {
+        "darwinBottomClearance": 32,
+        "otherPlatformsUnchanged": true,
+        "nativeMinimumSizePreserved": true
+      },
+      "callerWindowNativeGeometryAndCornersRestored": true
+    },
+    "physicalUserDeviceVerified": false,
+    "sha256": "3891eece993eeea1f3715557b3012700ce36bc47298010537125991a0f2760dc",
+    "dependencies": {
+      "mouse646-retained-native-evidence.py": "84fe805bdb495d05857340339bdbbd6a3e5ee9c727517a9d2237e82645a4a7ce",
+      "mouse646-download-evidence.py": "b2326502639982ad07df19f775cce3bd200bbeae759f75132aea36a6afc8c9ed",
+      "mouse646-capture-evidence.py": "927abd24b2d09a2e30194edf4c32b1898ce8c21eb2c82bdc0cc62f9dcca7c788",
+      "mouse646-focused-evidence.py": "353218f580b593d1083a28df41138cec3975b8c8f2d342331eedaf5dac1f4e4f",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-zoom-evidence.py": "45b35daab48774ba5a3415eee21ca77f8fc008735d5388dd1b3d04e455056022",
+      "mouse646-agent-removal-adapter.py": "3d1b6560957ee728b8152445ed237aa43c193d6324b2e477cec0236aec887cee"
+    }
+  },
+  "x-current635OwnerGate": {
+    "validator": "tools/mouse646-owner-feedback-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-636-owner-feedback.json",
+    "processBudgetMs": 240000,
+    "verifierBudgetMs": 270000,
+    "nativeProcessWrapperKey": "ownerFeedback636",
+    "requiredMarkers": [
+      "MOUSE_635_LIBRARY_STABLE_PASS",
+      "MOUSE_637_AGENT_REMOVAL_PASS",
+      "MOUSE_636_PINNED_PANES_PASS",
+      "MOUSE_636_SEARCH_REMOVAL_PASS",
+      "MOUSE_637_PERFORMANCE_PASS",
+      "MOUSE_636_OWNER_FEEDBACK_PASS"
+    ],
+    "separateNativeProcess": true,
+    "physicalUserDeviceVerified": false,
+    "sha256": "b24067e8ef5061219964eee1ea24d91854b03d08a9b7882e84be110342ce530f",
+    "dependencies": {
+      "mouse646-native-evidence.py": "316e077ea2cc48bcf5a7ee7a9ab3d9a07682c0f5671e9bf11f3bd848818756cd",
+      "mouse646-library-evidence.py": "4389b6c3dcf133086a09cdfbd0e1dcde4fca19fe8d185bf0091f8cdb41d454e4",
+      "mouse646-search-removal-evidence.py": "3bf08f2205391913eb8052b3752f2080a279dd81434a2b11a5577a9db9300c75",
+      "mouse646-windows-performance-evidence.py": "7f924e77ead34f74b0800729d700414b2664ef152bbec4924843440aa684e9e8",
+      "mouse646-agent-removal-evidence.py": "01e7137f80f43254e054f1fd61221cb0ec088367d6132b97adbf9bec37be1de0",
+      "mouse646-pane-layout-evidence.py": "9795c3ef2054edb51a3a7c06340c4c0c7788dc845a882034a5acec5af85fdc22",
+      "mouse646-context-evidence.py": "1e76d5b01ba0e7304f6167d79f1c8f46cde1c4cc9b9039b2ccead89e3c9776c9",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-zoom-evidence.py": "45b35daab48774ba5a3415eee21ca77f8fc008735d5388dd1b3d04e455056022",
+      "mouse646-agent-removal-adapter.py": "3d1b6560957ee728b8152445ed237aa43c193d6324b2e477cec0236aec887cee"
+    },
+    "nativeCaptures": {
+      "exact": 13,
+      "exactChildLedgerOrder": true
+    },
+    "canonicalCaptures": 13
+  },
+  "x-libraryStabilityGate": {
+    "validator": "tools/mouse646-library-evidence.py",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-635-library.json",
+    "owner": "mouse-636-owner-feedback.json",
+    "samePID": true,
+    "rawSHA256": true,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "sections": [
+      "downloads",
+      "captures"
+    ],
+    "views": [
+      "list",
+      "grid"
+    ],
+    "actualRendererModeObserved": true,
+    "nativeCaptures": 8,
+    "unchangedDOMRowsImagesCheckboxes": true,
+    "scrollFocusSelectionPreserved": true,
+    "actualChangedAndDeletedFileBytes": true,
+    "latestPreviewWins": true,
+    "fixtureOnly": true,
+    "realTransfer": false,
+    "defaultAutoCollection": false,
+    "sha256": "4389b6c3dcf133086a09cdfbd0e1dcde4fca19fe8d185bf0091f8cdb41d454e4",
+    "controlledDelayedPreviewScenes": 4,
+    "placeholderRowsPerScene": 14,
+    "placeholderGeometryToleranceCSSPixels": 1,
+    "placeholderListImageHeight": 108,
+    "placeholderListImageOffsetX": 10,
+    "placeholderListImageOffsetY": 11,
+    "placeholderListImageWidthReduction": 46,
+    "placeholderListRowHeight": 130,
+    "placeholderGridImageHeight": 112,
+    "actualDelayedArchiveRequestSequenceBinding": true
+  },
+  "x-paneLayoutGate": {
+    "validator": "tools/mouse646-pane-layout-evidence.py",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "owner": "mouse-636-owner-feedback.json",
+    "field": "panes",
+    "requiredMarker": "MOUSE_636_PINNED_PANES_PASS",
+    "actualNativeElectronMenu": true,
+    "actualPresetChecked": true,
+    "preservesTabOrder": true,
+    "explicitPinAndUnpin": true,
+    "guardedActions": [
+      "close",
+      "replace",
+      "split",
+      "resize",
+      "preset",
+      "drag",
+      "transfer"
+    ],
+    "freeSiblingEditable": true,
+    "persisted": true,
+    "desktopIsolation": true,
+    "privateIsolation": true,
+    "livePagePreserved": true,
+    "nativeCaptures": 2,
+    "sha256": "9795c3ef2054edb51a3a7c06340c4c0c7788dc845a882034a5acec5af85fdc22",
+    "rawMenuSnapshots": 5,
+    "rawLiveGuests": 2,
+    "rawNativeBoundsPreserved": true,
+    "rawSavedTreeAndSlotsRehydrated": true,
+    "rawIPCRejections": 5,
+    "rawRendererAndCommittedLayouts": true,
+    "rawPrivatePinOwnership": true,
+    "rawNativeDividerPointer": true,
+    "rawTrustedResizeKeys": [
+      "RIGHT",
+      "LEFT",
+      "RIGHT"
+    ],
+    "observedResizeRatios": [
+      0.5,
+      0.53,
+      0.5,
+      0.53
+    ],
+    "focusedDividerAfterEachRebuild": true
+  },
+  "x-searchRemovalGate": {
+    "validator": "tools/mouse646-search-removal-evidence.py",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-636-search-removal.json",
+    "owner": "mouse-636-owner-feedback.json",
+    "requiredMarker": "MOUSE_636_SEARCH_REMOVAL_PASS",
+    "tileSearchAbsentFrom": [
+      "UI",
+      "preload",
+      "IPC",
+      "packaged files",
+      "native WebContents"
+    ],
+    "ordinaryEngines": [
+      "google",
+      "bing",
+      "duckduckgo",
+      "yandex"
+    ],
+    "actualNativeAddressSubmission": true,
+    "externalEngineVerified": false,
+    "ownedRequestSubstitution": true,
+    "sha256": "3bf08f2205391913eb8052b3752f2080a279dd81434a2b11a5577a9db9300c75"
+  },
+  "x-performanceGate": {
+    "validator": "tools/mouse646-windows-performance-evidence.py",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-637-performance.json",
+    "owner": "mouse-636-owner-feedback.json",
+    "requiredMarker": "MOUSE_637_PERFORMANCE_PASS",
+    "sameNativeRunner": true,
+    "publishedPredecessors": {
+      "win32": "6.0.45"
+    },
+    "workloads": [
+      20,
+      50
+    ],
+    "desktops": 5,
+    "rawSamplesRequired": true,
+    "percentileMethod": "sorted[floor((count-1)*quantile)]",
+    "medianMustImprove": false,
+    "fiftyPageP95MaxMs": 250,
+    "fiftyPageMaximumMs": 600,
+    "candidateSwitchCaptures": 0,
+    "nativeImagesIndependentlyDecoded": true,
+    "profileAndLiveDocumentsPreserved": true,
+    "physicalUserDeviceVerified": false,
+    "sha256": "7f924e77ead34f74b0800729d700414b2664ef152bbec4924843440aa684e9e8",
+    "medianAllowanceMs": 16.666666666666668,
+    "baselineSwitchCaptures": 0
+  },
+  "x-current637FeaturesGate": {
+    "validator": "tools/mouse646-features-evidence.py",
+    "sha256": "f356f025264c744b9f82180778ee420f9c758c27bcba7b508eb37b1d512c84d7",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "files": [
+      "mouse-637-features.json",
+      "mouse-637-features-write.json",
+      "mouse-637-features-processes.json"
+    ],
+    "nativeCaptures": 42,
+    "writeProcessBudgetMs": 240000,
+    "readProcessBudgetMs": 90000,
+    "twoActualProcesses": true,
+    "rawDisplayAndCropBytes": true,
+    "trustedNativeInput": true,
+    "appearance": {
+      "range": [
+        0,
+        100
+      ],
+      "colors": [
+        "#a0a0a0",
+        "#ffffff"
+      ],
+      "default": 55,
+      "defaultColor": "#d4d4d4",
+      "modes": [
+        "rounded",
+        "square"
+      ],
+      "localStorage": true,
+      "restartWithNondefaultValue": true
+    },
+    "writeNativeCaptures": 40,
+    "readNativeCaptures": 2,
+    "aiPreview": {
+      "required": true,
+      "field": "aiPreview",
+      "sameWriteProcess": true,
+      "ownedCrossOriginPages": true,
+      "modes": [
+        "rounded",
+        "square"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "actualNativeDividerResize": true,
+      "minimumNativeHeightChange": 16,
+      "storedRatioRestoredAcrossDesktops": true,
+      "editableAddressSameWebContents": true,
+      "favicon": {
+        "source": "owned page icon.png",
+        "display": "IPC-normalized data PNG",
+        "pixelSize": [
+          20,
+          20
+        ],
+        "independentlyDecodedRGBA": [
+          37,
+          143,
+          191,
+          255
+        ]
+      },
+      "nativeFullscreenChooserTransfer": true,
+      "nativeHeaderDragTransfer": true,
+      "displacedMainPagesPreserved": true,
+      "detachedPagesSurviveParentClose": true,
+      "nativeFrames": 6,
+      "freshNativeBoundsForEveryFrame": true,
+      "rawGuestPixelProbes": true,
+      "nativeAddressSubmission": {
+        "focusedPreviewForm": true,
+        "sameNativePage": true,
+        "nativePlatformEnter": true,
+        "trustedKeydownKeypress": true,
+        "exactlyOneTrustedSubmit": true,
+        "exactDestinationValue": true
+      },
+      "newLinkRoute": "ordinary classic main tab with original grid preserved",
+      "existingPreviewSetup": "explicit fixture only; native resize/chooser/header controls still required"
+    },
+    "dependencies": {
+      "mouse646-native-evidence.py": "316e077ea2cc48bcf5a7ee7a9ab3d9a07682c0f5671e9bf11f3bd848818756cd",
+      "mouse646-presets-evidence.py": "46b3b49d0cc8f9bb7e8919743a7bee1c5ada17f571d9c91e4809e28cc7c7b230",
+      "mouse646-sidebar-focus-evidence.py": "138e4322095b9583d0e78b7894c3d8e0fef5c4127da88ce828610e21882f8e6c",
+      "mouse646-library-actions-evidence.py": "03576cf2033b394376bf3c5d5af9bbd17c36abd3641b4d98fcb5d0f622875f4a",
+      "mouse646-update-ui-evidence.py": "0e616661ad83f881b5d593bc230fc5abe9bdb72b82d5fb71b75e31bd8583c00e"
+    },
+    "nativeCaptureNames": [
+      "mouse-637-language-ru.png",
+      "mouse-637-language-en.png",
+      "mouse-637-interface-light.png",
+      "mouse-637-interface-dark.png",
+      "mouse-637-extensions-installed.png",
+      "mouse-637-extensions-pane.png",
+      "mouse-637-media-full.png",
+      "mouse-637-media-compact.png",
+      "mouse-637-media-replacement.png",
+      "mouse-637-ai-preview-rounded-light.png",
+      "mouse-637-ai-preview-rounded-dark.png",
+      "mouse-637-ai-preview-square-light.png",
+      "mouse-637-ai-preview-square-dark.png",
+      "mouse-637-ai-preview-moved.png",
+      "mouse-637-ai-preview-dragged.png",
+      "mouse-637-sidebar-before-light.png",
+      "mouse-637-sidebar-settings-light.png",
+      "mouse-637-sidebar-library-light.png",
+      "mouse-637-sidebar-restored-light.png",
+      "mouse-637-sidebar-before-dark.png",
+      "mouse-637-sidebar-settings-dark.png",
+      "mouse-637-sidebar-library-dark.png",
+      "mouse-637-sidebar-restored-dark.png",
+      "mouse-637-settings-overview-light.png",
+      "mouse-637-settings-appearance-light.png",
+      "mouse-637-settings-narrow-light.png",
+      "mouse-637-settings-overview-dark.png",
+      "mouse-637-settings-appearance-dark.png",
+      "mouse-637-settings-narrow-dark.png",
+      "mouse-637-library-captures-list-light.png",
+      "mouse-637-library-captures-grid-light.png",
+      "mouse-637-library-context.png",
+      "mouse-637-library-captures-list-dark.png",
+      "mouse-637-library-captures-grid-dark.png",
+      "mouse-637-appearance-controls-light.png",
+      "mouse-637-appearance-square-light.png",
+      "mouse-637-appearance-controls-dark.png",
+      "mouse-637-appearance-square-dark.png",
+      "mouse-637-update-burrow-light.png",
+      "mouse-637-update-burrow-dark.png",
+      "mouse-637-appearance-restored.png",
+      "mouse-637-extensions-restore-error.png"
+    ],
+    "presets": {
+      "required": true,
+      "field": "presets",
+      "sameWriteProcess": true,
+      "populatedWebApplicationCatalog": true,
+      "modes": [
+        "trader",
+        "support",
+        "design",
+        "content"
+      ],
+      "actualSelectedRequests": 27,
+      "repeatedModeNewRequests": 0,
+      "livePagesPreserved": true,
+      "primaryPages": 23,
+      "removedAgentModeRejected": true
+    },
+    "sidebarFocus": {
+      "required": true,
+      "field": "sidebarFocus",
+      "sameWriteProcess": true,
+      "opacity": 0.14,
+      "nativeAndBrowserOwnedPanes": true,
+      "strictCSP": true,
+      "authorStylesPreserved": true,
+      "trustedNativeClickThrough": true,
+      "bothThemes": true,
+      "nativeFrames": 8,
+      "settingsGlassBothThemes": true,
+      "settingsTextContrastMinimum": 4.5,
+      "settingsBackdropBlurRangePx": [
+        20,
+        40
+      ],
+      "settingsVisibleBorder": true,
+      "librarySettingsGlassBothThemes": true
+    },
+    "libraryActions": {
+      "required": true,
+      "field": "libraryActions",
+      "sameWriteProcess": true,
+      "bothThemesAndViews": true,
+      "directContentActions": true,
+      "nativeContextMenuMetadata": true,
+      "actualNativeFileTransfers": 3,
+      "receivedExactBytesNameMime": true,
+      "bothNativePanes": true,
+      "clipboardUnchanged": true,
+      "nativeFrames": 5
+    },
+    "updateDialog": {
+      "required": true,
+      "field": "updateDialog",
+      "sameWriteProcess": true,
+      "visualStateFixture": true,
+      "transportExercised": false,
+      "installationExercised": false,
+      "phases": [
+        "current",
+        "available",
+        "downloading",
+        "ready",
+        "installing",
+        "error"
+      ],
+      "bothThemes": true,
+      "circleInSquareWorkspace": true,
+      "existingCenteredLogo": "mouse-update.svg",
+      "ringActions": true,
+      "roundCloseAndMinimize": true,
+      "strongBackdropMinimumAlpha": 0.75,
+      "rawRingAndCorePixelProbes": true,
+      "trustedNativeOpenCloseMinimize": true,
+      "livePagesPreserved": true,
+      "fixtureStateRestored": true,
+      "nativeFrames": 2,
+      "primaryTextTone": {
+        "whiteTone": 0,
+        "selectors": [
+          "#update-status",
+          "#update-check"
+        ],
+        "darkComputedColor": "rgb(160, 160, 160)",
+        "lightComputedColor": "rgb(36, 40, 49)"
+      }
+    },
+    "media": {
+      "trayPlayerAbsent": true,
+      "oldPollingWorldAbsent": 1294,
+      "minimumObservedNoPollingMs": 2200,
+      "websitePCMPlaybackContinues": true,
+      "nativeTabMuteUnmute": true,
+      "replacementRetainsWebContents": true
+    },
+    "interface": {
+      "headersAlwaysVisible": true,
+      "minimumHeaderHeight": 28,
+      "tinyHeightMaximum": 140,
+      "bothThemes": true,
+      "nativeKeyboardFocusRetained": true
+    }
+  },
+  "x-currentUpdateButtonGate": {
+    "validator": "tools/mouse646-windows-update-button-evidence.py",
+    "sha256": "4cdaa707e8d82da314597e3a2e0062461716d1d6906f00bf4b2416805e7f194f",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "fromVersion": "6.0.45",
+    "toVersion": "6.0.46",
+    "actualNativeButtons": [
+      "settings",
+      "check",
+      "download",
+      "install"
+    ],
+    "distinctNativeProcesses": true,
+    "inputFiles": [
+      "mouse-637-update-button.json",
+      "mouse-637-update-button-native.json",
+      "mouse-637-update-button-profile-write.json",
+      "mouse-637-update-button-profile-read.json"
+    ],
+    "nativeReportFromVersion": "6.0.45"
+  },
+  "x-currentHelpersGate": {
+    "validator": "tools/mouse646-windows-current.py",
+    "sha256": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "sourceHelpers": "exact tested source Git blob bytes",
+    "legacy629GateRetained": true,
+    "dependencies": {
+      "mouse646-windows-display-evidence.py": "758546d57a4cafb6137a6ab3ff4f4d42449e719d297362c2ffcfb1484abf000a"
+    }
+  },
+  "x-publicationDependencies": {
+    "mouse646-windows-public-channel.py": "40cf19081ec8eb48f23285f8d38de0291ca3d4b0464298accc4bd102ff9fc765"
+  },
+  "x-agentRemovalGate": {
+    "validator": "tools/mouse646-agent-removal-evidence.py",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "file": "mouse-637-agent-removal.json",
+    "owner": "mouse-636-owner-feedback.json",
+    "field": "agentRemoval",
+    "requiredMarker": "MOUSE_637_AGENT_REMOVAL_PASS",
+    "samePID": true,
+    "rawSHA256": true,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "nativeCaptures": [
+      "mouse-637-agent-removed-light.png",
+      "mouse-637-agent-removed-dark.png"
+    ],
+    "runtimeHostAbsent": true,
+    "preloadPageAndShellAPIsAbsent": true,
+    "UISettingsAndModeAbsent": true,
+    "packagedRuntimeAndDependenciesAbsent": true,
+    "actualPackagedExecutableBytesRequired": true,
+    "ordinaryAIWebsitesAndPageProgressRetained": true,
+    "livePageIdentityAndFormScrollPreserved": true,
+    "physicalUserDeviceVerified": false,
+    "sha256": "01e7137f80f43254e054f1fd61221cb0ec088367d6132b97adbf9bec37be1de0",
+    "dependencies": {
+      "mouse646-native-evidence.py": "316e077ea2cc48bcf5a7ee7a9ab3d9a07682c0f5671e9bf11f3bd848818756cd",
+      "mouse646-agent-removal-adapter.py": "3d1b6560957ee728b8152445ed237aa43c193d6324b2e477cec0236aec887cee"
+    }
+  },
+  "x-current638RenderingGate": {
+    "validator": "tools/mouse646-rendering-evidence.py",
+    "sha256": "f3ae462b438259cf762b0cf704fb2afc6507185760ed4c2a4ca9d5ea1babb48e",
+    "sourceAndFreshInstalled": true,
+    "required": [
+      "mouse-638-acceptance.json",
+      "mouse-638-feedback.json",
+      "mouse-638-feedback-processes.json",
+      "mouse-638-feedback-write.json",
+      "mouse-638-webstore.crx"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse-638-crx-proof.cjs": "5b0ac13325b55faa647f9d02c5c862db5e6e6e276fdef00b3c6788fff54dd829",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
+    }
+  },
+  "x-public637Updater": {
+    "shippedSource": "457566a0c8776f9f8d745d6321fc8add4004a5a5",
+    "updaterBlobSHA": "91ab363f926774825caf8055b2d3d81bf0d51264",
+    "sourceHelpersGitBlobBound": true,
+    "anonymousDiscoveryAndDownload": true,
+    "actualPackageSHA256AndSize": true,
+    "runAfterPublicAssetsAndChannel": true,
+    "legacy629RetainedOnMacWindows": true,
+    "current638ReportsCurrent": true,
+    "publishedPredecessor": "6.0.45",
+    "runtimeVersion": "6.0.46"
+  },
+  "x-current639AdblockGate": {
+    "validator": "tools/mouse646-adblock-evidence.py",
+    "sha256": "d908ee2f4a96f892fef695c767c2f3c96ea27aaf876d31393899e66f18eed25d",
+    "sourceAndFreshInstalled": true,
+    "required": [
+      "mouse-639-acceptance.json",
+      "mouse-639-adblock.json",
+      "mouse-639-adblock-write.json",
+      "mouse-639-adblock-processes.json",
+      "mouse-639-adblock-cache.json",
+      "mouse-639-adblock-cache-easylist.json",
+      "mouse-639-adblock-cache-ruadlist.json",
+      "mouse-639-adblock-http-write.json",
+      "mouse-639-adblock-http-read.json",
+      "mouse-639-adblock-fixture.html",
+      "mouse-639-adblock-write.log",
+      "mouse-639-adblock-read.log"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-windows-current.py": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1"
+    }
+  },
+  "x-current640SettingsGate": {
+    "validator": "tools/mouse646-settings-evidence.py",
+    "sha256": "eff0b712d89b163472c93046d38c10d440f1ffa110ea3d1ecc0922dc6251a888",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "required": [
+      "mouse-640-settings-acceptance.json",
+      "mouse-637-features.json",
+      "mouse-637-features-write.json",
+      "mouse-637-features-processes.json"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-windows-current.py": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1",
+      "mouse646-features-evidence.py": "f356f025264c744b9f82180778ee420f9c758c27bcba7b508eb37b1d512c84d7",
+      "mouse646-sidebar-focus-evidence.py": "138e4322095b9583d0e78b7894c3d8e0fef5c4127da88ce828610e21882f8e6c"
+    },
+    "bothThemes": true,
+    "categories": [
+      "overview",
+      "appearance",
+      "surfaces",
+      "workspace",
+      "privacy",
+      "imports",
+      "capture",
+      "downloads",
+      "documents",
+      "about"
+    ],
+    "firstScreenAdBlock": true,
+    "nativeNavigation": true,
+    "nativeSearchAndClear": true,
+    "narrowPanelWidth": 420,
+    "nativeFrames": 6,
+    "fullDisplayCropAndPNGHashes": true,
+    "sourceManifestBinding": true
+  },
+  "x-current641WorkspaceGate": {
+    "validator": "tools/mouse646-flexible-workspace-evidence.py",
+    "sha256": "09c806c6e6a9a4ea60f23e9d9d346b0f1b07e4e8e2cda26ffd9d480c972bd441",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "required": [
+      "mouse-641-workspace-acceptance.json",
+      "mouse-641-workspace.json",
+      "mouse-641-workspace-write.json",
+      "mouse-641-workspace-processes.json",
+      "mouse-641-workspace-write.log",
+      "mouse-641-workspace-read.log",
+      "mouse-641-adblock-cache.json",
+      "mouse-641-adblock-cache-easylist.json",
+      "mouse-641-adblock-cache-ruadlist.json",
+      "mouse-641-http-write.json",
+      "mouse-641-http-read.json",
+      "mouse-637-features.json",
+      "mouse-637-features-write.json"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-windows-current.py": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1",
+      "mouse646-owner-contracts.py": "796e6f13a8678bac0c28d5bd5a28d3f9187d7ca5aeb641e60b9be1b9d762cffa",
+      "mouse646-features-evidence.py": "f356f025264c744b9f82180778ee420f9c758c27bcba7b508eb37b1d512c84d7"
+    },
+    "featureTokens": [
+      "native641-classic-grid-and-workspace-flows",
+      "native641-site-exclusions-restart",
+      "native641-theme-surfaces-and-library",
+      "native641-headers-always-visible",
+      "native641-media-player-removed-site-audio-retained"
+    ],
+    "writeProcessBudgetMs": 270000,
+    "readProcessBudgetMs": 120000,
+    "nativeInputLedgerMaximum": 160,
+    "distinctActualProcesses": true,
+    "exactInstalledExecutable": true,
+    "actualOSInputAndPixels": true,
+    "classicLinksAndGridRestoration": true,
+    "blankWebsiteDragAndDesktopEdgeDwell": true,
+    "emptyPaneChooserAndGapInsertion": true,
+    "exactHostnameAdBlockExceptionsAndRestart": true,
+    "independentThemesAndNativeGradientCorners": true,
+    "tinyHeadersBothThemesBeforeAndAfterResize": true,
+    "mediaPlayerRemovedAndObservedNoPolling": true,
+    "websiteAudioAndNativeTabMuteRetained": true,
+    "physicalUserDeviceVerified": false,
+    "sameSiteNavigationKeepsTabAndWebContents": true,
+    "classicCornerMinimizeReturnsSavedGrid": true,
+    "classicCornerReturnKeepsWindowVisible": true
+  },
+  "x-current642ControlsGate": {
+    "validator": "tools/mouse646-controls-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "realOSInputLanguage": true,
+    "samePhysicalKeyBothLayouts": true,
+    "explicitConsentBeforeReplacement": true,
+    "originalTargetAndRangeBound": true,
+    "nativeUndo": true,
+    "settingsOnlyInterfaceLanguage": true,
+    "independentToneControls": true,
+    "twoProcessTonePersistence": true,
+    "required": [
+      "mouse-642-controls-acceptance.json",
+      "mouse-642-controls.json",
+      "mouse-642-controls-write.json",
+      "mouse-642-controls-processes.json",
+      "mouse-642-controls-write.log",
+      "mouse-642-controls-read.log"
+    ],
+    "featureTokens": [
+      "native642-theme-temperature-and-restart",
+      "native642-real-os-input-language",
+      "native642-consent-layout-correction"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-windows-current.py": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1"
+    },
+    "sha256": "f41e5471edd505ac4b02ed2501bdf739b167264f39c8462482b5f598c2433519",
+    "plainParagraphCorrection": true,
+    "unmodifiedEditorNodesPreserved": true,
+    "plainParagraphNativeUndo": true
+  },
+  "x-current645IdentityGate": {
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "sourceManifestAttemptBound": true,
+    "allRawArtifactsHashBound": true,
+    "physicalUserDeviceVerified": false,
+    "dependencies": {
+      "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
+      "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
+      "mouse646-source-files.json": "04197156524789041eabc16fb3038744e61d0473c77db6635c404144311c6310",
+      "mouse646-identity-evidence.py": "a0c15a3d0db1cde5cab5c5fac749f00ba4baa31035eada54ab095d05badaf9a1",
+      "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
+      "mouse646-polish-evidence.py": "45b695d6104ff42894985c98ef6ce04f3f01931ed11e0fff1b6f4eb0d05156a4",
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
+    },
+    "validator": "tools/mouse646-identity-evidence.py",
+    "sha256": "a0c15a3d0db1cde5cab5c5fac749f00ba4baa31035eada54ab095d05badaf9a1",
+    "featureTokens": [
+      "native645-account-sidebar-and-lightweight-sync-disclosure",
+      "native645-flash-sidebar-and-overlay-barrier",
+      "native645-conditional-update-entry",
+      "native645-appearance-distinct-process-roundtrip"
+    ],
+    "actualOSInputAndPixels": true,
+    "sandboxedNativeFlashView": true,
+    "distinctActualProcesses": 2,
+    "required": [
+      "mouse-645-acceptance.json",
+      "mouse-645-ui.json",
+      "mouse-645-ui-write.json",
+      "mouse-645-processes.json",
+      "mouse-645-write.log",
+      "mouse-645-read.log"
+    ]
+  },
+  "x-current645AccountGate": {
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "sourceManifestAttemptBound": true,
+    "allRawArtifactsHashBound": true,
+    "physicalUserDeviceVerified": false,
+    "dependencies": {
+      "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
+      "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
+      "mouse646-source-files.json": "04197156524789041eabc16fb3038744e61d0473c77db6635c404144311c6310",
+      "mouse646-identity-evidence.py": "a0c15a3d0db1cde5cab5c5fac749f00ba4baa31035eada54ab095d05badaf9a1",
+      "mouse646-account-evidence.cjs": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
+      "mouse646-polish-evidence.py": "45b695d6104ff42894985c98ef6ce04f3f01931ed11e0fff1b6f4eb0d05156a4",
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb"
+    },
+    "validator": "tools/mouse646-account-evidence.cjs",
+    "sha256": "7d55031b8e9b480f7033f5cb4e0774f43a63478944248b4b56f989ff9ced4db9",
+    "featureTokens": [
+      "native645-real-account-profile-isolation-and-logout",
+      "native645-cross-device-config-only-sync",
+      "native645-immediate-logout-final-sync",
+      "native645-missing-credential-prewindow-guard"
+    ],
+    "realHTTPAndSQLite": true,
+    "osProtectedCredentials": true,
+    "metadataOnlySync": true,
+    "freshGuestEveryLogout": true,
+    "prewindowMissingCredentialGuard": true,
+    "logicalDevices": 2,
+    "installedProcesses": 14,
+    "required": [
+      "mouse-645-account-acceptance.json",
+      "mouse-645-account-processes.json",
+      "mouse-645-account-server.json"
+    ]
+  },
+  "x-public645ServicesGate": {
+    "validator": "tools/mouse646-readiness.py",
+    "sha256": "ab13b54fb94c3cde23beb446b33cc5a022762079b74975693aaa5de4198d2bfd",
+    "origin": "https://mouse.black",
+    "pinnedIssuer": "MCowBQYDK2VwAyEAO8rQW1FjIamh9U92KeX5nofRoxyyFtr8SgzUs9K4GxA=",
+    "sourceProbe": "infra/mouse-services/public-probe.py",
+    "probeSHA256": "e0da3e9260204003e1787818a82f4491e15c8038675cd3917c1e6001c893331f",
+    "clientConfigSHA256": "99061028401331b214c768e315af0566864c55194b6503f34b9cacc3426cd93a",
+    "required": [
+      "website",
+      "identity",
+      "broker",
+      "stun"
+    ],
+    "beforePublish": true,
+    "beforeChannel": true,
+    "freshInvocationRequired": true,
+    "savedReceiptAccepted": false,
+    "createsAccounts": false,
+    "createsTransferRooms": false,
+    "uploadsFiles": false,
+    "maximumSeconds": 90
+  },
+  "x-direct645RTCGate": {
+    "validator": "tools/mouse646-flash-evidence.py",
+    "sha256": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sameSourceCommitAsPackages": true,
+    "exactSuccessfulAttemptAndJob": true,
+    "sourceArtifactSHA256Bound": true,
+    "sourceOnly": true,
+    "freshInstalledSidebarBoundSeparately": true,
+    "physicalUserDeviceVerified": false,
+    "realRTCDataChannel": true,
+    "relayPermitted": false,
+    "payloadAfterBrokerAndStunShutdown": true,
+    "required": [
+      "mouse-flash-rtc.json",
+      "rtc.log",
+      "flash-receiving.png",
+      "flash-complete.png"
+    ],
+    "sourceSmoke": "tools/mouse-flash-rtc-smoke.cjs",
+    "sourceSmokeSHA256": "c1b70f238e595bcde917a6929d68cc085126e305d3f8fb07d3978171794f478c",
+    "sourceWorkflowSHA256": "84005187b20988852a2389d39ea2658d329880beda14fca15280051538495710",
+    "artifactName": "mouse-flash-direct-transfer-windows-evidence",
+    "jobName": "direct-transfer-windows",
+    "requiredSteps": [
+      "Check Windows x64 runner",
+      "Transfer, account, profile and retained settings contracts",
+      "Native account and sidebar behavior contracts",
+      "Real RTC transfer, consent, interruption and resume in two sandboxed Mouse windows"
+    ]
+  },
+  "x-current643PolishGate": {
+    "validator": "tools/mouse646-polish-evidence.py",
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "nativeDisplayPixels": true,
+    "realNativeClickAndDrag": true,
+    "rootThemeSurfaceActiveTab": true,
+    "fixedSquareSeparators": true,
+    "realSearchAndAddressActions": true,
+    "pageThemeAndRestart": true,
+    "required": [
+      "mouse-643-polish-acceptance.json",
+      "mouse-643-polish.json",
+      "mouse-643-polish-write.json",
+      "mouse-643-polish-processes.json",
+      "mouse-643-polish-write.log",
+      "mouse-643-polish-read.log"
+    ],
+    "featureTokens": [
+      "native643-windows-chrome-and-tab-shapes",
+      "native643-search-suggestions-and-address-tools",
+      "native643-real-page-theme-and-restart"
+    ],
+    "dependencies": {
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
+      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-current.py": "7d791a6c96ee1e0d7f49936f65e2d98ab8eb655cbda71d7bb60e043e320526f4"
+    },
+    "sha256": "45b695d6104ff42894985c98ef6ce04f3f01931ed11e0fff1b6f4eb0d05156a4",
+    "sourceManifestAttemptBound": true
+  },
+  "x-current644SyncGate": {
+    "validator": "tools/mouse646-sync-evidence.py",
+    "sha256": "cd7c20d9bde5b0eebe4a7faf97405b6af6400cf9cdc66291ef303bb5d49edeb5",
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "required": [
+      "mouse-644-sync-acceptance.json",
+      "mouse-644-sync.json",
+      "mouse-644-sync-write.json",
+      "mouse-644-sync-processes.json",
+      "mouse-644-sync-write.log",
+      "mouse-644-sync-read.log"
+    ],
+    "featureTokens": [
+      "native644-filter-subscriptions-and-conditional-refresh",
+      "native644-page-theme-sync-and-restoration",
+      "native644-private-isolation-and-restart"
+    ],
+    "dependencies": {
+      "mouse646-sync-evidence.py": "cd7c20d9bde5b0eebe4a7faf97405b6af6400cf9cdc66291ef303bb5d49edeb5",
+      "mouse646-polish-evidence.py": "45b695d6104ff42894985c98ef6ce04f3f01931ed11e0fff1b6f4eb0d05156a4",
+      "mouse646-task-evidence.py": "768230f8fc1a6d8b0e8c2396bf8ce9f70be94798b3437bd4f0dcf0a84093e2a4",
+      "mouse646-extra-evidence.py": "90ac2a1ca38ce7cbcfe09ee761076ec868342fcab9c0acf72164dad24f411fe4",
+      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-frozen.json": "61571c7eb6d2b5b57b4247b9dfcef56842639b5f4f7f5879f451f4a3278ea8cb",
+      "mouse646-current.py": "7d791a6c96ee1e0d7f49936f65e2d98ab8eb655cbda71d7bb60e043e320526f4"
+    },
+    "nativeDisplayPixels": true,
+    "nativeSettingsActions": true,
+    "conditionalRefreshAndFallback": true,
+    "privateAndRestart": true,
+    "sourceManifestAttemptBound": true
+  },
+  "x-windows645ReleaseGate": {
+    "runtimeVersion": "6.0.46",
+    "platform": "win32",
+    "arch": "x64",
+    "sourceAndFreshInstalled": true,
+    "savedReportAcceptedAsInput": false,
+    "nativeJobs": [
+      "mouse-windows-x64",
+      "mouse-windows-x64-modern"
+    ],
+    "sameInstallerBothNativeJobs": true,
+    "sameInstalledBinaryForCurrentGates": true,
+    "native645Step": "Verify installed Windows645 account, profile and Flash UI",
+    "currentGateBindings": [
+      "polish643",
+      "sync644",
+      "identity645",
+      "account645"
+    ],
+    "legacy629Baseline": {
+      "version": "6.0.29",
+      "source": "164462db8d81f614cce9c9a8ab5d1fed0e2b7381",
+      "updaterBlobSHA": "a767aa6eb2c1953be6d3fe7d42f0ab277fe438d5",
+      "package": {
+        "name": "Mouse-Browser-6.0.29-Windows-x64.exe",
+        "size": 125623123,
+        "sha256": "18bf6e78eb5519e37d2ceb0e45acd1ea88d8f519e715e1d94d2fbc3c476e2e9d"
+      }
+    },
+    "publishedPredecessor": {
+      "version": "6.0.45",
+      "source": "457566a0c8776f9f8d745d6321fc8add4004a5a5",
+      "updaterBlobSHA": "91ab363f926774825caf8055b2d3d81bf0d51264",
+      "package": {
+        "name": "Mouse-Browser-6.0.45-Windows-x64.exe",
+        "size": 114874372,
+        "sha256": "019f8c0a6cee295de847f1046b5695e4cbb00cec2e317168963359cb87d7506e"
+      }
+    },
+    "windowsParentHandlesLocked": true,
+    "reparsePointsRejected": true,
+    "dependencies": {
+      "mouse646-windows-release.py": "314fe7f8cbe4a52b7b3f898e512834a949c5a6eff42bac1642e5a9246e89e345",
+      "mouse646-windows-reuse.py": "d214505807ad4ee5399ed71681a11074c54bb672ca5e07ea02c49c1bf4a1c171",
+      "mouse646-windows-current.py": "e5505e17d8b80a59a32a2c78baeaa08aad8263b8d56654d3fd6bbf939152e8a1",
+      "mouse646-windows-extra-evidence.py": "4c9db43615d9b002b13b8b988843576aa92ea0e5dd5f12fdfe2eff37ecb644aa",
+      "mouse646-windows-upgrade-evidence.py": "8edf18fdaa483e0e847a3784a84e75440ef27631ba6a67fe36e2580c50458b5f",
+      "mouse646-windows-update-button-evidence.py": "4cdaa707e8d82da314597e3a2e0062461716d1d6906f00bf4b2416805e7f194f",
+      "mouse646-windows-performance-evidence.py": "7f924e77ead34f74b0800729d700414b2664ef152bbec4924843440aa684e9e8",
+      "mouse646-windows-public-channel.py": "40cf19081ec8eb48f23285f8d38de0291ca3d4b0464298accc4bd102ff9fc765",
+      "mouse646-windows-display-evidence.py": "758546d57a4cafb6137a6ab3ff4f4d42449e719d297362c2ffcfb1484abf000a",
+      "mouse646-performance-evidence.py": "c680878785717ce3bf32df7315ca807c3d81267ce3331ab960e024560e69965b",
+      "mouse646-source.py": "1ca5bd9e3867f5fd019b942d547c7216b46527a83ca38515b7f790ad2652835e",
+      "mouse646-source-files.json": "04197156524789041eabc16fb3038744e61d0473c77db6635c404144311c6310",
+      "mouse646-reuse.py": "4c3313de8d248008d75cdb2831ad38fbb0a8ac9dccd00e1ac4085a8ef0277725",
+      "mouse646-new-evidence.py": "25c84a40ec09c6ed595bde359dbf767e4bf0a332d75f0e8307dbb38a99e3a241",
+      "mouse646-flash-evidence.py": "71a9339d9b43c46b04a3290c139c10281e9301edf6c5997e2744200c0bde93a0",
+      "mouse646-readiness.py": "ab13b54fb94c3cde23beb446b33cc5a022762079b74975693aaa5de4198d2bfd"
+    }
+  }
+}
