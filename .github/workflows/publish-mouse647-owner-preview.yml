@@ -1,0 +1,37 @@
+name: Publish owner-requested Mouse 6.0.47 Port preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mouse647-owner-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse647-owner-preview-3e16f32
+  cancel-in-progress: false
+jobs:
+  owner-preview:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      MOUSE_PREVIEW_OUT: ${{ runner.temp }}/mouse647-owner-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify immutable source package and publish separate manual preview
+        run: python3 -B tools/mouse647-owner-preview.py
+      - name: Preserve preview provenance and anonymous download receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse647-owner-preview-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse647-owner-preview/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
