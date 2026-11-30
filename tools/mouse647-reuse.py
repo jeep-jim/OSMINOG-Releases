@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Mac47 identity over the byte-frozen46 acceptance lineage.
+"""Mac47 overlay and exact new vault capture over frozen46 acceptance.
 
-Only version/source/baseline identities change here. Native event, pixel,
-process, timing, profile, consent and release-byte predicates are inherited.
+The current owner report adds one named vault screen to all16 retained frames
+and binds the requested Settings overlay to unchanged recorded native pages.
+Full-display crop checks and the separate new47 settings/vault readers remain
+mandatory. Other native and publication gates stay bound.
 """
 import ast
 import hashlib
@@ -85,6 +87,8 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
     source_steps = 0
     verification_names = 0
     release_names = 0
+    owner_capture_bindings = {'count': 0, 'names': 0, 'pattern': 0}
+    owner_settings_binding = 0
     class Identity(ast.NodeTransformer):
         def visit_Constant(self, node):
             nonlocal verification_names, release_names
@@ -93,6 +97,9 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
             if name == 'mouse632-release.py' and node.value == 'mouse-arm64-verification':
                 verification_names += 1
                 return ast.copy_location(ast.parse("f'mouse-arm64-verification-{ATTEMPT}'", mode='eval').body, node)
+            if name == 'mouse633-owner-feedback-evidence.py' and node.value == r'mouse-633-[a-z0-9-]+\.png':
+                owner_capture_bindings['pattern'] += 1
+                return ast.copy_location(ast.Constant(value=r'(?:mouse-633-[a-z0-9-]+|mouse-647-password-vault)\.png'), node)
             value = node.value.replace('6.0.46', '6.0.47')
             if name == 'mouse632-release.py' and value == 'Mouse Browser 6.0.47 — стабильные страницы и просмотр документов':
                 # Only the public release name changes; package, input and
@@ -123,9 +130,42 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
 
         def visit_Assign(self, node):
             node = self.generic_visit(node)
+            if (name == 'mouse633-owner-feedback-evidence.py' and
+                    any(isinstance(item, ast.Name) and item.id == 'shell_names' for item in node.targets)):
+                expected = ast.parse("{'mouse-633-settings-' + theme + '.png' for theme in ('light', 'dark')} | "
+                                     "{'mouse-633-download-active.png', 'mouse-633-download-completed.png'}", mode='eval').body
+                if ast.dump(node.value) != ast.dump(expected):
+                    raise ValueError('Frozen owner shell capture inventory changed')
+                node.value = ast.BinOp(left=node.value, op=ast.BitOr(),
+                                      right=ast.Set(elts=[ast.Constant(value='mouse-647-password-vault.png')]))
+                owner_capture_bindings['names'] += 1
             if (name == 'mouse637-upgrade-evidence.py' and
                     any(isinstance(item, ast.Name) and item.id == 'BASELINES' for item in node.targets)):
                 node.value = ast.parse(repr(baselines()), mode='eval').body
+            return node
+
+        def visit_Call(self, node):
+            nonlocal owner_settings_binding
+            node = self.generic_visit(node)
+            if (name == 'mouse633-owner-feedback-evidence.py' and isinstance(node.func, ast.Name)
+                    and node.func.id == 'need' and len(node.args) == 2 and isinstance(node.args[1], ast.Constant)
+                    and node.args[1].value == 'all current native captures are required'):
+                expected = ast.parse("isinstance(rows, list) and len(rows) == 16 and "
+                                     "len({row.get('filename') for row in rows}) == 16", mode='eval').body
+                if ast.dump(node.args[0]) != ast.dump(expected):
+                    raise ValueError('Frozen owner capture count changed')
+                node.args[0] = ast.parse("isinstance(rows, list) and len(rows) == 17 and "
+                                         "len({row.get('filename') for row in rows}) == 17", mode='eval').body
+                owner_capture_bindings['count'] += 1
+            if (name == 'mouse633-owner-feedback-evidence.py' and isinstance(node.func, ast.Name)
+                    and node.func.id == 'need' and len(node.args) == 2 and isinstance(node.args[1], ast.Constant)
+                    and node.args[1].value == 'Settings covers native pages'):
+                expected = ast.parse("all(row['bounds']['x'] + row['bounds']['width'] <= panel['x'] + 2 "
+                                     "for row in native)", mode='eval').body
+                if ast.dump(node.args[0]) != ast.dump(expected):
+                    raise ValueError('Frozen Settings width reservation changed')
+                owner_settings_binding += 1
+                return ast.copy_location(ast.parse("_mouse647_contracts()['settings_overlay'](facts, native, panel)", mode='eval').body, node)
             return node
 
         def visit_If(self, node):
@@ -157,6 +197,10 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
     tree = Identity().visit(tree)
     if name == 'mouse632-release.py' and (source_steps, verification_names, release_names) != (1, 1, 1):
         raise ValueError('Exactly one source gate, attempt-bound artifact name and release name are required')
+    if name == 'mouse633-owner-feedback-evidence.py' and owner_capture_bindings != {'count': 1, 'names': 1, 'pattern': 1}:
+        raise ValueError('Exactly one added vault capture, full inventory and exact filename are required')
+    if name == 'mouse633-owner-feedback-evidence.py' and owner_settings_binding != 1:
+        raise ValueError('Exactly one Settings reservation must bind the requested Mac47 overlay')
     return ast.fix_missing_locations(tree)
 
 

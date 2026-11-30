@@ -91,6 +91,14 @@ def prepare(source):
     readiness = runpy.run_path(str(TOOLS / 'mouse647-readiness.py'))
     rtc = runpy.run_path(str(TOOLS / 'mouse647-flash-evidence.py'))
     schema = refresh_contract(json.loads((STAGE / 'evidence.schema.json').read_text()))
+    schema['x-currentOwnerGate'].update(nativeShellCaptures=9, guestZoomCaptures=8,
+        additionalVaultCapture='mouse-647-password-vault.png',
+        settingsOverlay={'platform': 'darwin', 'runtimeVersion': '6.0.47',
+                         'recordedNativePagesUnchanged': True,
+                         'viewportAndPixelsVerifiedBy': 'x-current647Gate'})
+    schema['x-currentOwnerGate']['zoomPresentation'].update(settingsOpacity=.5, settingsRGB=[235, 40, 155],
+        settingsDismissedForRuler=True, settingsThemes=['light', 'dark'],
+        measurement='original native ruler after a witnessed Settings close; open overlay OS capture retained')
     previous = reuse['previous']()
     baseline = reuse['baselines']()['darwin']
     schema['x-currentUpgradeGate'].update(fromVersion='6.0.46', toVersion='6.0.47',

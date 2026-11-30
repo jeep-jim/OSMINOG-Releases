@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Explicit641 user-flow replacements; frozen predecessor security gates stay.
+"""Explicit current user-flow replacements; predecessor security gates stay.
 
 These functions verify raw installed receipts. They never translate old facts
-into a passing641 claim or treat fixture setup as native input.
+into passing current claims or treat fixture setup as native input.
 """
 from pathlib import Path
 import re
@@ -18,6 +18,30 @@ def reader():
 def need(value, message):
     if not value:
         raise ValueError('Mouse641 retained owner contract: ' + message)
+
+
+def settings_overlay(facts, native, panel):
+    """Bind633's exact native geometry; full647 overlay pixels stay separate."""
+    if (facts.get('version'), facts.get('platform')) != ('6.0.47', 'darwin'):
+        need(all(row['bounds']['x'] + row['bounds']['width'] <= panel['x'] + 2 for row in native),
+             'Settings covers native pages')
+        return
+    value = facts.get('settings', {})
+    need(value.get('overlay') is True, 'Mac47 Settings overlay scope is missing')
+    before = value.get('nativeBefore')
+    def same(left, right):
+        if type(left) is not type(right):
+            return False
+        if isinstance(left, dict):
+            return left.keys() == right.keys() and all(same(left[key], right[key]) for key in left)
+        if isinstance(left, list):
+            return len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+        return left == right
+    need(isinstance(before, list) and len(before) == len(native) == 2 and same(before, native),
+         'Mac47 Settings changed the recorded native pages')
+    # This633 ledger records no after-viewport or View-stack witness. The
+    # mandatory new647 installed reader independently verifies overlay pixels,
+    # live viewport preservation and trusted shell input in both themes.
 
 
 def settings_branding(value):
