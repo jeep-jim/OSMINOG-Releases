@@ -54,6 +54,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Import exact merged native-tested packages
+        # Import binds the exact task checker and materializes the complete
+        # source helper tree used by the later installed acceptance steps.
         run: python3 tools/mouse647-release.py import
       - name: Check out the exact accepted source for its bound coordinators
         uses: actions/checkout@v4
