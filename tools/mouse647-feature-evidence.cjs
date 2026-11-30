@@ -14,6 +14,50 @@ function reader(directory){const root=fs.realpathSync(directory);return name=>{
   const file=path.join(root,name),stat=fs.lstatSync(file);assert.ok(stat.isFile()&&!stat.isSymbolicLink()&&stat.size>0&&stat.size<=128*1024**2);
   assert.equal(fs.realpathSync(file),file);return fs.readFileSync(file);
 };}
+function rtcRoutes(ledger,stunURL){
+  assert.ok(ledger&&Array.isArray(ledger.events)&&Array.isArray(ledger.pcs),'Raw Port RTC ledger is missing');
+  assert.deepEqual(ledger.pcs.map(pc=>pc.id),[0,1],'Both recorded browser peers are required');
+  return ledger.pcs.map(pc=>{
+    assert.equal(pc.connection,'connected','Recorded RTC peer is not connected');
+    assert.deepEqual(pc.requestedConfig?.iceServers,[],'Shipped Port must not request fixture STUN');
+    assert.equal(pc.requestedConfig?.iceTransportPolicy,'all');
+    assert.equal(pc.effectiveConfig?.iceTransportPolicy,'all');
+    assert.equal(pc.effectiveConfig?.iceServers?.length,1,'Only the owned fixture STUN is permitted');
+    const server=pc.effectiveConfig.iceServers[0];
+    assert.deepEqual(typeof server.urls==='string'?[server.urls]:server.urls,[stunURL]);
+    assert.ok((server.username??'')===''&&(server.credential??'')==='','Fixture STUN must have no credentials');
+    assert.ok(Array.isArray(pc.stats)&&pc.stats.length>0,'Raw RTC stats are missing');
+    const rows=new Map();
+    for(const row of pc.stats){
+      assert.ok(row&&typeof row.id==='string'&&row.id&&!rows.has(row.id),'RTC stat identifiers must be unique');
+      rows.set(row.id,row);
+    }
+    // The pinned Port fixture itself requires one succeeded/nominated pair.
+    // When Chromium also identifies its selected transport pair, it must agree.
+    const candidates=pc.stats.filter(row=>row.type==='candidate-pair'&&row.state==='succeeded'&&row.nominated===true);
+    assert.equal(candidates.length,1,'The recorded direct candidate pair did not succeed');
+    const pair=candidates[0];
+    for(const transport of pc.stats.filter(row=>row.type==='transport')){
+      if(transport.selectedCandidatePairId!==undefined&&transport.selectedCandidatePairId!==''){
+        assert.equal(transport.selectedCandidatePairId,pair.id,'Selected transport and nominated pair disagree');
+      }
+    }
+    const local=rows.get(pair.localCandidateId),remote=rows.get(pair.remoteCandidateId);
+    assert.equal(local?.type,'local-candidate');assert.equal(remote?.type,'remote-candidate');
+    for(const candidate of [local,remote]){
+      assert.ok(['host','srflx','prflx'].includes(candidate.candidateType),'Relay candidate is not a direct Port route');
+      assert.equal(candidate.protocol,'udp','Port fixture route must use UDP');
+    }
+    assert.ok(Number.isFinite(pair.currentRoundTripTime)&&pair.currentRoundTripTime>=0,'Recorded route RTT is invalid');
+    return {peer:pc.id,state:pair.state,nominated:pair.nominated,local:local.candidateType,
+      remote:remote.candidateType,protocol:'udp',roundTripTimeSeconds:pair.currentRoundTripTime};
+  });
+}
+function rtcPayload(bytes,multiplier){
+  const payload=Buffer.alloc(bytes);
+  for(let index=0;index<payload.length;index++)payload[index]=(index*multiplier)%251;
+  return {bytes,sha256:sha(payload)};
+}
 function rtcProof(value){
   assert.equal(value.schema,1);assert.equal(value.pass,true);assert.match(value.chromium,/^\d+\.\d+\.\d+\.\d+$/);
   for(const key of ['actualRTCPeerConnections','sandbox','ownedInMemoryNativeFixture','loopbackCandidatesEnabledForLocalFixture'])assert.equal(value[key],true,key);
@@ -21,12 +65,29 @@ function rtcProof(value){
   assert.deepEqual(value.groups,CHECKS.map(name=>({name,pass:true})));
   const names=['desktop/port-companion/android/app/src/main/assets/peer.js','desktop/mouse/flash/transfer.js','desktop/mouse/port-data.js'];
   assert.deepEqual(value.source,names.map(file=>({file,sha256:sha(sourceBytes(file))})));
+  const discovery=value.discovery;
+  assert.equal(discovery?.implementation,'production bounded STUN Binding, loopback binding for this test');
+  assert.equal(discovery.fixtureOnly,true);assert.equal(discovery.closedBeforePayload,true);
+  assert.match(discovery.url,/^stun:127\.0\.0\.1:[1-9][0-9]{0,4}$/);
+  assert.ok(Number(discovery.url.split(':').at(-1))<=65535,'Invalid owned STUN port');
+  assert.equal(discovery.stats?.closed,true);
+  for(const name of ['received','answered','dropped','inFlight','peers']){
+    assert.ok(Number.isSafeInteger(discovery.stats[name])&&discovery.stats[name]>=0,'Invalid STUN counter '+name);
+  }
+  assert.ok(discovery.stats.answered>=2&&discovery.stats.received>=discovery.stats.answered,'Both peers need actual owned STUN replies');
+  for(const name of ['phoneMs','macMs'])assert.ok(Number.isFinite(discovery.rtt?.[name])&&discovery.rtt[name]>=0,'Invalid recorded Port RTT');
+  assert.deepEqual(discovery.routes,rtcRoutes(value.rtc?.connected,discovery.url),'Route summary differs from raw connected stats');
+  rtcRoutes(value.rtc?.completed,discovery.url);
   assert.deepEqual(value.report.errors,[]);assert.ok(Number.isSafeInteger(value.report.signals)&&value.report.signals>0);
   for(const name of ['rtt','text','file-offer','file-complete'])assert.ok(value.report.events.includes(name));
   for(const name of ['choose-destination','write-block','complete-file','finish','read-block','source-hash',
     'mac:choose-destination','mac:write-block','mac:complete-file','mac:finish','mac:read-block','mac:source-hash'])assert.ok(value.report.native.includes(name),name);
   assert.ok(value.report.native.filter(name=>name==='write-block').length>1);
   assert.ok(value.report.native.filter(name=>name==='mac:write-block').length>1);
+  // Recompute the two deterministic fixture payloads independently of its pass
+  // groups. These receipts concern owned adapters, not a physical phone or SAF.
+  assert.deepEqual(value.report.payloads,{macToPhone:rtcPayload(1048576+777,1),
+    phoneToMac:rtcPayload(1048576+123,7)},'Port payload byte counts or SHA256 receipts differ');
   return value;
 }
 function verifyAdb(toolchain,build,pins,installedRoot=null){
