@@ -1,0 +1,56 @@
+{
+  "version": "6.0.47",
+  "ready": false,
+  "source": null,
+  "run": null,
+  "artifact": null,
+  "archiveSHA256": null,
+  "verificationArtifact": null,
+  "verificationSHA256": null,
+  "sourcePR": null,
+  "sourceMerge": null,
+  "sourceAttempt": null,
+  "sourceJob": null,
+  "packages": {
+    "Mouse-Browser-6.0.47-mac-arm64.dmg": {
+      "size": null,
+      "sha256": null
+    },
+    "Mouse-Browser-6.0.47-mac-arm64.zip": {
+      "size": null,
+      "sha256": null
+    }
+  },
+  "previous": {
+    "version": "6.0.29",
+    "source": "72679ee907dda6e7ac134b1f01addee858c4e59a",
+    "updaterBlobSHA": "c4a9564bc5a7c3cf2c6798b5eade9680ee0e57cf",
+    "package": {
+      "name": "Mouse-Browser-6.0.29-mac-arm64.dmg",
+      "size": 137744712,
+      "sha256": "665fca86eb86f1bd98bca4c72652fb5b0a981fc4f4c6467a66d0683874c6d57c"
+    }
+  },
+  "currentPrevious": {
+    "version": "6.0.46",
+    "source": "ac28a51ccf8504d7788fe69679924fdd7ecd6869",
+    "updaterBlobSHA": "91ab363f926774825caf8055b2d3d81bf0d51264",
+    "packages": {
+      "Mouse-Browser-6.0.46-mac-arm64.dmg": {
+        "size": 132906840,
+        "sha256": "3891072a05cebe2e571f669150dfb0911b039942ec80e8465372e562a56c89cb"
+      },
+      "Mouse-Browser-6.0.46-mac-arm64.zip": {
+        "size": 132951504,
+        "sha256": "199395bc69b7c826fdb548e6cb3a0ca0f9d46e888135dbf21886bc87a4dea0de"
+      }
+    }
+  },
+  "rtc": {
+    "run": null,
+    "attempt": null,
+    "job": null,
+    "artifact": null,
+    "archiveSHA256": null
+  }
+}

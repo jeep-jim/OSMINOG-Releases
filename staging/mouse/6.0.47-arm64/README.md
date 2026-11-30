@@ -1,0 +1,32 @@
+# Mouse47 Mac publication candidate
+
+This stage is inactive. `pin.json` deliberately contains `ready: false` and no source, workflow, artifact, package or RTC acceptance claims. No `PUBLISH_OWNER` exists. Only Mac arm64 is authorized; no47 Windows/Linux stage or publisher is created.
+
+## Preparation
+
+Refresh the reviewable helper graph from the final source checkout while the pin is inactive:
+
+```sh
+python3 tools/mouse647-prepare.py --source /absolute/path/to/OSMINOG
+python3 -m unittest discover -s tools -p 'test_mouse647_*.py' -v
+python3 tools/mouse647-release.py validate-template
+python3 tools/mouse647-publish-plan.py macos-arm64
+```
+
+The last command must print `publish=false` until actual accepted pins and the exact owner trigger are supplied. The preparation command neither uploads nor publishes anything and refuses an activated candidate.
+
+## Required accepted provenance
+
+Use the same exact source head for the successful `mouse-macos.yml` and Mac-only `mouse-flash-macos47.yml` runs. Preserve the run attempt, actual job ID, artifact ID, digest and package bytes. The source PR must be merged with that same head and its actual merge commit recorded. A successful push-triggered source run is valid; opening a PR does not invalidate its exact-head evidence or require a duplicate native run.
+
+The source Mac job must include the actual Android companion build and official signing oracle; all retained native gates, the actual46→47 replacement/update-button flows, and the new welcome/vault/settings/Port checks remain required. A source commit or a local unit result is not native acceptance.
+
+The publisher imports exact DMG/ZIP bytes, compares the whole installed DMG bundle with the accepted ZIP, verifies helpers against an exact source checkout, and reruns the complete native suite on macOS26. It independently re-reads47 native pixels/processes/trusted actions and repeats the real direct Port RTC fixture. Public account/broker/STUN probes run before package publication and again before advancing the static Mac channel. Anonymous legacy29 and actual46 updaters must discover/download47 afterward.
+
+Every46 publisher dependency is frozen in `tools/mouse647-frozen.json`; the published46 Mac pin remains the actual predecessor. Existing release packages,46 metadata, and Windows/Linux feeds are untouched. The47 adapters update identities and explicitly replace the user-superseded14% blur/per-page mask contract with a50% theme-correct shell overlay, unchanged page geometry, and no guest dim layer. All other retained pixel, input, profile, timing, source and publication predicates remain required.
+
+## Scope recorded in release evidence
+
+Mac remains ad-hoc without Developer ID/notarization. System authentication/Touch ID, the owner's physical Mac, a physical phone, Android WebView/SAF/permission prompts and iOS cross-app control are not claimed by the owned RTC fixtures. Runtime toggles remain gated by actual platform capabilities.
+
+This publisher handles GitHub release assets and the static update channel. The separately authorized mouse.black download activation follows only after accepted release bytes and public download verification.
