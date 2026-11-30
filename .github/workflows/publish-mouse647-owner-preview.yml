@@ -20,12 +20,13 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONDONTWRITEBYTECODE: '1'
-      MOUSE_PREVIEW_OUT: ${{ runner.temp }}/mouse647-owner-preview
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Verify immutable source package and publish separate manual preview
+        env:
+          MOUSE_PREVIEW_OUT: ${{ runner.temp }}/mouse647-owner-preview
         run: python3 -B tools/mouse647-owner-preview.py
       - name: Preserve preview provenance and anonymous download receipt
         if: always()
