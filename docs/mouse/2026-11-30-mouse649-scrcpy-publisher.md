@@ -160,3 +160,20 @@ The release remains an ad-hoc-signed, non-notarized prerelease with
 The publisher unit suite uses clearly labeled synthetic fixtures to exercise
 acceptance and refusal paths. A passing unit suite is not a successful source
 CI run, device test or published release.
+
+## Native pause and resumed frames
+
+The native proof now also requires an observed `screen.state=locked` with
+disabled input before wake, followed by a complete streaming/control state and
+a strictly increased integer frame count. Both snapshots must occur in order
+in the separately package-bound `native-peer-states.json`, whose contents must
+match the native summary. A transient input-lock boolean or cumulative video
+count from before pause is insufficient. Cleanup events cannot rewrite this
+pre-cleanup history snapshot.
+
+The21 publisher/public-download tests passed locally with seven additional
+self-consistent refusal cases for missing media pause, old/boolean frame
+counts, remaining screen permission, reversed/missing history and an unreadable
+terminal state. This strengthens evidence acceptance; all source/job/artifact,
+physical-device scope, release identity and channel preservation guards remain
+required. A final successful source pin has not yet been written.

@@ -225,6 +225,30 @@ def verify(build, android, mac, source, run, attempt, read_source):
          and native.get('physicalPhoneVerified') is False and native.get('protocolEchoOnly') is False,
          'Retained actual native companion proof failed')
     need(set(native.get('checks', {})) == COMPANION_CHECKS and all(value is True for value in native['checks'].values()), 'Retained companion behavior gate absent')
+    locked, resumed = native.get('lockObservation'), native.get('resumeObservation')
+    need(isinstance(locked, dict) and isinstance(resumed, dict), 'Actual processed native pause and resume observations required')
+    need(all(isinstance(value.get(key), dict) for value in (locked, resumed) for key in ('control', 'screen')),
+         'Native pause/resume observation is incomplete')
+    need(locked['control'].get('locked') is True and locked['control'].get('enabled') is False
+         and locked['control'].get('screenReady') is False and locked['screen'].get('state') == 'locked',
+         'Native input-lock boolean cannot substitute for media pause')
+    need(resumed['control'].get('locked') is False and resumed['control'].get('enabled') is True
+         and resumed['control'].get('screenReady') is True and resumed['control'].get('needsScreenPermission') is False
+         and resumed['screen'].get('state') == 'streaming' and resumed['screen'].get('needsPermission') is False,
+         'Native streaming control did not resume')
+    need(type(locked.get('frames')) is int and type(resumed.get('frames')) is int
+         and 0 <= locked['frames'] < resumed['frames'] <= 2**53 - 1,
+         'Pre-pause cumulative frames cannot substitute for fresh resumed video')
+    states = bound_json('mouse49-native-android/native-peer-states.json')
+    need(states.get('finalPeerStateRead') is True
+         and all(states.get(key) == native.get(key) for key in ('finalPeerState', 'finalPeerStateRead', 'peerStateHistory')),
+         'Native lifecycle observations differ from the separate raw peer file')
+    history = states.get('peerStateHistory')
+    need(isinstance(history, list) and len(history) <= 128, 'Bounded native lifecycle history absent')
+    pause_indices = [i for i, item in enumerate(history) if isinstance(item, dict) and item.get('state') == locked]
+    resume_indices = [i for i, item in enumerate(history) if isinstance(item, dict) and item.get('state') == resumed]
+    need(any(before < after for before in pause_indices for after in resume_indices),
+         'Ordered pause and new-frame resume are missing from raw peer history')
     source_fingerprints(native.get('sourceFiles'), COMPANION_SOURCES, read_source)
     need(native.get('candidate') == build.get('companion'), 'Native-tested companion differs from packaged companion')
     native_metadata = build.get('nativeAndroidInput', {})
@@ -248,7 +272,8 @@ def verify(build, android, mac, source, run, attempt, read_source):
     need(isinstance(native_rows, list) and len(native_rows) >= 10, 'Retained native raw evidence missing')
     native_names = {row.get('file') for row in native_rows}
     need({'readback-oracle.apk', 'readback-oracle-package.txt', 'readback-oracle-instrumentation.txt',
-          'emulator-running.log', 'baseline-installed-package.txt', 'baseline-package.txt', 'upgraded-package.txt'}
+          'emulator-running.log', 'baseline-installed-package.txt', 'baseline-package.txt', 'upgraded-package.txt',
+          'native-peer-states.json'}
          <= native_names and 'emulator.log' not in native_names,
          'Native readback, upgrade identity or immutable emulator evidence missing')
     for row in native_rows:

@@ -83,6 +83,14 @@ class ProofFixture:
                            'file': 'readback-oracle.apk', 'apkSha256': oracle_identity['sha256'], 'apkBytes': oracle_identity['bytes'],
                            'installedApkSha256': oracle_identity['sha256'], 'dontSuppressAccessibilityServices': True,
                            'sourceFiles': {name: E.sha(self.sources[name]) for name in E.ORACLE_SOURCES}}}
+        locked = {'control': {'locked': True, 'enabled': False, 'screenReady': False},
+                  'screen': {'state': 'locked', 'needsPermission': False}, 'frames': 10}
+        resumed = {'control': {'locked': False, 'enabled': True, 'screenReady': True, 'needsScreenPermission': False},
+                   'screen': {'state': 'streaming', 'needsPermission': False}, 'frames': 11}
+        self.native.update(lockObservation=locked, resumeObservation=resumed, finalPeerStateRead=True,
+                           finalPeerState=copy.deepcopy(resumed),
+                           peerStateHistory=[{'elapsedMs': 1000, 'state': copy.deepcopy(locked)},
+                                             {'elapsedMs': 2000, 'state': copy.deepcopy(resumed)}])
         powers = {'02-before-connect': 'On', '03-connected-display-off': 'Off', '05-after-tap-still-off': 'Off',
                   '08-live-drag-still-off': 'Off', '11-after-unicode-still-off': 'Off', '13-after-key-still-off': 'Off',
                   '15-toggle-display-on': 'On', '16-toggle-display-off': 'Off', '17-after-stop-display-restored': 'On'}
@@ -135,6 +143,8 @@ class ProofFixture:
             self.mac[name + '.json'] = encoded(upgrade)
 
     def synchronize(self):
+        self.android['native-peer-states.json'] = encoded({key: self.native[key] for key in
+                                                         ('finalPeerState', 'finalPeerStateRead', 'peerStateHistory')})
         self.native['evidence'] = [{'file': name, **E.identity(data)} for name, data in self.android.items() if '/' not in name and name != 'summary.json']
         self.scrcpy['evidence'] = {name[len('scrcpy/'):]: E.identity(data) for name, data in self.android.items() if name.startswith('scrcpy/') and name != 'scrcpy/mouse649-scrcpy-native.json'}
         self.android['summary.json'] = encoded(self.native)
@@ -187,6 +197,13 @@ class PublisherEvidenceTests(unittest.TestCase):
             'missing immutable emulator snapshot': lambda f: f.android.pop('emulator-running.log'),
             'live emulator writer hashed': lambda f: f.android.update({'emulator.log': b'unit-still-live-log'}),
             'missing baseline package dump': lambda f: f.android.pop('baseline-package.txt'),
+            'no observed media pause': lambda f: f.native['lockObservation']['screen'].update(state='streaming'),
+            'old frame count after resume': lambda f: f.native['resumeObservation'].update(frames=10),
+            'boolean frame count': lambda f: f.native['resumeObservation'].update(frames=True),
+            'resume still requires screen permission': lambda f: f.native['resumeObservation']['control'].update(needsScreenPermission=True),
+            'pause observed after resume': lambda f: f.native['peerStateHistory'].reverse(),
+            'pause missing from raw peer history': lambda f: f.native['peerStateHistory'].pop(0),
+            'terminal peer state unavailable': lambda f: f.native.update(finalPeerStateRead=False),
         }
         for label, mutate in mutations.items():
             with self.subTest(label=label):
