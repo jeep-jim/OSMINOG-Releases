@@ -26,6 +26,69 @@ jobs:
           persist-credentials: false
       - name: Verify publisher and public-delivery refusal cases
         run: python3 -B -m unittest discover -s tools -p 'test_mouse649_*.py' -v
+      - name: Require public Mouse ID and Flash readiness
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ''
+        run: |
+          python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          pin = json.loads(
+              Path('tools/mouse649-owner-update-pin.json').read_text()
+          )
+          source = pin.get('source')
+          if (
+              pin.get('template') is True
+              or not isinstance(source, str)
+              or re.fullmatch(r'[0-9a-f]{40}', source) is None
+          ):
+              raise ValueError('Exact reviewed source pin required')
+
+          url = (
+              'https://raw.githubusercontent.com/jeep-jim/OSMINOG/'
+              + source + '/infra/mouse-services/public-probe.py'
+          )
+          expected = (
+              'e0da3e9260204003e1787818a82f4491e15c8038675cd3917c1e6001c893331f'
+          )
+          with urllib.request.urlopen(url, timeout=30) as response:
+              data = response.read(65537)
+          if len(data) != 4083 or hashlib.sha256(data).hexdigest() != expected:
+              raise ValueError('Public probe differs from reviewed source bytes')
+
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          script = temporary / 'mouse649-public-probe.py'
+          script.write_bytes(data)
+          binding = {
+              'source': source,
+              'sourceRun': pin['run'],
+              'sourceAttempt': pin['attempt'],
+              'url': url,
+              'bytes': len(data),
+              'sha256': expected,
+          }
+          (temporary / 'mouse649-public-services-source.json').write_text(
+              json.dumps(binding, indent=2) + '\n'
+          )
+          subprocess.run(
+              [
+                  sys.executable, '-B', str(script),
+                  '--output',
+                  str(temporary / 'mouse649-public-services.json'),
+                  '--require-ready',
+              ],
+              check=True,
+              timeout=75,
+          )
+          PY
       - name: Publish exact successful Mac49 candidate and advance48 feed
         id: publish
         env:
@@ -50,6 +113,8 @@ jobs:
         with:
           name: mouse649-owner-update-receipt-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/mouse649-public-services.json
+            ${{ runner.temp }}/mouse649-public-services-source.json
             ${{ runner.temp }}/mouse649-owner-update/receipt.json
             ${{ runner.temp }}/mouse649-owner-update/public-downloads.json
             ${{ runner.temp }}/mouse649-owner-update/source-SHA256SUMS.txt

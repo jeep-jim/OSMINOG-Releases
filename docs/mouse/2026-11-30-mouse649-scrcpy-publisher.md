@@ -89,6 +89,19 @@ Local overrides are rejected in publication mode.
 
 ## Publication and preservation
 
+Before the publisher can make a release write, the workflow requires the
+existing read-only Mouse ID/Flash public probe to pass. It retrieves
+`infra/mouse-services/public-probe.py` from the exact pinned source and checks
+its reviewed4083bytes/SHA256
+`e0da3e9260204003e1787818a82f4491e15c8038675cd3917c1e6001c893331f`.
+The unchanged `--require-ready` probe requires the website, pinned-issuer
+Mouse ID endpoint, expected Flash broker response and a matching STUN binding
+response. It creates no accounts, transfer rooms or uploads and has no GitHub
+token in its environment. Its result and exact source/run/attempt binding are
+preserved by the existing always-upload step. A failure prevents publication;
+successful HTTPS alone cannot substitute for STUN readiness. This introduces
+no server configuration, permission or deployment change.
+
 The publication workflow remains restricted to the releases repository's main
 branch. Before any release write, it requires successful source jobs, exact
 artifact provenance, package bytes and all raw evidence checks. Unit refusal
