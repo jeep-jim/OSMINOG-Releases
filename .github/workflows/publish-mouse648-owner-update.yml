@@ -1,0 +1,40 @@
+name: Publish owner-requested Mouse48 Port Mac preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mouse648-owner-update.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse648-owner-update
+  cancel-in-progress: false
+jobs:
+  owner-update:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish exact successful Mac48 candidate and advance47 feed
+        env:
+          MOUSE_OWNER_UPDATE_OUT: ${{ runner.temp }}/mouse648-owner-update
+        run: python3 -B tools/mouse648-owner-update.py
+      - name: Preserve source, public bytes and channel lease receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse648-owner-update-receipt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse648-owner-update/receipt.json
+            ${{ runner.temp }}/mouse648-owner-update/source-SHA256SUMS.txt
+          if-no-files-found: warn
+          retention-days: 14
