@@ -1,0 +1,42 @@
+# Mouse47 Mac publication candidate
+
+This stage is inactive. `pin.json` deliberately contains `ready: false` and no source, workflow, artifact, package or RTC acceptance claims. No `PUBLISH_OWNER` exists. Only Mac arm64 is authorized; no47 Windows/Linux stage or publisher is created.
+
+## Preparation
+
+Refresh the reviewable helper graph from the final source checkout while the pin is inactive:
+
+```sh
+python3 tools/mouse647-prepare.py --source /absolute/path/to/OSMINOG
+python3 -m unittest discover -s tools -p 'test_mouse647_*.py' -v
+python3 tools/mouse647-release.py validate-template
+python3 tools/mouse647-publish-plan.py macos-arm64
+```
+
+The last command must print `publish=false` until actual accepted pins and the exact owner trigger are supplied. The preparation command neither uploads nor publishes anything and refuses an activated candidate.
+
+## Required accepted provenance
+
+Use the same exact source head for the successful `mouse-macos.yml` and Mac-only `mouse-flash-macos47.yml` runs. Preserve the run attempt, actual job ID, artifact ID, digest and package bytes. The source PR must be merged with that same head and its actual merge commit recorded. A successful push-triggered source run is valid; opening a PR does not invalidate its exact-head evidence or require a duplicate native run.
+
+The source Mac job must include the actual Android companion build and official signing oracle; all retained native gates, the actual46→47 replacement/update-button flows, and the new welcome/vault/settings/Port checks remain required. A source commit or a local unit result is not native acceptance.
+
+The publisher imports exact DMG/ZIP bytes, compares the whole installed DMG bundle with the accepted ZIP, verifies helpers against an exact source checkout, and reruns the complete native suite on macOS26. It independently re-reads47 native pixels/processes/trusted actions and repeats the real direct Port RTC fixture. Public account/broker/STUN probes run before package publication and again before advancing the static Mac channel. Anonymous legacy29 and actual46 updaters must discover/download47 afterward.
+
+Both source acceptance and fresh installation require the `Resolve owned CI runner network prompt` step. The source-bound Swift helper runs its self-tests and then a one-shot CI preflight before installed checks. It can press only the verified system Local Network dialog's `Don't Allow` button for the observed `hosted-compute-` runner and requires that same window to disappear. Missing or unrelated prompts receive no action. The JSON receipt is retained; product permissions and the native input/pixel acceptance predicates are unchanged.
+
+ADB has separate upstream and packaged byte identities. The source preparation receipt retains the pinned upstream archive SHA256 and the extracted executable SHA256. The accepted source build records `features647.port.packagedAdbSha256` after the copied Mach-O is signed during packaging. Fresh acceptance requires that exact packaged hash, verifies the installed executable with `codesign --verify --strict`, and checks its hash again. The full DMG/ZIP bundle comparison remains mandatory; the packaged hash does not replace the original download or extraction bindings.
+
+The Port reader also checks both raw RTC ledgers, reconstructs their successful direct UDP routes, compares the connected route summary, and recomputes the deterministic byte counts and SHA256 values for both transferred fixture payloads. It retains the pinned source fixture's nominated-pair condition and cross-checks the transport-selected reference when Chromium records one. The owned loopback STUN adapter, its closure before payload transfer, exact three production-source digests and explicit nonphysical scope remain required; success-group labels alone cannot substitute for these records. No source runtime, timeout or native permission boundary is changed by this independent reader.
+
+Every46 publisher dependency is frozen in `tools/mouse647-frozen.json`; the published46 Mac pin remains the actual predecessor. Existing release packages,46 metadata, and Windows/Linux feeds are untouched. The47 adapters update identities and explicitly replace the user-superseded14% blur/per-page mask contract with a50% theme-correct shell overlay, unchanged page geometry, and no guest dim layer. All other retained pixel, input, profile, timing, source and publication predicates remain required.
+
+## Scope recorded in release evidence
+
+Mac remains ad-hoc without Developer ID/notarization. System authentication/Touch ID, the owner's physical Mac, a physical phone, Android WebView/SAF/permission prompts and iOS cross-app control are not claimed by the owned RTC fixtures. Runtime toggles remain gated by actual platform capabilities.
+
+This publisher handles GitHub release assets and the static update channel. The separately authorized mouse.black download activation follows only after accepted release bytes and public download verification.
+
+## Updater identity binding
+
+The47 keychain reader requires the exact `oldWrite -> native46 -> native47 -> newRead` scope emitted by the exact source coordinator. The initial independent replay of source run46400475947 found that this wrapper still named45→46; the correction changes only those version labels. The raw keychain receipt must still match the embedded receipt, all four distinct native processes must exit before restoration, and activation, restoration, removal and cleanup must all succeed. Focused negative tests reject the old boundary, missing process/scope proof, altered receipts and failed cleanup. The46 reader and all frozen dependencies remain unchanged.
