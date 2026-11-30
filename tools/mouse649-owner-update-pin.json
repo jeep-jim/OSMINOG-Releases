@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "template": false,
+  "version": "6.0.49",
+  "source": "2655fa436040da62b4a1fde501c3be131b3040c9",
+  "workflow": ".github/workflows/mouse-macos-port49.yml",
+  "runner": "macos-26",
+  "run": 46511186951,
+  "attempt": 3,
+  "job": 142198191495,
+  "artifact": 15427660982,
+  "archiveSize": 293365756,
+  "archiveSHA256": "f6be39dfbb7df9294d0ffb6a69ad1bb7aea10a4b7cf3b27c6f552fbe33cb9589",
+  "files": {
+    "Mouse-Browser-6.0.49-mac-arm64.dmg": {
+      "size": 146941297,
+      "sha256": "d943af5a4d4a9f2cf3c277e81433a42c234bf2d2701bcbac7b93e8b1b1ea544b"
+    },
+    "SHA256SUMS.txt": {
+      "size": 202,
+      "sha256": "46e12b7bdd17edf49d6ed69b1811ce4388b922cc955a60318a00bf3a17413ce4"
+    },
+    "mouse-build.json": {
+      "size": 31703,
+      "sha256": "3606df24bc2c211175c6710cdc9d08dab35a9e4375bd1b6677f5fb8768065364"
+    },
+    "Mouse-Browser-6.0.49-mac-arm64.zip": {
+      "size": 146991571,
+      "sha256": "8a993314325ed7e4ad28969a63eb37558e7b493936e8e8826a69e1873249da6f"
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": true,
+  "nativeScrcpyEmulatorVerified": true,
+  "mainProcessWebRTCVerified": true,
+  "directUIVerified": true,
+  "evidenceArtifacts": {
+    "android": {
+      "job": 142198191449,
+      "artifact": 15424794877,
+      "archiveSize": 1022215,
+      "archiveSHA256": "f1fb3dc4e125c1b59047dec914e4ffd4f4e23b9610ee42e389b4c3821a40dc76"
+    },
+    "mac": {
+      "job": 142198191495,
+      "artifact": 15427496204,
+      "archiveSize": 2943439,
+      "archiveSHA256": "1bc75289cc6eafab9c85f1486cbeeeaa78fadbb645cda861b8320065743e000b"
+    }
+  },
+  "changes": [
+    "Основной Android-путь через scrcpy: экран телефона в обычной перемещаемой и изменяемой по размеру плитке Mouse, без постоянных верхней и нижней полос.",
+    "Первое подключение с USB-разрешением, настройка Wi-Fi и сохранение подтверждённого телефона; повторное подключение из списка «Ваши телефоны». После перезагрузки телефона или изменения сети разрешение может потребоваться снова.",
+    "Управление физическим дисплеем через официальный протокол scrcpy: дисплей можно погасить, продолжая получать изображение и отправлять ввод. Это не снимает защитную блокировку Android.",
+    "Клики, удержание и движение мыши, свайпы, прокрутка, клавиши и Unicode, включая русский текст и emoji. Для Unicode используется буфер телефона; буфер Mac автоматически не читается.",
+    "Настоящий локальный WebRTC между Main-процессом и sandboxed renderer: исходный H.264 передаётся по DataChannel и декодируется WebCodecs без повторного кодирования.",
+    "Сохранён отдельный QR-компаньон с явным разрешением управления и включённым дисплеем. Исправлено продолжение старого видеопотока после быстрой блокировки; проверяются новые кадры после возобновления.",
+    "iPhone остаётся отдельным путём: Mouse открывает системный «Видеоповтор iPhone». Встроенное в плитку управление iOS и Swift-компаньон не объявлены реализованными.",
+    "Проверки выполнены на Android API35 эмуляторе и нативном Mac arm64. Физические телефоны владельца и полный объём звука, звонков и уведомлений этим предварительным выпуском не приняты."
+  ]
+}
