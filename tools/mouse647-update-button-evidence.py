@@ -31,7 +31,7 @@ def keychain_evidence(read, facts):
     scope = facts.get('keychainScope')
     need(isinstance(scope, dict)
          and set(scope) == {'enabled', 'boundary', 'oldWriteInsideScope', 'newReadBeforeRestore'}
-         and scope.get('boundary') == 'oldWrite -> native45 -> native46 -> newRead'
+         and scope.get('boundary') == 'oldWrite -> native46 -> native47 -> newRead'
          and all(scope.get(key) is True for key in ('enabled', 'oldWriteInsideScope', 'newReadBeforeRestore')),
          'Mac updater profile must use one keychain for all four native processes')
     exit_ = facts.get('keychainNativeExit')

@@ -1173,7 +1173,7 @@
   },
   "x-currentUpdateButtonGate": {
     "validator": "tools/mouse647-update-button-evidence.py",
-    "sha256": "c4d5e15a54206fca363c0dafcb5d0fe7f2488dbdcba990f451fb5f949dfd55f7",
+    "sha256": "f5fd9dff80bace2ed5c8836a0fd586cbeec4ec35a0bcc181954012171adf6532",
     "sourceAndFreshInstalled": true,
     "savedReportAcceptedAsInput": false,
     "fromVersion": "6.0.46",

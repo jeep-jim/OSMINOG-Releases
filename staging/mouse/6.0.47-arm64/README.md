@@ -36,3 +36,7 @@ Every46 publisher dependency is frozen in `tools/mouse647-frozen.json`; the publ
 Mac remains ad-hoc without Developer ID/notarization. System authentication/Touch ID, the owner's physical Mac, a physical phone, Android WebView/SAF/permission prompts and iOS cross-app control are not claimed by the owned RTC fixtures. Runtime toggles remain gated by actual platform capabilities.
 
 This publisher handles GitHub release assets and the static update channel. The separately authorized mouse.black download activation follows only after accepted release bytes and public download verification.
+
+## Updater identity binding
+
+The47 keychain reader requires the exact `oldWrite -> native46 -> native47 -> newRead` scope emitted by the exact source coordinator. The initial independent replay of source run46400475947 found that this wrapper still named45→46; the correction changes only those version labels. The raw keychain receipt must still match the embedded receipt, all four distinct native processes must exit before restoration, and activation, restoration, removal and cleanup must all succeed. Focused negative tests reject the old boundary, missing process/scope proof, altered receipts and failed cleanup. The46 reader and all frozen dependencies remain unchanged.
