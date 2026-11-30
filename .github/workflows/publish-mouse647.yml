@@ -21,6 +21,8 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
+      # Import requires the current task reader to match the pinned source bytes.
+      # Exercise this boundary here before scheduling the full native Mac job.
       - name: Verify frozen acceptance and authorized platform publication contracts
         run: |
           python3 -m unittest discover -s tools -p "test_mouse647_*.py" -v
