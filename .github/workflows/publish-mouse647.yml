@@ -90,6 +90,12 @@ jobs:
           assert report['macOS'].split('.')[0] == '26'
           print(json.dumps(report, indent=2))
           PY
+      - name: Resolve owned CI runner network prompt
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun swift mouse647-source-checkout/tools/mouse-647-macos-ci-prompts.swift --self-test
+          xcrun swift mouse647-source-checkout/tools/mouse-647-macos-ci-prompts.swift --output mouse647-release/mouse-647-ci-prompts.json
       - name: Verify installed DMG and actual previous-version replacement
         shell: bash
         run: |

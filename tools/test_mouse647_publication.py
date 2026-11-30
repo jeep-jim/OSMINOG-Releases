@@ -115,7 +115,8 @@ class Publication47(unittest.TestCase):
         names = ('Prepare pinned Port runtime tools', 'Check removed Agent source boundary',
                  'Retained and new Mouse unit contracts', 'Verify owner-supplied mouse source and both app themes',
                  'Prepare pinned Chromium acceptance tools', 'Check shipped welcome, passwords, settings and actual RTC transport',
-                 'Build native Mouse DMG and ZIP', 'Verify installed app, screenshots, controls and saved profile',
+                 'Build native Mouse DMG and ZIP', 'Resolve owned CI runner network prompt',
+                 'Verify installed app, screenshots, controls and saved profile',
                  'Bind release bytes to verified source')
         accepted = {'HEAD': 'a' * 40, 'RUN': 123, 'ATTEMPT': 2,
                     'run': {'status': 'completed', 'conclusion': 'success'},
@@ -127,6 +128,12 @@ class Publication47(unittest.TestCase):
             bad['passed'][0]['steps'] = [step for step in bad['passed'][0]['steps'] if step['name'] != name]
             with self.subTest(missing=name):
                 self.assertTrue(eval(predicate, bad))
+            for state, conclusion in (('completed', 'failure'), ('completed', 'skipped'), ('in_progress', None)):
+                bad = copy.deepcopy(accepted)
+                step = next(step for step in bad['passed'][0]['steps'] if step['name'] == name)
+                step.update(status=state, conclusion=conclusion)
+                with self.subTest(step=name, state=state, conclusion=conclusion):
+                    self.assertTrue(eval(predicate, bad))
         for key, value in (('head_sha', 'b' * 40), ('run_id', 124), ('run_attempt', 1)):
             bad = copy.deepcopy(accepted)
             bad['passed'][0][key] = value
@@ -139,7 +146,8 @@ class Publication47(unittest.TestCase):
     def test_source_graph_contains_current_readers_and_mac_only_flash_workflow(self):
         SOURCE['validate']()
         for name in ('tools/mouse-647-passwords-acceptance.cjs', 'tools/mouse-647-welcome-verify.cjs',
-                     'tools/mouse-647-settings-acceptance.py', '.github/workflows/mouse-flash-macos47.yml',
+                     'tools/mouse-647-settings-acceptance.py', 'tools/mouse-647-macos-ci-prompts.swift',
+                     '.github/workflows/mouse-flash-macos47.yml',
                      'desktop/mouse/port-data.js', 'desktop/port-companion/android/app/src/main/assets/peer.js'):
             self.assertIn(name, SOURCE['FILES'])
         flash = runpy.run_path(str(TOOLS / 'mouse647-flash-evidence.py'))

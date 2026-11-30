@@ -39,7 +39,7 @@ def prepare(source):
         raise ValueError('Cannot regenerate an activated or owner-triggered candidate')
     names = set(json.loads((TOOLS / 'mouse646-source-files.json').read_text()))
     names |= {str(path.relative_to(source)) for path in (source / 'desktop').glob('mouse-647-*.cjs') if not path.name.endswith('.test.cjs')}
-    names |= {str(path.relative_to(source)) for path in (source / 'tools').glob('mouse-647-*') if path.suffix in ('.cjs', '.py')}
+    names |= {str(path.relative_to(source)) for path in (source / 'tools').glob('mouse-647-*') if path.suffix in ('.cjs', '.py', '.swift')}
     names |= {'.github/workflows/mouse-flash-macos47.yml',
               'tools/mouse-port-companion-rtc-check.cjs', 'tools/mouse-port-prepare.py',
               'desktop/port-companion/android/package-artifact.py',

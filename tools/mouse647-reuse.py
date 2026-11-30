@@ -145,7 +145,8 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
                             'Retained and new Mouse unit contracts', 'Verify owner-supplied mouse source and both app themes',
                             'Prepare pinned Chromium acceptance tools',
                             'Check shipped welcome, passwords, settings and actual RTC transport',
-                            'Build native Mouse DMG and ZIP', 'Verify installed app, screenshots, controls and saved profile',
+                            'Build native Mouse DMG and ZIP', 'Resolve owned CI runner network prompt',
+                            'Verify installed app, screenshots, controls and saved profile',
                             'Bind release bytes to verified source')
                 expression = ("len(passed) != 1 or (passed[0].get('head_sha'), passed[0].get('run_id'), passed[0].get('run_attempt')) != (HEAD, RUN, ATTEMPT) "
                               "or not set(" + repr(required) + ").issubset({step.get('name') for step in passed[0].get('steps', []) if step.get('status') == 'completed' and step.get('conclusion') == 'success'}) "
