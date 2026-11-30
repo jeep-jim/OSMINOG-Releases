@@ -75,6 +75,7 @@ def prepare(source):
         target.write_bytes((source / name).read_bytes())
     (TOOLS / 'mouse647-source-files.json').write_text(json.dumps({name: digest(source / name) for name in sorted(names)}, indent=2) + '\n')
     for input_name, output_name, old, new in (
+        ('mouse-631-acceptance.py', 'mouse647-task-evidence.py', '', ''),
         ('mouse-638-acceptance.py', 'mouse647-rendering-evidence.py', 'mouse-631-acceptance.py', 'mouse647-task-evidence.py'),
         ('mouse-639-acceptance.py', 'mouse647-adblock-evidence.py', 'mouse-631-acceptance.py', 'mouse647-task-evidence.py'),
         ('mouse-640-settings-acceptance.py', 'mouse647-settings-evidence.py', 'mouse-631-acceptance.py', 'mouse647-task-evidence.py'),

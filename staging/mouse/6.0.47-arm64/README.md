@@ -1,8 +1,8 @@
 # Mouse47 Mac publication candidate
 
-This stage is inactive. `pin.json` deliberately contains `ready: false` and no source, workflow, artifact, package or RTC acceptance claims. No `PUBLISH_OWNER` exists. Only Mac arm64 is authorized; no47 Windows/Linux stage or publisher is created.
+This stage pins the accepted Mac arm64 source `3e16f32c015f708a34885743c5d5161826dfd76a`, merged through source PR236 as `fd08eefbdbeb0e2dd351756d50e38507b307ef3b`. The source candidate comes from successful run46400475947, attempt1/job141786029703; the same-source retained RTC/profile run is46400467514. `pin.json` records the exact original artifact and inner-package SHA256 values, and `PUBLISH_OWNER` activates the previously authorized Mac publication. Fresh installed macOS26 acceptance and public release/channel/download verification remain mandatory; activation alone does not establish a published release. Only Mac arm64 is authorized; no47 Windows/Linux stage or publisher is created.
 
-## Preparation
+## Preparation before activation
 
 Refresh the reviewable helper graph from the final source checkout while the pin is inactive:
 
@@ -13,7 +13,7 @@ python3 tools/mouse647-release.py validate-template
 python3 tools/mouse647-publish-plan.py macos-arm64
 ```
 
-The last command must print `publish=false` until actual accepted pins and the exact owner trigger are supplied. The preparation command neither uploads nor publishes anything and refuses an activated candidate.
+Before activation, the last command must print `publish=false`. With the accepted pin and exact owner trigger it must print `publish=true` and the pinned source. The preparation command neither uploads nor publishes anything and refuses an activated candidate.
 
 ## Required accepted provenance
 
@@ -40,3 +40,7 @@ This publisher handles GitHub release assets and the static update channel. The 
 ## Updater identity binding
 
 The47 keychain reader requires the exact `oldWrite -> native46 -> native47 -> newRead` scope emitted by the exact source coordinator. The initial independent replay of source run46400475947 found that this wrapper still named45→46; the correction changes only those version labels. The raw keychain receipt must still match the embedded receipt, all four distinct native processes must exit before restoration, and activation, restoration, removal and cleanup must all succeed. Focused negative tests reject the old boundary, missing process/scope proof, altered receipts and failed cleanup. The46 reader and all frozen dependencies remain unchanged.
+
+## Exact source task checker
+
+The first activated publisher run46410662121 stopped during import because the independent task reader still used a single version47 constant, while the exact source reader selects Mac47 and retains Windows46. The imported source and its existing snapshot already agreed. The current independent reader now copies those exact source bytes, and preparation preserves that equality. All Mac task, stress, PNG and native-input predicates are unchanged; the Mac wrapper still requires darwin/arm64. The byte-equality guard and frozen46 files remain in place. This failure occurred before installed verification or publication; the next publisher run must complete every fresh native and public gate.

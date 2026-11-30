@@ -311,7 +311,7 @@
   },
   "x-taskStressGate": {
     "validator": "tools/mouse647-task-evidence.py",
-    "sha256": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+    "sha256": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
     "runtimeVersion": "6.0.47",
     "platform": "darwin",
     "arch": "arm64",
@@ -1252,7 +1252,7 @@
       "mouse-638-webstore.crx"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse-638-crx-proof.cjs": "5b0ac13325b55faa647f9d02c5c862db5e6e6e276fdef00b3c6788fff54dd829",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
@@ -1290,7 +1290,7 @@
       "mouse-639-adblock-read.log"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1310,7 +1310,7 @@
       "mouse-637-features-processes.json"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1361,7 +1361,7 @@
       "mouse-637-features-write.json"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1422,7 +1422,7 @@
       "native642-consent-layout-correction"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1460,7 +1460,7 @@
       "native643-real-page-theme-and-restart"
     ],
     "dependencies": {
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1493,7 +1493,7 @@
     "dependencies": {
       "mouse647-sync-evidence.py": "f767f2a136a973bf9da61599cf1ed1d64dbb0f331a1bfd3c3798c74ce50175b6",
       "mouse647-polish-evidence.py": "1ff8d838d8986f023407e2c11ab59fe1973e0773ffa392568e11dda5882cf0ca",
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f",
@@ -1552,7 +1552,7 @@
       "mouse647-identity-evidence.py": "87b6e7b6ce630dda151f1468878ec78dcac3140077446c1bed4cf06efe15b1d3",
       "mouse647-account-evidence.cjs": "83f9aa45d955ad44509b32c3db6652a6744a5bfd32ca3607f6a059eca3243d1b",
       "mouse647-polish-evidence.py": "1ff8d838d8986f023407e2c11ab59fe1973e0773ffa392568e11dda5882cf0ca",
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f"
     },
@@ -1592,7 +1592,7 @@
       "mouse647-identity-evidence.py": "87b6e7b6ce630dda151f1468878ec78dcac3140077446c1bed4cf06efe15b1d3",
       "mouse647-account-evidence.cjs": "83f9aa45d955ad44509b32c3db6652a6744a5bfd32ca3607f6a059eca3243d1b",
       "mouse647-polish-evidence.py": "1ff8d838d8986f023407e2c11ab59fe1973e0773ffa392568e11dda5882cf0ca",
-      "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
+      "mouse647-task-evidence.py": "4d96cd6cbfb2695933299ce15b3237c052575d8c71f07553c614b3f97bb2dce3",
       "mouse647-reuse.py": "60c1037f29f00b2c0c7e13a91579e8b70a29fac385281eb2c05d037a205f181c",
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f"
     },
