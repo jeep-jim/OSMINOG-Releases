@@ -72,7 +72,7 @@
   "tools/mouse-645-account-manifest.cjs": "4a03ad09f0b4daba5fa1ce3224d3d5be0d63b0511c7423f960043420c3aa50db",
   "tools/mouse-645-account-verify.cjs": "d2e75f702ce1f4016c9aac09fdbb1c4a25ff9c41e916afee589d40185ac2b9fa",
   "tools/mouse-645-manifest.cjs": "308638906d675e6ea0e0919c97ed1fe28f4160265be9d68f8500341c5917979e",
-  "tools/mouse-645-verify.py": "76b5dd962a492fb828dde96e1574fd6016a7abec799ed4390a93208e732163fa",
+  "tools/mouse-645-verify.py": "c339707bf86149e3f6aa3c14afa6d0356abf7ec0886958989dcbbf9ccab0b506",
   "tools/mouse-645-windows-verify.py": "df01daadbaf5e271736bbb5fee2ed7ccbc9f4e3e0f20c76797dfd28feb5d106a",
   "tools/mouse-647-manifest.cjs": "c15d81e8f0ee3cc1a1cfe53332a8c7b06bea94fae165eea175d946c9eda7b4c4",
   "tools/mouse-647-passwords-acceptance.cjs": "ab52e6988b40d06a4003ac9ee43dc95d2700733c21945746d0a9425554c77b4b",
@@ -81,6 +81,6 @@
   "tools/mouse-flash-broker.cjs": "c2093678abac243035b7ddc1634df155d10994f947f17a0e3332ba0e540d6ae7",
   "tools/mouse-flash-rtc-smoke.cjs": "eb7111681c7d6978e52538b7fb3c441f6e52a3f4392c212ed79710ce4c67c7eb",
   "tools/mouse-flash-stun-service.cjs": "3a7a2fda7c4c4ee7bd9feca7f1e9eb73531fe4b265b032713910a580973311f4",
-  "tools/mouse-port-companion-rtc-check.cjs": "aa84d89d577da876cbb2fae5e087f0206154a6c762008767297f3f29dd01e0bf",
+  "tools/mouse-port-companion-rtc-check.cjs": "3b0981958c123e5c8072cef5341fbe28d467c94bd2286ed7ecf0ec7dbd028c13",
   "tools/mouse-port-prepare.py": "e473fc5f9b736af5c875f2c499630ce1cf8f53ed90545f546ed98fe413ab0d5a"
 }

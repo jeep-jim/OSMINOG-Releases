@@ -1510,7 +1510,7 @@
       "native644-macos-display-name"
     ],
     "dependencies": {
-      "mouse647-branding.swift": "4d425d45734eb9a7d507d5f5b4842f535198134d01c461f80430c1a71cef225f",
+      "mouse647-branding.swift": "6bb35cb0869baffc2bf1d52eb2ae33c77a7d7caf6d583996e25405cb4a2192e7",
       "mouse647-branding-evidence.py": "e2041bb5d80301c98d917c8058a9f851ae3523320229caf1d6dda4814e2c7691",
       "mouse647-extra-evidence.py": "4ccb0558081d12fbbe0bb27a0b121254b0937eab0aa2f0d4f81fc57149e0b873",
       "mouse647-current.py": "34c5a65e62c50e30d5b491866d81f5a5431b2a748fcfedc087968fc9ea690669",
@@ -1535,8 +1535,8 @@
     "dependencies": {
       "mouse647-new-evidence.py": "0514a8c30f34f5872c8a0d188c81f788b9c654e97cc234909038729297bec98b",
       "mouse647-source.py": "56b635ce7161a4821d55b4f17268df445dc0f5e7f52e1f222cba6ce622c14bec",
-      "mouse647-source-files.json": "94d1c91162bb711c5cde9f38619798f4c62a1500c7587a19ba61b3b90ff38cfb",
-      "mouse647-identity-evidence.py": "7e8eb3f94804d6177375801a85b7815caee89a7312cebc9531ca3a656ac1c57e",
+      "mouse647-source-files.json": "30216ca2a2434694b2c5dbc7b7b6ef9ef84682ad514fcff27debc62f6a338ad7",
+      "mouse647-identity-evidence.py": "87b6e7b6ce630dda151f1468878ec78dcac3140077446c1bed4cf06efe15b1d3",
       "mouse647-account-evidence.cjs": "83f9aa45d955ad44509b32c3db6652a6744a5bfd32ca3607f6a059eca3243d1b",
       "mouse647-polish-evidence.py": "1ff8d838d8986f023407e2c11ab59fe1973e0773ffa392568e11dda5882cf0ca",
       "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
@@ -1544,7 +1544,7 @@
       "mouse647-frozen.json": "66208918e8c80908e3bf3966821d2ced200615a1356460f0cc967d57bf7f105f"
     },
     "validator": "tools/mouse647-identity-evidence.py",
-    "sha256": "7e8eb3f94804d6177375801a85b7815caee89a7312cebc9531ca3a656ac1c57e",
+    "sha256": "87b6e7b6ce630dda151f1468878ec78dcac3140077446c1bed4cf06efe15b1d3",
     "featureTokens": [
       "native645-account-sidebar-and-lightweight-sync-disclosure",
       "native645-flash-sidebar-and-overlay-barrier",
@@ -1575,8 +1575,8 @@
     "dependencies": {
       "mouse647-new-evidence.py": "0514a8c30f34f5872c8a0d188c81f788b9c654e97cc234909038729297bec98b",
       "mouse647-source.py": "56b635ce7161a4821d55b4f17268df445dc0f5e7f52e1f222cba6ce622c14bec",
-      "mouse647-source-files.json": "94d1c91162bb711c5cde9f38619798f4c62a1500c7587a19ba61b3b90ff38cfb",
-      "mouse647-identity-evidence.py": "7e8eb3f94804d6177375801a85b7815caee89a7312cebc9531ca3a656ac1c57e",
+      "mouse647-source-files.json": "30216ca2a2434694b2c5dbc7b7b6ef9ef84682ad514fcff27debc62f6a338ad7",
+      "mouse647-identity-evidence.py": "87b6e7b6ce630dda151f1468878ec78dcac3140077446c1bed4cf06efe15b1d3",
       "mouse647-account-evidence.cjs": "83f9aa45d955ad44509b32c3db6652a6744a5bfd32ca3607f6a059eca3243d1b",
       "mouse647-polish-evidence.py": "1ff8d838d8986f023407e2c11ab59fe1973e0773ffa392568e11dda5882cf0ca",
       "mouse647-task-evidence.py": "e264a99c7bc7962a0447f21ad56b40c2178fd3b17bf3b8b294189c7154c9d43c",
@@ -1680,17 +1680,17 @@
   },
   "x-current647Gate": {
     "validator": "tools/mouse647-feature-evidence.py",
-    "sha256": "264bc5638eb40daf7f1a7730490790911c63872deaf302dd71c3fdde10c27796",
+    "sha256": "cf5dc8409a4a24b071aa53130118020b458df11cb6d62634e8763de1f14e94d1",
     "runtimeVersion": "6.0.47",
     "platform": "darwin",
     "arch": "arm64",
     "sourceAndFreshInstalled": true,
     "savedReportAcceptedAsInput": false,
     "dependencies": {
-      "mouse647-feature-evidence.py": "264bc5638eb40daf7f1a7730490790911c63872deaf302dd71c3fdde10c27796",
-      "mouse647-feature-evidence.cjs": "349ca35d60535accd8f9b6e8ea504441e40a4b803dbcb0d3600df0739897d118",
+      "mouse647-feature-evidence.py": "cf5dc8409a4a24b071aa53130118020b458df11cb6d62634e8763de1f14e94d1",
+      "mouse647-feature-evidence.cjs": "fdecf132ab396bb336162b97e180dcba757f29408f2d9691c2a83dacb3e242f5",
       "mouse647-source.py": "56b635ce7161a4821d55b4f17268df445dc0f5e7f52e1f222cba6ce622c14bec",
-      "mouse647-source-files.json": "94d1c91162bb711c5cde9f38619798f4c62a1500c7587a19ba61b3b90ff38cfb"
+      "mouse647-source-files.json": "30216ca2a2434694b2c5dbc7b7b6ef9ef84682ad514fcff27debc62f6a338ad7"
     },
     "featureTokens": [
       "native647-language-and-account-first-launch",
@@ -1702,6 +1702,13 @@
     "physicalPhoneVerified": false,
     "systemAuthenticationExercised": false,
     "physicalUserDeviceVerified": false,
+    "adbProvenance": {
+      "upstreamArchivePinned": true,
+      "extractedHashPreserved": true,
+      "packagedHashFromAcceptedSourceBuild": true,
+      "freshInstalledHashEqualsPackagedHash": true,
+      "freshInstalledCodesignStrict": true
+    },
     "required": [
       "mouse-647-settings-acceptance.json",
       "mouse-647-passwords-acceptance.json",

@@ -1,6 +1,6 @@
 'use strict';
 // Recompute47 proofs from the reviewed raw bytes. Fixture scope stays explicit.
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),childProcess=require('node:child_process');
 const graph=path.join(__dirname,'mouse647-source'),sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
 const files=JSON.parse(fs.readFileSync(path.join(__dirname,'mouse647-source-files.json'),'utf8'));
 const passwords=require('./mouse647-source/tools/mouse-647-passwords-acceptance.cjs');
@@ -29,6 +29,24 @@ function rtcProof(value){
   assert.ok(value.report.native.filter(name=>name==='mac:write-block').length>1);
   return value;
 }
+function verifyAdb(toolchain,build,pins,installedRoot=null){
+  // Source preparation binds the upstream archive and extracted executable.
+  // afterPack signs its copied Mach-O; the accepted source manifest separately
+  // binds those final packaged bytes, which need not equal the extracted hash.
+  assert.equal(toolchain.adb.sourceSHA256,pins.adb.sha256,'ADB upstream archive differs from its reviewed pin');
+  assert.match(toolchain.adb.extractedSHA256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(toolchain.adb,build.features647?.port?.toolchain?.adb,'ADB extraction receipt differs from the accepted source build');
+  const packagedAdbSha256=build.features647?.port?.packagedAdbSha256;
+  assert.match(packagedAdbSha256,/^[a-f0-9]{64}$/);
+  if(installedRoot!==null){
+    const read=reader(installedRoot),adb=path.join(fs.realpathSync(installedRoot),'adb');
+    assert.equal(sha(read('adb')),packagedAdbSha256,'Packaged ADB differs from the accepted signed source bytes');
+    childProcess.execFileSync('/usr/bin/codesign',['--verify','--strict',adb],
+      {encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:30000,maxBuffer:65536});
+    assert.equal(sha(read('adb')),packagedAdbSha256,'Packaged ADB changed during signature verification');
+  }
+  return packagedAdbSha256;
+}
 function verify(directory,source,build,{phase='source',installedApp=null}={}){
   assert.match(source,/^[a-f0-9]{40}$/);assert.ok(['source','fresh'].includes(phase));
   assert.equal(build.version,'6.0.47');assert.equal(build.source,source);assert.equal(build.platform,'darwin');assert.equal(build.arch,'arm64');
@@ -54,21 +72,22 @@ function verify(directory,source,build,{phase='source',installedApp=null}={}){
   assert.equal(toolchain.adb.sourceSHA256,pins.adb.sha256);assert.ok(toolchain.adb.architectures.includes('arm64'));
   assert.ok(toolchain.adb.version.includes('Android Debug Bridge version 1.0.41')&&toolchain.adb.version.includes('Version 37.0.1-'));
   assert.deepEqual(toolchain.scrcpy,pins.scrcpy.server);assert.match(toolchain.adb.extractedSHA256,/^[a-f0-9]{64}$/);
+  const packagedAdbSha256=verifyAdb(toolchain,build,pins,installedApp?path.join(installedApp,'Contents/Resources/port-tools'):null);
   if(installedApp){
     const root=path.join(installedApp,'Contents/Resources/port-tools');
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'companion-build.json'),'utf8')),companion);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'build-receipt.json'),'utf8')),toolchain);
-    for(const[name,size,digest]of [['companion-unsigned.apk',companion.apk.bytes,companion.apk.sha256],['scrcpy-server.jar',pins.scrcpy.server.bytes,pins.scrcpy.server.sha256],['adb',null,toolchain.adb.extractedSHA256]]){
+    for(const[name,size,digest]of [['companion-unsigned.apk',companion.apk.bytes,companion.apk.sha256],['scrcpy-server.jar',pins.scrcpy.server.bytes,pins.scrcpy.server.sha256]]){
       const raw=fs.readFileSync(path.join(root,name));assert.equal(sha(raw),digest);if(size!=null)assert.equal(raw.length,size);
     }
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'toolchain.json'),'utf8')),pins);
   }
   const bound={source,settings:{...record(sfile),nativeCaptures:settings.nativeCaptures,artifacts:settings.artifacts},passwords:passwordBinding,
     welcome:{...record(welcomeFile),checks:actualWelcome.checks,files:actualWelcome.files,executableSha256},
-    port:{rtc:record(rtcFile),checks:[...CHECKS],companion,toolchain,packagedAdbSha256:toolchain.adb.extractedSHA256,physicalPhoneVerified:false,androidPermissionsVerified:false,iosCrossAppControl:false},
+    port:{rtc:record(rtcFile),checks:[...CHECKS],companion,toolchain,packagedAdbSha256,physicalPhoneVerified:false,androidPermissionsVerified:false,iosCrossAppControl:false},
     systemAuthenticationExercised:false,physicalUserDeviceVerified:false};
   if(phase==='source')assert.deepEqual(build.features647,bound,'Build manifest differs from independently recomputed47 source proof');
   return bound;
 }
-module.exports={verify,rtcProof,CHECKS};
+module.exports={verify,rtcProof,verifyAdb,CHECKS};
 if(require.main===module){try{const[directory,source,buildFile,phase,app]=process.argv.slice(2);const result=verify(path.resolve(directory),source,JSON.parse(fs.readFileSync(buildFile,'utf8')),{phase,installedApp:app||null});process.stdout.write(JSON.stringify(result)+'\n');}catch(e){console.error(e.stack||e);process.exitCode=1;}}

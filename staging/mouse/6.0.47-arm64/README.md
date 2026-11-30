@@ -23,6 +23,8 @@ The source Mac job must include the actual Android companion build and official 
 
 The publisher imports exact DMG/ZIP bytes, compares the whole installed DMG bundle with the accepted ZIP, verifies helpers against an exact source checkout, and reruns the complete native suite on macOS26. It independently re-reads47 native pixels/processes/trusted actions and repeats the real direct Port RTC fixture. Public account/broker/STUN probes run before package publication and again before advancing the static Mac channel. Anonymous legacy29 and actual46 updaters must discover/download47 afterward.
 
+ADB has separate upstream and packaged byte identities. The source preparation receipt retains the pinned upstream archive SHA256 and the extracted executable SHA256. The accepted source build records `features647.port.packagedAdbSha256` after the copied Mach-O is signed during packaging. Fresh acceptance requires that exact packaged hash, verifies the installed executable with `codesign --verify --strict`, and checks its hash again. The full DMG/ZIP bundle comparison remains mandatory; the packaged hash does not replace the original download or extraction bindings.
+
 Every46 publisher dependency is frozen in `tools/mouse647-frozen.json`; the published46 Mac pin remains the actual predecessor. Existing release packages,46 metadata, and Windows/Linux feeds are untouched. The47 adapters update identities and explicitly replace the user-superseded14% blur/per-page mask contract with a50% theme-correct shell overlay, unchanged page geometry, and no guest dim layer. All other retained pixel, input, profile, timing, source and publication predicates remain required.
 
 ## Scope recorded in release evidence
