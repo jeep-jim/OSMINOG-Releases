@@ -61,6 +61,10 @@ checks the new raw evidence:
   preserved APK bytes, installed APK hash, five oracle source hashes and
   `dontSuppressAccessibilityServices: true`. The previous companion native
   behaviors remain required.
+- Native package dumps before and after upgrade, and the immutable
+  `emulator-running.log` snapshot, are mandatory raw evidence. The live
+  `emulator.log` may receive shutdown lines later; it stays diagnostic and is
+  bound to final artifact bytes separately, never to a stale native hash.
 - The retained actual Mac48-to49 updater and profile receipts keep the exact
   DMG binding, native process exits, profile fields and owned keychain cleanup.
 

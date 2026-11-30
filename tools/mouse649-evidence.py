@@ -246,6 +246,11 @@ def verify(build, android, mac, source, run, attempt, read_source):
     need(re.search(r'^instrumentation:black\.mouse\.port\.readback/(?:\.Readback|black\.mouse\.port\.readback\.Readback) \(target=black\.mouse\.port\.readback\)\s*$', instrumentation, re.M), 'Readback must instrument its own package')
     native_rows = native.get('evidence', [])
     need(isinstance(native_rows, list) and len(native_rows) >= 10, 'Retained native raw evidence missing')
+    native_names = {row.get('file') for row in native_rows}
+    need({'readback-oracle.apk', 'readback-oracle-package.txt', 'readback-oracle-instrumentation.txt',
+          'emulator-running.log', 'baseline-installed-package.txt', 'baseline-package.txt', 'upgraded-package.txt'}
+         <= native_names and 'emulator.log' not in native_names,
+         'Native readback, upgrade identity or immutable emulator evidence missing')
     for row in native_rows:
         name = safe_name(row.get('file'))
         need('/' not in name and 'mouse49-native-android/' + name in bindings, 'Native raw receipt is not bound')

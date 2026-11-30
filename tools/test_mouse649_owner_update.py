@@ -66,7 +66,11 @@ class ProofFixture:
         self.sources['desktop/port-vendor/toolchain.json'] = encoded({'scrcpy': {'version': '5.0.1', 'server': E.SCRCPY_PIN}})
         self.android = {'readback-oracle.apk': b'unit-owned-oracle-apk',
                         'readback-oracle-instrumentation.txt': b'instrumentation:black.mouse.port.readback/.Readback (target=black.mouse.port.readback)\n',
-                        'readback-oracle-package.txt': b'unit-owned-package'}
+                        'readback-oracle-package.txt': b'unit-owned-package',
+                        'emulator-running.log': b'unit-owned-immutable-log-snapshot',
+                        'baseline-installed-package.txt': b'unit-owned-initial-package',
+                        'baseline-package.txt': b'unit-owned-baseline-package',
+                        'upgraded-package.txt': b'unit-owned-upgraded-package'}
         for index in range(7):
             self.android[f'native-{index}.xml'] = hierarchy()
         self.companion = {'apk': {'sha256': 'c' * 64, 'bytes': 1234}, 'source': {'commit': SOURCE}}
@@ -180,6 +184,9 @@ class PublisherEvidenceTests(unittest.TestCase):
             'failed RTC report': lambda f: f.rtc['reports'][0].update({'pass': False}),
             'wrong RTC encoded fixture': lambda f: f.rtc.update(fixtureSHA256='0' * 64),
             'suppressed accessibility': lambda f: f.native['readbackOracle'].update(dontSuppressAccessibilityServices=False),
+            'missing immutable emulator snapshot': lambda f: f.android.pop('emulator-running.log'),
+            'live emulator writer hashed': lambda f: f.android.update({'emulator.log': b'unit-still-live-log'}),
+            'missing baseline package dump': lambda f: f.android.pop('baseline-package.txt'),
         }
         for label, mutate in mutations.items():
             with self.subTest(label=label):
