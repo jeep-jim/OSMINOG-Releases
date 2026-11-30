@@ -146,6 +146,27 @@ class Publication47(unittest.TestCase):
         self.assertEqual(flash['platform_contract']('darwin')[1:3], ('mouse-flash-direct-transfer-evidence', 'direct-transfer'))
         self.assertEqual(flash['contract']()['sourceWorkflowSHA256'], hashlib.sha256(SOURCE['checked']('.github/workflows/mouse-flash-macos47.yml')).hexdigest())
 
+    def test_release_name_changes_only_the_public_post_metadata(self):
+        def release_payload(tree):
+            calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                     and isinstance(node.func, ast.Name) and node.func.id == 'api'
+                     and len(node.args) == 4 and isinstance(node.args[1], ast.Constant)
+                     and node.args[1].value == 'releases' and isinstance(node.args[2], ast.Constant)
+                     and node.args[2].value == 'POST']
+            self.assertEqual(len(calls), 1)
+            payload = calls[0].args[3]
+            self.assertIsInstance(payload, ast.Dict)
+            return {key.value: value for key, value in zip(payload.keys, payload.values)}
+
+        previous = release_payload(REUSE['BASE']['adapted_tree']('mouse632-release.py'))
+        current = release_payload(REUSE['adapted_tree']('mouse632-release.py'))
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual(ast.literal_eval(current['name']), 'Mouse Browser 6.0.47 — Порт, пароли и настройки')
+        for key in previous.keys() - {'name'}:
+            self.assertEqual(ast.dump(current[key]), ast.dump(previous[key]), key)
+        notes = (ROOT / 'staging/mouse/6.0.47-arm64/RELEASE_NOTES.md').read_text()
+        self.assertEqual(notes.splitlines()[0], '# ' + ast.literal_eval(current['name']))
+
     def test_new47_contract_keeps_fixture_and_auth_limits_explicit(self):
         contract = FEATURE['contract']()
         self.assertTrue(contract['sourceAndFreshInstalled'])

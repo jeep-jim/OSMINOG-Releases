@@ -17,6 +17,7 @@ MODULES = {name: name.replace('mouse646-', 'mouse647-') for name in FROZEN}
 PUBLISHED_SOURCE = 'ac28a51ccf8504d7788fe69679924fdd7ecd6869'
 PUBLISHED_UPDATER = '91ab363f926774825caf8055b2d3d81bf0d51264'
 PUBLISHED_PIN_SHA256 = '0af65044e0a8147bb83764b0c45db7619befca5003c4b27d2771fefe82e210aa'
+RELEASE_NAME = 'Mouse Browser 6.0.47 — Порт, пароли и настройки'
 PREDECESSOR_MODULES = set(BASE['PREDECESSOR_MODULES'])
 RETAINED_PLATFORM_MODULES = BASE['RETAINED_PLATFORM_MODULES']
 SETTINGS_SECTIONS = BASE['SETTINGS_SECTIONS']
@@ -83,15 +84,21 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
             BASE['adapted_tree'](name, current_native=current_native, platform=platform))
     source_steps = 0
     verification_names = 0
+    release_names = 0
     class Identity(ast.NodeTransformer):
         def visit_Constant(self, node):
-            nonlocal verification_names
+            nonlocal verification_names, release_names
             if not isinstance(node.value, str):
                 return node
             if name == 'mouse632-release.py' and node.value == 'mouse-arm64-verification':
                 verification_names += 1
                 return ast.copy_location(ast.parse("f'mouse-arm64-verification-{ATTEMPT}'", mode='eval').body, node)
             value = node.value.replace('6.0.46', '6.0.47')
+            if name == 'mouse632-release.py' and value == 'Mouse Browser 6.0.47 — стабильные страницы и просмотр документов':
+                # Only the public release name changes; package, input and
+                # publication predicates remain in their frozen lineage.
+                release_names += 1
+                value = RELEASE_NAME
             value = value.replace('mouse646-', 'mouse647-').replace('publish-mouse646', 'publish-mouse647').replace('MOUSE646_', 'MOUSE647_')
             for old, new in (
                 ('MOUSE_646_REAL_645_TO_646_', 'MOUSE_647_REAL_646_TO_647_'),
@@ -147,8 +154,8 @@ def adapted_tree(name, *, current_native=False, platform='darwin'):
             return node
 
     tree = Identity().visit(tree)
-    if name == 'mouse632-release.py' and (source_steps, verification_names) != (1, 1):
-        raise ValueError('Exactly one source gate and attempt-bound artifact name are required')
+    if name == 'mouse632-release.py' and (source_steps, verification_names, release_names) != (1, 1, 1):
+        raise ValueError('Exactly one source gate, attempt-bound artifact name and release name are required')
     return ast.fix_missing_locations(tree)
 
 
