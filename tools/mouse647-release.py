@@ -53,6 +53,7 @@ def validate():
 
 def import_candidate():
     _original638_import()
+    _source645['fetch'](api, SOURCE, HEAD, OUT)
     _extra638['import_extra'](globals(), 'darwin')
     _rtc645['import_source'](globals())
     _new647['import_source'](globals())
@@ -60,6 +61,7 @@ def import_candidate():
 
 def publish():
     validate_template()
+    _source645['verify'](OUT)
     _extra638['fresh'](globals(), 'darwin')
     _new647['fresh'](globals())
     _rtc645['before_publication'](globals())
@@ -69,6 +71,7 @@ def publish():
 
 def channel():
     validate_template()
+    _source645['verify'](OUT)
     _rtc645['before_publication'](globals())
     _services645['require_ready'](OUT, stage=STAGE, phase='channel')
     _original645_channel()

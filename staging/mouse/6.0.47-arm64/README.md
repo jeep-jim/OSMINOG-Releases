@@ -44,3 +44,7 @@ The47 keychain reader requires the exact `oldWrite -> native46 -> native47 -> ne
 ## Exact source task checker
 
 The first activated publisher run46410662121 stopped during import because the independent task reader still used a single version47 constant, while the exact source reader selects Mac47 and retains Windows46. The imported source and its existing snapshot already agreed. The current independent reader now copies those exact source bytes, and preparation preserves that equality. All Mac task, stress, PNG and native-input predicates are unchanged; the Mac wrapper still requires darwin/arm64. The byte-equality guard and frozen46 files remain in place. This failure occurred before installed verification or publication; the next publisher run must complete every fresh native and public gate.
+
+## Structured helper import and phase verification
+
+The same-source structured helper import and pre-publication/pre-channel graph verification are restored at their original phase boundaries. This preserves the accepted87-file tree and flat-helper byte checks used by the installed native coordinator. The contract job also compares the standalone task reader with its bound snapshot before any Mac import is scheduled. Regression tests run the actual graph fetch/verify and reject wrong Git blob SHA, changed snapshot bytes, and mutation before publication or channel advancement. Source and package pins, native acceptance predicates and frozen46 dependencies remain unchanged.
