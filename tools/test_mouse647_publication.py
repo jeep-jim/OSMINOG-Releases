@@ -154,6 +154,21 @@ class Publication47(unittest.TestCase):
         self.assertEqual(flash['platform_contract']('darwin')[1:3], ('mouse-flash-direct-transfer-evidence', 'direct-transfer'))
         self.assertEqual(flash['contract']()['sourceWorkflowSHA256'], hashlib.sha256(SOURCE['checked']('.github/workflows/mouse-flash-macos47.yml')).hexdigest())
 
+    def test_settings_reader_imports_its_bound_python_pixel_dependency(self):
+        reader_name = 'tools/mouse-647-settings-acceptance.py'
+        dependency_name = 'tools/mouse-631-acceptance.py'
+        reader_path = SOURCE['SNAPSHOT'] / reader_name
+        reader = runpy.run_path(str(reader_path))
+        self.assertTrue(callable(reader['verify']))
+        dependency_path = Path(reader['P'].__file__)
+        self.assertEqual(dependency_path, SOURCE['SNAPSHOT'] / dependency_name)
+        self.assertEqual(dependency_path.read_bytes(), SOURCE['checked'](dependency_name))
+        with tempfile.TemporaryDirectory() as folder:
+            isolated = Path(folder) / reader_path.name
+            isolated.write_bytes(SOURCE['checked'](reader_name))
+            with self.assertRaises(FileNotFoundError):
+                runpy.run_path(str(isolated))
+
     def test_release_name_changes_only_the_public_post_metadata(self):
         def release_payload(tree):
             calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
