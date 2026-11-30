@@ -1,0 +1,59 @@
+name: Publish owner-requested Mouse49 Port Mac preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mouse649-owner-update.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse649-owner-update
+  cancel-in-progress: false
+jobs:
+  owner-update:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify publisher and public-delivery refusal cases
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse649_*.py' -v
+      - name: Publish exact successful Mac49 candidate and advance48 feed
+        id: publish
+        env:
+          MOUSE_OWNER_UPDATE_OUT: ${{ runner.temp }}/mouse649-owner-update
+        run: python3 -B tools/mouse649-owner-update.py
+      - name: Independently verify exact49 public website and DMG bytes
+        id: public_downloads
+        if: success() && steps.publish.outcome == 'success'
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ''
+          PUBLISHER_STEP_OUTCOME: ${{ steps.publish.outcome }}
+        run: |
+          python3 -B tools/mouse649-public-downloads.py \
+            --pin tools/mouse649-owner-update-pin.json \
+            --publisher-receipt "$RUNNER_TEMP/mouse649-owner-update/receipt.json" \
+            --output "$RUNNER_TEMP/mouse649-owner-update/public-downloads.json" \
+            --wait-seconds 900 --poll-seconds 30
+      - name: Preserve source, public bytes and channel lease receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse649-owner-update-receipt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse649-owner-update/receipt.json
+            ${{ runner.temp }}/mouse649-owner-update/public-downloads.json
+            ${{ runner.temp }}/mouse649-owner-update/source-SHA256SUMS.txt
+            ${{ runner.temp }}/mouse649-owner-update/verification-evidence.json
+            ${{ runner.temp }}/mouse649-owner-update/*-evidence.zip
+          if-no-files-found: warn
+          retention-days: 14
