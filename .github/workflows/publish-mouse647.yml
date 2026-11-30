@@ -27,7 +27,9 @@ jobs:
         run: |
           python3 -m unittest discover -s tools -p "test_mouse647_*.py" -v
       - name: Compile current publisher and independent validators
-        run: python3 -m py_compile tools/mouse647-*.py
+        run: |
+          python3 -m py_compile tools/mouse647-*.py
+          cmp tools/mouse647-source/tools/mouse-631-acceptance.py tools/mouse647-task-evidence.py
       - name: Validate the unready or exact pinned candidate contract
         run: python3 tools/mouse647-release.py validate-template
       - name: Require the exact native-tested Mac-only candidate
