@@ -1,0 +1,167 @@
+name: Publish verified Mouse Home Android55
+on:
+  push:
+    branches: [main, 'mouse/publish55-android-home']
+    paths: ['.github/workflows/publish-mouse655-android-home.yml', 'tools/mouse655-android-*', 'tools/test_mouse655_android_*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse-home-android-v6.0.55
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify immutable-artifact and feed refusal cases
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse655_android_*.py' -v
+      - name: Require a reviewed exact pin before obtaining signing access
+        id: pin
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util, json, os
+          from pathlib import Path
+          path = Path('tools/mouse655-android-pin.json')
+          pin = json.loads(path.read_text())
+          if pin.get('template') is True:
+              approved = False
+              print('Unreviewed template: signing and publication remain disabled.')
+          else:
+              spec = importlib.util.spec_from_file_location('home55', 'tools/mouse655-android-publish.py')
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              module.configure(path)
+              approved = True
+              print('Exact reviewed source and native evidence pin accepted.')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('reviewed=' + str(approved).lower() + '\n')
+          PY
+  signed-release:
+    needs: preflight
+    outputs:
+      publisher_artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      publisher_attempt: ${{ steps.publisher_identity.outputs.attempt }}
+    if: >-
+      github.repository == 'jeep-jim/OSMINOG-Releases' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/mouse/publish55-android-home') &&
+      needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Allocate the private publisher stage
+        id: publisher_identity
+        run: |
+          echo "HOME55_STAGE=$RUNNER_TEMP/mouse-home55-publisher" >> "$GITHUB_ENV"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install exact Android36 package verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+      - name: Verify source run, both native jobs, exact artifact bytes and receipts
+        run: python3 -B tools/mouse655-android-publish.py --phase prepare --output "$HOME55_STAGE"
+      - name: Sign the frozen unsigned APK without rebuilding it
+        env:
+          SIGNING_BUNDLE_B64: ${{ secrets.OSMINOG_ANDROID_SIGNING_BUNDLE_B64 }}
+        run: python3 -B tools/mouse655-android-publish.py --phase sign --output "$HOME55_STAGE"
+      - name: Verify the immutable public signed Home54 upgrade baseline
+        timeout-minutes: 8
+        run: python3 -B tools/mouse655-android-publish.py --phase upgrade-prepare --output "$HOME55_STAGE"
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          script: python3 -B tools/mouse655-android-publish.py --phase smoke --output "$HOME55_STAGE"
+      - name: Preserve real production Home54 browser state through the signed Home55 APK update
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 25
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          avd-name: mouse-home55-upgrade
+          force-avd-creation: true
+          emulator-boot-timeout: 240
+          emulator-options: -no-window -no-snapshot -wipe-data -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          script: timeout --signal=TERM 20m python3 -B tools/mouse655-android-publish.py --phase upgrade --output "$HOME55_STAGE"
+      - name: Verify public bytes and advance only the pinned Home54 feed to Home55
+        run: python3 -B tools/mouse655-android-publish.py --phase publish --output "$HOME55_STAGE"
+      - name: Preserve signed candidate and publication evidence even on failure
+        id: publisher_evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-home55-publisher-${{ github.run_attempt }}
+          path: |
+            ${{ env.HOME55_STAGE }}/release/
+            ${{ env.HOME55_STAGE }}/signed/
+            ${{ env.HOME55_STAGE }}/prepared.json
+            ${{ env.HOME55_STAGE }}/reviewed-pin.json
+            ${{ env.HOME55_STAGE }}/source-provenance*.json
+            ${{ env.HOME55_STAGE }}/public-services.json
+            ${{ env.HOME55_STAGE }}/feed-intent.json
+            ${{ env.HOME55_STAGE }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  website:
+    name: Verify public Mouse Home website delivery
+    needs: signed-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Read only the successful signing job's exact evidence artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.signed-release.outputs.publisher_artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/mouse-home55-website-input
+      - name: Wait for the exact catalog and verify one anonymous website APK stream
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/mouse655-android-site.py \
+            --input "$RUNNER_TEMP/mouse-home55-website-input" \
+            --output "$RUNNER_TEMP/mouse-home55-website-evidence" \
+            --publisher-source "$GITHUB_SHA" \
+            --publisher-run "$GITHUB_RUN_ID" \
+            --publisher-attempt "${{ needs.signed-release.outputs.publisher_attempt }}" \
+            --publisher-artifact "${{ needs.signed-release.outputs.publisher_artifact }}" \
+            2>&1 | tee "$RUNNER_TEMP/mouse-home55-website.log"
+      - name: Preserve independent website receipt and raw public evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-home55-website-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse-home55-website-evidence/
+            ${{ runner.temp }}/mouse-home55-website.log
+          if-no-files-found: warn
+          retention-days: 14

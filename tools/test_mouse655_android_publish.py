@@ -1,0 +1,609 @@
+import base64
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import stat
+import tempfile
+import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+import zipfile
+
+SPEC = importlib.util.spec_from_file_location('home55_publisher', Path(__file__).with_name('mouse655-android-publish.py'))
+M = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(M)
+EVIDENCE_SPEC = importlib.util.spec_from_file_location('home55_evidence', Path(__file__).with_name('mouse655-android-evidence.py'))
+E = importlib.util.module_from_spec(EVIDENCE_SPEC)
+EVIDENCE_SPEC.loader.exec_module(E)
+
+
+def record(data):
+    return {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def previous_feed_bytes():
+    return (json.dumps({'schema': 1, 'platform': 'android', 'arch': 'universal', 'applicationId': M.PACKAGE,
+                        'version': '6.0.54', 'versionCode': 654, 'signerSha256': M.SIGNER}, indent=2) + '\n').encode()
+
+
+def previous_feed_pin(raw=None):
+    raw = previous_feed_bytes() if raw is None else raw
+    return {'path': M.FEED, 'gitBlobSha': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
+            **record(raw), 'version': '6.0.54', 'versionCode': 654, 'signerSha256': M.SIGNER}
+
+
+def pin_value():
+    artifact = lambda job, ident, files: {'job': job, 'id': ident, 'size': 100, 'sha256': 'a' * 64, 'files': {n: record(b'fixture') for n in files}}
+    return {'schema': 'mouse-home-android-pin/v1', 'template': False, 'version': '6.0.55', 'source': 'b' * 40,
+            'run': 123, 'attempt': 2, 'workflowSha256': 'c' * 64, 'debugApkSha256': 'd' * 64,
+            'artifacts': {'unsigned': artifact(234, 345, M.UNSIGNED_FILES),
+                          'native': artifact(235, 346, M.NATIVE_REQUIRED_FILES | {'screens/home.png', 'desktop-flash/evidence/flash.png'})},
+            'existingFeed': previous_feed_pin(),
+            'upgradeBaseline': copy.deepcopy(M.upgrade_helper().BASELINE),
+            'physicalPhoneVerified': False, 'fullAcceptance': False, 'changes': ['Reviewed fixture change']}
+
+
+def extended_native_fixture(folder, pin):
+    """Synthetic reader fixture only; these values are never a publication pin."""
+    evidence = folder / 'screens/home54-evidence'
+    write = lambda name, value: M.write_json(folder / name, value)
+    write('screens/home54-evidence/home-share-native-capture.json', {
+        'fixture': True, 'providerOnly': True, 'realGeckoPixels': True, 'visibleWindowSequence': ['red', 'blue', 'red'],
+        'hiddenWindowExcluded': True, 'peerOverlayExcluded': True, 'width': 480, 'height': 640, 'maxFrameBytes': 131072})
+    write('screens/home54-evidence/home-share-native-permission.json', dict.fromkeys(
+        ('fixture', 'providerOnly', 'nativePanelPaused', 'realWindowFocusPaused', 'privateRevoked', 'lateCaptureRevoked', 'oldGrantNotRevived'), True))
+    write('screens/home54-evidence/home-share-native-preview-bounds.json', {
+        **dict.fromkeys(('fixture', 'providerOnly', 'actualJpegDecoded', 'lateDecodeRevoked', 'explicitPauseClearsPreview', 'privatePreviewRefused'), True), 'rejectedInputs': 9})
+    def peer(color):
+        return {'sent': 1000, 'received': 1000, 'maxFrame': 1024, 'openChannels': 1,
+                'direct': [{'local': 'host', 'remote': 'srflx'}], 'home': {'peer': {'present': True, 'rgb': color}}}
+    live = {**dict.fromkeys(E.HOME_RTC_FLAGS, True), 'physicalPhone': False,
+            'android': peer([183, 28, 28]), 'desktop': peer([23, 71, 168]),
+            'desktopAfterPrivate': {'running': False, 'home': {'peer': {'present': False}}}}
+    live['desktop']['native'] = {'homeFrames': 2}
+    write('screens/home54-evidence/flash-home-live.json', live)
+    baseline = {'versionCode': 655, 'version': '6.0.55', 'size': 268900001, 'sha256': pin['debugApkSha256'], 'signerSha256': 'f' * 64}
+    candidate = {'versionCode': 656, 'version': '6.0.56', 'size': 269000001, 'sha256': 'e' * 64, 'signerSha256': 'f' * 64}
+    write('update-fixture.json', {'schema': 'mouse-home-update-fixture/v1', 'fixture': True, 'publicRelease': False,
+          'applicationId': E.DEBUG_PACKAGE, 'source': pin['source'], 'baseline': baseline, 'candidate': candidate})
+    profile = 'guest-12345678-1234-1234-1234-123456789abc'
+    windows = [{'id': 'one', 'roomId': 'room', 'url': 'mouse://home', 'desktopMode': False},
+               {'id': 'two', 'roomId': 'room', 'url': 'https://example.invalid/', 'desktopMode': True}]
+    sentinel = b'owned update sentinel'
+    expected = {'schema': 'mouse-home-update-expectation/v1', 'fixture': True, 'publicRelease': False,
+                'applicationId': E.DEBUG_PACKAGE, 'applicationLabel': 'Mouse Home', 'processBefore': 1234, 'fromCode': 655, 'toCode': 656,
+                'profile': profile, 'baseline': {key: baseline[key] for key in ('sha256', 'size', 'signerSha256')}, 'candidate': candidate,
+                'windows': windows, 'rooms': [{'id': 'room', 'name': 'Existing room'}],
+                'bookmarks': [{'id': 'bookmark', 'url': 'https://update-fixture.invalid/bookmark/fixture', 'title': 'Retained bookmark', 'at': 123}],
+                'activeRoom': 'room', 'activeWindow': 'one', 'theme': 'dark', 'language': 'en', 'welcomeComplete': True,
+                'sentinel': {'path': 'files/updater55-preservation/sentinel.txt', **record(sentinel), 'preference': 'fixture'},
+                'actualSettingsCheck': True, 'actualSettingsDownload': True, 'verifiedReady': True, 'installPermissionInitiallyGranted': False}
+    write('screens/home54-evidence/update-expectation.json', expected)
+    write('update-native-install.json', {**dict.fromkeys(E.UPDATE_FLAGS, True),
+          'schema': 'mouse-home-system-update/v1', 'fixture': True, 'publicRelease': False, 'physicalPhoneVerified': False,
+          'applicationId': E.DEBUG_PACKAGE, 'source': pin['source'], 'baseline': baseline, 'candidate': candidate,
+          'fromCode': 655, 'toCode': 656, 'fromVersion': '6.0.55', 'toVersion': '6.0.56',
+          'processBefore': 1234, 'processAfter': 2345, 'installPermissionInitiallyGranted': False,
+          'unknownSourcesSettingsPackage': 'com.android.settings', 'installerPackage': 'com.android.packageinstaller',
+          'installedApkSHA256': candidate['sha256'], 'installedApkSize': candidate['size']})
+    write('update-replaced-process.json', {'processBefore': 1234, 'pidofExitCode': 1, 'pidofOutput': '', 'oldProcessGone': True})
+    for name, code in (('before', 655), ('after', 656)):
+        (folder / f'update-{name}-package.txt').write_text(f'Packages:\n  Package [{E.DEBUG_PACKAGE}]\n    userId=10251\n    versionCode={code} minSdk=26 targetSdk=35\n    versionName=6.0.{code - 600}\n')
+    preserved = {**dict.fromkeys(E.PRESERVED_FLAGS, True), **{key: copy.deepcopy(expected[key]) for key in
+        ('profile', 'windows', 'rooms', 'bookmarks', 'activeRoom', 'activeWindow', 'theme', 'language', 'welcomeComplete')},
+        'sentinel': record(sentinel)}
+    write('update-preserved-home.json', preserved)
+    write('update-restored-workspace.json', {key: copy.deepcopy(expected[key]) for key in
+        ('windows', 'rooms', 'bookmarks', 'activeRoom', 'activeWindow', 'theme', 'language')})
+    (folder / 'update-restored-preferences.xml').write_text(f'<map><string name="profile">{profile}</string><string name="theme">dark</string><string name="language">en</string><boolean name="welcomeComplete" value="true"/><string name="updateFixtureSentinel">fixture</string></map>')
+    write('update-feed.json', {'schema': 1, 'platform': 'android', 'arch': 'universal', 'applicationId': E.DEBUG_PACKAGE,
+          'versionCode': 656, 'version': '6.0.56', 'size': candidate['size'], 'digest': 'sha256:' + candidate['sha256'],
+          'signerSha256': candidate['signerSha256'], 'minSdk': 26, 'targetSdk': 35, 'url': 'http://127.0.0.1:18281/app-update-fixture.apk'})
+    write('update-http.json', {'loopbackOnly': True, 'requests': [{'path': '/home-android.json', 'bytes': 500, 'complete': True},
+          {'path': '/app-update-fixture.apk', 'bytes': candidate['size'], 'complete': True}]})
+    write('screens/home54-evidence/home-update-policy-feed.json', {
+        **dict.fromkeys(('fixture', 'productionSchemaAccepted', 'wrongSignerRefused', 'downgradeRefused', 'repositoryAndRedirectHostsBound'), True), 'refusedInputs': 24})
+    write('screens/home54-evidence/home-update-policy-archive.json', {
+        **dict.fromkeys(('fixture', 'actualPackageArchive', 'wrongDigestRefused', 'archiveVersionMismatchRefused', 'archiveSignerMismatchRefused', 'sameVersionInstallRefused', 'hypotheticalPreviousIdentity'), True),
+        'actualInstalledPackage': E.DEBUG_PACKAGE, 'actualInstalledCode': 655, 'bytes': baseline['size'], 'sha256': baseline['sha256'],
+        'actualSignerSha256': baseline['signerSha256'], 'actualSystemUpdate': False})
+    write('screens/home54-evidence/home-update-policy-stream.json', {
+        **dict.fromkeys(('fixture', 'oversizedObservedBytesRefused', 'foreignRedirectRefused', 'realSocketCancellation', 'cookiesAndAuthorizationAbsent', 'fileProviderConfined'), True),
+        'realHttpRequests': 5, 'verifiedBytes': 262157, 'sha256': E.POLICY_STREAM_SHA})
+    def xml_capture(path, *rows):
+        root = ET.Element('hierarchy')
+        for row in rows:
+            ET.SubElement(root, 'node', {'package': E.DEBUG_PACKAGE, 'enabled': 'true', 'bounds': '[10,10][120,70]', **row})
+        path.write_bytes(ET.tostring(root))
+    for name, tag in (('update-install-ready', 'update_install'), ('update-install-return-ready', 'update_install'),
+                      ('update-restored-home', 'home_address'), ('update-restored-settings', 'update_check')):
+        xml_capture(folder / (name + '.xml'), {'resource-id': tag}, {'text': 'Installed 6.0.56'})
+    for name, tag in (('update-available', 'update_download'), ('update-ready', 'update_install')):
+        xml_capture(evidence / (name + '.xml'), {'resource-id': tag})
+    for name, checked in (('before', 'false'), ('after', 'true')):
+        xml_capture(folder / f'update-unknown-sources-{name}.xml', {'package': 'com.android.settings', 'text': 'Allow from this source'},
+                    {'package': 'com.android.settings', 'class': 'android.widget.Switch', 'checkable': 'true', 'checked': checked})
+    xml_capture(folder / 'update-system-confirmation.xml',
+                {'package': 'com.android.packageinstaller', 'text': 'Mouse Home'},
+                {'package': 'com.android.packageinstaller', 'text': 'Do you want to update this app?'},
+                {'package': 'com.android.packageinstaller', 'class': 'android.widget.Button', 'resource-id': 'android:id/button1', 'text': 'Update'})
+
+
+class PublicationRefusals(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='mouse55-publish-test-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+
+    def configure(self, value):
+        p = self.root / 'pin.json'; p.write_text(json.dumps(value)); return M.configure(p)
+
+    def test_template_missing_pins_wrong_package_and_boolean_ids_refused(self):
+        valid = pin_value(); self.assertEqual(self.configure(valid), valid)
+        for change in (lambda p: p.update(template=True), lambda p: p.update(version='6.0.53'),
+                       lambda p: p.update(source='main'), lambda p: p.update(run=True), lambda p: p.update(attempt=0),
+                       lambda p: p.update(physicalPhoneVerified=True), lambda p: p.update(fullAcceptance=True),
+                       lambda p: p.update(latest=True), lambda p: p['artifacts']['native'].update(id=345),
+                       lambda p: p.pop('existingFeed'), lambda p: p['existingFeed'].update(version='6.0.55'),
+                       lambda p: p['existingFeed'].update(versionCode=655), lambda p: p['existingFeed'].update(signerSha256='0' * 64),
+                       lambda p: p['existingFeed'].update(gitBlobSha='main'), lambda p: p['existingFeed'].update(size=True),
+                       lambda p: p['artifacts']['unsigned']['files'].pop('build.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('credential-instrumentation.txt'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/credentials-save-fill.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/credentials-cross-origin-frame.png'),
+                       lambda p: p['artifacts']['native']['files'].pop('web-file-instrumentation.txt'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/web-file-input-saf-upload.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/web-cookie-download-saf.xml'),
+                       lambda p: p['artifacts']['native']['files'].update({'../../escape': record(b'x')}),
+                       lambda p: p['artifacts']['native']['files'].update({'signing.jks': record(b'x')})):
+            value = copy.deepcopy(valid); change(value)
+            with self.assertRaises((ValueError, TypeError)):
+                self.configure(value)
+
+    def archive(self, entries):
+        p = self.root / 'artifact.zip'
+        with zipfile.ZipFile(p, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for name, data in entries:
+                archive.writestr(name, data)
+        return p
+
+    def test_safe_exact_archive_and_tamper_refusal(self):
+        archive = self.archive([('receipt.json', b'fixture')])
+        item = {**record(archive.read_bytes()), 'files': {'receipt.json': record(b'fixture')}}
+        M.extract_artifact(archive, item, self.root / 'safe')
+        self.assertEqual((self.root / 'safe/receipt.json').read_bytes(), b'fixture')
+        bad = copy.deepcopy(item); bad['sha256'] = '0' * 64
+        with self.assertRaises(ValueError): M.extract_artifact(archive, bad, self.root / 'bad1')
+        bad = copy.deepcopy(item); bad['files']['receipt.json']['sha256'] = '0' * 64
+        with self.assertRaises(ValueError): M.extract_artifact(archive, bad, self.root / 'bad2')
+        (self.root / 'safe/receipt.json').write_bytes(b'changed')
+        with self.assertRaises(ValueError): M.verify_members(self.root / 'safe', item['files'])
+
+    def test_public_evidence_pin_cannot_mutate_between_preparation_and_signing(self):
+        pin = pin_value()
+        M.write_json(self.root / 'prepared.json', {'pinSHA256': hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest()})
+        changed = copy.deepcopy(pin); changed['source'] = 'e' * 40
+        M.write_json(self.root / 'reviewed-pin.json', changed)
+        with self.assertRaisesRegex(ValueError, 'Public evidence pin changed'):
+            M.stage(pin, self.root)
+
+    def test_traversal_duplicate_symlink_and_oversize_archives_refused(self):
+        for number, name in enumerate(('../escape', '/absolute', 'nested/../escape', 'a\\b', 'C:escape')):
+            archive = self.archive([(name, b'x')]); item = {**record(archive.read_bytes()), 'files': {name: record(b'x')}}
+            with self.assertRaises(ValueError): M.extract_artifact(archive, item, self.root / ('bad' + str(number)))
+        info = zipfile.ZipInfo('link'); info.create_system = 3; info.external_attr = (stat.S_IFLNK | 0o777) << 16
+        archive = self.archive([(info, b'target')]); item = {**record(archive.read_bytes()), 'files': {'link': record(b'target')}}
+        with self.assertRaises(ValueError): M.extract_artifact(archive, item, self.root / 'bad-link')
+        archive = self.archive([('a', b'xx')]); item = {**record(archive.read_bytes()), 'files': {'a': record(b'x')}}
+        with self.assertRaises(ValueError): M.extract_artifact(archive, item, self.root / 'bad-size')
+
+    def test_package_downgrade_companion_id_and_debuggable_refused(self):
+        report = "package: name='black.mouse.home' versionCode='655' versionName='6.0.55'\nsdkVersion:'26'\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity'\n"
+        M.badging(report)
+        for changed in (report.replace('655', '653'), report.replace('black.mouse.home', 'black.mouse.port'),
+                        report.replace("sdkVersion:'26'", "sdkVersion:'27'"), report + 'application-debuggable\n'):
+            with self.assertRaises(ValueError): M.badging(changed)
+
+    def test_badging_accepts_each_aosp_minimum_label_without_weakening_identity(self):
+        for minimum in ("sdkVersion:'26'", "minSdkVersion:'26'", "minSdkVersion : '26'"):
+            report = "package: name='black.mouse.home' versionCode='655' versionName='6.0.55' platformBuildVersionName='16'\n" + minimum + "\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity' label='Mouse Home' icon=''\n"
+            M.badging(report)
+            for changed in (report.replace("'26'", "'25'"), report.replace("'35'", "'34'"),
+                            report.replace("versionName='6.0.55'", "versionName='6.0.56'"),
+                            report.replace('MainActivity', 'FlashActivity'), report + 'application-debuggable\n'):
+                with self.assertRaises(ValueError): M.badging(changed)
+
+    def test_badging_rejects_duplicate_conflicting_missing_or_lookalike_manifest_records(self):
+        package = "package: name='black.mouse.home' versionCode='655' versionName='6.0.55'\n"
+        report = package + "minSdkVersion:'26'\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity'\n"
+        for changed in (report + "sdkVersion:'26'\n", report + "sdkVersion:'27'\n", report + "minSdkVersion:'26'\n",
+                        report + "targetSdkVersion:'35'\n", report + "targetSdkVersion:'36'\n", report + package,
+                        report + "package: name='black.mouse.port' versionCode='653' versionName='6.0.53'\n",
+                        report.replace("versionName='6.0.55'", "versionName='6.0.55' versionCode='653'"),
+                        report.replace("versionName='6.0.55'", "versionName='6.0.55' versionName='6.0.55'"),
+                        report.replace("versionName='6.0.55'", "versionName='6.0.55' name='other.app'"),
+                        report + "launchable-activity: name='black.mouse.home.MainActivity'\n",
+                        report.replace("MainActivity'", "MainActivity' name='other.Activity'"),
+                        report.replace("minSdkVersion:'26'\n", ''), report.replace("targetSdkVersion:'35'\n", ''),
+                        report.replace("launchable-activity: name='black.mouse.home.MainActivity'\n", ''),
+                        report.replace("minSdkVersion:'26'", "application-label:'sdkVersion:26'"),
+                        report.replace("minSdkVersion:'26'", "minSdkVersion:'260'"),
+                        report.replace("targetSdkVersion:'35'", "targetSdkVersion:'35' trailing-data")):
+            with self.assertRaises(ValueError): M.badging(changed)
+
+    def native(self):
+        p = pin_value(); folder = self.root / 'native'; folder.mkdir(exist_ok=True)
+        r = {'schema': 'mouse-home-android-native/v1', 'source': p['source'], 'run': str(p['run']), 'attempt': str(p['attempt']),
+             'apkSha256': p['debugApkSha256'], 'passed': True, 'physicalPhoneVerified': False, 'instrumentedTests': 6,
+             'flashNativeTests': 6, 'directFlashVerified': True, 'normalWorkspaceSurvivesProcessDeath': True,
+             'credentialTests': 3, 'credentialSaveFillVerified': True, 'webFileTests': 2, 'webFileInteractionsVerified': True,
+             'themeSurvivesProcessDeath': True, 'processRestartVisible': True, 'welcomeTests': 3, 'portIntegrationTests': 3,
+             'flashDurabilityTests': 3, 'iconDecodeTests': 3, 'failedStages': [], 'flashProcessRestartTests': 2,
+             'flashCheckpointSurvivesProcessDeath': True, 'flashResumeRequiresNewConsent': True,
+             'homeShareProviderTests': 3, 'homeShareRtcVerified': True, 'updatePolicyTests': 3, 'updateButtonTests': 1,
+             'actualSettingsUpdateVerified': True, 'updatePreservesHome': True, 'updateFixtureOnly': True,
+             'updateFromCode': 655, 'updateToCode': 656, 'updateCandidateSha256': 'e' * 64}
+        (folder / 'receipt.json').write_text(json.dumps(r))
+        for key, (filename, _, _) in M.NATIVE_GROUPS.items():
+            (folder / filename).write_text(f'OK ({r[key]} tests)\n')
+        for filename in ('flash-process-prepare-instrumentation.txt', 'flash-process-restore-instrumentation.txt'):
+            (folder / filename).write_text('OK (1 test)\n')
+        for name, checks in M.CREDENTIAL_EVIDENCE.items():
+            M.write_json(folder / f'screens/home54-evidence/{name}.json', {
+                'schema': 'mouse-gecko-credentials/v1', 'passed': True, 'actualGecko': True, 'actualHttps': True,
+                'certificateExceptionUsed': False, 'actualNativePromptDelegate': True,
+                'actualNativeDialogs': name != 'credentials-cross-origin-frame', 'syntheticAccountPasswordFixture': True,
+                'biometricAuthenticationVerified': False, 'physicalPhoneVerified': False, 'checks': {k: True for k in checks},
+            })
+        for name, expected in M.WEB_FILE_EVIDENCE.items():
+            M.write_json(folder / f'screens/home54-evidence/{name}.json', expected)
+        M.write_json(folder / 'screens/home54-evidence/welcome-preservation.json', {
+            'language': 'ru', 'explicitNativeChoice': True, 'welcomePersisted': True, 'normalWindowsPreserved': 2,
+            'activityRestartVerified': True, 'languageCatalogCount': 72})
+        M.write_json(folder / 'screens/home54-evidence/compact-geometry.json', {
+            'density': 2.0, 'toolbarPx': 112, 'toolbarDp': 56.0, 'contentTop': 160, 'contentBottom': 1700,
+            'burrowCenterInsideContent': True, 'sheetLeft': 0, 'sheetRight': 800, 'screenWidth': 800, 'sheetBottom': 1740})
+        M.write_json(folder / 'screens/home54-evidence/flash-process-prepare.json', {
+            'fixture': True, 'pid': 1234, 'checkpointBytes': M.FLASH_RESTART_OFFSET, 'totalBytes': M.FLASH_RESTART_BYTES, 'sha256': M.FLASH_RESTART_SHA})
+        M.write_json(folder / 'flash-process-stop.json', {'processBefore': 1234, 'pidofExitCode': 1, 'pidofOutput': '', 'forceStopSucceeded': True})
+        M.write_json(folder / 'screens/home54-evidence/flash-process-restart.json', {
+            'fixture': True, 'processBefore': 1234, 'processAfter': 2345, 'resumedOffset': M.FLASH_RESTART_OFFSET,
+            'verifiedBytes': M.FLASH_RESTART_BYTES, 'sha256': M.FLASH_RESTART_SHA, 'freshSourceCapability': True,
+            'freshReceiveCapability': True, 'newPeerApprovalRequired': True, 'automaticReconnect': False})
+        extended_native_fixture(folder, p)
+        return p, folder, r
+
+    def test_native_flags_need_raw_passed_instrumentation_and_exact_apk(self):
+        pin, folder, value = self.native(); self.assertEqual(M.validate_native(pin, folder), value)
+        for change in (lambda r: r.update(passed=False), lambda r: r.update(apkSha256='a' * 64), lambda r: r.update(attempt='1'),
+                       lambda r: r.update(physicalPhoneVerified=True), lambda r: r.update(instrumentedTests=5),
+                       lambda r: r.update(flashNativeTests=2), lambda r: r.update(directFlashVerified=False),
+                       lambda r: r.update(credentialTests=2), lambda r: r.update(credentialTests=True),
+                       lambda r: r.update(credentialSaveFillVerified=False),
+                       lambda r: r.update(webFileTests=1), lambda r: r.update(webFileTests=True),
+                       lambda r: r.update(webFileInteractionsVerified=False),
+                       lambda r: r.update(normalWorkspaceSurvivesProcessDeath=False)):
+            changed = copy.deepcopy(value); change(changed); (folder / 'receipt.json').write_text(json.dumps(changed))
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        (folder / 'receipt.json').write_text(json.dumps(value)); (folder / 'flash-instrumentation.txt').write_text('FAILURES!!!\nOK (3 tests)\n')
+        with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_new_native_gate_cannot_omit_source_evidence_or_replace_execution_with_a_flag(self):
+        required = ['welcome-instrumentation.txt', 'port-instrumentation.txt', 'flash-durability-instrumentation.txt',
+                    'icon-instrumentation.txt', 'flash-process-prepare-instrumentation.txt', 'flash-process-restore-instrumentation.txt',
+                    'flash-process-stop.json', 'screens/home54-evidence/flash-process-prepare.json',
+                    'screens/home54-evidence/flash-process-restart.json', 'screens/home54-evidence/compact-geometry.json',
+                    'screens/home54-evidence/port-integrated.png', 'screens/home54-evidence/welcome-preservation.json']
+        for missing in required:
+            pin = pin_value(); pin['artifacts']['native']['files'].pop(missing)
+            with self.subTest(missing=missing), self.assertRaises(ValueError): self.configure(pin)
+        pin, folder, original = self.native()
+        for key in ('welcomeTests', 'portIntegrationTests', 'flashDurabilityTests', 'iconDecodeTests', 'homeShareProviderTests', 'updatePolicyTests'):
+            for count in (0, 2, True, '3', None):
+                changed = {**original, key: count}
+                M.write_json(folder / 'receipt.json', changed)
+                with self.subTest(key=key, count=count), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        for changed in ({**original, 'failedStages': ['port']}, {**original, 'flashNativeTests': 4},
+                        {**original, 'flashCheckpointSurvivesProcessDeath': False}, {**original, 'flashResumeRequiresNewConsent': False},
+                        {**original, 'flashProcessRestartTests': True}, {**original, 'flashProcessRestartTests': 1}):
+            M.write_json(folder / 'receipt.json', changed)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(folder / 'receipt.json', original)
+        for filename, count in [('welcome-instrumentation.txt', 3), ('port-instrumentation.txt', 3),
+                                ('flash-durability-instrumentation.txt', 3), ('icon-instrumentation.txt', 3),
+                                ('flash-process-prepare-instrumentation.txt', 1), ('flash-process-restore-instrumentation.txt', 1),
+                                ('flash-instrumentation.txt', 6), ('home-share-instrumentation.txt', 3),
+                                ('update-policy-instrumentation.txt', 3), ('update-instrumentation.txt', 1)]:
+            target = folder / filename; good = target.read_text()
+            for raw in ('', f'OK ({count - 1} tests)\n', f'FAILURES!!!\nOK ({count} tests)\n',
+                        f'OK ({count} tests)\nOK ({count} tests)\n', f'OK ({count} tests)\nProcess crashed\n'):
+                target.write_text(raw)
+                with self.subTest(log=filename, raw=raw), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            target.write_text(good)
+
+    def test_flash_restart_needs_actual_stop_new_process_exact_acknowledged_bytes_and_new_consent(self):
+        pin, folder, _ = self.native()
+        cases = {
+            'screens/home54-evidence/flash-process-prepare.json': [
+                {'fixture': False}, {'pid': True}, {'checkpointBytes': 1}, {'totalBytes': M.FLASH_RESTART_BYTES + 1}, {'sha256': '0' * 64}],
+            'flash-process-stop.json': [
+                {'processBefore': 2345}, {'pidofExitCode': 2}, {'pidofExitCode': True}, {'pidofOutput': '1234'}, {'forceStopSucceeded': False}],
+            'screens/home54-evidence/flash-process-restart.json': [
+                {'fixture': False}, {'processBefore': 2345}, {'processAfter': 1234}, {'processAfter': True},
+                {'resumedOffset': 0}, {'resumedOffset': M.FLASH_RESTART_OFFSET - 1}, {'verifiedBytes': M.FLASH_RESTART_BYTES - 1},
+                {'sha256': '0' * 64}, {'freshSourceCapability': False}, {'freshReceiveCapability': False},
+                {'newPeerApprovalRequired': False}, {'automaticReconnect': True}],
+        }
+        for filename, mutations in cases.items():
+            path = folder / filename; original = json.loads(path.read_text())
+            for update in mutations:
+                M.write_json(path, {**original, **update})
+                with self.subTest(file=filename, mutation=update), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+
+    def test_home_share_and_system_update_require_every_raw_evidence_member(self):
+        for missing in sorted(M.HOME_SHARE_FILES | M.UPDATE_FILES | {'home-share-instrumentation.txt',
+                              'update-policy-instrumentation.txt', 'update-instrumentation.txt'}):
+            pin = pin_value(); pin['artifacts']['native']['files'].pop(missing)
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                self.configure(pin)
+
+    def test_home_share_requires_real_selected_pixels_direct_rtc_independent_consent_and_private_revocation(self):
+        pin, folder, _ = self.native()
+        cases = {
+            'home-share-native-capture.json': [{'realGeckoPixels': False}, {'providerOnly': False}, {'width': 641},
+                {'height': 961}, {'width': True}, {'maxFrameBytes': 262144}, {'visibleWindowSequence': ['red', 'blue']},
+                {'hiddenWindowExcluded': False}, {'peerOverlayExcluded': False}],
+            'home-share-native-permission.json': [{key: False} for key in ('nativePanelPaused', 'realWindowFocusPaused', 'privateRevoked', 'lateCaptureRevoked', 'oldGrantNotRevived')],
+            'home-share-native-preview-bounds.json': [{'rejectedInputs': 8}, {'actualJpegDecoded': False}, {'lateDecodeRevoked': False},
+                {'explicitPauseClearsPreview': False}, {'privatePreviewRefused': False}],
+            'flash-home-live.json': [{key: False} for key in E.HOME_RTC_FLAGS] + [{'physicalPhone': True}],
+        }
+        for filename, changes in cases.items():
+            path = folder / 'screens/home54-evidence' / filename; original = json.loads(path.read_text())
+            for change in changes:
+                M.write_json(path, {**original, **change})
+                with self.subTest(file=filename, change=change), self.assertRaises(ValueError):
+                    M.validate_native(pin, folder)
+            M.write_json(path, original)
+        path = folder / 'screens/home54-evidence/flash-home-live.json'; original = json.loads(path.read_text())
+        for change in (lambda r: r['android']['direct'][0].update(remote='relay'),
+                       lambda r: r['desktop'].update(sent=0), lambda r: r['android'].update(maxFrame=16385),
+                       lambda r: r['android'].update(openChannels=True), lambda r: r['desktop']['native'].update(homeFrames=0),
+                       lambda r: r['desktop']['home']['peer'].update(rgb=[0, 0, 0]),
+                       lambda r: r['desktopAfterPrivate'].update(running=True),
+                       lambda r: r['desktopAfterPrivate']['home']['peer'].update(present=True)):
+            value = copy.deepcopy(original); change(value); M.write_json(path, value)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+
+    def test_updater_requires_exact_baseline_higher_fixture_real_replacement_and_complete_download(self):
+        pin, folder, original_receipt = self.native()
+        for change in ({'actualSettingsUpdateVerified': False}, {'updatePreservesHome': False}, {'updateFixtureOnly': False},
+                       {'homeShareRtcVerified': False}, {'updateButtonTests': 0}, {'updateButtonTests': 2}, {'updateButtonTests': True},
+                       {'updateFromCode': 654}, {'updateToCode': 655}, {'updateCandidateSha256': '0' * 64}):
+            M.write_json(folder / 'receipt.json', {**original_receipt, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(folder / 'receipt.json', original_receipt)
+        cases = {
+            'update-native-install.json': [{key: False} for key in E.UPDATE_FLAGS] + [
+                {'publicRelease': True}, {'physicalPhoneVerified': True}, {'applicationId': M.PACKAGE},
+                {'fromCode': 654}, {'toCode': 655}, {'toVersion': '6.0.55'}, {'processAfter': 1234}, {'processAfter': True},
+                {'installedApkSHA256': '0' * 64}, {'installedApkSize': 269000000}, {'installPermissionInitiallyGranted': True},
+                {'unknownSourcesSettingsPackage': E.DEBUG_PACKAGE}, {'installerPackage': E.DEBUG_PACKAGE}],
+            'update-replaced-process.json': [{'processBefore': 9999}, {'pidofOutput': '1234'}, {'oldProcessGone': False}, {'pidofExitCode': True}],
+            'update-fixture.json': [{'source': '0' * 40}, {'fixture': False}, {'publicRelease': True}],
+            'update-feed.json': [{'versionCode': 655}, {'digest': 'sha256:' + '0' * 64}, {'size': 269000000},
+                {'signerSha256': '0' * 64}, {'url': 'https://example.com/app.apk'}, {'url': 'http://127.0.0.1:18281/app-update-fixture.apk?redirect=bad'}],
+            'update-http.json': [{'loopbackOnly': False}, {'requests': []}],
+        }
+        for filename, changes in cases.items():
+            path = folder / filename; original = json.loads(path.read_text())
+            for change in changes:
+                M.write_json(path, {**original, **change})
+                with self.subTest(file=filename, change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+        path = folder / 'screens/home54-evidence/update-expectation.json'; original = json.loads(path.read_text())
+        for change in ({'processBefore': 9999}, {'actualSettingsCheck': False}, {'actualSettingsDownload': False},
+                       {'verifiedReady': False}, {'installPermissionInitiallyGranted': True}):
+            M.write_json(path, {**original, **change})
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+
+    def test_updater_booleans_cannot_replace_raw_system_settings_confirmation_or_package_identity(self):
+        pin, folder, _ = self.native()
+        package_path = folder / 'update-after-package.txt'
+        package_raw = package_path.read_text()
+        package_path.write_text(package_raw.replace('userId=', 'appId='))
+        M.validate_native(pin, folder)
+        for addition in ('  userId=10251\n', '  appId=10251\n'):
+            package_path.write_text(package_raw + addition)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        package_path.write_text(package_raw)
+        changes = {
+            'update-unknown-sources-before.xml': lambda text: text.replace('checked="false"', 'checked="true"'),
+            'update-unknown-sources-after.xml': lambda text: text.replace('checked="true"', 'checked="false"'),
+            'update-system-confirmation.xml': lambda text: text.replace('com.android.packageinstaller', E.DEBUG_PACKAGE),
+            'update-install-ready.xml': lambda text: text.replace('update_install', 'update_check'),
+            'update-after-package.txt': lambda text: text.replace('versionCode=656', 'versionCode=655'),
+            'update-before-package.txt': lambda text: text.replace('userId=10251', 'userId=9999'),
+            'update-restored-settings.xml': lambda text: text.replace('6.0.56', '6.0.55'),
+        }
+        for name, change in changes.items():
+            path = folder / name; original = path.read_text(); path.write_text(change(original))
+            with self.subTest(name=name), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            path.write_text(original)
+
+    def test_updater_compares_raw_profile_windows_bookmarks_preferences_and_sentinel_after_install(self):
+        pin, folder, _ = self.native()
+        path = folder / 'update-restored-workspace.json'; original = json.loads(path.read_text())
+        for change in (lambda r: r.update(theme='light'), lambda r: r.update(language='ru'),
+                       lambda r: r.update(activeWindow='two'), lambda r: r['windows'].pop(),
+                       lambda r: r['windows'][0].update(url='https://changed.invalid/'),
+                       lambda r: r['bookmarks'][0].update(title='Lost bookmark title'), lambda r: r['rooms'].clear()):
+            value = copy.deepcopy(original); change(value); M.write_json(path, value)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+        path = folder / 'update-restored-preferences.xml'; original = path.read_text()
+        for changed in (original.replace('guest-', 'other-'), original.replace('value="true"', 'value="false"'),
+                        original.replace('>fixture<', '>changed<'), original.replace('>dark<', '>light<')):
+            path.write_text(changed)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        path.write_text(original)
+        path = folder / 'update-preserved-home.json'; original = json.loads(path.read_text())
+        changed = copy.deepcopy(original); changed['sentinel']['sha256'] = '0' * 64; M.write_json(path, changed)
+        with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+
+    def test_updater_policy_requires_actual_archive_stream_refusals_and_honest_scope(self):
+        pin, folder, _ = self.native()
+        cases = {
+            'feed': [{'refusedInputs': 23}, {'wrongSignerRefused': False}, {'downgradeRefused': False}, {'repositoryAndRedirectHostsBound': False}],
+            'archive': [{'actualInstalledCode': 656}, {'actualSystemUpdate': True}, {'hypotheticalPreviousIdentity': False},
+                        {'sha256': '0' * 64}, {'actualSignerSha256': '0' * 64}, {'archiveSignerMismatchRefused': False}],
+            'stream': [{'realHttpRequests': 1}, {'verifiedBytes': 262156}, {'sha256': '0' * 64}, {'realSocketCancellation': False},
+                       {'cookiesAndAuthorizationAbsent': False}, {'fileProviderConfined': False}],
+        }
+        for name, changes in cases.items():
+            path = folder / f'screens/home54-evidence/home-update-policy-{name}.json'; original = json.loads(path.read_text())
+            for change in changes:
+                M.write_json(path, {**original, **change})
+                with self.subTest(name=name, change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+
+    def test_welcome_and_geometry_require_real_locale_preservation_and_compact_edge_to_edge_measurements(self):
+        pin, folder, _ = self.native()
+        cases = {
+            'welcome-preservation.json': [{'languageCatalogCount': 71}, {'normalWindowsPreserved': 0},
+                                          {'explicitNativeChoice': False}, {'welcomePersisted': False}, {'activityRestartVerified': False}],
+            'compact-geometry.json': [{'toolbarPx': 160, 'toolbarDp': 80.0}, {'toolbarPx': 120}, {'density': 0}, {'density': float('nan')},
+                                      {'sheetLeft': 24}, {'sheetRight': 776}, {'sheetBottom': 1600}, {'burrowCenterInsideContent': False}],
+        }
+        for filename, mutations in cases.items():
+            path = folder / 'screens/home54-evidence' / filename; original = json.loads(path.read_text())
+            for update in mutations:
+                M.write_json(path, {**original, **update})
+                with self.subTest(file=filename, mutation=update), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+
+    def test_credential_gate_requires_raw_log_without_failure_or_duplicate_summary(self):
+        pin, folder, _ = self.native()
+        for raw in ('', 'OK (2 tests)\n', 'FAILURES!!!\nOK (3 tests)\n', 'OK (3 tests)\nINSTRUMENTATION_FAILED\n',
+                    'OK (3 tests)\nOK (3 tests)\n', 'OK (3 tests)\nProcess crashed\n'):
+            (folder / 'credential-instrumentation.txt').write_text(raw)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_credential_receipts_reject_tls_exception_false_check_and_unproven_claims(self):
+        pin, folder, _ = self.native()
+        path = folder / 'screens/home54-evidence/credentials-save-fill.json'
+        original = json.loads(path.read_text())
+        for change in (lambda r: r.update(certificateExceptionUsed=True), lambda r: r.update(actualHttps=False),
+                       lambda r: r.update(actualGecko=False), lambda r: r.update(passed=False),
+                       lambda r: r.update(physicalPhoneVerified=True), lambda r: r.update(biometricAuthenticationVerified=True),
+                       lambda r: r.update(syntheticAccountPasswordFixture=False), lambda r: r.update(actualNativePromptDelegate=False),
+                       lambda r: r['checks'].update(actualFilledFormSubmitted=False),
+                       lambda r: r['checks'].pop('metadataHasNoSecret'),
+                       lambda r: r['checks'].update(actualBiometrics=True)):
+            value = copy.deepcopy(original); change(value); path.write_text(json.dumps(value))
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        path.write_text(json.dumps(original))
+        frame_path = folder / 'screens/home54-evidence/credentials-cross-origin-frame.json'
+        frame = json.loads(frame_path.read_text()); frame['checks']['noSecretFill'] = False; frame_path.write_text(json.dumps(frame))
+        with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_web_file_gate_requires_exactly_two_raw_passes_without_failures(self):
+        pin, folder, _ = self.native()
+        for raw in ('', 'OK (1 test)\n', 'OK (3 tests)\n', 'FAILURES!!!\nOK (2 tests)\n',
+                    'OK (2 tests)\nINSTRUMENTATION_ABORTED\n', 'OK (2 tests)\nOK (2 tests)\n'):
+            (folder / 'web-file-instrumentation.txt').write_text(raw)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_web_file_receipts_reject_wrong_bytes_hash_extra_requests_or_unauthenticated_download(self):
+        pin, folder, _ = self.native()
+        for name, expected in M.WEB_FILE_EVIDENCE.items():
+            path = folder / f'screens/home54-evidence/{name}.json'
+            changes = [lambda r: r.update(bytes=r['bytes'] - 1), lambda r: r.update(bytes=str(r['bytes'])),
+                       lambda r: r.update(sha256='0' * 64), lambda r: r.update(requests=2), lambda r: r.update(requests=True),
+                       lambda r: r.update(selection='automatically selected'), lambda r: r.update(physicalPhoneVerified=True)]
+            if name == 'web-file-input-saf-upload':
+                changes += [lambda r: r.update(serverSha256='0' * 64), lambda r: r.update(sha256='0' * 64, serverSha256='0' * 64)]
+            else:
+                changes += [lambda r: r.update(authenticatedRequests=0), lambda r: r.update(authenticatedRequests=2),
+                            lambda r: r.update(authenticatedRequests=True), lambda r: r.update(expectedSha256='0' * 64),
+                            lambda r: r.update(sha256='0' * 64, expectedSha256='0' * 64)]
+            for change in changes:
+                value = copy.deepcopy(expected); change(value); path.write_text(json.dumps(value))
+                with self.assertRaises(ValueError): M.validate_native(pin, folder)
+            path.write_text(json.dumps(expected))
+
+    def test_missing_replaced_newer_or_different_signer_feed_refuses_all_mutations(self):
+        pin = pin_value()
+        for entries in ({}, {M.FEED: ('100644', 'blob', '0' * 40)}, {M.FEED: ('120000', 'blob', pin['existingFeed']['gitBlobSha'])}):
+            with patch.object(M, 'api') as network, self.assertRaises(ValueError):
+                M.require_existing_feed(pin, 'parent', entries)
+            network.assert_not_called()
+        original = json.loads(previous_feed_bytes())
+        for changed in ({**original, 'version': '6.0.55', 'versionCode': 655}, {**original, 'signerSha256': '0' * 64},
+                        {**original, 'applicationId': 'black.mouse.port'}, {**original, 'versionCode': True}):
+            raw = json.dumps(changed).encode()
+            value = pin_value(); value['existingFeed'] = previous_feed_pin(raw)
+            blob = value['existingFeed']['gitBlobSha']
+            response = {'type': 'file', 'path': M.FEED, 'sha': blob, 'size': len(raw), 'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+            with patch.object(M, 'api', return_value=response), self.assertRaises(ValueError):
+                M.require_existing_feed(value, 'parent', {M.FEED: ('100644', 'blob', blob)})
+
+    def feed_api(self, changed_other=False, concurrent=False, changed_previous=False):
+        previous = previous_feed_pin()
+        old = [{'path': 'channels/mouse/macos-arm64.json', 'type': 'blob', 'mode': '100644', 'sha': 'old-mac'},
+               {'path': 'registry.json', 'type': 'blob', 'mode': '100644', 'sha': 'old-registry'},
+               {'path': M.FEED, 'type': 'blob', 'mode': '100644', 'sha': previous['gitBlobSha']}]
+        captured = {'patches': [], 'refs': 0}
+        def fake(endpoint, method='GET', payload=None, **kwargs):
+            if endpoint.endswith('/git/ref/heads/main'):
+                captured['refs'] += 1; return {'object': {'sha': 'other-main' if concurrent and captured['refs'] == 2 else 'fresh-main'}}
+            if endpoint.endswith('/git/commits/fresh-main'): return {'tree': {'sha': 'old-tree'}}
+            if endpoint.endswith('/git/trees/old-tree?recursive=1'): return {'truncated': False, 'tree': copy.deepcopy(old)}
+            if endpoint.endswith('/git/blobs'):
+                captured['raw'] = base64.b64decode(payload['content']); return {'sha': 'new-feed-blob'}
+            if endpoint.endswith('/git/trees'):
+                self.assertEqual(payload['base_tree'], 'old-tree'); self.assertEqual(len(payload['tree']), 1); self.assertEqual(payload['tree'][0]['path'], M.FEED); return {'sha': 'new-tree'}
+            if endpoint.endswith('/git/trees/new-tree?recursive=1'):
+                rows = [copy.deepcopy(row) for row in old if row['path'] != M.FEED]
+                if changed_other: rows[0]['sha'] = 'changed-mac'
+                return {'truncated': False, 'tree': rows + [{'path': M.FEED, 'type': 'blob', 'mode': '100644', 'sha': 'new-feed-blob'}]}
+            if endpoint.endswith('/git/commits'):
+                self.assertEqual(payload['parents'], ['fresh-main']); return {'sha': 'new-commit', 'parents': [{'sha': 'fresh-main'}]}
+            if endpoint.endswith('/git/refs/heads/main'):
+                self.assertEqual(payload, {'sha': 'new-commit', 'force': False}); captured['patches'].append(payload); return {}
+            if '/contents/' + M.FEED + '?ref=fresh-main' in endpoint:
+                raw = previous_feed_bytes() + (b' ' if changed_previous else b'')
+                return {'type': 'file', 'path': M.FEED, 'sha': previous['gitBlobSha'], 'size': previous['size'],
+                        'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+            if '/contents/' + M.FEED + '?ref=new-commit' in endpoint: return {'sha': 'new-feed-blob', 'content': base64.b64encode(captured['raw']).decode()}
+            raise AssertionError('Unexpected network operation: ' + endpoint)
+        return fake, captured
+
+    def activate(self, fake, captured):
+        release = {'published_at': '2026-12-01T12:00:00Z', 'assets': [{'name': M.APK, 'browser_download_url': 'https://github.com/' + M.RELEASE_REPO + '/releases/download/' + M.TAG + '/' + M.APK}]}
+        with patch.object(M, 'api', side_effect=fake), patch.object(M, 'public_get', side_effect=lambda *_: ({**record(captured['raw']), 'anonymousFullGet': True}, captured['raw'])):
+            return M.activate_feed(pin_value(), release, {M.APK: record(b'signed APK')}, self.root)
+
+    def test_feed_advance_preserves_other_feeds_and_uses_exact_previous_bytes_and_fresh_parent_without_force(self):
+        fake, captured = self.feed_api(); result = self.activate(fake, captured)
+        self.assertTrue(result['allOtherLeavesPreserved']); self.assertEqual(len(captured['patches']), 1)
+        feed = json.loads(captured['raw']); self.assertEqual(feed['schema'], 1); self.assertEqual(feed['versionCode'], 655)
+        self.assertEqual(feed['platform'], 'android'); self.assertEqual(feed['arch'], 'universal'); self.assertIn('digest', feed); self.assertNotIn('apkUrl', feed)
+        self.assertEqual(result['previousFeed'], pin_value()['existingFeed']); self.assertTrue(result['previousFeedVerified'])
+        self.assertEqual(json.loads((self.root / 'feed-intent.json').read_text())['previousFeed'], pin_value()['existingFeed'])
+
+    def test_concurrent_main_and_unrelated_mutation_refuse_ref_update(self):
+        for kwargs in ({'concurrent': True}, {'changed_other': True}, {'changed_previous': True}):
+            fake, captured = self.feed_api(**kwargs)
+            with self.assertRaises(ValueError): self.activate(fake, captured)
+            self.assertEqual(captured['patches'], [])
+
+
+if __name__ == '__main__':
+    unittest.main()

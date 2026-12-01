@@ -1,0 +1,40 @@
+{
+  "schema": "mouse-home-android-pin/v1",
+  "template": true,
+  "version": "6.0.55",
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "debugApkSha256": null,
+  "artifacts": {},
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.54",
+    "versionCode": 654,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.54/Mouse-Home-6.0.54-Android.apk",
+    "size": 268952411,
+    "sha256": "3cbc315138acf33707fd6f40085e0da4f45266234707a9eae8e5a1e58d9a9652",
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "c0cc17acc578322bbe08a42b2649904f513760bc",
+    "size": 1352,
+    "sha256": "015cca0f195d6d05ba574ee04b33e2e3751bfaad1eaf6a5cc91fa8af8fabc5c8",
+    "version": "6.0.54",
+    "versionCode": 654,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Компактная общая строка адреса, поиска и действий; прозрачная нижняя область с оригинальной головой Mouse.",
+    "Норка открывается панелью от краёв экрана с небольшими верхними скруглениями.",
+    "Первый запуск с приветствием и выбором языка; общий каталог 72 языков с явным статусом перевода.",
+    "Порт внутри Home: QR-подключение и разрешения владельца без второй иконки приложения.",
+    "Пакетная обработка Флэша и сохранение подтверждённых частей передачи для восстановления после остановки процесса.",
+    "Проверка и загрузка обновления из Настроек с проверкой пакета и подписи перед системной установкой Android.",
+    "Совместный просмотр видимого окна Дома: отдельное согласие каждого владельца, остановка обмена и очистка превью при входе в инкогнито."
+  ]
+}
