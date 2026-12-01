@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "template": true,
+  "version": "6.0.51",
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-port51.yml",
+  "runner": "macos-26",
+  "run": null,
+  "attempt": null,
+  "job": null,
+  "artifact": null,
+  "archiveSize": null,
+  "archiveSHA256": null,
+  "files": {
+    "Mouse-Browser-6.0.51-mac-arm64.dmg": {
+      "size": null,
+      "sha256": null
+    },
+    "Mouse-Browser-6.0.51-mac-arm64.zip": {
+      "size": null,
+      "sha256": null
+    },
+    "SHA256SUMS.txt": {
+      "size": null,
+      "sha256": null
+    },
+    "mouse-build.json": {
+      "size": null,
+      "sha256": null
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": null,
+  "nativeScrcpyEmulatorVerified": null,
+  "mainProcessWebRTCVerified": null,
+  "directUIVerified": null,
+  "evidenceArtifacts": {
+    "android": {
+      "job": null,
+      "artifact": null,
+      "archiveSize": null,
+      "archiveSHA256": null
+    },
+    "mac": {
+      "job": null,
+      "artifact": null,
+      "archiveSize": null,
+      "archiveSHA256": null
+    }
+  },
+  "changes": [],
+  "easeUIVerified": null,
+  "routeUIVerified": null
+}

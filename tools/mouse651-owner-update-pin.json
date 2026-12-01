@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "version": "6.0.51",
+  "source": "f5654127b6e4da2e790de7f358cd66aafa052cd5",
+  "workflow": ".github/workflows/mouse-macos-port51.yml",
+  "runner": "macos-26",
+  "run": 46570426243,
+  "attempt": 1,
+  "job": 142384210494,
+  "artifact": 15450617640,
+  "archiveSize": 293369044,
+  "archiveSHA256": "4d0b29bf775c49d15ecec080f4fa0a54b64c1892bac80105745da7638173524a",
+  "files": {
+    "Mouse-Browser-6.0.51-mac-arm64.dmg": {
+      "size": 146944770,
+      "sha256": "6aecac29c823c25f5f1dea93f24e27c6c0334b96ee85b8e5fe39ae85e5229c52"
+    },
+    "Mouse-Browser-6.0.51-mac-arm64.zip": {
+      "size": 146999653,
+      "sha256": "38e975ad870b5371d61cc4344de5012e45e34d3f4d2b9c322e643c9183a531c8"
+    },
+    "SHA256SUMS.txt": {
+      "size": 202,
+      "sha256": "a5e8b9a4f8c904a7442ff9b31a13f257c2624ea7532eee41cb74ea4a455b7176"
+    },
+    "mouse-build.json": {
+      "size": 32091,
+      "sha256": "8ce918fb766a7c8e42d7c3994c72a38f889f8b8ff709f9d301fd4332532d54c7"
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": true,
+  "nativeScrcpyEmulatorVerified": true,
+  "mainProcessWebRTCVerified": true,
+  "directUIVerified": true,
+  "evidenceArtifacts": {
+    "android": {
+      "job": 142380371742,
+      "artifact": 15450930965,
+      "archiveSize": 828586,
+      "archiveSHA256": "5d8790b0919823ad341246c814d6af84dec2aa67f8687e568741a29bbce34a25"
+    },
+    "mac": {
+      "job": 142384210494,
+      "artifact": 15449504763,
+      "archiveSize": 4173064,
+      "archiveSHA256": "1ee2dc109bd4fc997c701f5297ccb84db852ed527a3459409edb39021b22b8d3"
+    }
+  },
+  "changes": [
+    "Из сеанса Port с погашенным дисплеем можно явно перейти к прямому управлению Android; возобновление старого показа не закрывает настройку.",
+    "USB и Wi-Fi прямого подключения обозначены отдельно; для недоступного ввода показана конкретная причина, а инструкция без кабеля доступна при отсутствии телефона.",
+    "Известный отказ Android в разрешении ввода завершается понятной ошибкой и восстановлением дисплея без передачи произвольных диагностических строк.",
+    "Проверены scrcpy с погашенным дисплеем на Android API35 и обновление Mac50 →51 с сохранением профиля. Физический телефон владельца этой проверкой не охвачен."
+  ],
+  "easeUIVerified": true,
+  "routeUIVerified": true
+}
