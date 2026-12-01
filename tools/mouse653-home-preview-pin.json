@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "template": false,
+  "version": "6.0.53",
+  "source": "f3960bda3fa03a7b9f8eb0946e529437dc8bd3e5",
+  "workflow": ".github/workflows/mouse-macos-home53.yml",
+  "runner": "macos-26",
+  "run": 46591284247,
+  "attempt": 1,
+  "job": 142450059080,
+  "artifact": 15459114831,
+  "archiveSize": 293869419,
+  "archiveSHA256": "38396c3d5f1869d7746bd1aa9ef42d8b771c90b7a278bd8599dba90bddf84c73",
+  "files": {
+    "Mouse-Browser-6.0.53-mac-arm64.dmg": {
+      "size": 147195951,
+      "sha256": "75a7dbd51e45b260df9bcd341db4f5abaa84b0207356cdd297cca3df6f0b7926"
+    },
+    "Mouse-Browser-6.0.53-mac-arm64.zip": {
+      "size": 147241609,
+      "sha256": "e9f2e62bb4b4ed110e389647e83c9ccf12bba9b5dd98de0a02b205b15efb1538"
+    },
+    "SHA256SUMS.txt": {
+      "size": 202,
+      "sha256": "6302f5b5ca2bbe9d3e405038ea73b994418913e3b3278853dae6decba62a2a62"
+    },
+    "mouse-build.json": {
+      "size": 38117,
+      "sha256": "e38b2d96f685cd1e6eb14be48b4c5a1725da3a2ba90e66edfe89ddc49a97b287"
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": true,
+  "nativeScrcpyEmulatorVerified": true,
+  "mainProcessWebRTCVerified": true,
+  "evidenceArtifacts": {
+    "android": {
+      "job": 142450059111,
+      "artifact": 15459388126,
+      "archiveSize": 2210030,
+      "archiveSHA256": "2fca74626df91546378b74d5530ce136b98ff72f10b32bdd54c967134791d684"
+    },
+    "mac": {
+      "job": 142450059080,
+      "artifact": 15460555073,
+      "archiveSize": 3924489,
+      "archiveSHA256": "9de8e06c835b1b1cc54baecd4eca930d97a5a8b4bbbf2c0dd63e926d887b1d5c"
+    }
+  },
+  "changes": [
+    "Один понятный экран подключения: «Подключить телефон», приглашение скачать «Дом Мауса» и прежняя иллюстрация справа.",
+    "Нативное Android-приложение «Дом Мауса» на русском и английском: сканер QR, переход со страницы установки и пошаговые разрешения.",
+    "Явные состояния показа экрана и управления, включение управления на Mac и удобный переход на главный экран телефона.",
+    "Свежая проверка активного поля перед вводом; три отказа проверены по неизменности обоих настоящих Android-полей в восьми последовательных снимках.",
+    "Сохранены package и постоянная подпись APK конкретного Mac; проверены настоящие обновления Android и Mac52→53."
+  ],
+  "homeUIVerified": true,
+  "controlUIVerified": true,
+  "publicationMode": "owner-prerelease-only",
+  "advanceChannel": false,
+  "websiteChanged": false,
+  "appModeHardwareScreenOffVerified": false
+}
