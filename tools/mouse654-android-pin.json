@@ -1,0 +1,45 @@
+{
+  "schema": "mouse-home-android-pin/v1",
+  "template": true,
+  "version": "6.0.54",
+  "source": "REVIEW_REQUIRED_EXACT_SOURCE_SHA",
+  "run": null,
+  "attempt": null,
+  "workflowSha256": "REVIEW_REQUIRED_WORKFLOW_SHA256",
+  "debugApkSha256": "REVIEW_REQUIRED_NATIVE_DEBUG_APK_SHA256",
+  "artifacts": {
+    "unsigned": {
+      "job": null,
+      "id": null,
+      "size": null,
+      "sha256": "REVIEW_REQUIRED_UNSIGNED_ARCHIVE_SHA256",
+      "files": {
+        "Mouse-Home-6.0.54-Android-unsigned.apk": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "build.json": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "badging.txt": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "SHA256SUMS.txt": {"size": null, "sha256": "REVIEW_REQUIRED"}
+      }
+    },
+    "native": {
+      "job": null,
+      "id": null,
+      "size": null,
+      "sha256": "REVIEW_REQUIRED_NATIVE_ARCHIVE_SHA256",
+      "files": {
+        "receipt.json": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "instrumentation.txt": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "flash-instrumentation.txt": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "screens/REPLACE_WITH_ALL_EXACT_NATIVE_MEMBERS.png": {"size": null, "sha256": "REVIEW_REQUIRED"},
+        "desktop-flash/REPLACE_WITH_ALL_EXACT_NATIVE_MEMBERS.png": {"size": null, "sha256": "REVIEW_REQUIRED"}
+      }
+    }
+  },
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Дом для ежедневной работы с сайтами: адрес, окна, комнаты и Норка внизу.",
+    "Инкогнито, светлая и тёмная темы, локальные входы с паролем Mouse ID или системным отпечатком.",
+    "Совместимая синхронизация настроек и прямой Флэш без TURN-передачи файлов.",
+    "Фильтры сетевой рекламы и трекеров из настольного Mouse."
+  ]
+}

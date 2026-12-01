@@ -1,0 +1,102 @@
+name: Publish verified Mouse Home Android54
+on:
+  push:
+    branches: [main, 'mouse/publish54-android-home']
+    paths: ['.github/workflows/publish-mouse654-android-home.yml', 'tools/mouse654-android-*', 'tools/test_mouse654_android_*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse-home-android-v6.0.54
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify immutable-artifact and feed refusal cases
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse654_android_*.py' -v
+      - name: Require a reviewed exact pin before obtaining signing access
+        id: pin
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util, json, os
+          from pathlib import Path
+          path = Path('tools/mouse654-android-pin.json')
+          pin = json.loads(path.read_text())
+          if pin.get('template') is True:
+              approved = False
+              print('Unreviewed template: signing and publication remain disabled.')
+          else:
+              spec = importlib.util.spec_from_file_location('home54', 'tools/mouse654-android-publish.py')
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              module.configure(path)
+              approved = True
+              print('Exact reviewed source and native evidence pin accepted.')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('reviewed=' + str(approved).lower() + '\n')
+          PY
+  signed-release:
+    needs: preflight
+    if: >-
+      github.repository == 'jeep-jim/OSMINOG-Releases' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/mouse/publish54-android-home') &&
+      needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      HOME54_STAGE: ${{ runner.temp }}/mouse-home54-publisher
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install exact Android36 package verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+      - name: Verify source run, both native jobs, exact artifact bytes and receipts
+        run: python3 -B tools/mouse654-android-publish.py --phase prepare --output "$HOME54_STAGE"
+      - name: Sign the frozen unsigned APK without rebuilding it
+        env:
+          SIGNING_BUNDLE_B64: ${{ secrets.OSMINOG_ANDROID_SIGNING_BUNDLE_B64 }}
+        run: python3 -B tools/mouse654-android-publish.py --phase sign --output "$HOME54_STAGE"
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          script: python3 -B tools/mouse654-android-publish.py --phase smoke --output "$HOME54_STAGE"
+      - name: Verify public services, publish immutable APK, read every public byte, create only Home Android feed
+        run: python3 -B tools/mouse654-android-publish.py --phase publish --output "$HOME54_STAGE"
+      - name: Preserve signed candidate and publication evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-home54-publisher-${{ github.run_attempt }}
+          path: |
+            ${{ env.HOME54_STAGE }}/release/
+            ${{ env.HOME54_STAGE }}/signed/
+            ${{ env.HOME54_STAGE }}/prepared.json
+            ${{ env.HOME54_STAGE }}/reviewed-pin.json
+            ${{ env.HOME54_STAGE }}/source-provenance*.json
+            ${{ env.HOME54_STAGE }}/public-services.json
+            ${{ env.HOME54_STAGE }}/feed-intent.json
+            ${{ env.HOME54_STAGE }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 14

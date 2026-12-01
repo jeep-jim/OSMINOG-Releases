@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""Sign one reviewed Android Home artifact, verify its real launch, publish once."""
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+
+SOURCE_REPO = 'jeep-jim/OSMINOG'
+RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
+SOURCE_BRANCH = 'mouse/home-android54'
+SOURCE_WORKFLOW = '.github/workflows/mouse-android-home54.yml'
+VERSION, CODE, PACKAGE = '6.0.54', 654, 'black.mouse.home'
+APK = 'Mouse-Home-6.0.54-Android.apk'
+UNSIGNED = 'Mouse-Home-6.0.54-Android-unsigned.apk'
+TAG = 'mouse-home-android-v6.0.54'
+FEED = 'channels/mouse/home-android.json'
+SIGNER = 'd0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf'
+PUBLIC_PROBE_SHA = 'e0da3e9260204003e1787818a82f4491e15c8038675cd3917c1e6001c893331f'
+UNSIGNED_FILES = {UNSIGNED, 'build.json', 'badging.txt', 'SHA256SUMS.txt'}
+PAYLOAD_FILES = {APK, 'SHA256SUMS.txt', 'verification.json', 'mouse-home54-evidence.zip'}
+JOBS = {'unsigned': ('Android Home source, filters, vault and APK', 'ubuntu-24.04'),
+        'native': ('Actual Android Home navigation and private sessions', 'ubuntu-22.04')}
+LIMIT = 768 * 1024 * 1024
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+
+def positive(value):
+    return type(value) is int and value > 0
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
+def read_json(path, limit=8 * 1024 * 1024):
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= limit, 'Missing or oversized private stage record')
+    return json.loads(path.read_text())
+
+
+def safe_member(name):
+    p = PurePosixPath(name)
+    return (isinstance(name, str) and 0 < len(name) <= 240 and not p.is_absolute()
+            and str(p) == name and all(part not in ('', '.', '..') for part in p.parts)
+            and '\\' not in name and not re.search(r'[\x00-\x1f\x7f:]', name))
+
+
+def configure(path):
+    pin = read_json(path)
+    require(set(pin) == {'schema', 'template', 'version', 'source', 'run', 'attempt', 'workflowSha256',
+                         'debugApkSha256', 'artifacts', 'physicalPhoneVerified', 'fullAcceptance', 'changes'}, 'Closed reviewed pin required')
+    require(pin['schema'] == 'mouse-home-android-pin/v1' and pin['template'] is False and pin['version'] == VERSION, 'Unreviewed template or wrong version cannot publish')
+    require(isinstance(pin['source'], str) and re.fullmatch('[0-9a-f]{40}', pin['source']), 'Exact source commit required')
+    require(positive(pin['run']) and positive(pin['attempt']) and sha(pin['workflowSha256']) and sha(pin['debugApkSha256']), 'Exact run, attempt and workflow/debug APK digests required')
+    require(pin['physicalPhoneVerified'] is False and pin['fullAcceptance'] is False, 'Do not imply physical-phone or complete acceptance')
+    require(type(pin['changes']) is list and 1 <= len(pin['changes']) <= 12
+            and all(isinstance(s, str) and 0 < len(s) <= 500 and '\x00' not in s for s in pin['changes']), 'Reviewed release notes required')
+    require(type(pin['artifacts']) is dict and set(pin['artifacts']) == set(JOBS), 'Unsigned and native artifacts required')
+    for kind, item in pin['artifacts'].items():
+        require(type(item) is dict and set(item) == {'job', 'id', 'size', 'sha256', 'files'}, 'Closed artifact pin required')
+        require(all(positive(item[k]) for k in ('job', 'id', 'size')) and item['size'] <= LIMIT and sha(item['sha256']), 'Invalid artifact identity or bytes')
+        files = item['files']
+        require(type(files) is dict and 1 <= len(files) <= 4000 and all(safe_member(n) for n in files), 'Invalid artifact member names')
+        require(not any(n.lower().endswith(('.jks', '.keystore', '.p12', '.pem', '.key')) for n in files), 'Private key material cannot enter publication evidence')
+        require(sum(m.get('size', LIMIT + 1) for m in files.values() if type(m) is dict and type(m.get('size')) is int) <= LIMIT, 'Artifact expands beyond limit')
+        for record in files.values():
+            require(type(record) is dict and set(record) == {'size', 'sha256'} and type(record['size']) is int
+                    and 0 <= record['size'] <= LIMIT and sha(record['sha256']), 'Exact member size and SHA256 required')
+        if kind == 'unsigned':
+            require(set(files) == UNSIGNED_FILES, 'Exact four unsigned package members required')
+        else:
+            require({'receipt.json', 'instrumentation.txt', 'flash-instrumentation.txt'} <= set(files), 'Native receipt and both raw instrumentation results required')
+            require(any(n.startswith('screens/') and n.endswith('.png') for n in files)
+                    and any(n.startswith('desktop-flash/') and n.endswith('.png') for n in files), 'Native Home and desktop direct Flash captures required')
+    require(pin['artifacts']['unsigned']['id'] != pin['artifacts']['native']['id']
+            and pin['artifacts']['unsigned']['job'] != pin['artifacts']['native']['job'], 'Distinct build and native jobs/artifacts required')
+    return pin
+
+
+def api(endpoint, method='GET', payload=None, missing=False):
+    args = ['gh', 'api', endpoint, '--method', method]
+    if payload is not None:
+        args += ['--input', '-']
+    result = subprocess.run(args, input=None if payload is None else json.dumps(payload), text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    if missing and result.returncode and 'HTTP 404' in result.stderr:
+        return None
+    require(result.returncode == 0, 'GitHub request failed: ' + endpoint)
+    return json.loads(result.stdout)
+
+
+class HTTPSOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        require(urllib.parse.urlparse(newurl).scheme == 'https', 'Insecure public redirect refused')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def public_get(url, limit, target=None):
+    require(urllib.parse.urlparse(url).scheme == 'https', 'HTTPS download required')
+    opener = urllib.request.build_opener(HTTPSOnly())  # No cookies or Authorization header.
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mouse-Home54-byte-verifier', 'Accept': 'application/octet-stream'})
+    data, h, size = bytearray(), hashlib.sha256(), 0
+    with opener.open(request, timeout=120) as response:
+        require(response.status == 200, 'Public full GET failed')
+        for chunk in iter(lambda: response.read(1024 * 1024), b''):
+            size += len(chunk); require(size <= limit, 'Public response exceeds reviewed size'); h.update(chunk)
+            if target:
+                target.write(chunk)
+            elif limit <= 8 * 1024 * 1024:
+                data.extend(chunk)
+    return {'size': size, 'sha256': h.hexdigest(), 'anonymousFullGet': True}, bytes(data)
+
+
+def provenance(pin):
+    base = f'repos/{SOURCE_REPO}/actions'
+    run = api(f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}')
+    require(run['id'] == pin['run'] and run['run_attempt'] == pin['attempt'] and run['head_sha'] == pin['source'], 'Source SHA/run/attempt mismatch')
+    require(run['repository']['full_name'] == SOURCE_REPO and run['head_repository']['full_name'] == SOURCE_REPO, 'Untrusted source repository')
+    require(run['path'] == SOURCE_WORKFLOW and run['head_branch'] == SOURCE_BRANCH and run['event'] in ('push', 'workflow_dispatch'), 'Wrong source workflow or branch')
+    require(run['status'] == 'completed' and run['conclusion'] == 'success', 'Entire source workflow must pass')
+    result = {'run': run, 'artifacts': {}}
+    for kind, item in pin['artifacts'].items():
+        job = api(f'{base}/jobs/{item["job"]}')
+        artifact = api(f'{base}/artifacts/{item["id"]}')
+        name, runner = JOBS[kind]
+        require(job['id'] == item['job'] and job['run_id'] == pin['run'] and job['run_attempt'] == pin['attempt'] and job['head_sha'] == pin['source'], 'Job source binding differs')
+        require(job['name'] == name and job['labels'] == [runner] and job['status'] == 'completed' and job['conclusion'] == 'success', 'Required build/native job did not pass')
+        expected_name = 'mouse-home54-unsigned' if kind == 'unsigned' else f'mouse-home54-native-{pin["attempt"]}'
+        require(artifact['id'] == item['id'] and artifact['name'] == expected_name and artifact['expired'] is False, 'Artifact identity changed or expired')
+        require(artifact['size_in_bytes'] == item['size'] and artifact.get('digest') == 'sha256:' + item['sha256'], 'Artifact API size/digest mismatch')
+        owner = artifact['workflow_run']
+        require(owner['id'] == pin['run'] and owner['head_sha'] == pin['source']
+                and owner['repository_id'] == run['repository']['id'] and owner['head_repository_id'] == run['head_repository']['id'], 'Artifact not from approved source run')
+        require(job['started_at'] <= artifact['created_at'] <= artifact['updated_at'] <= job['completed_at'], 'Artifact not from approved job attempt')
+        result['artifacts'][kind] = {'job': job, 'artifact': artifact}
+    workflow_url = f'https://raw.githubusercontent.com/{SOURCE_REPO}/{pin["source"]}/{SOURCE_WORKFLOW}'
+    info, _ = public_get(workflow_url, 128 * 1024)
+    require(info['sha256'] == pin['workflowSha256'], 'Pinned source workflow bytes changed')
+    return result
+
+
+def extract_artifact(archive, item, out):
+    require(archive.stat().st_size == item['size'] and digest(archive) == item['sha256'], 'Downloaded artifact bytes differ')
+    with zipfile.ZipFile(archive) as bundle:
+        entries = bundle.infolist()
+        require(len(entries) == len(item['files']) and {e.filename for e in entries} == set(item['files']), 'Artifact member set or duplicate differs')
+        for e in entries:
+            mode = (e.external_attr >> 16) & 0xffff
+            require(safe_member(e.filename) and not e.is_dir() and not e.flag_bits & 1
+                    and stat.S_IFMT(mode) in (0, stat.S_IFREG), 'Unsafe artifact entry')
+            expected = item['files'][e.filename]
+            require(e.file_size == expected['size'], 'Artifact member size differs')
+            target = out / e.filename; target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.open(e) as source, target.open('xb') as destination:
+                h, size = hashlib.sha256(), 0
+                for chunk in iter(lambda: source.read(1024 * 1024), b''):
+                    size += len(chunk); require(size <= expected['size'], 'Expanded member exceeds pin'); h.update(chunk); destination.write(chunk)
+            require(size == expected['size'] and h.hexdigest() == expected['sha256'], 'Artifact member digest differs')
+
+
+def verify_members(directory, files):
+    actual = {p.relative_to(directory).as_posix() for p in directory.rglob('*') if p.is_file()}
+    require(actual == set(files) and not any(p.is_symlink() for p in directory.rglob('*')), 'Prepared artifact member set changed')
+    for name, expected in files.items():
+        p = directory / name
+        require(p.stat().st_size == expected['size'] and digest(p) == expected['sha256'], 'Prepared artifact member changed: ' + name)
+
+
+def validate_build(pin, directory):
+    build = read_json(directory / 'build.json')
+    required = {'schema': 'mouse-home-android-build/v1', 'source': pin['source'], 'run': pin['run'], 'attempt': pin['attempt'],
+                'applicationId': PACKAGE, 'version': VERSION, 'versionCode': CODE, 'minSdk': 26, 'targetSdk': 35,
+                'unsigned': True, 'filename': UNSIGNED, 'physicalPhoneVerified': False}
+    require(all(build.get(k) == v and type(build.get(k)) is type(v) for k, v in required.items()), 'Unsigned build identity/receipt mismatch')
+    expected = pin['artifacts']['unsigned']['files'][UNSIGNED]
+    require(build.get('size') == expected['size'] and build.get('sha256') == expected['sha256'], 'Build receipt does not bind unsigned APK')
+    require(set(build.get('abis', [])) >= {'arm64-v8a', 'x86_64'}, 'Real phone and emulator Gecko ABIs required')
+    require((directory / 'SHA256SUMS.txt').read_text() == expected['sha256'] + '  ' + UNSIGNED + '\n', 'Unsigned checksum ledger differs')
+    badging((directory / 'badging.txt').read_text())
+    return build
+
+
+def validate_native(pin, directory):
+    r = read_json(directory / 'receipt.json')
+    require(r.get('schema') == 'mouse-home-android-native/v1' and r.get('source') == pin['source']
+            and str(r.get('run')) == str(pin['run']) and str(r.get('attempt')) == str(pin['attempt']), 'Native source/run/attempt binding differs')
+    require(r.get('passed') is True and r.get('physicalPhoneVerified') is False and r.get('apkSha256') == pin['debugApkSha256'], 'Native APK or pass status differs')
+    require(type(r.get('instrumentedTests')) is int and r['instrumentedTests'] >= 6
+            and type(r.get('flashNativeTests')) is int and r['flashNativeTests'] == 3 and r.get('directFlashVerified') is True, 'Actual Home and bidirectional direct Flash gates required')
+    require(all(r.get(k) is True for k in ('normalWorkspaceSurvivesProcessDeath', 'themeSurvivesProcessDeath', 'processRestartVisible')), 'Native process-death persistence gates required')
+    raw = (directory / 'instrumentation.txt').read_text()
+    match = re.search(r'OK \((\d+) tests?\)', raw)
+    require(match and int(match.group(1)) == r['instrumentedTests'] and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', raw), 'Raw instrumentation result differs')
+    flash = (directory / 'flash-instrumentation.txt').read_text(); flash_match = re.search(r'OK \((\d+) tests?\)', flash)
+    require(flash_match and int(flash_match.group(1)) == 3 and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', flash), 'Raw bidirectional direct Flash instrumentation differs')
+    return r
+
+
+def badging(report):
+    line = re.search(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", report)
+    require(line and line.groups() == (PACKAGE, str(CODE), VERSION), 'Wrong Android package/version; downgrade refused')
+    require("sdkVersion:'26'" in report and "targetSdkVersion:'35'" in report
+            and "launchable-activity: name='black.mouse.home.MainActivity'" in report and 'application-debuggable' not in report, 'Wrong SDK, launch activity or debuggable release')
+
+
+def run(args, timeout=120, allow_failure=False):
+    result = subprocess.run([str(a) for a in args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+    require(allow_failure or result.returncode == 0, 'Required local verification command failed: ' + Path(str(args[0])).name)
+    return result
+
+
+def tools(sdk):
+    base = sdk / 'build-tools/36.0.0'
+    result = {name: base / name for name in ('aapt2', 'apksigner', 'zipalign')}
+    require(all(p.is_file() for p in result.values()), 'Pinned Android36 build tools required')
+    return result
+
+
+def apk_entries(path):
+    with zipfile.ZipFile(path) as bundle:
+        entries = bundle.infolist()
+        require(len(entries) == len({e.filename for e in entries}) and sum(e.file_size for e in entries) < 2 * 1024**3, 'Unsafe APK ZIP entries')
+        require(all(safe_member(e.filename.rstrip('/')) and not e.flag_bits & 1 for e in entries), 'Unsafe APK member names')
+        return {e.filename: {'size': e.file_size, 'sha256': hashlib.sha256(bundle.read(e)).hexdigest()} for e in entries if not e.is_dir()}
+
+
+def stage(pin, out):
+    stamp = read_json(out / 'prepared.json')
+    require(stamp.get('pinSHA256') == hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest(), 'Reviewed pin changed after preparation')
+    for kind, item in pin['artifacts'].items():
+        verify_members(out / 'input' / kind, item['files'])
+    validate_build(pin, out / 'input/unsigned'); validate_native(pin, out / 'input/native')
+    return stamp
+
+
+def prepare(pin, pin_path, out):
+    require(not out.exists() or not any(out.iterdir()), 'Fresh private publisher stage required')
+    out.mkdir(parents=True, exist_ok=True)
+    evidence = provenance(pin)
+    for kind, item in pin['artifacts'].items():
+        archive = out / (kind + '.zip')
+        with archive.open('xb') as stream:
+            result = subprocess.run(['gh', 'api', f'repos/{SOURCE_REPO}/actions/artifacts/{item["id"]}/zip'], stdout=stream, stderr=subprocess.DEVNULL, timeout=900)
+        require(result.returncode == 0, 'Pinned artifact download failed')
+        extract_artifact(archive, item, out / 'input' / kind)
+    validate_build(pin, out / 'input/unsigned'); validate_native(pin, out / 'input/native')
+    write_json(out / 'source-provenance.json', evidence)
+    shutil.copyfile(pin_path, out / 'reviewed-pin.json')
+    write_json(out / 'prepared.json', {'schema': 'mouse-home54-prepared/v1', 'pinSHA256': hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest()})
+    print('MOUSE_HOME54_EXACT_SOURCE_ARTIFACTS_VERIFIED')
+
+
+def signature_report(signer, apk):
+    result = run([signer, 'verify', '--verbose', '--print-certs', apk])
+    report = result.stdout.decode('utf-8', 'strict')
+    certs = re.findall(r'(?m)^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]{64})\s*$', report)
+    require(certs == [SIGNER] and 'Verified using v2 scheme (APK Signature Scheme v2): true' in report, 'APK signer or v2 authentication mismatch')
+    return report
+
+
+def sign(pin, out, sdk):
+    stage(pin, out); t = tools(sdk); source = out / 'input/unsigned' / UNSIGNED
+    require(run([t['apksigner'], 'verify', source], allow_failure=True).returncode != 0, 'Expected an unsigned source APK')
+    run([t['zipalign'], '-c', '-P', '16', '4', source])
+    source_report = run([t['aapt2'], 'dump', 'badging', source]).stdout.decode(); badging(source_report)
+    require(source_report == (out / 'input/unsigned/badging.txt').read_text(), 'Source package tool report differs')
+    original = apk_entries(source)
+    secret = os.environ.pop('SIGNING_BUNDLE_B64', '')
+    require(secret and len(secret) <= 1400000, 'Signing bundle unavailable')
+    raw = bytearray(base64.b64decode(''.join(secret.split()), validate=True)); secret = None
+    require(len(raw) <= 1000000, 'Signing bundle too large')
+    release = out / 'release'; release.mkdir()
+    destination = release / APK
+    with tempfile.TemporaryDirectory(prefix='mouse-home54-sign-', dir=os.environ.get('RUNNER_TEMP')) as temporary:
+        keydir = Path(temporary); keydir.chmod(0o700)
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as bundle:
+                allowed = {'OSMINOG-Vision-release.jks', 'STORE_PASSWORD.txt', 'KEY_PASSWORD.txt', 'KEY_ALIAS.txt'}
+                entries = bundle.infolist()
+                require(len(entries) == 4 and {e.filename for e in entries} == allowed and sum(e.file_size for e in entries) <= 1000000, 'Unexpected signing bundle members')
+                for e in entries:
+                    require(not e.is_dir() and not e.flag_bits & 1 and stat.S_IFMT(e.external_attr >> 16) in (0, stat.S_IFREG), 'Unsafe signing bundle member')
+                    p = keydir / e.filename; p.write_bytes(bundle.read(e)); p.chmod(0o600)
+            alias = (keydir / 'KEY_ALIAS.txt').read_text().strip()
+            require(re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', alias), 'Invalid signing alias')
+            run([t['apksigner'], 'sign', '--ks', keydir / 'OSMINOG-Vision-release.jks', '--ks-key-alias', alias,
+                 '--ks-pass', 'file:' + str(keydir / 'STORE_PASSWORD.txt'), '--key-pass', 'file:' + str(keydir / 'KEY_PASSWORD.txt'),
+                 '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false',
+                 '--out', destination, source], timeout=240)
+        finally:
+            raw[:] = bytes(len(raw))
+    require(apk_entries(destination) == original, 'Signing changed APK payload entries')
+    report = signature_report(t['apksigner'], destination)
+    package_report = run([t['aapt2'], 'dump', 'badging', destination]).stdout.decode(); badging(package_report)
+    (out / 'signed').mkdir(); (out / 'signed/signature.txt').write_text(report); (out / 'signed/badging.txt').write_text(package_report)
+    write_json(out / 'unsigned-entry-sha256.json', original)
+    write_json(out / 'signed/apk.json', {'filename': APK, 'size': destination.stat().st_size, 'sha256': digest(destination), 'signerSha256': SIGNER,
+                                     'unsignedSha256': digest(source), 'payloadUnchangedAfterSigning': True})
+    print('MOUSE_HOME54_EXACT_PAYLOAD_SIGNED_WITH_APPROVED_CERTIFICATE')
+
+
+def verify_signed(pin, out, sdk):
+    stage(pin, out); apk = out / 'release' / APK; r = read_json(out / 'signed/apk.json')
+    require(r == {'filename': APK, 'size': apk.stat().st_size, 'sha256': digest(apk), 'signerSha256': SIGNER,
+                  'unsignedSha256': pin['artifacts']['unsigned']['files'][UNSIGNED]['sha256'], 'payloadUnchangedAfterSigning': True}, 'Signed artifact changed')
+    require(apk_entries(apk) == apk_entries(out / 'input/unsigned' / UNSIGNED), 'Signed APK payload differs from source')
+    t = tools(sdk); signature_report(t['apksigner'], apk); badging(run([t['aapt2'], 'dump', 'badging', apk]).stdout.decode())
+    return r
+
+
+def signed_smoke(pin, out, sdk):
+    meta = verify_signed(pin, out, sdk); evidence = out / 'signed'; receipt = {**meta, 'schema': 'mouse-home54-signed-native/v1', 'passed': False, 'physicalPhoneVerified': False}
+    def adb(*args, **kwargs):
+        return run(['adb', *args], **kwargs).stdout.decode('utf-8', 'replace')
+    def hierarchy():
+        adb('shell', 'uiautomator', 'dump', '/sdcard/mouse-home54.xml')
+        return adb('shell', 'cat', '/sdcard/mouse-home54.xml')
+    def wait_for(tag):
+        end = time.monotonic() + 35
+        while time.monotonic() < end:
+            xml = hierarchy()
+            try:
+                root = ET.fromstring(xml)
+                matches = [e for e in root.iter('node') if (e.get('resource-id', '').split('/')[-1].startswith(tag[:-1]) if tag.endswith('*') else e.get('resource-id', '').split('/')[-1] == tag)]
+                if matches:
+                    return xml, matches[0]
+            except ET.ParseError:
+                pass
+            time.sleep(1)
+        raise ValueError('Signed APK native control missing: ' + tag)
+    def capture(name):
+        image = run(['adb', 'exec-out', 'screencap', '-p']).stdout
+        require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 1000, 'Native screenshot missing')
+        (evidence / (name + '.png')).write_bytes(image); (evidence / (name + '.xml')).write_text(hierarchy())
+    def click(tag):
+        _, node = wait_for(tag); bounds = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds', ''))
+        require(bounds is not None, 'Native control bounds unavailable')
+        x1, y1, x2, y2 = map(int, bounds.groups()); require(x2 > x1 and y2 > y1, 'Invalid native target')
+        adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+    try:
+        adb('wait-for-device'); require(adb('shell', 'getprop', 'ro.kernel.qemu').strip() == '1', 'Actual Android emulator required')
+        require(adb('shell', 'getprop', 'ro.build.version.sdk').strip() == '35', 'Android35 emulator required')
+        adb('shell', 'wm', 'size', '1080x2400'); adb('shell', 'wm', 'density', '420'); adb('logcat', '-c')
+        adb('install', '--no-streaming', str(out / 'release' / APK), timeout=240)
+        installed = adb('shell', 'dumpsys', 'package', PACKAGE); (evidence / 'installed-package.txt').write_text(installed)
+        require(re.search(r'\bversionCode=654\b', installed) and re.search(r'\bversionName=6\.0\.54\b', installed)
+                and not re.search(r'flags=\[[^\]]*\bDEBUGGABLE\b', installed), 'Installed release package differs')
+        started = adb('shell', 'am', 'start', '-W', '-n', PACKAGE + '/black.mouse.home.MainActivity')
+        require('Status: ok' in started and 'Error:' not in started, 'Signed APK launch failed')
+        wait_for('home_address'); wait_for('home_burrow'); capture('01-signed-home')
+        click('home_burrow'); wait_for('room_*'); capture('02-signed-bottom-norka'); adb('shell', 'input', 'keyevent', '4')
+        click('home_windows'); wait_for('new_window'); capture('03-signed-windows'); click('new_window'); wait_for('home_address')
+        adb('shell', 'am', 'force-stop', PACKAGE); adb('shell', 'am', 'start', '-W', '-n', PACKAGE + '/black.mouse.home.MainActivity')
+        wait_for('home_address'); wait_for('home_burrow'); capture('04-signed-restart')
+        require(adb('shell', 'pidof', PACKAGE).strip(), 'Production process is not alive')
+        errors = adb('logcat', '-d', '-s', 'AndroidRuntime:E')
+        require('FATAL EXCEPTION' not in errors and 'Process: ' + PACKAGE not in errors, 'Signed release crashed')
+        receipt.update(passed=True, actualSignedApkInstalled=True, nativeHomeVisible=True, bottomNorkaVisible=True, newWindowVisible=True, processRestartVisible=True, emulatorApi=35)
+    finally:
+        (evidence / 'runtime-errors.txt').write_text(adb('logcat', '-d', '-s', 'AndroidRuntime:E', allow_failure=True))
+        write_json(evidence / 'receipt.json', receipt)
+    print('MOUSE_HOME54_PRODUCTION_SIGNED_APK_NATIVE_LAUNCH_PASSED')
+
+
+def public_services(pin, out):
+    url = f'https://raw.githubusercontent.com/{SOURCE_REPO}/{pin["source"]}/infra/mouse-services/public-probe.py'
+    record, data = public_get(url, 65536)
+    require(record['size'] == 4083 and record['sha256'] == PUBLIC_PROBE_SHA, 'Public probe differs from reviewed code')
+    script = out / 'public-probe.py'; script.write_bytes(data)
+    run([sys.executable, '-B', script, '--output', out / 'public-services.json', '--require-ready'], timeout=75)
+    result = read_json(out / 'public-services.json')
+    require(result.get('ready') is True and all(result.get(k) == 0 for k in ('accountsCreated', 'transferRoomsCreated', 'filesUploaded')), 'Mouse ID/Flash read-only readiness missing')
+    return result
+
+
+def require_unused_tag():
+    base = f'repos/{RELEASE_REPO}'
+    require(api(f'{base}/git/ref/tags/{TAG}', missing=True) is None and api(f'{base}/releases/tags/{TAG}', missing=True) is None, 'Immutable Home54 tag/release already exists')
+    for page in range(1, 21):
+        rows = api(f'{base}/releases?per_page=100&page={page}')
+        require(not any(row['tag_name'] == TAG for row in rows), 'Existing Home54 draft will not be overwritten')
+        if len(rows) < 100:
+            return
+    raise ValueError('Release inventory exceeds bounded check')
+
+
+def upload(release_id, path):
+    url = f'https://uploads.github.com/repos/{RELEASE_REPO}/releases/{release_id}/assets?name=' + urllib.parse.quote(path.name, safe='')
+    request = urllib.request.Request(url, data=path.read_bytes(), method='POST', headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+             'Accept': 'application/vnd.github+json', 'Content-Type': 'application/octet-stream', 'X-GitHub-Api-Version': '2022-11-28'})
+    with urllib.request.urlopen(request, timeout=600) as response:
+        value = json.load(response)
+    require(value.get('name') == path.name and value.get('state') == 'uploaded', 'Asset upload result differs')
+
+
+def verify_release(release, publisher, files, notes, draft):
+    require(release.get('tag_name') == TAG and release.get('target_commitish') == publisher and release.get('draft') is draft
+            and release.get('prerelease') is True and release.get('body') == notes, 'Release identity/status changed')
+    assets = release['assets']
+    require(len(assets) == len(PAYLOAD_FILES) and {a['name'] for a in assets} == PAYLOAD_FILES, 'Immutable asset set differs')
+    for asset in assets:
+        expected = files[asset['name']]
+        require(asset['state'] == 'uploaded' and asset['size'] == expected['size'] and asset.get('digest') == 'sha256:' + expected['sha256'], 'Published asset digest differs')
+        if not draft:
+            require(asset['browser_download_url'] == f'https://github.com/{RELEASE_REPO}/releases/download/{TAG}/{asset["name"]}', 'Public asset URL differs')
+
+
+def require_new_feed(entries):
+    require(FEED not in entries, 'Home Android feed already exists; refusing overwrite or downgrade')
+
+
+def leaf_map(tree):
+    require(tree.get('truncated') is False, 'Complete release tree required')
+    return {e['path']: (e['mode'], e['type'], e['sha']) for e in tree['tree'] if e['type'] != 'tree'}
+
+
+def activate_feed(pin, release, files, out):
+    base = f'repos/{RELEASE_REPO}'
+    # A fresh main parent plus non-force update is a compare-and-swap lease:
+    # concurrent commits make this candidate a non-fast-forward and are refused.
+    parent = api(f'{base}/git/ref/heads/main')['object']['sha']
+    commit = api(f'{base}/git/commits/{parent}'); before = leaf_map(api(f'{base}/git/trees/{commit["tree"]["sha"]}?recursive=1'))
+    require_new_feed(before)
+    apk = next(a for a in release['assets'] if a['name'] == APK)
+    value = {'schema': 1, 'platform': 'android', 'arch': 'universal', 'applicationId': PACKAGE, 'versionCode': CODE, 'version': VERSION,
+             'url': apk['browser_download_url'], 'size': files[APK]['size'], 'digest': 'sha256:' + files[APK]['sha256'], 'minSdk': 26, 'targetSdk': 35,
+             'signerSha256': SIGNER, 'source': pin['source'], 'sourceRun': pin['run'], 'sourceAttempt': pin['attempt'],
+             'publishedAt': release['published_at'], 'prerelease': True, 'physicalPhoneVerified': False, 'fullAcceptance': False,
+             'actualSignedApkEmulatorVerified': True, 'notes': '\n'.join(pin['changes'])}
+    raw = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+    blob = api(f'{base}/git/blobs', 'POST', {'content': base64.b64encode(raw).decode(), 'encoding': 'base64'})
+    tree = api(f'{base}/git/trees', 'POST', {'base_tree': commit['tree']['sha'], 'tree': [{'path': FEED, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']}]})
+    after = leaf_map(api(f'{base}/git/trees/{tree["sha"]}?recursive=1'))
+    require({k: v for k, v in after.items() if k != FEED} == before and after.get(FEED) == ('100644', 'blob', blob['sha']), 'Other feed/registry/source paths changed')
+    candidate = api(f'{base}/git/commits', 'POST', {'message': 'Publish verified Mouse Home Android 6.0.54 download channel', 'tree': tree['sha'], 'parents': [parent]})
+    require([p['sha'] for p in candidate['parents']] == [parent], 'Unexpected publication commit parent')
+    write_json(out / 'feed-intent.json', {'expectedParent': parent, 'commit': candidate['sha'], 'onlyChangedPath': FEED, 'feed': value})
+    require(api(f'{base}/git/ref/heads/main')['object']['sha'] == parent, 'Main changed before feed commit; publication requires a fresh review')
+    api(f'{base}/git/refs/heads/main', 'PATCH', {'sha': candidate['sha'], 'force': False})
+    item = api(f'{base}/contents/{FEED}?ref={candidate["sha"]}')
+    require(item['sha'] == blob['sha'] and base64.b64decode(item['content']) == raw, 'Feed commit readback differs')
+    observed = None
+    url = f'https://raw.githubusercontent.com/{RELEASE_REPO}/main/{FEED}?mouse54={candidate["sha"]}'
+    for attempt in range(6):
+        try:
+            observed, data = public_get(url, 65536)
+            if data == raw:
+                break
+        except (urllib.error.URLError, ValueError):
+            pass
+        time.sleep(5)
+    else:
+        raise ValueError('Public feed readback pending; do not claim site delivery')
+    return {'commit': candidate['sha'], 'expectedParent': parent, 'onlyChangedPath': FEED, 'allOtherLeavesPreserved': True, 'publicReadback': observed, 'feed': value}
+
+
+def publish(pin, out, sdk):
+    meta = verify_signed(pin, out, sdk); native = read_json(out / 'signed/receipt.json')
+    require(native.get('passed') is True and native.get('sha256') == meta['sha256'] and native.get('size') == meta['size']
+            and native.get('signerSha256') == SIGNER and native.get('physicalPhoneVerified') is False
+            and all(native.get(k) is True for k in ('actualSignedApkInstalled', 'nativeHomeVisible', 'bottomNorkaVisible', 'newWindowVisible', 'processRestartVisible')), 'Actual signed production APK native acceptance required')
+    publisher = run(['git', 'rev-parse', 'HEAD']).stdout.decode().strip()
+    require(re.fullmatch('[0-9a-f]{40}', publisher) and publisher == os.environ.get('GITHUB_SHA') and os.environ.get('GITHUB_REPOSITORY') == RELEASE_REPO, 'Exact trusted publisher checkout required')
+    require(not run(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.strip(), 'Publisher checkout has uncommitted tracked edits')
+    current = provenance(pin); write_json(out / 'source-provenance-final.json', current)
+    public_services(pin, out); require_unused_tag()
+    base = f'repos/{RELEASE_REPO}'
+    require_new_feed(leaf_map(api(f'{base}/git/trees/main?recursive=1')))
+    release_dir = out / 'release'
+    verification = {'schema': 'mouse-home54-release/v1', 'applicationId': PACKAGE, 'version': VERSION, 'versionCode': CODE, 'minSdk': 26, 'targetSdk': 35,
+                    'source': pin['source'], 'sourceRun': pin['run'], 'sourceAttempt': pin['attempt'], 'sourceArtifacts': pin['artifacts'],
+                    'publisher': publisher, 'publisherRun': os.environ.get('GITHUB_RUN_ID'), 'publisherAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+                    **meta, 'actualSignedApkEmulatorVerified': True, 'physicalPhoneVerified': False, 'fullAcceptance': False}
+    write_json(release_dir / 'verification.json', verification)
+    with zipfile.ZipFile(release_dir / 'mouse-home54-evidence.zip', 'x', zipfile.ZIP_DEFLATED) as bundle:
+        for name in ('reviewed-pin.json', 'source-provenance.json', 'source-provenance-final.json', 'unsigned-entry-sha256.json', 'public-services.json'):
+            bundle.write(out / name, name)
+        for folder in ('input/native', 'signed'):
+            for p in sorted((out / folder).rglob('*')):
+                if p.is_file():
+                    bundle.write(p, p.relative_to(out).as_posix())
+        for name in ('build.json', 'badging.txt', 'SHA256SUMS.txt'):
+            bundle.write(out / 'input/unsigned' / name, 'source/' + name)
+    sums = ''.join(digest(release_dir / name) + '  ' + name + '\n' for name in sorted(PAYLOAD_FILES - {'SHA256SUMS.txt'}))
+    (release_dir / 'SHA256SUMS.txt').write_text(sums)
+    files = {name: {'size': (release_dir / name).stat().st_size, 'sha256': digest(release_dir / name)} for name in PAYLOAD_FILES}
+    notes = ('Mouse Home Android 6.0.54 — предварительная версия для проверки на телефоне.\n\n'
+             + '\n'.join('- ' + s for s in pin['changes']) + '\n\n'
+             + f'Исходники: https://github.com/{SOURCE_REPO}/commit/{pin["source"]}\n'
+             + f'Проверки: https://github.com/{SOURCE_REPO}/actions/runs/{pin["run"]}, attempt {pin["attempt"]}.\n'
+             + 'Подписан точный APK из успешного CI, без пересборки. Проверены исходные native-тесты и запуск подписанного APK на Android35.\n'
+             + 'Физический телефон ещё не проверен; ограничения платформ и сети остаются предметом проверки владельцем.\n'
+             + f'APK SHA-256: {files[APK]["sha256"]}\nSigner SHA-256: {SIGNER}\n')
+    receipt = {'schema': 'mouse-home54-publication/v1', 'source': pin['source'], 'publisher': publisher, 'files': files, 'published': False, 'feedAdvanced': False}
+    write_json(out / 'receipt.json', receipt)
+    created = api(f'{base}/releases', 'POST', {'tag_name': TAG, 'target_commitish': publisher, 'name': 'Mouse Home Android 6.0.54', 'body': notes, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
+    receipt['releaseId'] = created['id']; write_json(out / 'receipt.json', receipt)
+    for name in sorted(PAYLOAD_FILES):
+        upload(created['id'], release_dir / name)
+    draft = api(f'{base}/releases/{created["id"]}'); verify_release(draft, publisher, files, notes, True)
+    api(f'{base}/releases/{created["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
+    release = api(f'{base}/releases/{created["id"]}'); verify_release(release, publisher, files, notes, False)
+    require(api(f'{base}/git/ref/tags/{TAG}')['object']['sha'] == publisher, 'Immutable release tag points elsewhere')
+    receipt['published'] = True; write_json(out / 'receipt.json', receipt)
+    receipt['publicReadback'] = {}
+    for asset in release['assets']:
+        info, _ = public_get(asset['browser_download_url'], files[asset['name']]['size'])
+        require(info['size'] == files[asset['name']]['size'] and info['sha256'] == files[asset['name']]['sha256'], 'Anonymous full asset readback differs')
+        receipt['publicReadback'][asset['name']] = info
+    write_json(out / 'receipt.json', receipt)
+    receipt['channel'] = activate_feed(pin, release, files, out); receipt['feedAdvanced'] = True
+    write_json(out / 'receipt.json', receipt)
+    print('MOUSE_HOME54_IMMUTABLE_APK_PUBLIC_READBACK_AND_NEW_FEED_VERIFIED')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--phase', choices=('preflight', 'prepare', 'sign', 'smoke', 'publish'), required=True)
+    parser.add_argument('--pin', type=Path, default=Path(__file__).with_name('mouse654-android-pin.json'))
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--sdk', type=Path, default=Path(os.environ.get('ANDROID_HOME', '/missing-android-sdk')))
+    args = parser.parse_args(); pin = configure(args.pin)
+    if args.phase == 'preflight':
+        print('MOUSE_HOME54_REVIEWED_PIN_ACCEPTED_NO_WRITES'); return
+    require(args.output is not None, 'Private output directory required')
+    if args.phase == 'prepare': prepare(pin, args.pin, args.output)
+    elif args.phase == 'sign': sign(pin, args.output, args.sdk)
+    elif args.phase == 'smoke': signed_smoke(pin, args.output, args.sdk)
+    else: publish(pin, args.output, args.sdk)
+
+
+if __name__ == '__main__':
+    main()
