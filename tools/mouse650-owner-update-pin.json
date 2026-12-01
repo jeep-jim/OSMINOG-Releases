@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "template": false,
+  "version": "6.0.50",
+  "source": "bf38a7553646c8643d8cd20c18dfea48fffb9772",
+  "workflow": ".github/workflows/mouse-macos-port50.yml",
+  "runner": "macos-26",
+  "run": 46550455084,
+  "attempt": 1,
+  "job": 142312905537,
+  "artifact": 15440738548,
+  "archiveSize": 293368503,
+  "archiveSHA256": "42d22b3ae4005014975350e9928dff4065f0f07f8fccd9f2267e64c21add4442",
+  "files": {
+    "Mouse-Browser-6.0.50-mac-arm64.dmg": {
+      "size": 146946395,
+      "sha256": "cc5469cb07f8e5cc22ab18d7e382c2c5a89803e041ab41d0db1511ff3cc6da43"
+    },
+    "SHA256SUMS.txt": {
+      "size": 202,
+      "sha256": "fb236882e0a677ecc7fdf4c28b1b1bef3a1a4fd7de752412af915610a908bd61"
+    },
+    "Mouse-Browser-6.0.50-mac-arm64.zip": {
+      "size": 146996361,
+      "sha256": "400ee942342594e3e6f481ef25e131bcd0c8aeb01679e0b530438586a059312a"
+    },
+    "mouse-build.json": {
+      "size": 31888,
+      "sha256": "0a456e5874210cbb2be18f98c1536a0efa6e36b2aaf3fc09d188e3c946aae0e8"
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": true,
+  "nativeScrcpyEmulatorVerified": true,
+  "mainProcessWebRTCVerified": true,
+  "directUIVerified": true,
+  "evidenceArtifacts": {
+    "android": {
+      "job": 142312905469,
+      "artifact": 15439793912,
+      "archiveSize": 811813,
+      "archiveSHA256": "df8bee526091f99f0444fcf6ef8ab2e55edd07aae2e037c7ba2651b22c7c17cb"
+    },
+    "mac": {
+      "job": 142312905537,
+      "artifact": 15441147459,
+      "archiveSize": 3469422,
+      "archiveSHA256": "c911930b12782e886b34ac9c95f562aa83ff3455a2dbe5c6b0dd32c1b254acf9"
+    }
+  },
+  "changes": [
+    "Для разрешённого Android добавлена явная кнопка «Открыть телефон», параметры качества и управления свёрнуты.",
+    "Окно подключения остаётся открытым до первого нарисованного кадра; доступны стадии, отмена, ограниченное ожидание и повтор.",
+    "Первоначальная ошибка запуска Android сохраняется после очистки; остановленный сеанс запускается повторно явным действием.",
+    "Кнопка «Подключить без кабеля» открывает пошаговое сопряжение Android 11+ через Wireless debugging и QR без приложения-компаньона."
+  ],
+  "easeUIVerified": true
+}
