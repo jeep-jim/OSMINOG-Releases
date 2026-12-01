@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "template": true,
+  "version": "6.0.55",
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-home55.yml",
+  "runner": "macos-26",
+  "run": null,
+  "attempt": null,
+  "job": null,
+  "artifact": null,
+  "archiveSize": null,
+  "archiveSHA256": null,
+  "files": {
+    "Mouse-Browser-6.0.55-mac-arm64.dmg": {
+      "size": null,
+      "sha256": null
+    },
+    "Mouse-Browser-6.0.55-mac-arm64.zip": {
+      "size": null,
+      "sha256": null
+    },
+    "SHA256SUMS.txt": {
+      "size": null,
+      "sha256": null
+    },
+    "mouse-build.json": {
+      "size": null,
+      "sha256": null
+    }
+  },
+  "fullAcceptance": false,
+  "physicalPhoneVerified": false,
+  "nativeAndroidEmulatorVerified": null,
+  "nativeScrcpyEmulatorVerified": null,
+  "mainProcessWebRTCVerified": null,
+  "evidenceArtifacts": {
+    "android": {
+      "job": null,
+      "artifact": null,
+      "archiveSize": null,
+      "archiveSHA256": null
+    },
+    "mac": {
+      "job": null,
+      "artifact": null,
+      "archiveSize": null,
+      "archiveSHA256": null
+    }
+  },
+  "changes": [
+    "Общие изменения Флэша для пакетной обработки и восстановления подтверждённых частей передачи.",
+    "Общий код совместного просмотра Дома с отдельным согласием каждого владельца и остановкой при приватной границе.",
+    "USB-Порт предпочитает совместимый встроенный Порт Mouse Home55; прежний companion остаётся резервным путём при отсутствии Home.",
+    "Сохранены проверки обновления Mac52→55 и профиля, нативного legacy companion53, scrcpy и WebRTC."
+  ],
+  "homeUIVerified": null,
+  "controlUIVerified": null,
+  "publicationMode": "owner-prerelease-only",
+  "advanceChannel": false,
+  "websiteChanged": false,
+  "appModeHardwareScreenOffVerified": false
+}
