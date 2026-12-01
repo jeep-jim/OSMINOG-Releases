@@ -24,7 +24,7 @@ def pin_value():
     return {'schema': 'mouse-home-android-pin/v1', 'template': False, 'version': '6.0.54', 'source': 'b' * 40,
             'run': 123, 'attempt': 2, 'workflowSha256': 'c' * 64, 'debugApkSha256': 'd' * 64,
             'artifacts': {'unsigned': artifact(234, 345, M.UNSIGNED_FILES),
-                          'native': artifact(235, 346, {'receipt.json', 'instrumentation.txt', 'flash-instrumentation.txt', 'screens/home.png', 'desktop-flash/evidence/flash.png'})},
+                          'native': artifact(235, 346, {'receipt.json', 'instrumentation.txt', 'flash-instrumentation.txt', 'credential-instrumentation.txt', 'web-file-instrumentation.txt', 'screens/home.png', 'desktop-flash/evidence/flash.png'} | M.CREDENTIAL_FILES | M.WEB_FILE_FILES)},
             'physicalPhoneVerified': False, 'fullAcceptance': False, 'changes': ['Reviewed fixture change']}
 
 
@@ -44,6 +44,12 @@ class PublicationRefusals(unittest.TestCase):
                        lambda p: p.update(physicalPhoneVerified=True), lambda p: p.update(fullAcceptance=True),
                        lambda p: p.update(latest=True), lambda p: p['artifacts']['native'].update(id=345),
                        lambda p: p['artifacts']['unsigned']['files'].pop('build.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('credential-instrumentation.txt'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/credentials-save-fill.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/credentials-cross-origin-frame.png'),
+                       lambda p: p['artifacts']['native']['files'].pop('web-file-instrumentation.txt'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/web-file-input-saf-upload.json'),
+                       lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/web-cookie-download-saf.xml'),
                        lambda p: p['artifacts']['native']['files'].update({'../../escape': record(b'x')}),
                        lambda p: p['artifacts']['native']['files'].update({'signing.jks': record(b'x')})):
             value = copy.deepcopy(valid); change(value)
@@ -69,6 +75,14 @@ class PublicationRefusals(unittest.TestCase):
         (self.root / 'safe/receipt.json').write_bytes(b'changed')
         with self.assertRaises(ValueError): M.verify_members(self.root / 'safe', item['files'])
 
+    def test_public_evidence_pin_cannot_mutate_between_preparation_and_signing(self):
+        pin = pin_value()
+        M.write_json(self.root / 'prepared.json', {'pinSHA256': hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest()})
+        changed = copy.deepcopy(pin); changed['source'] = 'e' * 40
+        M.write_json(self.root / 'reviewed-pin.json', changed)
+        with self.assertRaisesRegex(ValueError, 'Public evidence pin changed'):
+            M.stage(pin, self.root)
+
     def test_traversal_duplicate_symlink_and_oversize_archives_refused(self):
         for number, name in enumerate(('../escape', '/absolute', 'nested/../escape', 'a\\b', 'C:escape')):
             archive = self.archive([(name, b'x')]); item = {**record(archive.read_bytes()), 'files': {name: record(b'x')}}
@@ -91,8 +105,20 @@ class PublicationRefusals(unittest.TestCase):
         r = {'schema': 'mouse-home-android-native/v1', 'source': p['source'], 'run': str(p['run']), 'attempt': str(p['attempt']),
              'apkSha256': p['debugApkSha256'], 'passed': True, 'physicalPhoneVerified': False, 'instrumentedTests': 6,
              'flashNativeTests': 3, 'directFlashVerified': True, 'normalWorkspaceSurvivesProcessDeath': True,
+             'credentialTests': 3, 'credentialSaveFillVerified': True, 'webFileTests': 2, 'webFileInteractionsVerified': True,
              'themeSurvivesProcessDeath': True, 'processRestartVisible': True}
         (folder / 'receipt.json').write_text(json.dumps(r)); (folder / 'instrumentation.txt').write_text('OK (6 tests)\n'); (folder / 'flash-instrumentation.txt').write_text('OK (3 tests)\n')
+        (folder / 'credential-instrumentation.txt').write_text('OK (3 tests)\n')
+        (folder / 'web-file-instrumentation.txt').write_text('OK (2 tests)\n')
+        for name, checks in M.CREDENTIAL_EVIDENCE.items():
+            M.write_json(folder / f'screens/home54-evidence/{name}.json', {
+                'schema': 'mouse-gecko-credentials/v1', 'passed': True, 'actualGecko': True, 'actualHttps': True,
+                'certificateExceptionUsed': False, 'actualNativePromptDelegate': True,
+                'actualNativeDialogs': name != 'credentials-cross-origin-frame', 'syntheticAccountPasswordFixture': True,
+                'biometricAuthenticationVerified': False, 'physicalPhoneVerified': False, 'checks': {k: True for k in checks},
+            })
+        for name, expected in M.WEB_FILE_EVIDENCE.items():
+            M.write_json(folder / f'screens/home54-evidence/{name}.json', expected)
         return p, folder, r
 
     def test_native_flags_need_raw_passed_instrumentation_and_exact_apk(self):
@@ -100,11 +126,65 @@ class PublicationRefusals(unittest.TestCase):
         for change in (lambda r: r.update(passed=False), lambda r: r.update(apkSha256='a' * 64), lambda r: r.update(attempt='1'),
                        lambda r: r.update(physicalPhoneVerified=True), lambda r: r.update(instrumentedTests=5),
                        lambda r: r.update(flashNativeTests=2), lambda r: r.update(directFlashVerified=False),
+                       lambda r: r.update(credentialTests=2), lambda r: r.update(credentialTests=True),
+                       lambda r: r.update(credentialSaveFillVerified=False),
+                       lambda r: r.update(webFileTests=1), lambda r: r.update(webFileTests=True),
+                       lambda r: r.update(webFileInteractionsVerified=False),
                        lambda r: r.update(normalWorkspaceSurvivesProcessDeath=False)):
             changed = copy.deepcopy(value); change(changed); (folder / 'receipt.json').write_text(json.dumps(changed))
             with self.assertRaises(ValueError): M.validate_native(pin, folder)
         (folder / 'receipt.json').write_text(json.dumps(value)); (folder / 'flash-instrumentation.txt').write_text('FAILURES!!!\nOK (3 tests)\n')
         with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_credential_gate_requires_raw_log_without_failure_or_duplicate_summary(self):
+        pin, folder, _ = self.native()
+        for raw in ('', 'OK (2 tests)\n', 'FAILURES!!!\nOK (3 tests)\n', 'OK (3 tests)\nINSTRUMENTATION_FAILED\n',
+                    'OK (3 tests)\nOK (3 tests)\n', 'OK (3 tests)\nProcess crashed\n'):
+            (folder / 'credential-instrumentation.txt').write_text(raw)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_credential_receipts_reject_tls_exception_false_check_and_unproven_claims(self):
+        pin, folder, _ = self.native()
+        path = folder / 'screens/home54-evidence/credentials-save-fill.json'
+        original = json.loads(path.read_text())
+        for change in (lambda r: r.update(certificateExceptionUsed=True), lambda r: r.update(actualHttps=False),
+                       lambda r: r.update(actualGecko=False), lambda r: r.update(passed=False),
+                       lambda r: r.update(physicalPhoneVerified=True), lambda r: r.update(biometricAuthenticationVerified=True),
+                       lambda r: r.update(syntheticAccountPasswordFixture=False), lambda r: r.update(actualNativePromptDelegate=False),
+                       lambda r: r['checks'].update(actualFilledFormSubmitted=False),
+                       lambda r: r['checks'].pop('metadataHasNoSecret'),
+                       lambda r: r['checks'].update(actualBiometrics=True)):
+            value = copy.deepcopy(original); change(value); path.write_text(json.dumps(value))
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        path.write_text(json.dumps(original))
+        frame_path = folder / 'screens/home54-evidence/credentials-cross-origin-frame.json'
+        frame = json.loads(frame_path.read_text()); frame['checks']['noSecretFill'] = False; frame_path.write_text(json.dumps(frame))
+        with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_web_file_gate_requires_exactly_two_raw_passes_without_failures(self):
+        pin, folder, _ = self.native()
+        for raw in ('', 'OK (1 test)\n', 'OK (3 tests)\n', 'FAILURES!!!\nOK (2 tests)\n',
+                    'OK (2 tests)\nINSTRUMENTATION_ABORTED\n', 'OK (2 tests)\nOK (2 tests)\n'):
+            (folder / 'web-file-instrumentation.txt').write_text(raw)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+
+    def test_web_file_receipts_reject_wrong_bytes_hash_extra_requests_or_unauthenticated_download(self):
+        pin, folder, _ = self.native()
+        for name, expected in M.WEB_FILE_EVIDENCE.items():
+            path = folder / f'screens/home54-evidence/{name}.json'
+            changes = [lambda r: r.update(bytes=r['bytes'] - 1), lambda r: r.update(bytes=str(r['bytes'])),
+                       lambda r: r.update(sha256='0' * 64), lambda r: r.update(requests=2), lambda r: r.update(requests=True),
+                       lambda r: r.update(selection='automatically selected'), lambda r: r.update(physicalPhoneVerified=True)]
+            if name == 'web-file-input-saf-upload':
+                changes += [lambda r: r.update(serverSha256='0' * 64), lambda r: r.update(sha256='0' * 64, serverSha256='0' * 64)]
+            else:
+                changes += [lambda r: r.update(authenticatedRequests=0), lambda r: r.update(authenticatedRequests=2),
+                            lambda r: r.update(authenticatedRequests=True), lambda r: r.update(expectedSha256='0' * 64),
+                            lambda r: r.update(sha256='0' * 64, expectedSha256='0' * 64)]
+            for change in changes:
+                value = copy.deepcopy(expected); change(value); path.write_text(json.dumps(value))
+                with self.assertRaises(ValueError): M.validate_native(pin, folder)
+            path.write_text(json.dumps(expected))
 
     def test_old_or_new_existing_feed_can_never_be_overwritten(self):
         M.require_new_feed({'channels/mouse/macos-arm64.json': object()})

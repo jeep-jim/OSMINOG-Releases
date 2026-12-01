@@ -36,6 +36,27 @@ UNSIGNED_FILES = {UNSIGNED, 'build.json', 'badging.txt', 'SHA256SUMS.txt'}
 PAYLOAD_FILES = {APK, 'SHA256SUMS.txt', 'verification.json', 'mouse-home54-evidence.zip'}
 JOBS = {'unsigned': ('Android Home source, filters, vault and APK', 'ubuntu-24.04'),
         'native': ('Actual Android Home navigation and private sessions', 'ubuntu-22.04')}
+CREDENTIAL_EVIDENCE = {
+    'credentials-save-fill': {'saveCallback', 'metadataHasNoSecret', 'explicitSelectCallback', 'actualFilledFormSubmitted'},
+    'credentials-cross-origin-frame': {'differentHttpsOriginFrame', 'noSecretFill', 'noVaultUnlock'},
+    'credentials-private-navigation': {'privateMetadataBlocked', 'actualSameOriginNavigation', 'staleSelectionRejected'},
+}
+CREDENTIAL_FILES = {f'screens/home54-evidence/{name}.{ext}' for name in CREDENTIAL_EVIDENCE for ext in ('json', 'png', 'xml')}
+# Exact deterministic payloads in the pinned HomeFileInteractionTest:
+# upload byte[i]=(19*i+23)%251, download byte[i]=(31*i+7)%251.
+WEB_FILE_EVIDENCE = {
+    'web-file-input-saf-upload': {
+        'bytes': 1048613, 'sha256': '467f627223bc3ab71f8b9cc85f8bd0c63c28c382c26faf472343e65ddf14b144',
+        'serverSha256': '467f627223bc3ab71f8b9cc85f8bd0c63c28c382c26faf472343e65ddf14b144', 'requests': 1,
+        'selection': 'explicit SAF document via instrumentation activity result',
+    },
+    'web-cookie-download-saf': {
+        'bytes': 1048667, 'sha256': '52e206d80bb69773c3065533009fb6da2cf45ac28a4a48b0b93ce7e3fdc68b2e',
+        'expectedSha256': '52e206d80bb69773c3065533009fb6da2cf45ac28a4a48b0b93ce7e3fdc68b2e', 'requests': 1,
+        'authenticatedRequests': 1, 'selection': 'explicit SAF destination via instrumentation activity result',
+    },
+}
+WEB_FILE_FILES = {f'screens/home54-evidence/{name}.{ext}' for name in WEB_FILE_EVIDENCE for ext in ('json', 'png', 'xml')}
 LIMIT = 768 * 1024 * 1024
 
 
@@ -101,7 +122,7 @@ def configure(path):
         if kind == 'unsigned':
             require(set(files) == UNSIGNED_FILES, 'Exact four unsigned package members required')
         else:
-            require({'receipt.json', 'instrumentation.txt', 'flash-instrumentation.txt'} <= set(files), 'Native receipt and both raw instrumentation results required')
+            require({'receipt.json', 'instrumentation.txt', 'flash-instrumentation.txt', 'credential-instrumentation.txt', 'web-file-instrumentation.txt'} | CREDENTIAL_FILES | WEB_FILE_FILES <= set(files), 'Native receipt, all four raw instrumentation results, credential and web-file evidence required')
             require(any(n.startswith('screens/') and n.endswith('.png') for n in files)
                     and any(n.startswith('desktop-flash/') and n.endswith('.png') for n in files), 'Native Home and desktop direct Flash captures required')
     require(pin['artifacts']['unsigned']['id'] != pin['artifacts']['native']['id']
@@ -219,12 +240,31 @@ def validate_native(pin, directory):
     require(r.get('passed') is True and r.get('physicalPhoneVerified') is False and r.get('apkSha256') == pin['debugApkSha256'], 'Native APK or pass status differs')
     require(type(r.get('instrumentedTests')) is int and r['instrumentedTests'] >= 6
             and type(r.get('flashNativeTests')) is int and r['flashNativeTests'] == 3 and r.get('directFlashVerified') is True, 'Actual Home and bidirectional direct Flash gates required')
+    require(type(r.get('credentialTests')) is int and r['credentialTests'] == 3
+            and r.get('credentialSaveFillVerified') is True, 'Actual Gecko credential save/select, origin and privacy gates required')
+    require(type(r.get('webFileTests')) is int and r['webFileTests'] == 2
+            and r.get('webFileInteractionsVerified') is True, 'Actual Gecko file input upload and authenticated download gates required')
     require(all(r.get(k) is True for k in ('normalWorkspaceSurvivesProcessDeath', 'themeSurvivesProcessDeath', 'processRestartVisible')), 'Native process-death persistence gates required')
-    raw = (directory / 'instrumentation.txt').read_text()
-    match = re.search(r'OK \((\d+) tests?\)', raw)
-    require(match and int(match.group(1)) == r['instrumentedTests'] and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', raw), 'Raw instrumentation result differs')
-    flash = (directory / 'flash-instrumentation.txt').read_text(); flash_match = re.search(r'OK \((\d+) tests?\)', flash)
-    require(flash_match and int(flash_match.group(1)) == 3 and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', flash), 'Raw bidirectional direct Flash instrumentation differs')
+    for filename, count in (('instrumentation.txt', r['instrumentedTests']), ('flash-instrumentation.txt', 3), ('credential-instrumentation.txt', 3), ('web-file-instrumentation.txt', 2)):
+        path = directory / filename
+        require(path.is_file() and path.stat().st_size <= 8 * 1024 * 1024, 'Missing or oversized raw instrumentation: ' + filename)
+        raw = path.read_text(); matches = re.findall(r'(?m)^OK \((\d+) tests?\)\s*$', raw)
+        require(matches == [str(count)] and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', raw), 'Raw instrumentation result differs: ' + filename)
+    for name, checks in CREDENTIAL_EVIDENCE.items():
+        evidence = read_json(directory / f'screens/home54-evidence/{name}.json')
+        expected = {'schema': 'mouse-gecko-credentials/v1', 'passed': True, 'actualGecko': True,
+                    'actualHttps': True, 'certificateExceptionUsed': False, 'actualNativePromptDelegate': True,
+                    'actualNativeDialogs': name != 'credentials-cross-origin-frame',
+                    'syntheticAccountPasswordFixture': True, 'biometricAuthenticationVerified': False,
+                    'physicalPhoneVerified': False}
+        require(all(evidence.get(k) == v and type(evidence.get(k)) is type(v) for k, v in expected.items()), 'Credential fixture provenance or actual HTTPS evidence differs: ' + name)
+        require(type(evidence.get('checks')) is dict and set(evidence['checks']) == checks
+                and all(value is True for value in evidence['checks'].values()), 'Credential origin/privacy assertion did not pass: ' + name)
+    for name, expected in WEB_FILE_EVIDENCE.items():
+        evidence = read_json(directory / f'screens/home54-evidence/{name}.json')
+        require(type(evidence) is dict and set(evidence) == set(expected)
+                and all(evidence.get(k) == v and type(evidence.get(k)) is type(v) for k, v in expected.items()),
+                'Exact web-file bytes, hashes, one authenticated response or explicit fixture selection differs: ' + name)
     return r
 
 
@@ -259,6 +299,7 @@ def apk_entries(path):
 def stage(pin, out):
     stamp = read_json(out / 'prepared.json')
     require(stamp.get('pinSHA256') == hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest(), 'Reviewed pin changed after preparation')
+    require(read_json(out / 'reviewed-pin.json') == pin, 'Public evidence pin changed after preparation')
     for kind, item in pin['artifacts'].items():
         verify_members(out / 'input' / kind, item['files'])
     validate_build(pin, out / 'input/unsigned'); validate_native(pin, out / 'input/native')
