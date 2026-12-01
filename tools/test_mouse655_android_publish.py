@@ -764,5 +764,100 @@ class PublicationRefusals(unittest.TestCase):
             self.assertEqual(captured['patches'], [])
 
 
+class SignedEmulatorReadiness(unittest.TestCase):
+    SETUP = 'priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.android.sdksetup/.DefaultActivity\n'
+    LAUNCHER = 'priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher\n'
+    RESOLVE = ('shell', 'cmd', 'package', 'resolve-activity', '--brief',
+               '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
+    PROPERTIES = {
+        ('shell', 'getprop', 'sys.boot_completed'),
+        ('shell', 'settings', 'get', 'global', 'device_provisioned'),
+        ('shell', 'settings', 'get', 'secure', 'user_setup_complete'),
+    }
+
+    def observe(self, folder, homes, deadline=120, read_delay=0):
+        now = [0.0]
+        calls = []
+        responses = iter(homes)
+        last = ['']
+        sleeps = []
+
+        def read(*arguments, timeout):
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, deadline - now[0])
+            calls.append(arguments)
+            now[0] += min(read_delay, timeout)
+            if arguments == self.RESOLVE:
+                last[0] = next(responses, last[0])
+                return last[0]
+            self.assertIn(arguments, self.PROPERTIES, 'Readiness waiting must not change provisioning or operate UI')
+            return '1\n' if last[0] == self.LAUNCHER or arguments[-1] == 'sys.boot_completed' else '0\n'
+
+        def sleep(seconds):
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, deadline - now[0])
+            sleeps.append(seconds)
+            now[0] += seconds
+
+        with patch.object(M.time, 'monotonic', side_effect=lambda: now[0]), \
+                patch.object(M.time, 'sleep', side_effect=sleep):
+            try:
+                result = M.wait_for_launcher_home(Path(folder), deadline, read)
+            finally:
+                self.calls = calls
+                self.elapsed = now[0]
+                self.sleeps = sleeps
+        return result
+
+    def test_automatic_setup_handoff_preserves_raw_outputs_without_writes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.observe(folder, [self.SETUP, self.SETUP, self.LAUNCHER]), self.LAUNCHER.splitlines()[-1])
+            attempts = json.loads((Path(folder) / 'boot-home-readiness.json').read_text())
+            self.assertEqual([item['resolveHome'] for item in attempts], [self.SETUP, self.SETUP, self.LAUNCHER])
+            self.assertEqual([item['state'] for item in attempts], ['sdk_setup', 'sdk_setup', 'launcher'])
+            self.assertEqual(attempts[0]['provisioning']['device_provisioned'], '0\n')
+            self.assertEqual(attempts[-1]['provisioning']['user_setup_complete'], '1\n')
+            self.assertEqual(self.calls.count(self.RESOLVE), 3)
+            self.assertEqual(self.sleeps, [1, 1])
+
+    def test_already_ready_launcher_does_not_wait(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.observe(folder, [self.LAUNCHER]), self.LAUNCHER.splitlines()[-1])
+            self.assertEqual(self.sleeps, [])
+
+    def test_unexpected_or_ambiguous_home_fails_before_retry(self):
+        for home in ('No activity found\n', 'other.launcher/.Main\n',
+                     'com.android.sdksetup/.DifferentActivity\n',
+                     'com.android.sdksetup/com.android.sdksetup.DefaultActivity\n',
+                     self.LAUNCHER + 'other.launcher/.Main\n', self.SETUP + self.LAUNCHER):
+            with self.subTest(home=home), tempfile.TemporaryDirectory() as folder:
+                with self.assertRaisesRegex(ValueError, 'Unexpected resolved HOME'):
+                    self.observe(folder, [home, self.LAUNCHER])
+                attempts = json.loads((Path(folder) / 'boot-home-readiness.json').read_text())
+                self.assertEqual(len(attempts), 1)
+                self.assertEqual(attempts[0]['state'], 'unexpected')
+                self.assertEqual(attempts[0]['resolveHome'], home)
+                self.assertEqual(self.calls.count(self.RESOLVE), 1)
+                self.assertEqual(self.sleeps, [])
+
+    def test_stuck_setup_cannot_extend_existing_deadline(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'readiness deadline exceeded'):
+                self.observe(folder, [self.SETUP], deadline=2.5, read_delay=.1)
+            attempts = json.loads((Path(folder) / 'boot-home-readiness.json').read_text())
+            self.assertTrue(attempts)
+            self.assertTrue(all(item['state'] == 'sdk_setup' for item in attempts))
+            self.assertLessEqual(self.elapsed, 2.5)
+
+    def test_launcher_at_deadline_is_not_accepted_without_readiness_properties(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'readiness deadline exceeded'):
+                self.observe(folder, [self.LAUNCHER], deadline=.2, read_delay=.2)
+            attempts = json.loads((Path(folder) / 'boot-home-readiness.json').read_text())
+            self.assertEqual(attempts[0]['resolveHome'], self.LAUNCHER)
+            self.assertEqual(attempts[0]['provisioning'], {})
+            self.assertEqual(self.elapsed, .2)
+
+
 if __name__ == '__main__':
     unittest.main()

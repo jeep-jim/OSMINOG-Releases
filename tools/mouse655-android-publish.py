@@ -519,6 +519,46 @@ def verify_signed(pin, out, sdk):
     return r
 
 
+def wait_for_launcher_home(evidence, deadline, boot_text):
+    """Observe the SDK image's automatic first-boot handoff without completing setup."""
+    attempts = []
+    path = evidence / 'boot-home-readiness.json'
+
+    def read(*arguments):
+        seconds = deadline - time.monotonic()
+        require(seconds > 0, 'Launcher HOME readiness deadline exceeded')
+        return boot_text(*arguments, timeout=min(10, seconds))
+
+    while True:
+        resolved = read('shell', 'cmd', 'package', 'resolve-activity', '--brief',
+                        '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
+        attempt = {'attempt': len(attempts) + 1, 'resolveHome': resolved,
+                   'remainingSeconds': max(0, round(deadline - time.monotonic(), 3)), 'provisioning': {}}
+        attempts.append(attempt)
+        write_json(path, attempts)
+        components = [line.strip() for line in resolved.splitlines()
+                      if re.fullmatch(r'[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+', line.strip())]
+        launcher = len(components) == 1 and re.fullmatch(r'com\.android\.launcher3/[^\s]+', components[0])
+        setup = components == ['com.android.sdksetup/.DefaultActivity']
+        attempt['state'] = 'launcher' if launcher else 'sdk_setup' if setup else 'unexpected'
+        write_json(path, attempts)
+        for name, arguments in (
+                ('sys.boot_completed', ('getprop', 'sys.boot_completed')),
+                ('device_provisioned', ('settings', 'get', 'global', 'device_provisioned')),
+                ('user_setup_complete', ('settings', 'get', 'secure', 'user_setup_complete'))):
+            attempt['provisioning'][name] = read('shell', *arguments)
+            write_json(path, attempts)
+        require(launcher or setup, 'Unexpected resolved HOME before signed APK testing: ' + resolved)
+        seconds = deadline - time.monotonic()
+        require(seconds > 0, 'Launcher HOME readiness deadline exceeded')
+        if launcher:
+            return components[0]
+        # Source6 observed this exact SDKSetup component after boot_completed=1.
+        # Wait only for its own transition within the original preparation budget.
+        # Never write provisioning settings, launch a substitute HOME or accept setup.
+        time.sleep(min(1, seconds))
+
+
 def prepare_signed_emulator(evidence):
     def adb(*args, **kwargs):
         return run(['adb', *args], **kwargs).stdout.decode('utf-8', 'replace')
@@ -572,9 +612,7 @@ def prepare_signed_emulator(evidence):
     adb('shell', 'wm', 'dismiss-keyguard', timeout=remaining(10))
     (evidence / 'boot-logcat.txt').write_text(boot_text('logcat', '-d', '-b', 'all'))
     (evidence / 'boot-last-anr.txt').write_text(boot_text('shell', 'dumpsys', 'activity', 'lastanr'))
-    resolved = boot_text('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
-    homes = re.findall(r'^com\.android\.launcher3/[^\s]+$', resolved, re.M)
-    require(len(homes) == 1, 'Expected API35 emulator launcher was not resolved')
+    home = wait_for_launcher_home(evidence, deadline, boot_text)
     while time.monotonic() < deadline:
         index += 1
         remote = f'/sdcard/mouse-home55-boot-{index}.xml'
@@ -613,7 +651,7 @@ def prepare_signed_emulator(evidence):
             require(x2 > x1 and y2 > y1, 'Observed launcher close button bounds invalid')
             adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2), timeout=remaining(10))
             restarted = adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.MAIN',
-                            '-c', 'android.intent.category.HOME', '-n', homes[0], timeout=remaining(45))
+                            '-c', 'android.intent.category.HOME', '-n', home, timeout=remaining(45))
             (evidence / 'boot-home-restart.txt').write_text(restarted)
             require('Status: ok' in restarted and 'Error:' not in restarted, 'Emulator launcher restart failed')
             recovered = True; healthy = 0
