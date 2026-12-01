@@ -408,29 +408,50 @@ def signed_smoke(pin, out, sdk):
         resolved = adb('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
         homes = re.findall(r'^com\.android\.launcher3/[^\s]+$', resolved, re.M)
         require(len(homes) == 1, 'Expected API35 emulator launcher was not resolved')
-        recovered = False; healthy = 0
-        for index in range(4):
+        recovered = False; healthy = 0; index = 0
+        deadline = time.monotonic() + 120
+        def remaining(cap):
+            seconds = deadline - time.monotonic()
+            require(seconds > 0, 'Emulator hierarchy readiness deadline exceeded')
+            return min(cap, seconds)
+        while time.monotonic() < deadline:
+            index += 1
             remote = f'/sdcard/mouse-home54-boot-{index}.xml'
-            adb('shell', 'rm', '-f', remote)
-            adb('shell', 'uiautomator', 'dump', remote, timeout=30)
-            xml = adb('shell', 'cat', remote, timeout=30)
-            (evidence / f'boot-window-{index}.xml').write_text(xml)
-            nodes = list(ET.fromstring(xml).iter('node'))
+            adb('shell', 'rm', '-f', remote, timeout=remaining(10))
+            phase = 'dump'
+            try:
+                dumped = run(['adb', 'shell', 'uiautomator', 'dump', remote], timeout=remaining(30), allow_failure=True)
+                write_json(evidence / f'boot-dump-{index}.json', {'returnCode': dumped.returncode, 'output': dumped.stdout.decode('utf-8', 'replace')})
+                phase = 'read'
+                readback = run(['adb', 'shell', 'cat', remote], timeout=remaining(10), allow_failure=True)
+                xml = readback.stdout.decode('utf-8', 'replace')
+                write_json(evidence / f'boot-read-{index}.json', {'returnCode': readback.returncode, 'output': xml})
+                if readback.returncode != 0 or not xml.strip():
+                    healthy = 0; time.sleep(min(1, max(0, deadline - time.monotonic()))); continue
+                (evidence / f'boot-window-{index}.xml').write_text(xml)
+                tree = ET.fromstring(xml); nodes = list(tree.iter('node'))
+                if tree.tag != 'hierarchy' or not nodes:
+                    healthy = 0; time.sleep(min(1, max(0, deadline - time.monotonic()))); continue
+            except (subprocess.TimeoutExpired, ET.ParseError) as error:
+                partial = getattr(error, 'stdout', None)
+                write_json(evidence / f'boot-unavailable-{index}.json', {'phase': phase, 'reason': type(error).__name__,
+                           'output': partial.decode('utf-8', 'replace') if isinstance(partial, bytes) else ''})
+                healthy = 0; time.sleep(min(1, max(0, deadline - time.monotonic()))); continue
             titles = [n.get('text') for n in nodes if n.get('resource-id') == 'android:id/alertTitle']
             close = [n for n in nodes if n.get('resource-id') == 'android:id/aerr_close']
             if titles:
                 require(titles == ["Quickstep isn't responding"] and len(close) == 1 and not recovered,
                         'Unexpected or repeated emulator dialog before signed APK testing')
-                screenshot = run(['adb', 'exec-out', 'screencap', '-p'], timeout=30).stdout
+                screenshot = run(['adb', 'exec-out', 'screencap', '-p'], timeout=remaining(30)).stdout
                 require(screenshot.startswith(b'\x89PNG\r\n\x1a\n'), 'Launcher ANR screenshot missing')
                 (evidence / 'boot-launcher-anr.png').write_bytes(screenshot)
                 bounds = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', close[0].get('bounds', ''))
                 require(bounds is not None, 'Observed launcher close button bounds missing')
                 x1, y1, x2, y2 = map(int, bounds.groups())
                 require(x2 > x1 and y2 > y1, 'Observed launcher close button bounds invalid')
-                adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+                adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2), timeout=remaining(10))
                 restarted = adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.MAIN',
-                                '-c', 'android.intent.category.HOME', '-n', homes[0], timeout=45)
+                                '-c', 'android.intent.category.HOME', '-n', homes[0], timeout=remaining(45))
                 (evidence / 'boot-home-restart.txt').write_text(restarted)
                 require('Status: ok' in restarted and 'Error:' not in restarted, 'Emulator launcher restart failed')
                 recovered = True; healthy = 0
@@ -441,7 +462,7 @@ def signed_smoke(pin, out, sdk):
                 if healthy == 2:
                     write_json(evidence / 'emulator-ready.json', {'responsiveDumps': 2, 'bootLauncherRecovered': recovered})
                     return
-            time.sleep(1)
+            time.sleep(min(1, max(0, deadline - time.monotonic())))
         raise ValueError('Emulator did not become responsive before signed APK testing')
     def hierarchy():
         adb('shell', 'uiautomator', 'dump', '/sdcard/mouse-home54.xml')
