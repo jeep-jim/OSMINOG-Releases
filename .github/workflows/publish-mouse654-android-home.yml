@@ -44,6 +44,9 @@ jobs:
           PY
   signed-release:
     needs: preflight
+    outputs:
+      publisher_artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      publisher_attempt: ${{ steps.publisher_identity.outputs.attempt }}
     if: >-
       github.repository == 'jeep-jim/OSMINOG-Releases' &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/mouse/publish54-android-home') &&
@@ -60,7 +63,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - name: Allocate the private publisher stage
-        run: echo "HOME54_STAGE=$RUNNER_TEMP/mouse-home54-publisher" >> "$GITHUB_ENV"
+        id: publisher_identity
+        run: |
+          echo "HOME54_STAGE=$RUNNER_TEMP/mouse-home54-publisher" >> "$GITHUB_ENV"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - name: Install exact Android36 package verification tools
@@ -86,6 +92,7 @@ jobs:
       - name: Verify public services, publish immutable APK, read every public byte, create only Home Android feed
         run: python3 -B tools/mouse654-android-publish.py --phase publish --output "$HOME54_STAGE"
       - name: Preserve signed candidate and publication evidence even on failure
+        id: publisher_evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -99,5 +106,47 @@ jobs:
             ${{ env.HOME54_STAGE }}/public-services.json
             ${{ env.HOME54_STAGE }}/feed-intent.json
             ${{ env.HOME54_STAGE }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  website:
+    name: Verify public Mouse Home website delivery
+    needs: signed-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Read only the successful signing job's exact evidence artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.signed-release.outputs.publisher_artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/mouse-home54-website-input
+      - name: Wait for the exact catalog and verify one anonymous website APK stream
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/mouse654-android-site.py \
+            --input "$RUNNER_TEMP/mouse-home54-website-input" \
+            --output "$RUNNER_TEMP/mouse-home54-website-evidence" \
+            --publisher-source "$GITHUB_SHA" \
+            --publisher-run "$GITHUB_RUN_ID" \
+            --publisher-attempt "${{ needs.signed-release.outputs.publisher_attempt }}" \
+            --publisher-artifact "${{ needs.signed-release.outputs.publisher_artifact }}" \
+            2>&1 | tee "$RUNNER_TEMP/mouse-home54-website.log"
+      - name: Preserve independent website receipt and raw public evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-home54-website-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse-home54-website-evidence/
+            ${{ runner.temp }}/mouse-home54-website.log
           if-no-files-found: warn
           retention-days: 14
