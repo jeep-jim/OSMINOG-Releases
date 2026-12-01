@@ -399,6 +399,50 @@ def signed_smoke(pin, out, sdk):
     meta = verify_signed(pin, out, sdk); evidence = out / 'signed'; receipt = {**meta, 'schema': 'mouse-home54-signed-native/v1', 'passed': False, 'physicalPhoneVerified': False}
     def adb(*args, **kwargs):
         return run(['adb', *args], **kwargs).stdout.decode('utf-8', 'replace')
+    def prepare_emulator():
+        require(adb('shell', 'getprop', 'sys.boot_completed').strip() == '1', 'Emulator boot is incomplete')
+        adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP')
+        adb('shell', 'wm', 'dismiss-keyguard')
+        (evidence / 'boot-logcat.txt').write_text(adb('logcat', '-d', '-b', 'all', timeout=30))
+        (evidence / 'boot-last-anr.txt').write_text(adb('shell', 'dumpsys', 'activity', 'lastanr', timeout=30))
+        resolved = adb('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
+        homes = re.findall(r'^com\.android\.launcher3/[^\s]+$', resolved, re.M)
+        require(len(homes) == 1, 'Expected API35 emulator launcher was not resolved')
+        recovered = False; healthy = 0
+        for index in range(4):
+            remote = f'/sdcard/mouse-home54-boot-{index}.xml'
+            adb('shell', 'rm', '-f', remote)
+            adb('shell', 'uiautomator', 'dump', remote, timeout=30)
+            xml = adb('shell', 'cat', remote, timeout=30)
+            (evidence / f'boot-window-{index}.xml').write_text(xml)
+            nodes = list(ET.fromstring(xml).iter('node'))
+            titles = [n.get('text') for n in nodes if n.get('resource-id') == 'android:id/alertTitle']
+            close = [n for n in nodes if n.get('resource-id') == 'android:id/aerr_close']
+            if titles:
+                require(titles == ["Quickstep isn't responding"] and len(close) == 1 and not recovered,
+                        'Unexpected or repeated emulator dialog before signed APK testing')
+                screenshot = run(['adb', 'exec-out', 'screencap', '-p'], timeout=30).stdout
+                require(screenshot.startswith(b'\x89PNG\r\n\x1a\n'), 'Launcher ANR screenshot missing')
+                (evidence / 'boot-launcher-anr.png').write_bytes(screenshot)
+                bounds = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', close[0].get('bounds', ''))
+                require(bounds is not None, 'Observed launcher close button bounds missing')
+                x1, y1, x2, y2 = map(int, bounds.groups())
+                require(x2 > x1 and y2 > y1, 'Observed launcher close button bounds invalid')
+                adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+                restarted = adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.MAIN',
+                                '-c', 'android.intent.category.HOME', '-n', homes[0], timeout=45)
+                (evidence / 'boot-home-restart.txt').write_text(restarted)
+                require('Status: ok' in restarted and 'Error:' not in restarted, 'Emulator launcher restart failed')
+                recovered = True; healthy = 0
+            else:
+                require(not close and not any(n.get('package') == 'android' for n in nodes), 'Unexpected system modal before signed APK testing')
+                require(any(n.get('package') == 'com.android.launcher3' for n in nodes), 'Emulator launcher is not visibly ready')
+                healthy += 1
+                if healthy == 2:
+                    write_json(evidence / 'emulator-ready.json', {'responsiveDumps': 2, 'bootLauncherRecovered': recovered})
+                    return
+            time.sleep(1)
+        raise ValueError('Emulator did not become responsive before signed APK testing')
     def hierarchy():
         adb('shell', 'uiautomator', 'dump', '/sdcard/mouse-home54.xml')
         return adb('shell', 'cat', '/sdcard/mouse-home54.xml')
@@ -427,12 +471,15 @@ def signed_smoke(pin, out, sdk):
     try:
         adb('wait-for-device'); require(adb('shell', 'getprop', 'ro.kernel.qemu').strip() == '1', 'Actual Android emulator required')
         require(adb('shell', 'getprop', 'ro.build.version.sdk').strip() == '35', 'Android35 emulator required')
-        adb('shell', 'wm', 'size', '1080x2400'); adb('shell', 'wm', 'density', '420'); adb('logcat', '-c')
+        (evidence / 'device-display.txt').write_text(adb('shell', 'wm', 'size') + adb('shell', 'wm', 'density'))
+        prepare_emulator()
+        adb('logcat', '-c')
         adb('install', '--no-streaming', str(out / 'release' / APK), timeout=240)
         installed = adb('shell', 'dumpsys', 'package', PACKAGE); (evidence / 'installed-package.txt').write_text(installed)
         require(re.search(r'\bversionCode=654\b', installed) and re.search(r'\bversionName=6\.0\.54\b', installed)
                 and not re.search(r'flags=\[[^\]]*\bDEBUGGABLE\b', installed), 'Installed release package differs')
         started = adb('shell', 'am', 'start', '-W', '-n', PACKAGE + '/black.mouse.home.MainActivity')
+        (evidence / 'launch.txt').write_text(started)
         require('Status: ok' in started and 'Error:' not in started, 'Signed APK launch failed')
         wait_for('home_address'); wait_for('home_burrow'); capture('01-signed-home')
         click('home_burrow'); wait_for('room_*'); capture('02-signed-bottom-norka'); adb('shell', 'input', 'keyevent', '4')
