@@ -400,33 +400,73 @@ def signed_smoke(pin, out, sdk):
     def adb(*args, **kwargs):
         return run(['adb', *args], **kwargs).stdout.decode('utf-8', 'replace')
     def prepare_emulator():
-        require(adb('shell', 'getprop', 'sys.boot_completed').strip() == '1', 'Emulator boot is incomplete')
-        adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP')
-        adb('shell', 'wm', 'dismiss-keyguard')
-        (evidence / 'boot-logcat.txt').write_text(adb('logcat', '-d', '-b', 'all', timeout=30))
-        (evidence / 'boot-last-anr.txt').write_text(adb('shell', 'dumpsys', 'activity', 'lastanr', timeout=30))
-        resolved = adb('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
-        homes = re.findall(r'^com\.android\.launcher3/[^\s]+$', resolved, re.M)
-        require(len(homes) == 1, 'Expected API35 emulator launcher was not resolved')
-        recovered = False; healthy = 0; index = 0
         deadline = time.monotonic() + 120
+        recovered = False; healthy = 0; index = 0; transport_epoch = 0
+        transport_failure = re.compile(r'device offline|waiting for device|(?:^|\n)(?:adb: )?(?:error: )?closed\s*$|unexpected EOF', re.I)
         def remaining(cap):
             seconds = deadline - time.monotonic()
-            require(seconds > 0, 'Emulator hierarchy readiness deadline exceeded')
+            require(seconds > 0, 'Emulator readiness deadline exceeded')
             return min(cap, seconds)
+        def boot_command(*args, timeout=30, allow_failure=False):
+            # Only pre-install observations use this helper. App installation,
+            # launch, interaction and observed-dialog actions are never retried.
+            nonlocal healthy, transport_epoch
+            while True:
+                timed_out = None
+                try:
+                    result = run(['adb', *args], timeout=remaining(timeout), allow_failure=True)
+                    if result.returncode == 0:
+                        return result
+                    output = result.stdout
+                except subprocess.TimeoutExpired as error:
+                    timed_out = error; output = error.stdout or b''
+                message = output.decode('utf-8', 'replace')
+                if not transport_failure.search(message):
+                    if timed_out is not None:
+                        raise timed_out
+                    require(allow_failure, 'Pre-install ADB observation failed: ' + ' '.join(args))
+                    return result
+                transport_epoch += 1; healthy = 0
+                write_json(evidence / f'boot-transport-{transport_epoch}.json', {'command': list(args),
+                           'returnCode': None if timed_out is not None else result.returncode,
+                           'timedOut': timed_out is not None, 'output': message})
+                for operation, cap in ((('reconnect', 'offline'), 10), (('wait-for-device',), 20)):
+                    try:
+                        recovery = run(['adb', *operation], timeout=remaining(cap), allow_failure=True)
+                        record = {'returnCode': recovery.returncode, 'timedOut': False, 'output': recovery.stdout.decode('utf-8', 'replace')}
+                    except subprocess.TimeoutExpired as error:
+                        record = {'returnCode': None, 'timedOut': True, 'output': (error.stdout or b'').decode('utf-8', 'replace')}
+                    write_json(evidence / f'boot-transport-{transport_epoch}-{operation[0]}.json', record)
+                    require(record['timedOut'] or record['returnCode'] == 0 or transport_failure.search(record['output']), 'Unexpected ADB recovery failure')
+                time.sleep(min(.25, max(0, deadline - time.monotonic())))
+        def boot_text(*args, **kwargs):
+            return boot_command(*args, **kwargs).stdout.decode('utf-8', 'replace')
+        boot_text('wait-for-device', timeout=30)
+        require(boot_text('shell', 'getprop', 'ro.kernel.qemu').strip() == '1', 'Actual Android emulator required')
+        require(boot_text('shell', 'getprop', 'ro.build.version.sdk').strip() == '35', 'Android35 emulator required')
+        require(boot_text('shell', 'getprop', 'sys.boot_completed').strip() == '1', 'Emulator boot is incomplete')
+        (evidence / 'device-display.txt').write_text(boot_text('shell', 'wm', 'size') + boot_text('shell', 'wm', 'density'))
+        adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP', timeout=remaining(10))
+        adb('shell', 'wm', 'dismiss-keyguard', timeout=remaining(10))
+        (evidence / 'boot-logcat.txt').write_text(boot_text('logcat', '-d', '-b', 'all'))
+        (evidence / 'boot-last-anr.txt').write_text(boot_text('shell', 'dumpsys', 'activity', 'lastanr'))
+        resolved = boot_text('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')
+        homes = re.findall(r'^com\.android\.launcher3/[^\s]+$', resolved, re.M)
+        require(len(homes) == 1, 'Expected API35 emulator launcher was not resolved')
         while time.monotonic() < deadline:
             index += 1
             remote = f'/sdcard/mouse-home54-boot-{index}.xml'
             adb('shell', 'rm', '-f', remote, timeout=remaining(10))
+            observed_transport_epoch = transport_epoch
             phase = 'dump'
             try:
-                dumped = run(['adb', 'shell', 'uiautomator', 'dump', remote], timeout=remaining(30), allow_failure=True)
+                dumped = boot_command('shell', 'uiautomator', 'dump', remote, timeout=30, allow_failure=True)
                 write_json(evidence / f'boot-dump-{index}.json', {'returnCode': dumped.returncode, 'output': dumped.stdout.decode('utf-8', 'replace')})
                 phase = 'read'
-                readback = run(['adb', 'shell', 'cat', remote], timeout=remaining(10), allow_failure=True)
+                readback = boot_command('shell', 'cat', remote, timeout=10, allow_failure=True)
                 xml = readback.stdout.decode('utf-8', 'replace')
                 write_json(evidence / f'boot-read-{index}.json', {'returnCode': readback.returncode, 'output': xml})
-                if readback.returncode != 0 or not xml.strip():
+                if transport_epoch != observed_transport_epoch or readback.returncode != 0 or not xml.strip():
                     healthy = 0; time.sleep(min(1, max(0, deadline - time.monotonic()))); continue
                 (evidence / f'boot-window-{index}.xml').write_text(xml)
                 tree = ET.fromstring(xml); nodes = list(tree.iter('node'))
@@ -490,9 +530,6 @@ def signed_smoke(pin, out, sdk):
         x1, y1, x2, y2 = map(int, bounds.groups()); require(x2 > x1 and y2 > y1, 'Invalid native target')
         adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
     try:
-        adb('wait-for-device'); require(adb('shell', 'getprop', 'ro.kernel.qemu').strip() == '1', 'Actual Android emulator required')
-        require(adb('shell', 'getprop', 'ro.build.version.sdk').strip() == '35', 'Android35 emulator required')
-        (evidence / 'device-display.txt').write_text(adb('shell', 'wm', 'size') + adb('shell', 'wm', 'density'))
         prepare_emulator()
         adb('logcat', '-c')
         adb('install', '--no-streaming', str(out / 'release' / APK), timeout=240)
