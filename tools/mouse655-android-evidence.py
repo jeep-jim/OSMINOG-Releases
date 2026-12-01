@@ -65,6 +65,30 @@ def home_control(tree, tag):
     need(len(matches) == 1, 'One exact visible native Home control required: ' + tag)
 
 
+def installation_source_control(tree, application_label, checked):
+    """Read the real API35 Settings Compose row without executing source helpers."""
+    need(isinstance(application_label, str) and 0 < len(application_label) <= 100
+         and checked in ('false', 'true'), 'Exact application label and grant state required')
+    nodes = [node for node in tree.iter('node') if node.get('package') == 'com.android.settings' and visible(node)]
+    texts = [node.get('text') for node in nodes]
+    need(texts.count('Install unknown apps') == 1 and texts.count(application_label) == 1,
+         'Raw Settings permission page must identify the owned application')
+    need(texts.count('Allow from this source') == 1, 'One exact installation source disclosure required')
+    rows = [node for node in nodes if node.get('checkable') == 'true' and node.get('clickable') == 'true'
+            and node.get('class') in ('android.view.View', 'android.widget.Switch',
+                                      'android.widget.CompoundButton', 'android.widget.CheckBox')]
+    need(len(rows) == 1 and rows[0].get('checked') == checked,
+         'Raw Android Settings must show the actual unambiguous source grant transition')
+    row = rows[0]
+    disclosure = [node for node in row.iter('node') if node.get('package') == 'com.android.settings'
+                  and visible(node) and node.get('text') == 'Allow from this source']
+    need(len(disclosure) == 1, 'Source disclosure must belong to the actual checkable Settings row')
+    left, top, right, bottom = map(int, re.findall(r'\d+', row.get('bounds')))
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', disclosure[0].get('bounds')))
+    need(left <= x1 < x2 <= right and top <= y1 < y2 <= bottom,
+         'Source permission label lies outside the observed toggle')
+
+
 def flash_wire_bytes(sizes):
     # v1 frames carry 16 header bytes and at most 16368 payload bytes;
     # each native 1 MiB block starts another frame sequence.
@@ -254,13 +278,7 @@ def verify_update(pin, directory, read):
     home_control(xml(evidence / 'update-available.xml'), 'update_download')
     home_control(xml(evidence / 'update-ready.xml'), 'update_install')
     for name, checked in (('update-unknown-sources-before', 'false'), ('update-unknown-sources-after', 'true')):
-        tree = xml(directory / (name + '.xml'))
-        switches = [node for node in tree.iter('node') if node.get('package') == 'com.android.settings' and visible(node)
-                    and node.get('checkable') == 'true' and (node.get('class') in ('android.widget.Switch', 'android.widget.CompoundButton', 'android.widget.CheckBox')
-                                                           or node.get('resource-id', '').endswith(':id/switch_widget'))]
-        need(len(switches) == 1 and switches[0].get('checked') == checked, 'Raw Android Settings must show the actual source grant transition')
-        texts = '\n'.join(node.get('text', '') for node in tree.iter('node') if node.get('package') == 'com.android.settings')
-        need(re.search(r'Allow from this source|Разрешить.*источник', texts, re.I), 'Wrong system permission page')
+        installation_source_control(xml(directory / (name + '.xml')), expected.get('applicationLabel'), checked)
     tree = xml(directory / 'update-system-confirmation.xml')
     owner = proof['installerPackage']
     buttons = [node for node in tree.iter('node') if node.get('package') == owner and visible(node)

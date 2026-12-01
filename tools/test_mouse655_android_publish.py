@@ -124,8 +124,12 @@ def extended_native_fixture(folder, pin):
     for name, tag in (('update-available', 'update_download'), ('update-ready', 'update_install')):
         xml_capture(evidence / (name + '.xml'), {'resource-id': tag})
     for name, checked in (('before', 'false'), ('after', 'true')):
-        xml_capture(folder / f'update-unknown-sources-{name}.xml', {'package': 'com.android.settings', 'text': 'Allow from this source'},
-                    {'package': 'com.android.settings', 'class': 'android.widget.Switch', 'checkable': 'true', 'checked': checked})
+        # Actual source5 API35 layout; only the after-state below is synthetic.
+        tree = ET.parse(Path(__file__).with_name('mouse655-android-unknown-sources-api35.xml')).getroot()
+        toggles = [node for node in tree.iter('node') if node.get('checkable') == 'true']
+        assert len(toggles) == 1
+        toggles[0].set('checked', checked)
+        (folder / f'update-unknown-sources-{name}.xml').write_bytes(ET.tostring(tree))
     xml_capture(folder / 'update-system-confirmation.xml',
                 {'package': 'com.android.packageinstaller', 'text': 'Mouse Home'},
                 {'package': 'com.android.packageinstaller', 'text': 'Do you want to update this app?'},
@@ -563,6 +567,33 @@ class PublicationRefusals(unittest.TestCase):
             path = folder / name; original = path.read_text(); path.write_text(change(original))
             with self.subTest(name=name), self.assertRaises(ValueError): M.validate_native(pin, folder)
             path.write_text(original)
+
+    def test_updater_permission_reader_binds_real_api35_compose_row_to_owned_app_and_disclosure(self):
+        # Independent raw snapshot: source5 run46703805385, job142849136094.
+        raw = Path(__file__).with_name('mouse655-android-unknown-sources-api35.xml').read_text()
+        E.installation_source_control(ET.fromstring(raw), 'Mouse Home', 'false')
+        for old, new in (('Mouse Home', 'Another app'), ('Install unknown apps', 'App permissions'),
+                         ('Allow from this source', 'Allow unrelated action'), ('com.android.settings', E.DEBUG_PACKAGE),
+                         ('checkable="true"', 'checkable="false"'),
+                         ('checked="false" clickable="true"', 'checked="false" clickable="false"'),
+                         ('checked="false" clickable="true"', 'checked="true" clickable="true"'),
+                         ('bounds="[0,968][1080,1124]"', 'bounds="[0,0][0,0]"'),
+                         ('bounds="[63,1015][610,1077]"', 'bounds="[63,1200][610,1250]"')):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                E.installation_source_control(ET.fromstring(raw.replace(old, new)), 'Mouse Home', 'false')
+        for mutation in ('duplicate-row', 'outside-row-label', 'duplicate-app-label'):
+            root = ET.fromstring(raw)
+            row = next(node for node in root.iter('node') if node.get('checkable') == 'true')
+            if mutation == 'duplicate-row':
+                root.append(copy.deepcopy(row))
+            elif mutation == 'outside-row-label':
+                label = next(node for node in row if node.get('text') == 'Allow from this source')
+                row.remove(label)
+                root.append(label)
+            else:
+                root.append(copy.deepcopy(next(node for node in root.iter('node') if node.get('text') == 'Mouse Home')))
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                E.installation_source_control(root, 'Mouse Home', 'false')
 
     def test_updater_compares_raw_profile_windows_bookmarks_preferences_and_sentinel_after_install(self):
         pin, folder, _ = self.native()
