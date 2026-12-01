@@ -269,10 +269,24 @@ def validate_native(pin, directory):
 
 
 def badging(report):
-    line = re.search(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", report)
-    require(line and line.groups() == (PACKAGE, str(CODE), VERSION), 'Wrong Android package/version; downgrade refused')
-    require("sdkVersion:'26'" in report and "targetSdkVersion:'35'" in report
-            and "launchable-activity: name='black.mouse.home.MainActivity'" in report and 'application-debuggable' not in report, 'Wrong SDK, launch activity or debuggable release')
+    lines = [line.strip() for line in report.splitlines()]
+    packages = [line for line in lines if line.startswith('package:')]
+    require(len(packages) == 1 and re.match(r"package:\s+name='black\.mouse\.home'\s+versionCode='654'\s+versionName='6\.0\.54'(?:\s|$)", packages[0]),
+            'Wrong or ambiguous Android package/version; downgrade refused')
+    for key in ('name', 'versionCode', 'versionName'):
+        require(len(re.findall(r"(?:^|\s)" + key + r"='[^']*'", packages[0])) == 1, 'Duplicate package identity/version field')
+    # AOSP d228691c8c4e renamed sdkVersion to minSdkVersion. Exactly one
+    # spelling may report the actual manifest minimum; neither is a fallback.
+    minimum = [line for line in lines if re.match(r'(?:minSdkVersion|sdkVersion)\s*:', line)]
+    target = [line for line in lines if re.match(r'targetSdkVersion\s*:', line)]
+    require(len(minimum) == 1 and len(target) == 1
+            and re.fullmatch(r"(?:minSdkVersion|sdkVersion)\s*:\s*'26'", minimum[0])
+            and re.fullmatch(r"targetSdkVersion\s*:\s*'35'", target[0]),
+            'SDK contract differs: exactly one minimum 26 and target 35 record required')
+    launch = [line for line in lines if line.startswith('launchable-activity:')]
+    require(len(launch) == 1 and re.match(r"launchable-activity:\s+name='black\.mouse\.home\.MainActivity'(?:\s|$)", launch[0])
+            and len(re.findall(r"(?:^|\s)name='[^']*'", launch[0])) == 1, 'Wrong or ambiguous Android launch activity')
+    require('application-debuggable' not in report, 'Release APK must not be debuggable')
 
 
 def run(args, timeout=120, allow_failure=False):

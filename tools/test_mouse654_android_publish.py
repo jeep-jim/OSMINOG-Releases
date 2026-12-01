@@ -100,6 +100,33 @@ class PublicationRefusals(unittest.TestCase):
                         report.replace("sdkVersion:'26'", "sdkVersion:'27'"), report + 'application-debuggable\n'):
             with self.assertRaises(ValueError): M.badging(changed)
 
+    def test_badging_accepts_each_aosp_minimum_label_without_weakening_identity(self):
+        for minimum in ("sdkVersion:'26'", "minSdkVersion:'26'", "minSdkVersion : '26'"):
+            report = "package: name='black.mouse.home' versionCode='654' versionName='6.0.54' platformBuildVersionName='16'\n" + minimum + "\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity' label='Mouse Home' icon=''\n"
+            M.badging(report)
+            for changed in (report.replace("'26'", "'25'"), report.replace("'35'", "'34'"),
+                            report.replace("versionName='6.0.54'", "versionName='6.0.55'"),
+                            report.replace('MainActivity', 'FlashActivity'), report + 'application-debuggable\n'):
+                with self.assertRaises(ValueError): M.badging(changed)
+
+    def test_badging_rejects_duplicate_conflicting_missing_or_lookalike_manifest_records(self):
+        package = "package: name='black.mouse.home' versionCode='654' versionName='6.0.54'\n"
+        report = package + "minSdkVersion:'26'\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity'\n"
+        for changed in (report + "sdkVersion:'26'\n", report + "sdkVersion:'27'\n", report + "minSdkVersion:'26'\n",
+                        report + "targetSdkVersion:'35'\n", report + "targetSdkVersion:'36'\n", report + package,
+                        report + "package: name='black.mouse.port' versionCode='653' versionName='6.0.53'\n",
+                        report.replace("versionName='6.0.54'", "versionName='6.0.54' versionCode='653'"),
+                        report.replace("versionName='6.0.54'", "versionName='6.0.54' versionName='6.0.54'"),
+                        report.replace("versionName='6.0.54'", "versionName='6.0.54' name='other.app'"),
+                        report + "launchable-activity: name='black.mouse.home.MainActivity'\n",
+                        report.replace("MainActivity'", "MainActivity' name='other.Activity'"),
+                        report.replace("minSdkVersion:'26'\n", ''), report.replace("targetSdkVersion:'35'\n", ''),
+                        report.replace("launchable-activity: name='black.mouse.home.MainActivity'\n", ''),
+                        report.replace("minSdkVersion:'26'", "application-label:'sdkVersion:26'"),
+                        report.replace("minSdkVersion:'26'", "minSdkVersion:'260'"),
+                        report.replace("targetSdkVersion:'35'", "targetSdkVersion:'35' trailing-data")):
+            with self.assertRaises(ValueError): M.badging(changed)
+
     def native(self):
         p = pin_value(); folder = self.root / 'native'; folder.mkdir(exist_ok=True)
         r = {'schema': 'mouse-home-android-native/v1', 'source': p['source'], 'run': str(p['run']), 'attempt': str(p['attempt']),
