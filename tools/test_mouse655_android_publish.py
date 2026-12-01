@@ -49,6 +49,7 @@ def extended_native_fixture(folder, pin):
     """Synthetic reader fixture only; these values are never a publication pin."""
     evidence = folder / 'screens/home54-evidence'
     write = lambda name, value: M.write_json(folder / name, value)
+    flash_completion_fixture(folder)
     write('screens/home54-evidence/home-share-native-capture.json', {
         'fixture': True, 'providerOnly': True, 'realGeckoPixels': True, 'visibleWindowSequence': ['red', 'blue', 'red'],
         'hiddenWindowExcluded': True, 'peerOverlayExcluded': True, 'width': 480, 'height': 640, 'maxFrameBytes': 131072})
@@ -129,6 +130,44 @@ def extended_native_fixture(folder, pin):
                 {'package': 'com.android.packageinstaller', 'text': 'Mouse Home'},
                 {'package': 'com.android.packageinstaller', 'text': 'Do you want to update this app?'},
                 {'package': 'com.android.packageinstaller', 'class': 'android.widget.Button', 'resource-id': 'android:id/button1', 'text': 'Update'})
+
+
+def flash_completion_fixture(folder):
+    """Synthetic format tests, never measured performance or native acceptance."""
+    evidence = folder / 'screens/home54-evidence'
+    def peer(direction, count, complete=True, native_bytes=None):
+        value = {'complete': complete, 'running': not complete, 'error': '', 'sent': 0, 'received': 0,
+                 'maxFrame': 16384, 'openChannels': 0 if complete else 1, 'stunOnly': True,
+                 'relayRejected': 'RELAY_FORBIDDEN', 'direct': [{'local': 'host', 'remote': 'srflx'}]}
+        value[direction] = count
+        if native_bytes is not None:
+            value['native'] = {'readBytes': native_bytes}
+        return value
+    before = peer('received', 1049616, complete=False)
+    desktop = peer('sent', 33587712, native_bytes=33554432)
+    M.write_json(evidence / 'flash-background-observation.json', {
+        'activityClosed': True, 'screenOff': True, 'desktopComplete': True, 'desktop': desktop,
+        'foregroundNotification': True, 'publishedFile': True, 'publishedBytes': 33554432,
+        'expectedBytes': 33554432, 'publishedSha256': E.FLASH_BACKGROUND_SHA, 'beforeActivityClose': before})
+    M.write_json(evidence / 'flash-background-screen-off.json', {
+        'activityClosed': True, 'screenOff': True, 'physicalPhone': False, 'verifiedBytes': 33554432,
+        'sha256': E.FLASH_BACKGROUND_SHA, 'foregroundNotificationBeforeActivityClose': True,
+        'serviceBeforeActivityClose': {'running': True, 'foreground': True, 'processIds': [1234]},
+        'foregroundNotificationAfterCleanup': False, 'serviceAfterCleanup': {'running': False, 'foreground': False, 'processIds': []},
+        'cleanupWaitMs': 100, 'beforeActivityClose': before, 'desktop': desktop})
+    files = []
+    for index in range(17):
+        size = 196480 if index == 16 else 196470
+        files.append({'path': f'Photos/image-{index + 1:02d}.webp', 'size': size,
+                      'sha256': hashlib.sha256(bytes([index + 1]) * size).hexdigest()})
+    M.write_json(evidence / 'flash-seventeen-file-timing.json', {
+        'nativeAndroidWebView': True, 'physicalPhone': False, 'fileCount': 17, 'verifiedBytes': 3340000,
+        'verifiedFiles': files, 'connectionSetupMs': 2000, 'acceptToProtocolCompleteMs': 3000,
+        'acceptToVerifiedMs': 3000, 'verifiedBytesPerSecond': 1113333,
+        'timing': {'clock': 'android.os.SystemClock.elapsedRealtime', 'connectionStartedMs': 1000,
+                   'authenticatedObservedMs': 3000, 'acceptClickStartedMs': 4000, 'protocolCompleteObservedMs': 7000,
+                   'independentAuditStartedMs': 7001, 'independentAuditFinishedMs': 7030},
+        'android': peer('received', 3343536), 'desktop': peer('sent', 3343536, native_bytes=3340000)})
 
 
 class PublicationRefusals(unittest.TestCase):
@@ -278,6 +317,7 @@ class PublicationRefusals(unittest.TestCase):
     def test_native_flags_need_raw_passed_instrumentation_and_exact_apk(self):
         pin, folder, value = self.native(); self.assertEqual(M.validate_native(pin, folder), value)
         for change in (lambda r: r.update(passed=False), lambda r: r.update(apkSha256='a' * 64), lambda r: r.update(attempt='1'),
+                       lambda r: r.update(source='a' * 40), lambda r: r.update(run='124'),
                        lambda r: r.update(physicalPhoneVerified=True), lambda r: r.update(instrumentedTests=5),
                        lambda r: r.update(flashNativeTests=2), lambda r: r.update(directFlashVerified=False),
                        lambda r: r.update(credentialTests=2), lambda r: r.update(credentialTests=True),
@@ -349,6 +389,94 @@ class PublicationRefusals(unittest.TestCase):
             pin = pin_value(); pin['artifacts']['native']['files'].pop(missing)
             with self.subTest(missing=missing), self.assertRaises(ValueError):
                 self.configure(pin)
+
+    def test_flash_background_and_timing_need_all_exact_pinned_members(self):
+        for missing in sorted(M.FLASH_COMPLETION_FILES):
+            pin = pin_value(); pin['artifacts']['native']['files'].pop(missing)
+            with self.subTest(missing=missing), self.assertRaises(ValueError): self.configure(pin)
+        pin, folder, _ = self.native()
+        for name in M.FLASH_COMPLETION_FILES:
+            path = folder / name; original = path.read_bytes(); path.unlink()
+            with self.subTest(missing=name), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            path.write_bytes(original)
+
+    def test_background_requires_full_hash_both_terminal_states_and_actual_service_cleanup(self):
+        pin, folder, _ = self.native()
+        changes = {
+            'flash-background-screen-off.json': [
+                lambda v: v.update(activityClosed=False), lambda v: v.update(screenOff=False),
+                lambda v: v.update(physicalPhone=True), lambda v: v.update(verifiedBytes=33554431),
+                lambda v: v.update(verifiedBytes=True), lambda v: v.update(sha256='0' * 64),
+                lambda v: v.update(foregroundNotificationBeforeActivityClose=False),
+                lambda v: v.update(foregroundNotificationAfterCleanup=True),
+                lambda v: v['serviceBeforeActivityClose'].update(running=False),
+                lambda v: v['serviceBeforeActivityClose'].update(foreground=False),
+                lambda v: v['serviceBeforeActivityClose'].update(processIds=[]),
+                lambda v: v['serviceBeforeActivityClose'].update(processIds=[True]),
+                lambda v: v['serviceAfterCleanup'].update(running=True),
+                lambda v: v['serviceAfterCleanup'].update(foreground=True),
+                lambda v: v['serviceAfterCleanup'].update(processIds=[1234]),
+                lambda v: v.update(cleanupWaitMs=True), lambda v: v.update(cleanupWaitMs=-1),
+                lambda v: v['beforeActivityClose'].update(complete=True),
+                lambda v: v['beforeActivityClose'].update(received=0),
+                lambda v: v['beforeActivityClose'].update(received=33554432),
+                lambda v: v['beforeActivityClose'].update(openChannels=0),
+                lambda v: v['desktop'].update(complete=False), lambda v: v['desktop'].update(sent=33587711),
+                lambda v: v['desktop'].update(error='closed before ACK'),
+                lambda v: v['desktop']['native'].update(readBytes=33554431),
+                lambda v: v['desktop']['direct'][0].update(remote='relay')],
+            'flash-background-observation.json': [
+                lambda v: v.update(activityClosed=False), lambda v: v.update(screenOff=False),
+                lambda v: v.update(desktopComplete=False), lambda v: v['desktop'].update(complete=False),
+                lambda v: v.update(publishedFile=False), lambda v: v.update(publishedBytes=1048576),
+                lambda v: v.update(expectedBytes=1048576), lambda v: v.update(publishedSha256='0' * 64),
+                lambda v: v['beforeActivityClose'].update(received=2097152),
+                lambda v: v.update(foregroundNotification=None)]}
+        for filename, mutations in changes.items():
+            path = folder / 'screens/home54-evidence' / filename; original = json.loads(path.read_text())
+            for mutate in mutations:
+                value = copy.deepcopy(original); mutate(value); M.write_json(path, value)
+                with self.subTest(file=filename, change=mutate), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+        # The first observation may precede removal; it must not be mistaken
+        # for the final post-cleanup state (which must remain false).
+        path = folder / 'screens/home54-evidence/flash-background-observation.json'
+        value = json.loads(path.read_text())
+        for notification in (True, False):
+            value['foregroundNotification'] = notification; M.write_json(path, value)
+            M.validate_native(pin, folder)
+
+    def test_flash_timing_requires_17_actual_hashes_correct_interval_math_and_direct_protocol_completion(self):
+        pin, folder, _ = self.native()
+        path = folder / 'screens/home54-evidence/flash-seventeen-file-timing.json'; original = json.loads(path.read_text())
+        mutations = [lambda v: v.update(nativeAndroidWebView=False), lambda v: v.update(physicalPhone=True),
+                     lambda v: v.update(fileCount=16), lambda v: v.update(verifiedBytes=3339999),
+                     lambda v: v['verifiedFiles'].pop(), lambda v: v['verifiedFiles'].reverse(),
+                     lambda v: v['verifiedFiles'][0].update(sha256='0' * 64),
+                     lambda v: v['verifiedFiles'][0].update(size=196471),
+                     lambda v: v['verifiedFiles'][0].update(path='Photos/another.webp'),
+                     lambda v: v.update(connectionSetupMs=2001), lambda v: v.update(acceptToProtocolCompleteMs=3001),
+                     lambda v: v.update(acceptToVerifiedMs=3030), lambda v: v.update(verifiedBytesPerSecond=1113334),
+                     lambda v: v['timing'].update(clock='wall-clock'),
+                     lambda v: v['timing'].update(connectionStartedMs=True),
+                     lambda v: v['timing'].update(authenticatedObservedMs=4001),
+                     lambda v: v['timing'].update(protocolCompleteObservedMs=4000),
+                     lambda v: v['timing'].update(independentAuditStartedMs=6999),
+                     lambda v: v['timing'].update(independentAuditFinishedMs=7000),
+                     lambda v: v['android'].update(complete=False), lambda v: v['desktop'].update(complete=False),
+                     lambda v: v['android'].update(received=3340000), lambda v: v['desktop'].update(sent=3340000),
+                     lambda v: v['desktop']['native'].update(readBytes=3339999),
+                     lambda v: v['desktop'].update(maxFrame=16385), lambda v: v['android'].update(stunOnly=False),
+                     lambda v: v['android']['direct'][0].update(local='relay')]
+        for mutate in mutations:
+            value = copy.deepcopy(original); mutate(value); M.write_json(path, value)
+            with self.subTest(change=mutate), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        # There is deliberately no benchmark speed threshold. Only measured
+        # timestamps, real bytes/hashes and rate arithmetic gate publication.
+        slower = copy.deepcopy(original)
+        slower['timing'].update(protocolCompleteObservedMs=64000, independentAuditStartedMs=64001, independentAuditFinishedMs=64030)
+        slower.update(acceptToProtocolCompleteMs=60000, acceptToVerifiedMs=60000, verifiedBytesPerSecond=55666)
+        M.write_json(path, slower); M.validate_native(pin, folder)
 
     def test_home_share_requires_real_selected_pixels_direct_rtc_independent_consent_and_private_revocation(self):
         pin, folder, _ = self.native()

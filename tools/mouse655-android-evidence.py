@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Independent Home55 sharing and native installer evidence readers; no product execution."""
+"""Independent Home55 Flash, sharing and native installer readers; no product execution."""
+import hashlib
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -19,6 +20,10 @@ UPDATE_FLAGS = {'prepUsesNoRestart', 'rawPrepPassed', 'actualSettingsCheck', 'ac
 PRESERVED_FLAGS = {'profilePreserved', 'windowsPreserved', 'bookmarksPreserved', 'themePreserved',
                    'languagePreserved', 'welcomePreserved', 'sentinelPreserved'}
 POLICY_STREAM_SHA = '205da1f1f726ddc1613b7e4bc0f16ff01c05431174fc759c297d844304bc587d'
+# home54-flash-desktop-fixture.cjs: 32 MiB, every byte is 0x56.
+FLASH_BACKGROUND_BYTES = 32 * 1048576
+FLASH_BACKGROUND_SHA = '235340a0fd496c802dcab30e9f9962d377c913285b5c53ac90653f0f628ff2ea'
+FLASH_TIMING_BYTES = 3340000
 
 
 def need(condition, message):
@@ -58,6 +63,100 @@ def home_control(tree, tag):
     matches = [node for node in tree.iter('node') if node.get('package') == DEBUG_PACKAGE
                and node.get('resource-id') == tag and visible(node)]
     need(len(matches) == 1, 'One exact visible native Home control required: ' + tag)
+
+
+def flash_wire_bytes(sizes):
+    # v1 frames carry 16 header bytes and at most 16368 payload bytes;
+    # each native 1 MiB block starts another frame sequence.
+    frames = 0
+    for size in sizes:
+        blocks, remainder = divmod(size, 1048576)
+        frames += blocks * ((1048576 + 16367) // 16368) + (remainder + 16367) // 16368
+    return sum(sizes) + frames * 16
+
+
+def flash_peer(value, complete, direction, wire_bytes):
+    need(type(value) is dict and value.get('complete') is complete and value.get('running') is (not complete)
+         and value.get('error') == '' and type(value.get('maxFrame')) is int and 0 < value['maxFrame'] <= 16384
+         and value.get('stunOnly') is True and value.get('relayRejected') == 'RELAY_FORBIDDEN',
+         'Actual bounded, error-free direct Flash state required')
+    need(type(value.get(direction)) is int and value[direction] == wire_bytes, 'Flash RTC frame bytes differ from the exact fixture payload')
+    pairs = value.get('direct')
+    need(type(pairs) is list and pairs and all(type(pair) is dict and pair.get('local') in ('host', 'srflx', 'prflx')
+                                            and pair.get('remote') in ('host', 'srflx', 'prflx') for pair in pairs),
+         'Flash completion must retain evidence of a direct non-relay candidate pair')
+
+
+def verify_flash_completion(directory, read):
+    """All files are already byte-pinned to the approved source/run by the publisher."""
+    evidence = directory / 'screens/home54-evidence'
+    observation = read(evidence / 'flash-background-observation.json')
+    background = read(evidence / 'flash-background-screen-off.json')
+    timing = read(evidence / 'flash-seventeen-file-timing.json')
+    need(all_true(background, ('activityClosed', 'screenOff', 'foregroundNotificationBeforeActivityClose'))
+         and background.get('physicalPhone') is False and background.get('foregroundNotificationAfterCleanup') is False,
+         'Actual closed Activity, screen off and removed completion notification required')
+    need(type(background.get('verifiedBytes')) is int and background['verifiedBytes'] == FLASH_BACKGROUND_BYTES
+         and background.get('sha256') == FLASH_BACKGROUND_SHA, 'Background transfer must publish the exact complete 32 MiB payload')
+    before_service = background.get('serviceBeforeActivityClose', {})
+    after_service = background.get('serviceAfterCleanup', {})
+    need(all_true(before_service, ('running', 'foreground'))
+         and type(before_service.get('processIds')) is list and len(before_service['processIds']) == 1
+         and positive(before_service['processIds'][0]), 'The OS must report the actual foreground service before Activity closure')
+    need(after_service.get('running') is False and after_service.get('foreground') is False and after_service.get('processIds') == []
+         and type(background.get('cleanupWaitMs')) is int and background['cleanupWaitMs'] >= 0,
+         'The actual unbound Flash service must terminate after verified completion')
+    before = background.get('beforeActivityClose', {})
+    need(type(before.get('received')) is int and 1048576 <= before['received'] < FLASH_BACKGROUND_BYTES,
+         'A real partial payload must still be in flight when the Activity closes')
+    flash_peer(before, False, 'received', before['received'])
+    need(type(before.get('openChannels')) is int and before['openChannels'] == 1, 'The real RTC channel must still be open before background continuation')
+    wire_bytes = flash_wire_bytes([FLASH_BACKGROUND_BYTES])
+    for result in (background, observation):
+        flash_peer(result.get('desktop'), True, 'sent', wire_bytes)
+        native = result['desktop'].get('native', {})
+        need(type(native.get('readBytes')) is int and native['readBytes'] == FLASH_BACKGROUND_BYTES,
+             'The actual desktop native source must read the whole background payload before receiving finish-ok')
+    need(all_true(observation, ('activityClosed', 'screenOff', 'desktopComplete', 'publishedFile'))
+         and type(observation.get('expectedBytes')) is int and observation['expectedBytes'] == FLASH_BACKGROUND_BYTES
+         and type(observation.get('publishedBytes')) is int and observation['publishedBytes'] == FLASH_BACKGROUND_BYTES
+         and observation.get('publishedSha256') == FLASH_BACKGROUND_SHA
+         and observation.get('beforeActivityClose') == before, 'Pre-cleanup observations must agree with the completed payload and closing state')
+    # This snapshot deliberately precedes the cleanup wait. Either notification
+    # state is valid here; only the separately sampled final state must be false.
+    need(type(observation.get('foregroundNotification')) is bool, 'Missing observed pre-cleanup notification state')
+    need(timing.get('nativeAndroidWebView') is True and timing.get('physicalPhone') is False
+         and type(timing.get('fileCount')) is int and timing['fileCount'] == 17
+         and type(timing.get('verifiedBytes')) is int and timing['verifiedBytes'] == FLASH_TIMING_BYTES,
+         'The timing fixture must independently verify all 17 files and their exact total bytes')
+    expected = []
+    for index in range(17):
+        size = FLASH_TIMING_BYTES // 17 + (FLASH_TIMING_BYTES % 17 if index == 16 else 0)
+        expected.append({'path': f'Photos/image-{index + 1:02d}.webp', 'size': size,
+                         'sha256': hashlib.sha256(bytes([index + 1]) * size).hexdigest()})
+    files = timing.get('verifiedFiles')
+    need(type(files) is list and len(files) == 17 and all(type(row) is dict and type(row.get('size')) is int for row in files)
+         and files == expected, 'Independent SAF readback must match each deterministic file size and complete SHA256')
+    clock = timing.get('timing', {})
+    keys = ('connectionStartedMs', 'authenticatedObservedMs', 'acceptClickStartedMs', 'protocolCompleteObservedMs',
+            'independentAuditStartedMs', 'independentAuditFinishedMs')
+    need(clock.get('clock') == 'android.os.SystemClock.elapsedRealtime' and all(positive(clock.get(key)) for key in keys),
+         'Actual monotonic connection, protocol and independent audit timestamps required')
+    started, authenticated, accepted, complete, audit_start, audit_end = (clock[key] for key in keys)
+    need(started < authenticated <= accepted < complete <= audit_start <= audit_end,
+         'Connection and accept-to-protocol timing must exclude the later independent SAF hash audit')
+    duration = complete - accepted
+    need(type(timing.get('connectionSetupMs')) is int and timing['connectionSetupMs'] == authenticated - started
+         and type(timing.get('acceptToProtocolCompleteMs')) is int and timing['acceptToProtocolCompleteMs'] == duration
+         and type(timing.get('acceptToVerifiedMs')) is int and timing['acceptToVerifiedMs'] == duration
+         and type(timing.get('verifiedBytesPerSecond')) is int and timing['verifiedBytesPerSecond'] == FLASH_TIMING_BYTES * 1000 // duration,
+         'Published Flash timing/rate must be calculated from the exact measured protocol interval')
+    wire_bytes = flash_wire_bytes([row['size'] for row in expected])
+    flash_peer(timing.get('android'), True, 'received', wire_bytes)
+    flash_peer(timing.get('desktop'), True, 'sent', wire_bytes)
+    native = timing['desktop'].get('native', {})
+    need(type(native.get('readBytes')) is int and native['readBytes'] == FLASH_TIMING_BYTES,
+         'The timing fixture must actually read and transmit every source byte')
 
 
 def verify_home_share(directory, read):

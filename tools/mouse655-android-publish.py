@@ -83,6 +83,8 @@ HOME_SHARE_FILES = {f'screens/home54-evidence/{name}.json' for name in
                     ('home-share-native-capture', 'home-share-native-permission', 'home-share-native-preview-bounds', 'flash-home-live')} | {
                     'screens/home54-evidence/home-share-visible-page-and-peer.png',
                     'screens/home54-evidence/flash-home-live.png', 'desktop-flash/flash-home-live.png'}
+FLASH_COMPLETION_FILES = {f'screens/home54-evidence/{name}.json' for name in
+                          ('flash-background-observation', 'flash-background-screen-off', 'flash-seventeen-file-timing')}
 UPDATE_CAPTURES = {'update-install-ready', 'update-install-return-ready', 'update-unknown-sources-before',
                    'update-unknown-sources-after', 'update-system-confirmation', 'update-restored-home', 'update-restored-settings'}
 UPDATE_FILES = ({f'{name}.{ext}' for name in UPDATE_CAPTURES for ext in ('png', 'xml')}
@@ -92,7 +94,7 @@ UPDATE_FILES = ({f'{name}.{ext}' for name in UPDATE_CAPTURES for ext in ('png', 
                    'update-native-install.json', 'update-replaced-process.json', 'update-before-package.txt', 'update-after-package.txt',
                    'update-preserved-home.json', 'update-restored-workspace.json', 'update-restored-preferences.xml'})
 NATIVE_REQUIRED_FILES = ({'receipt.json'} | {item[0] for item in NATIVE_GROUPS.values()} | CREDENTIAL_FILES
-                         | WEB_FILE_FILES | HOME55_FILES | HOME_SHARE_FILES | UPDATE_FILES)
+                         | WEB_FILE_FILES | HOME55_FILES | HOME_SHARE_FILES | FLASH_COMPLETION_FILES | UPDATE_FILES)
 FLASH_RESTART_BYTES, FLASH_RESTART_OFFSET = 2097243, 1048576
 # FlashProcessRestartTest.payload: byte[i]=(19*i+7)%251, 2 MiB + 91 bytes.
 FLASH_RESTART_SHA = '5d352492645e20cdf7ec7d4f743a3553fb656894604078260e5f593310b24401'
@@ -342,6 +344,7 @@ def validate_native(pin, directory):
     spec = importlib.util.spec_from_file_location('mouse655_android_evidence', Path(__file__).with_name('mouse655-android-evidence.py'))
     reader = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(reader)
+    reader.verify_flash_completion(directory, read_json)
     reader.verify_home_share(directory, read_json)
     candidate_sha = reader.verify_update(pin, directory, read_json)
     require(r['updateCandidateSha256'] == candidate_sha, 'Root native updater digest differs from installed-package evidence')
