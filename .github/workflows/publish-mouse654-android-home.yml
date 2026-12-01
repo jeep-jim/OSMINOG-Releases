@@ -56,10 +56,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONDONTWRITEBYTECODE: '1'
-      HOME54_STAGE: ${{ runner.temp }}/mouse-home54-publisher
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Allocate the private publisher stage
+        run: echo "HOME54_STAGE=$RUNNER_TEMP/mouse-home54-publisher" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - name: Install exact Android36 package verification tools
