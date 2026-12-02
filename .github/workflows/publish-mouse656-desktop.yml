@@ -108,7 +108,9 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install exact DMG and repeat native UI, RTC and52/55 upgrade gates
         run: |
-          python3 -B source/tools/mouse656-native.py \
+          python3 -B tools/mouse656-desktop-observe-native.py \
+            --observation-output "$RUNNER_TEMP/mouse56-publisher-macos/macos-observation" -- \
+            python3 -B source/tools/mouse656-native.py \
             --package "$RUNNER_TEMP/mouse56-prepared/candidates/macos/Mouse-Browser-6.0.56-mac-arm64.dmg" \
             --output "$RUNNER_TEMP/mouse56-publisher-macos/mouse56-native" \
             --source '${{ needs.preflight.outputs.source }}' \
