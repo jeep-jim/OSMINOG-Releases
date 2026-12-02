@@ -1,0 +1,234 @@
+name: Publish verified Mouse56 Mac and Windows
+on:
+  push:
+    branches: ['mouse/publish56-desktop']
+    paths: ['.github/workflows/publish-mouse656-desktop.yml', 'tools/mouse656-desktop-*', 'tools/test_mouse656_desktop_*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse56-desktop-publication
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+      source: ${{ steps.pin.outputs.source }}
+      source_run: ${{ steps.pin.outputs.source_run }}
+      source_attempt: ${{ steps.pin.outputs.source_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify refusal cases before any publication mutation
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse656_desktop_*.py' -v
+      - name: Require exact reviewed source and artifact pins
+        id: pin
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util, json, os
+          from pathlib import Path
+          path = Path('tools/mouse656-desktop-pin.json')
+          pin = json.loads(path.read_text())
+          reviewed = pin.get('template') is False
+          if reviewed:
+              spec = importlib.util.spec_from_file_location('desktop56', 'tools/mouse656-desktop-publish.py')
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              pin = module.configure(path)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('reviewed=' + str(reviewed).lower() + '\n')
+              for key, value in {'source': pin.get('source', ''), 'source_run': pin.get('run', ''), 'source_attempt': pin.get('attempt', '')}.items():
+                  output.write(key + '=' + str(value) + '\n')
+          print('Reviewed source accepted.' if reviewed else 'Template: publication remains disabled.')
+          PY
+  prepare:
+    needs: preflight
+    if: needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions: {contents: read, actions: read}
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ needs.preflight.outputs.source }}
+          path: source
+          persist-credentials: false
+      - name: Revalidate successful native jobs, exact packages and every raw proof
+        run: python3 -B tools/mouse656-desktop-publish.py prepare --output "$RUNNER_TEMP/mouse56-prepared" --source-tree "$GITHUB_WORKSPACE/source"
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        with:
+          name: mouse56-publisher-prepared-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse56-prepared/
+          if-no-files-found: error
+          retention-days: 14
+  fresh-macos:
+    needs: [preflight, prepare]
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions: {contents: read, actions: read}
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      CI: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ needs.preflight.outputs.source }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact }}
+          path: ${{ runner.temp }}/mouse56-prepared
+          merge-multiple: true
+      - name: Prepare immutable verifier dependencies
+        working-directory: source/desktop
+        run: npm ci --ignore-scripts
+      - name: Install exact DMG and repeat native UI, RTC and52/55 upgrade gates
+        run: |
+          python3 -B source/tools/mouse656-native.py \
+            --package "$RUNNER_TEMP/mouse56-prepared/candidates/macos/Mouse-Browser-6.0.56-mac-arm64.dmg" \
+            --output "$RUNNER_TEMP/mouse56-publisher-macos/mouse56-native" \
+            --source '${{ needs.preflight.outputs.source }}' \
+            --run '${{ needs.preflight.outputs.source_run }}' \
+            --attempt '${{ needs.preflight.outputs.source_attempt }}'
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        if: always()
+        with:
+          name: mouse56-publisher-macos-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse56-publisher-macos/
+          if-no-files-found: warn
+          retention-days: 14
+  fresh-windows:
+    needs: [preflight, prepare]
+    runs-on: windows-latest
+    timeout-minutes: 125
+    permissions: {contents: read, actions: read}
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      CI: 'true'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Preserve source bytes on Windows
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ needs.preflight.outputs.source }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact }}
+          path: ${{ runner.temp }}/mouse56-prepared
+          merge-multiple: true
+      - name: Prepare immutable verifier dependencies
+        working-directory: source/desktop
+        run: npm ci --ignore-scripts
+      - name: Install exact EXE and repeat native UI, RTC, retained functions and46 upgrade
+        shell: pwsh
+        run: |
+          python -B source/tools/mouse656-native.py `
+            --package "$env:RUNNER_TEMP/mouse56-prepared/candidates/windows/Mouse-Browser-6.0.56-Windows-x64.exe" `
+            --output "$env:RUNNER_TEMP/mouse56-publisher-windows/mouse56-native" `
+            --source '${{ needs.preflight.outputs.source }}' `
+            --run '${{ needs.preflight.outputs.source_run }}' `
+            --attempt '${{ needs.preflight.outputs.source_attempt }}'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        if: always()
+        with:
+          name: mouse56-publisher-windows-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse56-publisher-windows/
+          if-no-files-found: warn
+          retention-days: 14
+  publish:
+    needs: [preflight, prepare, fresh-macos, fresh-windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: {contents: write, actions: read}
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ needs.preflight.outputs.source }}
+          path: source
+          persist-credentials: false
+      - name: Publish exact verified assets and atomically advance only Mac and Windows
+        run: |
+          python3 -B tools/mouse656-desktop-publish.py publish \
+            --output "$RUNNER_TEMP/mouse56-publication" --source-tree "$GITHUB_WORKSPACE/source" \
+            --prepared-artifact '${{ needs.prepare.outputs.artifact }}' \
+            --macos-artifact '${{ needs.fresh-macos.outputs.artifact }}' \
+            --windows-artifact '${{ needs.fresh-windows.outputs.artifact }}'
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        if: always()
+        with:
+          name: mouse56-publication-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse56-publication/receipt.json
+            ${{ runner.temp }}/mouse56-publication/public-services.json
+          if-no-files-found: warn
+          retention-days: 14
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.publish.outputs.artifact }}
+          path: ${{ runner.temp }}/mouse56-publication
+          merge-multiple: true
+      - name: Independently verify both public feeds, website catalog and complete installer streams
+        run: |
+          python3 -B tools/mouse656-desktop-site.py \
+            --receipt "$RUNNER_TEMP/mouse56-publication/receipt.json" \
+            --output "$RUNNER_TEMP/mouse56-website" \
+            --publisher "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse56-website-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse56-website/
+          if-no-files-found: warn
+          retention-days: 14
