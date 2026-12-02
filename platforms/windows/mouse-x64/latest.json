@@ -1,10 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.46",
+  "version": "6.0.56",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.46-x64/Mouse-Browser-6.0.46-Windows-x64.exe",
-  "size": 114883735,
-  "digest": "sha256:28cd623f6d848f906940da88081ec26ced1d67a25520fb83fcc50158a42e4808",
-  "publishedAt": "2026-11-29T15:04:04Z"
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.56-x64/Mouse-Browser-6.0.56-Windows-x64.exe",
+  "size": 123386906,
+  "digest": "sha256:baa29c268f0dbe51eea00318dfb4e0529e042a2eae4e6173e0d4f88013fafb3a",
+  "publishedAt": "2026-12-02T18:25:23Z",
+  "prerelease": true,
+  "source": "c258f519821f5d3240463145c27f5c893dbf83a2",
+  "sourceRun": 46920857398,
+  "sourceAttempt": 1,
+  "publisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "freshPublisherInstallVerified": true,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "notes": "Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.\nПоказ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.\nПароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.\nНа Windows доступны Порт для подключения Android, первый запуск и настройки поверх текущего стола.\nСохранены прежний профиль и канал обновления. Проверено обновление Windows 6.0.46 до 6.0.56."
 }
