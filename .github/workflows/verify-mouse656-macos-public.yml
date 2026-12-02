@@ -1,0 +1,43 @@
+name: Verify published Mouse56 Mac delivery
+on:
+  push:
+    branches: [mouse/verify56-macos-public]
+    paths:
+      - .github/workflows/verify-mouse656-macos-public.yml
+      - tools/mouse656-verify-published-macos.py
+      - tools/test_mouse656_verify_published_macos.py
+      - tools/fixtures/mouse656-published-macos-origin.json
+permissions: {contents: read, actions: read}
+concurrency:
+  group: mouse56-macos-public-verification
+  cancel-in-progress: false
+jobs:
+  website:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          ref: 142f7818529d37ce06d75cb6d41cf2ffbee9ea82
+          path: published
+          persist-credentials: false
+      - name: Verify recovery provenance refusal guards
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse656_verify_published_macos.py' -v
+      - name: Verify already published Mac bytes through the unchanged original site verifier
+        run: |
+          python3 -B tools/mouse656-verify-published-macos.py \
+            --published-tree "$GITHUB_WORKSPACE/published" \
+            --output "$RUNNER_TEMP/mouse56-macos-public-verification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse56-website-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse56-macos-public-verification/website/
+          if-no-files-found: warn
+          retention-days: 14

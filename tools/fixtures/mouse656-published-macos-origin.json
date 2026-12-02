@@ -1,0 +1,145 @@
+{
+  "description": "Projected actual GitHub metadata from publisher142f/run46929162594/attempt1; skipped website timestamps are preserved exactly.",
+  "run": {
+    "id": 46929162594,
+    "run_attempt": 1,
+    "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+    "head_branch": "mouse/publish56-desktop",
+    "path": ".github/workflows/publish-mouse656-desktop.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T16:50:48Z",
+    "updated_at": "2026-12-02T17:12:17Z",
+    "run_started_at": "2026-12-02T16:50:48Z",
+    "repository": {
+      "id": 1352249842,
+      "full_name": "jeep-jim/OSMINOG-Releases"
+    },
+    "head_repository": {
+      "id": 1352249842,
+      "full_name": "jeep-jim/OSMINOG-Releases"
+    }
+  },
+  "jobs": {
+    "total_count": 6,
+    "jobs": [
+      {
+        "id": 143632575658,
+        "name": "preflight",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T16:50:49Z",
+        "started_at": "2026-12-02T16:50:52Z",
+        "completed_at": "2026-12-02T16:51:10Z",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000056288
+      },
+      {
+        "id": 143632763014,
+        "name": "prepare",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T16:51:11Z",
+        "started_at": "2026-12-02T16:51:13Z",
+        "completed_at": "2026-12-02T16:52:28Z",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000056289
+      },
+      {
+        "id": 143633450413,
+        "name": "fresh-macos",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T16:52:28Z",
+        "started_at": "2026-12-02T16:57:33Z",
+        "completed_at": "2026-12-02T17:09:41Z",
+        "labels": [
+          "macos-26"
+        ],
+        "runner_id": 1000056291
+      },
+      {
+        "id": 143633452852,
+        "name": "fresh-windows",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-02T16:52:28Z",
+        "started_at": "2026-12-02T16:52:28Z",
+        "completed_at": "2026-12-02T16:52:28Z",
+        "labels": [
+          "windows-latest"
+        ],
+        "runner_id": null
+      },
+      {
+        "id": 143643044708,
+        "name": "publish",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T17:09:41Z",
+        "started_at": "2026-12-02T17:09:44Z",
+        "completed_at": "2026-12-02T17:12:16Z",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000056292
+      },
+      {
+        "id": 143644278000,
+        "name": "website",
+        "run_id": 46929162594,
+        "run_attempt": 1,
+        "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-02T17:12:17Z",
+        "started_at": "2026-12-02T17:12:17Z",
+        "completed_at": "2026-12-02T17:12:16Z",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15634553772,
+    "node_id": "MDg6QXJ0aWZhY3QxNTYzNDU1Mzc3Mg==",
+    "name": "mouse56-publication-1",
+    "size_in_bytes": 313757,
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/actions/artifacts/15634553772",
+    "archive_download_url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/actions/artifacts/15634553772/zip",
+    "expired": false,
+    "digest": "sha256:83a7d62cbbc56448716655b38613f246d4dd85001165e4942f801550da8af52c",
+    "created_at": "2026-12-02T17:12:14Z",
+    "updated_at": "2026-12-02T17:12:14Z",
+    "expires_at": "2026-12-16T17:12:13Z",
+    "workflow_run": {
+      "id": 46929162594,
+      "repository_id": 1352249842,
+      "head_repository_id": 1352249842,
+      "head_branch": "mouse/publish56-desktop",
+      "head_sha": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82"
+    }
+  }
+}
