@@ -46,6 +46,13 @@ PROOF_NAMES = {
 PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/linux/mouse-x64/latest.json', 'registry.json')
 PREDECESSOR_TAGS = ('quadro-macos-v6.0.52-arm64', 'quadro-macos-v6.0.55-arm64',
                     'mouse-windows-v6.0.46-x64', 'mouse-home-android-v6.0.55', 'mouse-linux-v6.0.42-x64')
+PREDECESSOR_TAG_COMMITS = {
+    'quadro-macos-v6.0.52-arm64': '0b5b79a2ed3b13f65436ff9e4cf237cc9c8f86a9',
+    'quadro-macos-v6.0.55-arm64': '7476ddc7c9acf39578350b5d309b11db2e7226bc',
+    'mouse-windows-v6.0.46-x64': 'cf3af76e9a28964c4bcb31108c9b2dcd5ba405e1',
+    'mouse-home-android-v6.0.55': '598e2d891e911ea960d1b4f8150f48eb10ef3dd6',
+    'mouse-linux-v6.0.42-x64': '229f9e8b7900791c467345658169a31af697304b',
+}
 
 
 def require(value, message):
@@ -334,7 +341,9 @@ def release_snapshot(tag):
     item = api(f'repos/{RELEASE_REPO}/releases/tags/{tag}')
     require(item.get('draft') is False and item.get('tag_name') == tag, 'Published predecessor missing')
     tag_ref = api(f'repos/{RELEASE_REPO}/git/ref/tags/{tag}')
-    validate_release_tag(tag_ref, tag, item.get('target_commitish'))
+    # Older Windows46/Linux42 release metadata names main; the immutable tag
+    # objects are pinned independently from their historical target label.
+    validate_release_tag(tag_ref, tag, PREDECESSOR_TAG_COMMITS[tag])
     fields = ('id', 'tag_name', 'target_commitish', 'name', 'body', 'draft', 'prerelease', 'published_at')
     asset_fields = ('id', 'name', 'size', 'digest', 'state', 'browser_download_url', 'created_at', 'updated_at')
     return {**{key: item.get(key) for key in fields}, 'tagObject': tag_ref['object'],

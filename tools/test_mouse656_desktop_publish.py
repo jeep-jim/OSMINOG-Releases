@@ -6,6 +6,7 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 
@@ -152,6 +153,16 @@ class LeaseTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+    def test_old_main_target_label_keeps_its_exact_historical_tag(self):
+        tag = 'mouse-windows-v6.0.46-x64'
+        release = {'draft': False, 'tag_name': tag, 'target_commitish': 'main', 'assets': []}
+        ref = {'ref': 'refs/tags/' + tag, 'object': {'type': 'commit', 'sha': p.PREDECESSOR_TAG_COMMITS[tag]}}
+        with patch.object(p, 'api', side_effect=[release, ref]):
+            self.assertEqual(p.release_snapshot(tag)['tagObject'], ref['object'])
+        ref['object']['sha'] = 'a' * 40
+        with patch.object(p, 'api', side_effect=[release, ref]), self.assertRaises(ValueError):
+            p.release_snapshot(tag)
+
     def test_new_release_tag_cannot_point_at_another_commit(self):
         tag, sha = p.KINDS['macos']['tag'], 'a' * 40
         ref = {'ref': 'refs/tags/' + tag, 'object': {'type': 'commit', 'sha': sha}}
