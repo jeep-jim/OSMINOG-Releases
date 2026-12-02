@@ -111,7 +111,7 @@ def configure(path):
     require(isinstance(jobs, dict) and set(jobs) == REQUIRED_JOBS, 'Every desktop and retained native job is required')
     ids = []
     for key, job in jobs.items():
-        expected_runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-24.04'
+        expected_runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-22.04' if key == 'port-ui' else 'ubuntu-24.04'
         require(set(job) == {'id', 'name', 'runner'} and type(job['id']) is int and job['id'] > 0
                 and isinstance(job['name'], str) and 0 < len(job['name']) < 160
                 and job['runner'] == expected_runner, 'Malformed native job pin: ' + key)
@@ -258,7 +258,13 @@ def verify_candidate(kind, directory, pin):
     return metadata
 
 
-def native_verify(source_tree, proof_dir, package, pin):
+def expected_execution(summary, pin, execution=None):
+    expected = execution or {'sha': pin['source'], 'runId': str(pin['run']), 'attempt': str(pin['attempt'])}
+    require(summary.get('execution') == expected, 'Native receipt belongs to another execution run/attempt')
+
+
+def native_verify(source_tree, proof_dir, package, pin, execution=None):
+    expected_execution(read(Path(proof_dir) / 'summary.json'), pin, execution)
     command = [sys.executable, '-B', str(Path(source_tree) / 'tools/mouse656-native.py'), '--verify-only',
                '--output', str(Path(proof_dir).resolve()), '--source-tree', str(Path(source_tree).resolve()),
                '--package', str(Path(package).resolve()), '--source', pin['source'],
@@ -278,6 +284,11 @@ def verify_prepared(output, source_tree, pin):
         platform = 'windows' if kind.startswith('windows') else 'macos'
         receipts[kind] = native_verify(source_tree, output / 'proofs' / kind / 'mouse56-native',
                                       output / 'candidates' / platform / KINDS[platform]['package'], pin)
+        subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'tools/mouse656-bind.py'),
+                        '--verify-desktop', str(output / 'proofs' / kind), '--source-tree', str(Path(source_tree).resolve()),
+                        '--package', str(output / 'candidates' / platform / KINDS[platform]['package']),
+                        '--source', pin['source'], '--run', str(pin['run']), '--attempt', str(pin['attempt'])],
+                       check=True, timeout=300)
     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'tools/mouse656-bind.py'),
                     '--verify-android', str(output / 'proofs/android'), '--source-tree', str(Path(source_tree).resolve()),
                     '--source', pin['source'], '--run', str(pin['run']), '--attempt', str(pin['attempt'])],
@@ -322,9 +333,11 @@ def publisher_identity():
 def release_snapshot(tag):
     item = api(f'repos/{RELEASE_REPO}/releases/tags/{tag}')
     require(item.get('draft') is False and item.get('tag_name') == tag, 'Published predecessor missing')
+    tag_ref = api(f'repos/{RELEASE_REPO}/git/ref/tags/{tag}')
+    validate_release_tag(tag_ref, tag, item.get('target_commitish'))
     fields = ('id', 'tag_name', 'target_commitish', 'name', 'body', 'draft', 'prerelease', 'published_at')
     asset_fields = ('id', 'name', 'size', 'digest', 'state', 'browser_download_url', 'created_at', 'updated_at')
-    return {**{key: item.get(key) for key in fields},
+    return {**{key: item.get(key) for key in fields}, 'tagObject': tag_ref['object'],
             'assets': sorted([{key: value.get(key) for key in asset_fields} for value in item['assets']], key=lambda value: value['name'])}
 
 
@@ -397,6 +410,12 @@ def verify_release(release, kind, publisher, payload, draft):
                 and asset['browser_download_url'] == f'https://github.com/{RELEASE_REPO}/releases/download/{definition["tag"]}/{asset["name"]}', 'Release asset hash/URL differs')
 
 
+def validate_release_tag(ref, tag, publisher):
+    require(exact_sha(publisher, 40) and ref.get('ref') == 'refs/tags/' + tag
+            and ref.get('object', {}).get('type') == 'commit'
+            and ref['object'].get('sha') == publisher, 'Published tag differs from the exact publisher commit')
+
+
 def archive_proof(directory, destination):
     directory = Path(directory)
     with zipfile.ZipFile(destination, 'x', zipfile.ZIP_DEFLATED) as bundle:
@@ -452,7 +471,8 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         for kind, artifact_id in (('macos', macos_artifact), ('windows', windows_artifact)):
             directory = output / ('fresh-' + kind)
             provenance = read_publisher_artifact(artifact_id, kind, directory, publisher)
-            summary = native_verify(source_tree, directory / 'mouse56-native', prepared / 'candidates' / kind / KINDS[kind]['package'], pin)
+            summary = native_verify(source_tree, directory / 'mouse56-native', prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
+                                    {'sha': publisher, 'runId': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT']})
             receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
                         '--output', str(output / 'public-services.json'), '--require-ready'], check=True, timeout=90)
@@ -510,12 +530,17 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         for kind, item in receipt['releases'].items():
             release = api(f'{base}/releases/{item["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
             verify_release(release, kind, publisher, item['payload'], False)
+            tag_ref = api(f'{base}/git/ref/tags/{KINDS[kind]["tag"]}')
+            validate_release_tag(tag_ref, KINDS[kind]['tag'], publisher)
             item.update(published=True, release=release, publicAssets={})
+            item['tagObject'] = tag_ref['object']
             record()
             for asset in release['assets']:
                 item['publicAssets'][asset['name']] = anonymous_asset(asset['browser_download_url'], item['payload'][asset['name']])
                 record()
         require(registry_state() == before, 'Main changed during publication; feed lease must be reviewed')
+        for definition in KINDS.values():
+            validate_release_tag(api(f'{base}/git/ref/tags/{definition["tag"]}'), definition['tag'], publisher)
         feeds, entries, expected_blobs = {}, [], {}
         for kind, definition in KINDS.items():
             release = receipt['releases'][kind]['release']

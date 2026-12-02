@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 import importlib.util
 import json
 from pathlib import Path
+import re
 import time
 import urllib.request
 
@@ -81,23 +82,81 @@ class Anchors(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = {}
+        self.labels = {}
+        self.html = {}
+        self.label = None
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        if tag == 'a' and values.get('data-platform') in ('macos', 'windows'):
+        if tag == 'html':
+            self.html = values
+        if tag == 'a' and 'data-platform' in values and 'download' in values.get('class', '').split():
             key = values['data-platform']
             require(key not in self.links, 'Duplicate desktop download anchor')
-            self.links[key] = values.get('href')
+            self.links[key] = values
+        if tag == 'span' and 'data-download-version' in values:
+            key = values['data-download-version']
+            require(key not in self.labels, 'Duplicate public version label')
+            self.labels[key] = ''
+            self.label = key
+
+    def handle_data(self, data):
+        if self.label is not None:
+            self.labels[self.label] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'span':
+            self.label = None
+
+
+def validate_page(raw, expected, path):
+    require(not re.search(rb'github(?:usercontent)?\.com', raw, re.I), 'Public page exposes an upstream host')
+    anchors = Anchors()
+    anchors.feed(raw.decode('utf-8'))
+    # The current localized HTML has three desktop cards. Android is delivered
+    # by the separately preserved catalog record and its own existing UI.
+    expected = {kind: item for kind, item in expected.items() if kind != 'android'}
+    require(set(anchors.links) == set(expected) == set(anchors.labels), 'Public download links/versions are incomplete')
+    for kind, item in expected.items():
+        require(anchors.links[kind].get('href') == item['url']
+                and anchors.links[kind].get('download') == item['filename']
+                and anchors.labels[kind].strip() == 'v' + item['version'], 'Visible website download differs: ' + path + ' ' + kind)
+    if path in ('/ru/', '/en/'):
+        require(anchors.html.get('lang') == path.strip('/'), 'Localized page language differs')
+
+
+def validate_script(raw, catalog):
+    match = re.fullmatch(rb'\s*window\.MOUSE_DOWNLOADS_CURRENT\s*=\s*(\{.*\})\s*;\s*', raw, re.S)
+    require(match is not None and json.loads(match.group(1)) == catalog, 'Download script differs from public catalog')
+
+
+def verify_feeds(receipt, publisher_sha, output, suffix):
+    observed = {}
+    paths = {kind: definition['feed'] for kind, definition in publisher.KINDS.items()}
+    paths.update({'linux': 'platforms/linux/mouse-x64/latest.json', 'android': 'channels/mouse/home-android.json'})
+    for kind, path in paths.items():
+        raw = get_small(RAW + path + '?mouse56=' + publisher_sha)
+        blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        require(blob == receipt['registryAfter']['blobs'][path], 'Current public feed differs from activated registry: ' + kind)
+        observed[kind] = json.loads(raw)
+        if kind in publisher.KINDS:
+            require(observed[kind] == receipt['feedIntent']['feeds'][kind], 'Current public desktop feed differs: ' + kind)
+        else:
+            require(blob == receipt['registryBefore']['blobs'][path], 'Preserved public feed differs: ' + kind)
+        (output / (kind + '-feed-' + suffix + '.json')).write_bytes(raw)
+    return observed
 
 
 def full_package(item):
     url = ORIGIN + item['url']
     with request(url, method='HEAD') as response:
         require(response.status == 200 and int(response.headers.get('Content-Length', -1)) == item['size'], 'Installer HEAD differs')
+        require(response.headers.get('Content-Disposition', '').split(';')[0].strip().lower() == 'attachment', 'Installer is not served as a download')
     digest, size, first = hashlib.sha256(), 0, b''
     started = time.monotonic()
     with request(url) as response:
         require(response.status == 200 and int(response.headers.get('Content-Length', -1)) == item['size'], 'Installer GET length differs')
+        require(response.headers.get('Content-Disposition', '').split(';')[0].strip().lower() == 'attachment', 'Installer GET is not an attachment')
         while True:
             require(time.monotonic() - started < 900, 'Installer stream exceeded deadline')
             block = response.read1(1024 * 1024)
@@ -157,17 +216,31 @@ def main():
                 record()
                 require(time.monotonic() < deadline, 'Official website did not activate exact desktop56 before deadline')
                 time.sleep(30)
-        html = get_small(ORIGIN + '/ru/', limit=2 * 1024**2)
-        anchors = Anchors()
-        anchors.feed(html.decode('utf-8'))
-        require(anchors.links == {key: expected[key]['url'] for key in ('macos', 'windows')}, 'Visible website links do not match catalog')
-        (args.output / 'ru.html').write_bytes(html)
+        catalog = json.loads(raw)
+        before_feeds = verify_feeds(receipt, args.publisher, args.output, 'before')
+        result['pages'] = []
+        for path in ('/', '/ru/', '/en/'):
+            html = get_small(ORIGIN + path, limit=2 * 1024**2)
+            validate_page(html, expected, path)
+            name = (path.strip('/') or 'root') + '.html'
+            (args.output / name).write_bytes(html)
+            result['pages'].append({'url': ORIGIN + path, 'sha256': hashlib.sha256(html).hexdigest(), 'visibleDownloadsVerified': True})
+        script = get_small(ORIGIN + '/downloads-current.js')
+        validate_script(script, catalog)
+        (args.output / 'downloads-current.js').write_bytes(script)
         result['websiteInstallers'] = {}
         for kind in ('macos', 'windows'):
             result['websiteInstallers'][kind] = full_package(expected[kind])
             record()
+        after_catalog = get_small(ORIGIN + '/downloads.json', cache_control=True)
+        validate_catalog(json.loads(after_catalog), expected)
+        require(json.loads(after_catalog) == catalog, 'Public catalog changed during installer downloads')
+        (args.output / 'downloads-after.json').write_bytes(after_catalog)
+        require(verify_feeds(receipt, args.publisher, args.output, 'after') == before_feeds, 'Public feeds changed during installer downloads')
+        validate_script(get_small(ORIGIN + '/downloads-current.js'), catalog)
         result.update({'pass': True, 'bothPublicFeedsVerified': True, 'catalogVerified': True,
-                       'visibleLinksVerified': True, 'androidAndLinuxPreserved': True})
+                       'visibleLinksVerified': True, 'downloadScriptVerified': True,
+                       'metadataRecheckedAfterFullDownloads': True, 'androidAndLinuxPreserved': True})
         record()
         print(json.dumps(result, indent=2))
     except BaseException as error:

@@ -64,6 +64,8 @@ jobs:
           ref: ${{ needs.preflight.outputs.source }}
           path: source
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
       - name: Revalidate successful native jobs, exact packages and every raw proof
         run: python3 -B tools/mouse656-desktop-publish.py prepare --output "$RUNNER_TEMP/mouse56-prepared" --source-tree "$GITHUB_WORKSPACE/source"
       - uses: actions/upload-artifact@v4
@@ -121,7 +123,7 @@ jobs:
   fresh-windows:
     needs: [preflight, prepare]
     runs-on: windows-latest
-    timeout-minutes: 125
+    timeout-minutes: 180
     permissions: {contents: read, actions: read}
     outputs:
       artifact: ${{ steps.evidence.outputs.artifact-id }}
@@ -189,6 +191,8 @@ jobs:
           ref: ${{ needs.preflight.outputs.source }}
           path: source
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
       - name: Publish exact verified assets and atomically advance only Mac and Windows
         run: |
           python3 -B tools/mouse656-desktop-publish.py publish \
@@ -209,7 +213,7 @@ jobs:
   website:
     needs: publish
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     permissions: {contents: read, actions: read}
     steps:
       - uses: actions/checkout@v4

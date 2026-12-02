@@ -27,7 +27,7 @@ def fixture_pin():
            'source': 'a' * 40, 'branch': 'mouse/desktop56', 'workflow': p.SOURCE_WORKFLOW,
            'run': 1, 'attempt': 1, 'jobs': {}, 'artifacts': {}, 'files': {}, 'changes': ['Synthetic unit fixture']}
     for number, key in enumerate(sorted(p.REQUIRED_JOBS), 10):
-        runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-24.04'
+        runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-22.04' if key == 'port-ui' else 'ubuntu-24.04'
         pin['jobs'][key] = {'id': number, 'name': key, 'runner': runner}
     for kind, definition in p.KINDS.items():
         files = {definition['package'], definition['manifest'], 'SHA256SUMS.txt'}
@@ -152,6 +152,27 @@ class LeaseTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+    def test_new_release_tag_cannot_point_at_another_commit(self):
+        tag, sha = p.KINDS['macos']['tag'], 'a' * 40
+        ref = {'ref': 'refs/tags/' + tag, 'object': {'type': 'commit', 'sha': sha}}
+        p.validate_release_tag(ref, tag, sha)
+        for wrong in ({**ref, 'ref': 'refs/tags/other'},
+                      {**ref, 'object': {'type': 'tag', 'sha': sha}},
+                      {**ref, 'object': {'type': 'commit', 'sha': 'b' * 40}}):
+            with self.assertRaises(ValueError):
+                p.validate_release_tag(wrong, tag, sha)
+
+    def test_source_proof_cannot_replace_fresh_publisher_installation(self):
+        pin = fixture_pin()
+        source = {'sha': pin['source'], 'runId': '1', 'attempt': '1'}
+        fresh = {'sha': 'd' * 40, 'runId': '2', 'attempt': '1'}
+        p.expected_execution({'execution': source}, pin)
+        p.expected_execution({'execution': fresh}, pin, fresh)
+        with self.assertRaises(ValueError):
+            p.expected_execution({'execution': source}, pin, fresh)
+        with self.assertRaises(ValueError):
+            p.expected_execution({'execution': {**fresh, 'attempt': '2'}}, pin, fresh)
+
     def test_rejects_another_run_job_window_or_digest(self):
         expected = {'id': 2, 'name': 'proof', 'size': 100, 'sha256': 'b' * 64}
         run = {'id': 1, 'head_sha': 'a' * 40, 'repository': {'id': 3}, 'head_repository': {'id': 3}}
@@ -171,6 +192,23 @@ class ProvenanceTests(unittest.TestCase):
 
 
 class WebsiteTests(unittest.TestCase):
+    def test_localized_pages_and_download_script_must_match_catalog(self):
+        expected = {kind: {'platform': kind, 'version': version, 'filename': kind + '.bin',
+                           'url': '/downloads/' + kind + '.bin', 'size': 1, 'sha256': 'a' * 64}
+                    for kind, version in (('macos', p.VERSION), ('windows', p.VERSION), ('linux', '6.0.42'), ('android', '6.0.55'))}
+        page = '<html lang="en">' + ''.join(f'<a class="download" data-platform="{kind}" href="{item["url"]}" download="{item["filename"]}"></a><span data-download-version="{kind}">v{item["version"]}</span>' for kind, item in expected.items() if kind != 'android') + '</html>'
+        s.validate_page(page.encode(), expected, '/en/')
+        for wrong in (page.replace('lang="en"', 'lang="ru"'), page.replace('windows.bin', 'old-windows.exe'),
+                      page.replace('v' + p.VERSION, 'v6.0.46', 1), page + '<a href="https://github.com/else">Other</a>'):
+            with self.assertRaises(ValueError):
+                s.validate_page(wrong.encode(), expected, '/en/')
+        catalog = {'schema': 1, 'version': p.VERSION, 'files': [expected[key] for key in ('macos', 'windows', 'linux')], 'android': expected['android']}
+        script = ('window.MOUSE_DOWNLOADS_CURRENT=' + json.dumps(catalog) + ';').encode()
+        s.validate_script(script, catalog)
+        for wrong in (script.replace(p.VERSION.encode(), b'6.0.52', 1), script + b'alert(1)'):
+            with self.assertRaises(ValueError):
+                s.validate_script(wrong, catalog)
+
     def test_catalog_cannot_use_github_link_stale_version_or_changed_android(self):
         expected = {kind: {'platform': kind, 'version': version, 'filename': kind + '.bin',
                            'url': '/downloads/' + kind + '.bin', 'size': 1, 'sha256': 'a' * 64}
