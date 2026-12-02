@@ -45,6 +45,28 @@ class OriginTests(unittest.TestCase):
                 w.validate_run(run, w.PUBLISHER, w.PUBLICATION['run'], 1, 'mouse/publish56-desktop',
                                '.github/workflows/publish-mouse656-desktop.yml', 'completed')
 
+    def test_actual_one_second_run_metadata_skew_preserves_raw_times_and_rejects_larger_or_unbounded_times(self):
+        # Exact timestamp fields from failed recovery46933545196. This validates
+        # timestamps only; its failed run/result is never accepted as evidence.
+        observed = {'created_at': '2026-12-02T17:30:28Z', 'run_started_at': '2026-12-02T17:30:27Z',
+                    'updated_at': '2026-12-02T17:30:53Z'}
+        original = copy.deepcopy(observed)
+        w.validate_run_times(observed)
+        self.assertEqual(observed, original)
+        wrong_records = [
+            {**observed, 'run_started_at': '2026-12-02T17:30:26Z'},
+            {**observed, 'updated_at': '2026-12-02T17:30:27Z'},
+            {**observed, 'run_started_at': '2026-12-02T17:30:54Z'},
+            {**observed, 'updated_at': '2099-01-01T00:00:00Z'},
+        ]
+        for key in observed:
+            missing = copy.deepcopy(observed)
+            del missing[key]
+            wrong_records.extend([missing, {**observed, key: observed[key].removesuffix('Z')}])
+        for index, wrong in enumerate(wrong_records):
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                w.validate_run_times(wrong)
+
     def test_missing_extra_duplicate_or_changed_job_records_refuse(self):
         for change in ('missing', 'extra', 'duplicate', 'id', 'run_id', 'run_attempt', 'head_sha', 'status',
                        'conclusion', 'labels', 'runner_id', 'created_at', 'started_at', 'completed_at'):

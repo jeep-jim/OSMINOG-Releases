@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only public delivery verification for one already published Mac release."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
 import json
@@ -76,7 +76,14 @@ def validate_run(run, sha, run_id, attempt, branch, workflow, status):
     for key in ('repository', 'head_repository'):
         need(run.get(key, {}).get('id') == REPO_ID and run[key].get('full_name') == REPO,
              'Run repository identity differs')
-    need(stamp(run['created_at']) <= stamp(run['run_started_at']) <= stamp(run['updated_at'])
+    validate_run_times(run)
+
+
+def validate_run_times(run):
+    created, started, updated = (stamp(run.get(key)) for key in ('created_at', 'run_started_at', 'updated_at'))
+    # Actual run46933545196 records started17:30:27Z, created17:30:28Z.
+    # Allow only that observed one-second metadata skew; preserve raw values.
+    need(created <= started + timedelta(seconds=1) and max(created, started) <= updated
          <= datetime.now(timezone.utc), 'Run timestamps differ')
 
 
