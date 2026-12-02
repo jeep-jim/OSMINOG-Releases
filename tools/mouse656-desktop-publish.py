@@ -23,6 +23,10 @@ BRANCH = 'mouse/publish56-desktop'
 WORKFLOW = '.github/workflows/publish-mouse656-desktop.yml'
 SOURCE_WORKFLOW = '.github/workflows/mouse-desktop56.yml'
 PIN_PATH = 'tools/mouse656-desktop-pin.json'
+# One reviewed, unpublished draft left by the publisher's draft-URL failure.
+# This is a deletion allowlist, never reusable native acceptance evidence.
+FAILED_MACOS_DRAFT_ID = 466593631
+FAILED_MACOS_DRAFT_SHA256 = '29c1419267af0d602623621fa45c37ac1dd045db637110f6132b83700e59f128'
 KINDS = {
     'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
               'package': 'Mouse-Browser-6.0.56-mac-arm64.dmg',
@@ -200,6 +204,9 @@ def configure(path):
 
 
 def api(endpoint, method='GET', data=None, missing=False):
+    if method == 'DELETE':
+        require(endpoint == f'repos/{RELEASE_REPO}/releases/{FAILED_MACOS_DRAFT_ID}' and data is None,
+                'Only the exact reviewed unpublished Mac draft may be deleted')
     command = ['gh', 'api', endpoint, '--method', method]
     if data is not None:
         command += ['--input', '-']
@@ -208,6 +215,9 @@ def api(endpoint, method='GET', data=None, missing=False):
     if missing and result.returncode and 'HTTP 404' in result.stderr:
         return None
     require(result.returncode == 0, 'GitHub API request failed: ' + endpoint + ': ' + result.stderr[-1200:])
+    if method == 'DELETE':
+        require(not result.stdout.strip(), 'Unexpected draft deletion response')
+        return None
     return json.loads(result.stdout)
 
 
@@ -473,9 +483,14 @@ def verify_release(release, kind, publisher, payload, draft):
     require(len(assets) == len(payload) and {item['name'] for item in assets} == set(payload), 'Release payload differs')
     for asset in assets:
         expected = payload[asset['name']]
+        prefix = f'https://github.com/{RELEASE_REPO}/releases/download/'
+        canonical_url = prefix + definition['tag'] + '/' + asset['name']
+        draft_url = (draft and isinstance(asset['browser_download_url'], str)
+                     and re.fullmatch(re.escape(prefix) + r'untagged-[a-f0-9]{20}/'
+                                      + re.escape(asset['name']), asset['browser_download_url']) is not None)
         require(asset['state'] == 'uploaded' and asset['size'] == expected['size']
                 and asset['digest'] == 'sha256:' + expected['sha256']
-                and asset['browser_download_url'] == f'https://github.com/{RELEASE_REPO}/releases/download/{definition["tag"]}/{asset["name"]}', 'Release asset hash/URL differs')
+                and (asset['browser_download_url'] == canonical_url or draft_url), 'Release asset hash/URL differs')
 
 
 def validate_release_tag(ref, tag, publisher):
@@ -487,6 +502,66 @@ def validate_release_tag(ref, tag, publisher):
 def json_sha(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                      separators=(',', ':')).encode('utf-8')).hexdigest()
+
+
+def failed_draft_snapshot(release):
+    fields = ('id', 'url', 'html_url', 'tag_name', 'target_commitish', 'name', 'body', 'draft',
+              'immutable', 'prerelease', 'created_at', 'updated_at', 'published_at')
+    asset_fields = ('id', 'url', 'name', 'state', 'size', 'digest', 'browser_download_url', 'created_at', 'updated_at')
+    require(isinstance(release, dict) and all(key in release for key in fields)
+            and isinstance(release.get('assets'), list), 'Incomplete failed-draft metadata')
+    require(all(isinstance(asset, dict) and all(key in asset for key in asset_fields)
+                for asset in release['assets']), 'Incomplete failed-draft asset metadata')
+    return {**{key: release[key] for key in fields},
+            'assets': sorted([{key: asset[key] for key in asset_fields} for asset in release['assets']],
+                             key=lambda asset: asset['id'])}
+
+
+def cleanup_failed_macos_draft(pin, publisher, before, predecessors, record):
+    """Remove only the captured, unchanged, never-published draft after fresh gates."""
+    path = Path(__file__).with_name('mouse656-failed-macos-draft.json')
+    require(identity(path) == {'size': 9845, 'sha256': FAILED_MACOS_DRAFT_SHA256},
+            'Reviewed failed-draft deletion allowlist differs')
+    expected = read(path)
+    release = expected['release']
+    require(pin['scope'] == 'macos' and json_sha(pin) == expected['reviewedPinSHA256']
+            and exact_sha(publisher, 40) and publisher != expected['origin']['publisher']
+            and before['commit'] == expected['mainCommit'], 'Failed-draft cleanup context changed')
+    require(expected['schema'] == 1 and expected['releaseRepo'] == RELEASE_REPO
+            and release['id'] == FAILED_MACOS_DRAFT_ID and release['draft'] is True
+            and release['published_at'] is None and release['immutable'] is False
+            and release['tag_name'] == KINDS['macos']['tag']
+            and release['target_commitish'] == expected['origin']['publisher'], 'Invalid failed-draft allowlist')
+    base = f'repos/{RELEASE_REPO}'
+    endpoint = f'{base}/releases/{FAILED_MACOS_DRAFT_ID}'
+    tag = release['tag_name']
+    audit = {'releaseId': FAILED_MACOS_DRAFT_ID, 'allowlistSHA256': FAILED_MACOS_DRAFT_SHA256,
+             'origin': expected['origin'], 'snapshotSHA256': json_sha(release), 'deleted': False}
+
+    def preservation():
+        require(api(f'{base}/git/ref/tags/{tag}', missing=True) is None
+                and api(f'{base}/releases/tags/{tag}', missing=True) is None,
+                'Mac56 tag or published release exists; failed-draft cleanup refused')
+        require(registry_state() == before
+                and {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS} == predecessors,
+                'Registry or predecessor changed during failed-draft cleanup')
+
+    preservation()
+    current = api(endpoint, missing=True)
+    if current is None:
+        record({**audit, 'status': 'already-absent'})
+        return
+    require(failed_draft_snapshot(current) == release, 'Failed Mac draft changed; deletion refused')
+    record({**audit, 'status': 'verified-delete-intent'})
+    # Recheck the fixed object and preservation immediately before its only DELETE.
+    preservation()
+    require(failed_draft_snapshot(api(endpoint)) == release, 'Failed Mac draft changed before deletion')
+    api(endpoint, 'DELETE')
+    audit.update(deleted=True, status='deleted-awaiting-readback')
+    record(audit.copy())
+    require(api(endpoint, missing=True) is None, 'Deleted draft is still present')
+    preservation()
+    record({**audit, 'status': 'deleted-and-preservation-verified'})
 
 
 def verify_macos_website_result(result, anchor):
@@ -708,6 +783,11 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             require(api(f'{base}/releases/tags/{definition["tag"]}', missing=True) is None
                     and api(f'{base}/git/ref/tags/{definition["tag"]}', missing=True) is None,
                     'New desktop56 release/tag already exists; inspect before resuming')
+        if pin['scope'] == 'macos':
+            def record_cleanup(value):
+                receipt['failedDraftCleanup'] = value
+                record()
+            cleanup_failed_macos_draft(pin, publisher, before, predecessors, record_cleanup)
         for kind, definition in kinds.items():
             release_dir = output / 'release' / kind
             release_dir.mkdir(parents=True)

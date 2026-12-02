@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "releaseRepo": "jeep-jim/OSMINOG-Releases",
+  "mainCommit": "124dc211603f0ebda7461eb844e54bd189e45020",
+  "reviewedPinSHA256": "12e86cf167cd885222984cb8646abf950c3df55bf0e219f8001f35c43075fd68",
+  "origin": {
+    "publisher": "25b7a3658c5015bdc8fd291e6b7f3339fe85e778",
+    "run": 46923130017,
+    "attempt": 1,
+    "publicationArtifact": {
+      "id": 15631008083,
+      "name": "mouse56-publication-1",
+      "size": 164334,
+      "sha256": "61926273a3166a37bd6a2c57deab92d94885e596b307f0042f8e99009f732552"
+    },
+    "publicationReceiptSHA256": "7dcc48f4b37b1cab45d54165934b5cacfb8ae8966f3825d5e0c0d798b0ddca48"
+  },
+  "release": {
+    "id": 466593631,
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/466593631",
+    "html_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/tag/untagged-ad29bd9ad842df2c74c9",
+    "tag_name": "quadro-macos-v6.0.56-arm64",
+    "target_commitish": "25b7a3658c5015bdc8fd291e6b7f3339fe85e778",
+    "name": "Mouse 6.0.56 — macOS Apple Silicon",
+    "body": "Mouse 6.0.56 — macOS Apple Silicon.\n\n- Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.\n- Показ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.\n- Пароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.\n- Сохранены прежний профиль и канал обновления. Проверены обновления Mac 6.0.52 и 6.0.55 до 6.0.56.\n\nИсходники `8d8c0421ff6ca612912556c731fb9bf75b5d973b`, [native CI](https://github.com/jeep-jim/OSMINOG/actions/runs/46909520628), attempt1. Пакет повторно установлен и проверен на отдельном native runner издателя; проверены реальные кнопки Флэш, полученные RTC-кадры, границы согласия и обновление с сохранением профиля.\n\nПроверены обновления Mac52/55→56; Windows сохраняет прежний опубликованный46. Используются прежние каналы обновления и профили. Android55 и Linux42 сохранены. Проверки Android выполнены на эмуляторе; физический телефон владельца не проверен. Прямое соединение зависит от сети и разрешений устройства.\n\nMac: ad-hoc подпись, без Developer ID/нотариализации и Touch ID entitlement.\n",
+    "draft": true,
+    "immutable": false,
+    "prerelease": true,
+    "created_at": "2026-12-02T16:30:24Z",
+    "updated_at": "2026-12-02T16:30:48Z",
+    "published_at": null,
+    "assets": [
+      {
+        "id": 823099273,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099273",
+        "name": "source-SHA256SUMS.txt",
+        "state": "uploaded",
+        "size": 202,
+        "digest": "sha256:01206dd813bddd0cf8d2431358f7726e5dbd52b26725779c851afa2b9637cb8b",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/source-SHA256SUMS.txt",
+        "created_at": "2026-12-02T16:30:24Z",
+        "updated_at": "2026-12-02T16:30:24Z"
+      },
+      {
+        "id": 823099323,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099323",
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "size": 965,
+        "digest": "sha256:2dcabd125d4b1cd8dd8f5a0073f443454394fe875ade9b558ea34fd61bf25cb0",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/SHA256SUMS.txt",
+        "created_at": "2026-12-02T16:30:25Z",
+        "updated_at": "2026-12-02T16:30:25Z"
+      },
+      {
+        "id": 823099367,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099367",
+        "name": "mouse-build.json",
+        "state": "uploaded",
+        "size": 1376,
+        "digest": "sha256:4d41abae23c4b03d6c86cef4df12df71abc7610a994f5aa2f364ad20d1efdfed",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/mouse-build.json",
+        "created_at": "2026-12-02T16:30:26Z",
+        "updated_at": "2026-12-02T16:30:26Z"
+      },
+      {
+        "id": 823099414,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099414",
+        "name": "Mouse-Browser-6.0.56-mac-arm64.dmg",
+        "state": "uploaded",
+        "size": 147255147,
+        "digest": "sha256:a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/Mouse-Browser-6.0.56-mac-arm64.dmg",
+        "created_at": "2026-12-02T16:30:26Z",
+        "updated_at": "2026-12-02T16:30:33Z"
+      },
+      {
+        "id": 823099861,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099861",
+        "name": "mouse56-retained-android-evidence.zip",
+        "state": "uploaded",
+        "size": 2199472,
+        "digest": "sha256:eb017ffae33fb887610b3b11cd3ab6a25b23954edc91d71c95a4ca179ee44748",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/mouse56-retained-android-evidence.zip",
+        "created_at": "2026-12-02T16:30:34Z",
+        "updated_at": "2026-12-02T16:30:34Z"
+      },
+      {
+        "id": 823099929,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823099929",
+        "name": "Quadro-Browser-6.0.56-mac-arm64.dmg",
+        "state": "uploaded",
+        "size": 147255147,
+        "digest": "sha256:a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/Quadro-Browser-6.0.56-mac-arm64.dmg",
+        "created_at": "2026-12-02T16:30:35Z",
+        "updated_at": "2026-12-02T16:30:39Z"
+      },
+      {
+        "id": 823100415,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823100415",
+        "name": "README-Mouse-6.0.56.txt",
+        "state": "uploaded",
+        "size": 2158,
+        "digest": "sha256:674ab23615359327029ac50c9fb2411270ffe772445e30132361d044b8bfc474",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/README-Mouse-6.0.56.txt",
+        "created_at": "2026-12-02T16:30:40Z",
+        "updated_at": "2026-12-02T16:30:40Z"
+      },
+      {
+        "id": 823100501,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823100501",
+        "name": "verification-evidence.json",
+        "state": "uploaded",
+        "size": 10203,
+        "digest": "sha256:dd936a30d943273f7a875238a1773445573159cf3deafbbe8583ef26841d2f5f",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/verification-evidence.json",
+        "created_at": "2026-12-02T16:30:41Z",
+        "updated_at": "2026-12-02T16:30:41Z"
+      },
+      {
+        "id": 823100548,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823100548",
+        "name": "mouse56-macos-publisher-evidence.zip",
+        "state": "uploaded",
+        "size": 13024819,
+        "digest": "sha256:2baeaa401250cb51418a97213482f52bc30ee751259fc3070d36142abb9c0964",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/mouse56-macos-publisher-evidence.zip",
+        "created_at": "2026-12-02T16:30:41Z",
+        "updated_at": "2026-12-02T16:30:42Z"
+      },
+      {
+        "id": 823100657,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823100657",
+        "name": "Mouse-Browser-6.0.56-mac-arm64.zip",
+        "state": "uploaded",
+        "size": 147300983,
+        "digest": "sha256:c998430135af7c948c6f4f22cd8c193cfccc54f5d485faf47dceef4275fd9edc",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/Mouse-Browser-6.0.56-mac-arm64.zip",
+        "created_at": "2026-12-02T16:30:43Z",
+        "updated_at": "2026-12-02T16:30:47Z"
+      },
+      {
+        "id": 823101093,
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/assets/823101093",
+        "name": "mouse56-macos-source-evidence.zip",
+        "state": "uploaded",
+        "size": 15624210,
+        "digest": "sha256:348e842ed58574581e3dd15054d1a9504d643341c06c95521e4d44b51f800561",
+        "browser_download_url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/untagged-ad29bd9ad842df2c74c9/mouse56-macos-source-evidence.zip",
+        "created_at": "2026-12-02T16:30:47Z",
+        "updated_at": "2026-12-02T16:30:48Z"
+      }
+    ]
+  }
+}
