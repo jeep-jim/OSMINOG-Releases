@@ -12,7 +12,8 @@ from test_mouse656_desktop_publish import p
 
 
 CAPTURE = Path(__file__).with_name('mouse656-failed-macos-draft.json')
-PIN = Path(__file__).with_name('mouse656-desktop-pin.json')
+# The cleanup fixture must remain Mac14 when the live publication pin advances to Windows.
+PIN = Path(__file__).parent / 'fixtures' / 'mouse656-macos-source14-pin.json'
 BASE = f'repos/{p.RELEASE_REPO}'
 ENDPOINT = f'{BASE}/releases/466593631'
 
@@ -80,6 +81,7 @@ class FailedDraftCleanupTests(unittest.TestCase):
     def setUp(self):
         self.expected = p.read(CAPTURE)
         self.pin = p.read(PIN)
+        self.assertEqual(p.json_sha(self.pin), self.expected['reviewedPinSHA256'])
         self.before = {'commit': self.expected['mainCommit'], 'tree': '1' * 40,
                        'blobs': {v['feed']: v['previousBlob'] for v in p.KINDS.values()}}
         self.predecessors = {tag: {'id': index, 'tag_name': tag} for index, tag in enumerate(p.PREDECESSOR_TAGS)}

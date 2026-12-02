@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "version": "6.0.56",
+  "scope": "macos",
+  "template": false,
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": "8d8c0421ff6ca612912556c731fb9bf75b5d973b",
+  "workflow": ".github/workflows/mouse-desktop56.yml",
+  "branch": "mouse/desktop56",
+  "run": 46909520628,
+  "attempt": 1,
+  "jobs": {
+    "public-readiness": {
+      "id": 143560804445,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "port-ui": {
+      "id": 143560804603,
+      "name": "Home56 connection flow before native build",
+      "runner": "ubuntu-22.04"
+    },
+    "port-android": {
+      "id": 143560804110,
+      "name": "Actual Android Home53 companion",
+      "runner": "ubuntu-24.04"
+    },
+    "port-android-native": {
+      "id": 143561608267,
+      "name": "Real Android53 native input and52 upgrade",
+      "runner": "ubuntu-24.04"
+    },
+    "mouse-arm64": {
+      "id": 143561608373,
+      "name": "mouse-arm64",
+      "runner": "macos-26"
+    }
+  },
+  "artifacts": {
+    "macos-candidate": {
+      "id": 15623505476,
+      "name": "mouse56-macos-arm64-candidate",
+      "job": "mouse-arm64",
+      "size": 293972676,
+      "sha256": "cc2f25ce48c6b55b47bccc74d9a0d13585c6406d1451ade2c6b815812c98329d"
+    },
+    "macos": {
+      "id": 15624775081,
+      "name": "mouse56-macos-arm64-verification-1",
+      "job": "mouse-arm64",
+      "size": 15654786,
+      "sha256": "f5fa401ab50a2cfdd1ae8573f41aa3be69fb39c7d6cea09fd9046535d8e2ef53"
+    },
+    "android": {
+      "id": 15622045721,
+      "name": "mouse56-native-android-1",
+      "job": "port-android-native",
+      "size": 2213605,
+      "sha256": "13167b63bc0826831b2c8726567217d937fa329bd60d5bbbae8997c45953a9f0"
+    }
+  },
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.56-mac-arm64.dmg": {
+        "size": 147255147,
+        "sha256": "a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633"
+      },
+      "Mouse-Browser-6.0.56-mac-arm64.zip": {
+        "size": 147300983,
+        "sha256": "c998430135af7c948c6f4f22cd8c193cfccc54f5d485faf47dceef4275fd9edc"
+      },
+      "SHA256SUMS.txt": {
+        "size": 202,
+        "sha256": "01206dd813bddd0cf8d2431358f7726e5dbd52b26725779c851afa2b9637cb8b"
+      },
+      "mouse-build.json": {
+        "size": 1376,
+        "sha256": "4d41abae23c4b03d6c86cef4df12df71abc7610a994f5aa2f364ad20d1efdfed"
+      }
+    }
+  },
+  "changes": [
+    "Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.",
+    "Показ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.",
+    "Пароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.",
+    "Сохранены прежний профиль и канал обновления. Проверены обновления Mac 6.0.52 и 6.0.55 до 6.0.56."
+  ]
+}

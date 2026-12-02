@@ -236,6 +236,7 @@ jobs:
           retention-days: 14
   website:
     needs: publish
+    if: ${{ always() && !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     permissions: {contents: read, actions: read}

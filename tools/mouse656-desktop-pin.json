@@ -1,83 +1,91 @@
 {
   "schema": 1,
   "version": "6.0.56",
-  "scope": "macos",
+  "scope": "windows",
   "template": false,
   "publicationMode": "desktop-channels-and-website",
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "source": "8d8c0421ff6ca612912556c731fb9bf75b5d973b",
+  "source": "c258f519821f5d3240463145c27f5c893dbf83a2",
   "workflow": ".github/workflows/mouse-desktop56.yml",
   "branch": "mouse/desktop56",
-  "run": 46909520628,
+  "run": 46920857398,
   "attempt": 1,
   "jobs": {
     "public-readiness": {
-      "id": 143560804445,
+      "id": 143601572228,
       "name": "public-readiness",
       "runner": "ubuntu-24.04"
     },
     "port-ui": {
-      "id": 143560804603,
+      "id": 143601573149,
       "name": "Home56 connection flow before native build",
       "runner": "ubuntu-22.04"
     },
     "port-android": {
-      "id": 143560804110,
+      "id": 143601573214,
       "name": "Actual Android Home53 companion",
       "runner": "ubuntu-24.04"
     },
     "port-android-native": {
-      "id": 143561608267,
+      "id": 143602519866,
       "name": "Real Android53 native input and52 upgrade",
       "runner": "ubuntu-24.04"
     },
-    "mouse-arm64": {
-      "id": 143561608373,
-      "name": "mouse-arm64",
-      "runner": "macos-26"
+    "mouse-windows-x64": {
+      "id": 143602520061,
+      "name": "mouse-windows-x64",
+      "runner": "windows-2022"
+    },
+    "mouse-windows-x64-modern": {
+      "id": 143626919688,
+      "name": "mouse-windows-x64-modern",
+      "runner": "windows-latest"
     }
   },
   "artifacts": {
-    "macos-candidate": {
-      "id": 15623505476,
-      "name": "mouse56-macos-arm64-candidate",
-      "job": "mouse-arm64",
-      "size": 293972676,
-      "sha256": "cc2f25ce48c6b55b47bccc74d9a0d13585c6406d1451ade2c6b815812c98329d"
+    "windows-candidate": {
+      "id": 15632556653,
+      "name": "mouse56-windows-x64-candidate",
+      "job": "mouse-windows-x64",
+      "size": 123392088,
+      "sha256": "b84ec88267bd66e3c6d6eab6863fc783d5b006937d039269f5efc8d2a85ce487"
     },
-    "macos": {
-      "id": 15624775081,
-      "name": "mouse56-macos-arm64-verification-1",
-      "job": "mouse-arm64",
-      "size": 15654786,
-      "sha256": "f5fa401ab50a2cfdd1ae8573f41aa3be69fb39c7d6cea09fd9046535d8e2ef53"
+    "windows": {
+      "id": 15630344776,
+      "name": "mouse56-windows-x64-verification-1",
+      "job": "mouse-windows-x64",
+      "size": 144704944,
+      "sha256": "92b1c17a7f113c6d1716ad5c8633ee3c074f598b0bf29f4b1cd7e50a7c360064"
+    },
+    "windows-modern": {
+      "id": 15633704761,
+      "name": "mouse56-windows-x64-modern-verification-1",
+      "job": "mouse-windows-x64-modern",
+      "size": 142258943,
+      "sha256": "fa0a6a9e0b8809729f4b7ffe35b9c912355cb521dac8a21c3142d7901b0d23a5"
     },
     "android": {
-      "id": 15622045721,
+      "id": 15628476140,
       "name": "mouse56-native-android-1",
       "job": "port-android-native",
-      "size": 2213605,
-      "sha256": "13167b63bc0826831b2c8726567217d937fa329bd60d5bbbae8997c45953a9f0"
+      "size": 1995939,
+      "sha256": "b98d468a95fa8de6832fc246e433d23d4467f53df970f65d57268b9a7bbbc946"
     }
   },
   "files": {
-    "macos": {
-      "Mouse-Browser-6.0.56-mac-arm64.dmg": {
-        "size": 147255147,
-        "sha256": "a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633"
-      },
-      "Mouse-Browser-6.0.56-mac-arm64.zip": {
-        "size": 147300983,
-        "sha256": "c998430135af7c948c6f4f22cd8c193cfccc54f5d485faf47dceef4275fd9edc"
+    "windows": {
+      "Mouse-Browser-6.0.56-Windows-x64.exe": {
+        "size": 123386906,
+        "sha256": "baa29c268f0dbe51eea00318dfb4e0529e042a2eae4e6173e0d4f88013fafb3a"
       },
       "SHA256SUMS.txt": {
-        "size": 202,
-        "sha256": "01206dd813bddd0cf8d2431358f7726e5dbd52b26725779c851afa2b9637cb8b"
+        "size": 104,
+        "sha256": "1d566fd194b8d4a79803cf8a09d1eef6b667a751c8a6a9ef98893e1dd4dedec2"
       },
-      "mouse-build.json": {
-        "size": 1376,
-        "sha256": "4d41abae23c4b03d6c86cef4df12df71abc7610a994f5aa2f364ad20d1efdfed"
+      "mouse-windows-build.json": {
+        "size": 1919,
+        "sha256": "04381f2d0e5eb0ac525f24d8041d68314890b0d7c561aa183e1af2cd7ba48bb9"
       }
     }
   },
@@ -85,6 +93,46 @@
     "Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.",
     "Показ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.",
     "Пароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.",
-    "Сохранены прежний профиль и канал обновления. Проверены обновления Mac 6.0.52 и 6.0.55 до 6.0.56."
-  ]
+    "На Windows доступны Порт для подключения Android, первый запуск и настройки поверх текущего стола.",
+    "Сохранены прежний профиль и канал обновления. Проверено обновление Windows 6.0.46 до 6.0.56."
+  ],
+  "macosPublished": {
+    "publisher": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+    "source": "8d8c0421ff6ca612912556c731fb9bf75b5d973b",
+    "sourceRun": 46909520628,
+    "sourceAttempt": 1,
+    "releaseId": 466642216,
+    "feedBlob": "8177e84ddfb84bc7c5a9d612c9aeddfcb4c1f2c1",
+    "package": {
+      "size": 147255147,
+      "sha256": "a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633"
+    },
+    "releaseSnapshotSHA256": "791f737a8ab149a7a695304273208a9fa26459e703882903b0db59993c8a1c25",
+    "publicationReceiptSHA256": "bb896643dc89f2b42ab15a076453c2ed8cd49fa1006888980d39e0c3c3b3cd93",
+    "publication": {
+      "run": 46929162594,
+      "attempt": 1,
+      "job": 143643044708,
+      "artifact": {
+        "id": 15634553772,
+        "name": "mouse56-publication-1",
+        "size": 313757,
+        "sha256": "83a7d62cbbc56448716655b38613f246d4dd85001165e4942f801550da8af52c"
+      }
+    },
+    "website": {
+      "verifier": "bb9f58fbff294f34a6c3aa4baac8784af6a99308",
+      "workflow": ".github/workflows/verify-mouse656-macos-public.yml",
+      "branch": "mouse/verify56-macos-public",
+      "run": 46933781040,
+      "attempt": 1,
+      "job": 143649673566,
+      "artifact": {
+        "id": 15637062142,
+        "name": "mouse56-website-1",
+        "size": 52469,
+        "sha256": "090d9ad45560d16cb46342dfdb997ce17cf9dc8d6bea0fc4e6f64345b57546b2"
+      }
+    }
+  }
 }

@@ -27,6 +27,30 @@ PIN_PATH = 'tools/mouse656-desktop-pin.json'
 # This is a deletion allowlist, never reusable native acceptance evidence.
 FAILED_MACOS_DRAFT_ID = 466593631
 FAILED_MACOS_DRAFT_SHA256 = '29c1419267af0d602623621fa45c37ac1dd045db637110f6132b83700e59f128'
+# The published Mac passed its native/publication jobs, but the implicit
+# website job condition inherited the skipped, unselected Windows job.
+# Recovery performs only the missing public checks and retains both real runs.
+MACOS_WEBSITE_RECOVERY_WORKFLOW = '.github/workflows/verify-mouse656-macos-public.yml'
+MACOS_WEBSITE_RECOVERY_BRANCH = 'mouse/verify56-macos-public'
+MACOS_WEBSITE_RECOVERY_PUBLISHER = '142f7818529d37ce06d75cb6d41cf2ffbee9ea82'
+MACOS_WEBSITE_RECOVERY_RECEIPT = 'bb896643dc89f2b42ab15a076453c2ed8cd49fa1006888980d39e0c3c3b3cd93'
+MACOS_WEBSITE_RECOVERY_PUBLICATION = {
+    'run': 46929162594, 'attempt': 1, 'job': 143643044708,
+    'artifact': {'id': 15634553772, 'name': 'mouse56-publication-1', 'size': 313757,
+                 'sha256': '83a7d62cbbc56448716655b38613f246d4dd85001165e4942f801550da8af52c'},
+}
+MACOS_WEBSITE_RECOVERY_JOBS = {
+    'preflight': (143632575658, 'ubuntu-24.04', 'success'),
+    'prepare': (143632763014, 'ubuntu-24.04', 'success'),
+    'fresh-macos': (143633450413, 'macos-26', 'success'),
+    'fresh-windows': (143633452852, 'windows-latest', 'skipped'),
+    'publish': (143643044708, 'ubuntu-24.04', 'success'),
+    'website': (143644278000, 'ubuntu-24.04', 'skipped'),
+}
+MACOS_WEBSITE_RECOVERY_VERIFIER_FILES = {
+    'tools/mouse656-desktop-site.py': {'size': 14638, 'sha256': 'cc42bdcc051ec77299b06bb36d870aab58cebadea86b566072236129120bd6bb'},
+    'tools/mouse656-desktop-publish.py': {'size': 57597, 'sha256': 'c9ae14d91329ad42fefa6a83c46ec2c6e4e7d8636912f064a8e45d8d6ab79409'},
+}
 KINDS = {
     'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
               'package': 'Mouse-Browser-6.0.56-mac-arm64.dmg',
@@ -130,6 +154,9 @@ def required_jobs(pin):
 def validate_macos_publication_pin(anchor):
     fields = {'publisher', 'source', 'sourceRun', 'sourceAttempt', 'releaseId', 'feedBlob',
               'package', 'releaseSnapshotSHA256', 'publicationReceiptSHA256', 'website'}
+    recovery = isinstance(anchor, dict) and 'publication' in anchor
+    if recovery:
+        fields.add('publication')
     require(isinstance(anchor, dict) and set(anchor) == fields, 'Exact published Mac56 anchor required')
     require(all(exact_sha(anchor[key], 40) for key in ('publisher', 'source', 'feedBlob'))
             and all(exact_sha(anchor[key]) for key in ('releaseSnapshotSHA256', 'publicationReceiptSHA256')),
@@ -138,7 +165,20 @@ def validate_macos_publication_pin(anchor):
             'Published Mac56 release/source identities required')
     validate_file_pin(anchor['package'])
     website = anchor['website']
-    require(isinstance(website, dict) and set(website) == {'run', 'attempt', 'job', 'artifact'}
+    website_fields = {'run', 'attempt', 'job', 'artifact'}
+    if recovery:
+        website_fields.update(('verifier', 'workflow', 'branch'))
+        require(anchor['publisher'] == MACOS_WEBSITE_RECOVERY_PUBLISHER
+                and anchor['publicationReceiptSHA256'] == MACOS_WEBSITE_RECOVERY_RECEIPT
+                and json_sha(anchor['publication']) == json_sha(MACOS_WEBSITE_RECOVERY_PUBLICATION),
+                'Website recovery is limited to the exact published Mac56 receipt')
+        require(isinstance(website, dict) and exact_sha(website.get('verifier'), 40)
+                and website['verifier'] != anchor['publisher']
+                and website.get('workflow') == MACOS_WEBSITE_RECOVERY_WORKFLOW
+                and website.get('branch') == MACOS_WEBSITE_RECOVERY_BRANCH
+                and website.get('run') != anchor['publication']['run'],
+                'Recovery verification must retain its distinct execution identity')
+    require(isinstance(website, dict) and set(website) == website_fields
             and all(type(website[key]) is int and website[key] > 0 for key in ('run', 'attempt', 'job')),
             'Successful Mac website job must be pinned')
     artifact = website['artifact']
@@ -565,10 +605,10 @@ def cleanup_failed_macos_draft(pin, publisher, before, predecessors, record):
 
 
 def verify_macos_website_result(result, anchor):
-    website = anchor['website']
+    publication = anchor.get('publication', anchor['website'])
     require(result.get('schema') == 1 and result.get('version') == VERSION and result.get('scope') == 'macos'
-            and result.get('publisher') == anchor['publisher'] and result.get('publisherRun') == website['run']
-            and result.get('publisherAttempt') == website['attempt']
+            and result.get('publisher') == anchor['publisher'] and result.get('publisherRun') == publication['run']
+            and result.get('publisherAttempt') == publication['attempt']
             and result.get('receiptSHA256') == anchor['publicationReceiptSHA256']
             and result.get('publishedPlatforms') == ['macos'], 'Mac website proof belongs to another publication')
     require(all(result.get(key) is True for key in ('pass', 'publicFeedsVerified', 'catalogVerified',
@@ -581,6 +621,79 @@ def verify_macos_website_result(result, anchor):
             and all(package.get(key) == value for key, value in anchor['package'].items())
             and all(package.get(key) is True for key in ('anonymousFullGet', 'sameOriginNoRedirect', 'headVerified', 'rangeVerified')),
             'Mac website proof does not verify the exact published installer')
+
+
+def verify_mac_recovery_origin(anchor, output):
+    """Re-read the exact successful publication; never repeat its mutations."""
+    validate_macos_publication_pin(anchor)
+    origin = anchor['publication']
+    base = f'repos/{RELEASE_REPO}/actions'
+    run = api(f'{base}/runs/{origin["run"]}/attempts/{origin["attempt"]}')
+    require(run['id'] == origin['run'] and run['run_attempt'] == origin['attempt']
+            and run['head_sha'] == anchor['publisher'] and run['path'] == WORKFLOW
+            and run['head_branch'] == BRANCH and run['event'] == 'push'
+            and run['status'] == 'completed' and run['conclusion'] == 'success'
+            and run['repository']['full_name'] == RELEASE_REPO
+            and run['head_repository']['full_name'] == RELEASE_REPO,
+            'Recovery origin is not the exact successful Mac publication run')
+    jobs = {}
+    for name, (job_id, label, conclusion) in MACOS_WEBSITE_RECOVERY_JOBS.items():
+        job = api(f'{base}/jobs/{job_id}')
+        require(job['id'] == job_id and job['name'] == name and job['labels'] == [label]
+                and job['run_id'] == origin['run'] and job['run_attempt'] == origin['attempt']
+                and job['head_sha'] == anchor['publisher'] and job['status'] == 'completed'
+                and job['conclusion'] == conclusion, 'Recovery publication job differs: ' + name)
+        if conclusion == 'success':
+            require(all(isinstance(job.get(key), str) for key in ('created_at', 'started_at', 'completed_at'))
+                    and run['created_at'] <= job['created_at'] <= job['started_at'] <= job['completed_at'] <= run['updated_at'],
+                    'Recovery successful job timing differs: ' + name)
+        # GitHub reports the skipped historical website's completion one second
+        # before its creation/start. Its skipped state remains explicit.
+        jobs[name] = job
+    item = api(f'{base}/artifacts/{origin["artifact"]["id"]}')
+    verify_artifact_record(item, origin['artifact'], run, jobs['publish'])
+    destination = Path(str(output) + '-publication')
+    archive = destination.with_suffix('.zip')
+    download_artifact(RELEASE_REPO, origin['artifact'], archive)
+    extract(archive, destination)
+    archive.unlink()
+    receipt_path = destination / 'receipt.json'
+    require(sha(receipt_path) == anchor['publicationReceiptSHA256'], 'Recovery publication receipt bytes differ')
+    receipt = read(receipt_path)
+    require(receipt.get('schema') == 1 and receipt.get('version') == VERSION and receipt.get('scope') == 'macos'
+            and receipt.get('publisher') == anchor['publisher'] and receipt.get('publisherRun') == origin['run']
+            and receipt.get('publisherAttempt') == origin['attempt']
+            and receipt.get('source') == anchor['source'] and receipt.get('sourceRun') == anchor['sourceRun']
+            and receipt.get('sourceAttempt') == anchor['sourceAttempt']
+            and all(receipt.get(key) is True for key in ('pass', 'channelsActivated',
+                    'freshPublisherInstallVerified', 'protectedFeedsAndPredecessorsPreserved'))
+            and receipt.get('physicalPhoneVerified') is False and receipt.get('fullAcceptance') is False,
+            'Recovery receipt does not prove the exact completed Mac publication')
+    require(receipt['releases']['macos']['id'] == anchor['releaseId']
+            and receipt['releases']['macos']['published'] is True
+            and receipt['registryAfter']['blobs'][KINDS['macos']['feed']] == anchor['feedBlob']
+            and receipt['pin']['files']['macos'][KINDS['macos']['package']] == anchor['package']
+            and receipt['fresh']['macos']['provenance']['job']['id'] == jobs['fresh-macos']['id'],
+            'Recovery receipt release, feed, installer or native provenance differs')
+    return {'run': run, 'jobs': jobs, 'artifact': item, 'receiptSHA256': sha(receipt_path)}
+
+
+def verify_mac_recovery_execution(anchor, output):
+    """Bind an unmodified public result to its separate real verifier run."""
+    website, origin = anchor['website'], anchor['publication']
+    expected = {
+        'schema': 1, 'purpose': 'mouse56-macos-public-verification', 'pass': True,
+        'publication': {'publisher': anchor['publisher'], **origin,
+                        'receiptSHA256': anchor['publicationReceiptSHA256']},
+        'verification': {'repository': RELEASE_REPO, 'sha': website['verifier'],
+                         'run': website['run'], 'attempt': website['attempt'], 'job': website['job'],
+                         'workflow': website['workflow'], 'branch': website['branch']},
+        'publicDownloadsSHA256': sha(Path(output) / 'public-downloads.json'),
+        'verifierFiles': MACOS_WEBSITE_RECOVERY_VERIFIER_FILES,
+    }
+    observed = read(Path(output) / 'verification-execution.json')
+    require(json_sha(observed) == json_sha(expected), 'Separate Mac website verification execution differs')
+    return observed
 
 
 class NoSiteRedirect(urllib.request.HTTPRedirectHandler):
@@ -669,18 +782,28 @@ def verify_published_macos(pin, state, output):
             and packages[0]['digest'] == 'sha256:' + anchor['package']['sha256']
             and packages[0]['browser_download_url'] == required['url'], 'Published Mac release installer differs')
     website = anchor['website']
+    recovery = 'publication' in anchor
+    publication = verify_mac_recovery_origin(anchor, output) if recovery else None
+    verifier_sha = website['verifier'] if recovery else anchor['publisher']
+    verifier_workflow = website['workflow'] if recovery else WORKFLOW
+    verifier_branch = website['branch'] if recovery else BRANCH
     base = f'repos/{RELEASE_REPO}/actions'
     run = api(f'{base}/runs/{website["run"]}/attempts/{website["attempt"]}')
     require(run['id'] == website['run'] and run['run_attempt'] == website['attempt']
-            and run['head_sha'] == anchor['publisher'] and run['path'] == WORKFLOW and run['head_branch'] == BRANCH
+            and run['head_sha'] == verifier_sha and run['path'] == verifier_workflow and run['head_branch'] == verifier_branch
             and run['event'] in ('push', 'workflow_dispatch') and run['status'] == 'completed' and run['conclusion'] == 'success'
             and run['repository']['full_name'] == RELEASE_REPO and run['head_repository']['full_name'] == RELEASE_REPO,
             'Prior Mac publisher run was not successfully completed')
     job = api(f'{base}/jobs/{website["job"]}')
     require(job['id'] == website['job'] and job['name'] == 'website' and job['labels'] == ['ubuntu-24.04']
             and job['run_id'] == website['run'] and job['run_attempt'] == website['attempt']
-            and job['head_sha'] == anchor['publisher'] and job['status'] == 'completed' and job['conclusion'] == 'success',
+            and job['head_sha'] == verifier_sha and job['status'] == 'completed' and job['conclusion'] == 'success',
             'Prior Mac website verification job did not succeed')
+    if recovery:
+        require(all(isinstance(job.get(key), str) for key in ('created_at', 'started_at', 'completed_at'))
+                and publication['jobs']['publish']['completed_at'] <= run['created_at']
+                <= job['created_at'] <= job['started_at'] <= job['completed_at'] <= run['updated_at'],
+                'Separate Mac verification did not follow the successful publication')
     artifact = api(f'{base}/artifacts/{website["artifact"]["id"]}')
     verify_artifact_record(artifact, website['artifact'], run, job)
     output = Path(output)
@@ -690,9 +813,11 @@ def verify_published_macos(pin, state, output):
     archive.unlink()
     result = read(output / 'public-downloads.json')
     verify_macos_website_result(result, anchor)
+    execution = verify_mac_recovery_execution(anchor, output) if recovery else None
     current = verify_current_macos_website(anchor)
     return {'anchor': anchor, 'releaseSnapshot': snapshot, 'websiteJob': job,
-            'websiteArtifact': artifact, 'websiteResult': result, 'currentWebsiteInstaller': current}
+            'websiteArtifact': artifact, 'websiteResult': result, 'currentWebsiteInstaller': current,
+            'publicationOrigin': publication, 'verificationExecution': execution}
 
 
 def archive_proof(directory, destination):
