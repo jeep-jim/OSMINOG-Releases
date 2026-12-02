@@ -1,4 +1,4 @@
-name: Publish verified Mouse56 Mac and Windows
+name: Publish verified Mouse56, Mac first
 on:
   push:
     branches: ['mouse/publish56-desktop']
@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       reviewed: ${{ steps.pin.outputs.reviewed }}
+      scope: ${{ steps.pin.outputs.scope }}
       source: ${{ steps.pin.outputs.source }}
       source_run: ${{ steps.pin.outputs.source_run }}
       source_attempt: ${{ steps.pin.outputs.source_attempt }}
@@ -32,17 +33,17 @@ jobs:
           from pathlib import Path
           path = Path('tools/mouse656-desktop-pin.json')
           pin = json.loads(path.read_text())
-          reviewed = pin.get('template') is False
-          if reviewed:
-              spec = importlib.util.spec_from_file_location('desktop56', 'tools/mouse656-desktop-publish.py')
-              module = importlib.util.module_from_spec(spec)
-              spec.loader.exec_module(module)
-              pin = module.configure(path)
+          spec = importlib.util.spec_from_file_location('desktop56', 'tools/mouse656-desktop-publish.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          # Missing reviewed pins fail explicitly; a green template-only run
+          # must never resemble a successful publication.
+          pin = module.configure(path)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write('reviewed=' + str(reviewed).lower() + '\n')
-              for key, value in {'source': pin.get('source', ''), 'source_run': pin.get('run', ''), 'source_attempt': pin.get('attempt', '')}.items():
+              output.write('reviewed=true\n')
+              for key, value in {'scope': pin['scope'], 'source': pin['source'], 'source_run': pin['run'], 'source_attempt': pin['attempt']}.items():
                   output.write(key + '=' + str(value) + '\n')
-          print('Reviewed source accepted.' if reviewed else 'Template: publication remains disabled.')
+          print('Reviewed source accepted for ' + pin['scope'] + '; publication still requires native and public gates.')
           PY
   prepare:
     needs: preflight
@@ -77,6 +78,7 @@ jobs:
           retention-days: 14
   fresh-macos:
     needs: [preflight, prepare]
+    if: needs.preflight.outputs.scope == 'macos'
     runs-on: macos-26
     timeout-minutes: 120
     permissions: {contents: read, actions: read}
@@ -122,6 +124,7 @@ jobs:
           retention-days: 14
   fresh-windows:
     needs: [preflight, prepare]
+    if: needs.preflight.outputs.scope == 'windows'
     runs-on: windows-latest
     timeout-minutes: 180
     permissions: {contents: read, actions: read}
@@ -174,6 +177,10 @@ jobs:
           retention-days: 14
   publish:
     needs: [preflight, prepare, fresh-macos, fresh-windows]
+    if: >-
+      ${{ always() && !cancelled() && needs.preflight.result == 'success' && needs.prepare.result == 'success' &&
+          ((needs.preflight.outputs.scope == 'macos' && needs.fresh-macos.result == 'success' && needs.fresh-windows.result == 'skipped') ||
+           (needs.preflight.outputs.scope == 'windows' && needs.fresh-windows.result == 'success' && needs.fresh-macos.result == 'skipped')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions: {contents: write, actions: read}
@@ -193,13 +200,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Publish exact verified assets and atomically advance only Mac and Windows
+      - name: Publish exact verified assets and advance only the selected platform
         run: |
-          python3 -B tools/mouse656-desktop-publish.py publish \
-            --output "$RUNNER_TEMP/mouse56-publication" --source-tree "$GITHUB_WORKSPACE/source" \
-            --prepared-artifact '${{ needs.prepare.outputs.artifact }}' \
-            --macos-artifact '${{ needs.fresh-macos.outputs.artifact }}' \
-            --windows-artifact '${{ needs.fresh-windows.outputs.artifact }}'
+          args=(publish --output "$RUNNER_TEMP/mouse56-publication" --source-tree "$GITHUB_WORKSPACE/source"
+                --prepared-artifact '${{ needs.prepare.outputs.artifact }}')
+          if [ '${{ needs.preflight.outputs.scope }}' = macos ]; then
+            args+=(--macos-artifact '${{ needs.fresh-macos.outputs.artifact }}')
+          else
+            args+=(--windows-artifact '${{ needs.fresh-windows.outputs.artifact }}')
+          fi
+          python3 -B tools/mouse656-desktop-publish.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         id: evidence
         if: always()
@@ -223,7 +233,7 @@ jobs:
           artifact-ids: ${{ needs.publish.outputs.artifact }}
           path: ${{ runner.temp }}/mouse56-publication
           merge-multiple: true
-      - name: Independently verify both public feeds, website catalog and complete installer streams
+      - name: Independently verify selected public feed and installer, preserving all other platforms
         run: |
           python3 -B tools/mouse656-desktop-site.py \
             --receipt "$RUNNER_TEMP/mouse56-publication/receipt.json" \

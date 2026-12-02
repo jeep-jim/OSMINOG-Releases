@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently observe desktop56 feeds and complete same-origin website packages."""
+"""Verify the selected desktop56 publication and preserve every other platform."""
 import argparse
 import hashlib
 from html.parser import HTMLParser
@@ -48,13 +48,19 @@ def validate_receipt(receipt, source, run, attempt):
             and receipt.get('protectedFeedsAndPredecessorsPreserved') is True
             and receipt.get('physicalPhoneVerified') is False and receipt.get('fullAcceptance') is False,
             'Successful native and channel publication required')
-    require(set(receipt.get('releases', {})) == {'macos', 'windows'}
-            and set(receipt.get('feedIntent', {}).get('feeds', {})) == {'macos', 'windows'}, 'Both releases and feeds required')
+    kinds = publisher.scoped_kinds(receipt.get('pin', {}))
+    require(receipt.get('scope') == receipt['pin']['scope']
+            and set(receipt.get('releases', {})) == set(kinds)
+            and set(receipt.get('feedIntent', {}).get('feeds', {})) == set(kinds), 'Selected release and feed required')
+    if receipt['scope'] == 'windows':
+        require(receipt.get('macosPublishedVerified') is True, 'Windows publication did not verify its prior Mac publication')
+    publisher.check_registry_change(receipt['registryBefore'], receipt['registryAfter'],
+                                    receipt['feedIntent']['blobs'], receipt['scope'])
 
 
 def expected_catalog(receipt, unchanged):
     expected = {}
-    for kind, definition in publisher.KINDS.items():
+    for kind, definition in publisher.scoped_kinds(receipt['pin']).items():
         feed = receipt['feedIntent']['feeds'][kind]
         package = receipt['pin']['files'][kind][definition['package']]
         require(feed['version'] == publisher.VERSION and feed['size'] == package['size']
@@ -134,12 +140,13 @@ def verify_feeds(receipt, publisher_sha, output, suffix):
     observed = {}
     paths = {kind: definition['feed'] for kind, definition in publisher.KINDS.items()}
     paths.update({'linux': 'platforms/linux/mouse-x64/latest.json', 'android': 'channels/mouse/home-android.json'})
+    selected = publisher.scoped_kinds(receipt['pin'])
     for kind, path in paths.items():
         raw = get_small(RAW + path + '?mouse56=' + publisher_sha)
         blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
         require(blob == receipt['registryAfter']['blobs'][path], 'Current public feed differs from activated registry: ' + kind)
         observed[kind] = json.loads(raw)
-        if kind in publisher.KINDS:
+        if kind in selected:
             require(observed[kind] == receipt['feedIntent']['feeds'][kind], 'Current public desktop feed differs: ' + kind)
         else:
             require(blob == receipt['registryBefore']['blobs'][path], 'Preserved public feed differs: ' + kind)
@@ -187,14 +194,18 @@ def main():
     receipt = read(args.receipt)
     validate_receipt(receipt, args.publisher, args.run, args.attempt)
     args.output.mkdir(parents=True, exist_ok=False)
-    result = {'schema': 1, 'version': publisher.VERSION, 'publisher': args.publisher,
+    selected = publisher.scoped_kinds(receipt['pin'])
+    result = {'schema': 1, 'version': publisher.VERSION, 'scope': receipt['scope'],
+              'publishedPlatforms': list(selected), 'publisher': args.publisher,
               'publisherRun': args.run, 'publisherAttempt': args.attempt,
               'receiptSHA256': publisher.sha(args.receipt), 'pass': False, 'attempts': []}
     record = lambda: write(args.output / 'public-downloads.json', result)
     record()
     try:
         unchanged = {}
-        for kind, path in (('linux', 'platforms/linux/mouse-x64/latest.json'), ('android', 'channels/mouse/home-android.json')):
+        preserved = {kind: definition['feed'] for kind, definition in publisher.KINDS.items() if kind not in selected}
+        preserved.update({'linux': 'platforms/linux/mouse-x64/latest.json', 'android': 'channels/mouse/home-android.json'})
+        for kind, path in preserved.items():
             raw = get_small(RAW + path + '?mouse56=' + args.publisher)
             blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
             require(blob == receipt['registryBefore']['blobs'][path] == receipt['registryAfter']['blobs'][path], 'Preserved public feed differs')
@@ -203,7 +214,7 @@ def main():
         deadline = time.monotonic() + 900
         while True:
             try:
-                for kind, definition in publisher.KINDS.items():
+                for kind, definition in selected.items():
                     raw = get_small(RAW + definition['feed'] + '?mouse56=' + args.publisher)
                     require(json.loads(raw) == receipt['feedIntent']['feeds'][kind], 'Public desktop feed is not56 yet')
                     (args.output / (kind + '-feed.json')).write_bytes(raw)
@@ -229,7 +240,7 @@ def main():
         validate_script(script, catalog)
         (args.output / 'downloads-current.js').write_bytes(script)
         result['websiteInstallers'] = {}
-        for kind in ('macos', 'windows'):
+        for kind in selected:
             result['websiteInstallers'][kind] = full_package(expected[kind])
             record()
         after_catalog = get_small(ORIGIN + '/downloads.json', cache_control=True)
@@ -238,9 +249,10 @@ def main():
         (args.output / 'downloads-after.json').write_bytes(after_catalog)
         require(verify_feeds(receipt, args.publisher, args.output, 'after') == before_feeds, 'Public feeds changed during installer downloads')
         validate_script(get_small(ORIGIN + '/downloads-current.js'), catalog)
-        result.update({'pass': True, 'bothPublicFeedsVerified': True, 'catalogVerified': True,
+        result.update({'pass': True, 'publicFeedsVerified': True, 'catalogVerified': True,
                        'visibleLinksVerified': True, 'downloadScriptVerified': True,
-                       'metadataRecheckedAfterFullDownloads': True, 'androidAndLinuxPreserved': True})
+                       'selectedInstallersVerified': True, 'metadataRecheckedAfterFullDownloads': True,
+                       'otherPlatformsPreserved': True})
         record()
         print(json.dumps(result, indent=2))
     except BaseException as error:

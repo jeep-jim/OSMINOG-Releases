@@ -21,23 +21,34 @@ p = module('desktop56_test_publisher', 'mouse656-desktop-publish.py')
 s = module('desktop56_test_site', 'mouse656-desktop-site.py')
 
 
-def fixture_pin():
+def fixture_macos_anchor():
+    """Synthetic prior-publication fixture, never a real release identity."""
+    return {'publisher': 'd' * 40, 'source': 'a' * 40, 'sourceRun': 1, 'sourceAttempt': 1,
+            'releaseId': 100, 'feedBlob': 'e' * 40, 'package': {'size': 2048, 'sha256': 'b' * 64},
+            'releaseSnapshotSHA256': 'c' * 64, 'publicationReceiptSHA256': 'f' * 64,
+            'website': {'run': 2, 'attempt': 1, 'job': 200,
+                        'artifact': {'id': 201, 'name': 'mouse56-website-1', 'size': 100, 'sha256': 'e' * 64}}}
+
+
+def fixture_pin(scope='macos'):
     """Synthetic refusal-test fixture; never used as release evidence."""
-    pin = {'schema': 1, 'version': p.VERSION, 'template': False,
+    pin = {'schema': 1, 'version': p.VERSION, 'scope': scope, 'template': False,
            'publicationMode': 'desktop-channels-and-website', 'physicalPhoneVerified': False, 'fullAcceptance': False,
            'source': 'a' * 40, 'branch': 'mouse/desktop56', 'workflow': p.SOURCE_WORKFLOW,
            'run': 1, 'attempt': 1, 'jobs': {}, 'artifacts': {}, 'files': {}, 'changes': ['Synthetic unit fixture']}
-    for number, key in enumerate(sorted(p.REQUIRED_JOBS), 10):
+    if scope == 'windows':
+        pin['macosPublished'] = fixture_macos_anchor()
+    for number, key in enumerate(sorted(p.required_jobs(pin)), 10):
         runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-22.04' if key == 'port-ui' else 'ubuntu-24.04'
-        pin['jobs'][key] = {'id': number, 'name': key, 'runner': runner}
-    for kind, definition in p.KINDS.items():
+        pin['jobs'][key] = {'id': number, 'name': p.JOB_NAMES[key], 'runner': runner}
+    for kind, definition in p.scoped_kinds(pin).items():
         files = {definition['package'], definition['manifest'], 'SHA256SUMS.txt'}
         if kind == 'macos':
             files.add('Mouse-Browser-6.0.56-mac-arm64.zip')
         pin['files'][kind] = {name: {'size': 42, 'sha256': 'b' * 64} for name in files}
     artifact_jobs = {'macos': 'mouse-arm64', 'windows': 'mouse-windows-x64',
                      'windows-modern': 'mouse-windows-x64-modern', 'android': 'port-android-native'}
-    for number, key in enumerate(('macos-candidate', 'windows-candidate', *p.PROOF_NAMES), 30):
+    for number, key in enumerate((scope + '-candidate', *p.PLATFORM_PROOFS[scope]), 30):
         kind = key.removesuffix('-candidate')
         name = p.KINDS[kind]['candidate'] if key.endswith('-candidate') else p.PROOF_NAMES[key] + '1'
         pin['artifacts'][key] = {'id': number, 'name': name, 'job': artifact_jobs[kind], 'size': 100, 'sha256': 'c' * 64}
@@ -52,7 +63,8 @@ class PinTests(unittest.TestCase):
             return p.configure(path)
 
     def test_exact_fixture_contract(self):
-        self.assertEqual(self.check(fixture_pin()), fixture_pin())
+        for scope in p.KINDS:
+            self.assertEqual(self.check(fixture_pin(scope)), fixture_pin(scope))
 
     def test_rejects_unreviewed_and_claimed_physical_acceptance(self):
         for key, value in (('template', True), ('physicalPhoneVerified', True), ('fullAcceptance', True),
@@ -65,7 +77,7 @@ class PinTests(unittest.TestCase):
                     self.check(pin)
 
     def test_rejects_missing_or_reused_native_gates(self):
-        pin = fixture_pin()
+        pin = fixture_pin('windows')
         del pin['jobs']['mouse-windows-x64-modern']
         with self.assertRaises(ValueError):
             self.check(pin)
@@ -73,22 +85,62 @@ class PinTests(unittest.TestCase):
         pin['jobs']['mouse-arm64']['id'] = pin['jobs']['port-ui']['id']
         with self.assertRaises(ValueError):
             self.check(pin)
-        pin = fixture_pin()
+        pin = fixture_pin('windows')
         pin['jobs']['mouse-windows-x64']['runner'] = 'ubuntu-24.04'
         with self.assertRaises(ValueError):
             self.check(pin)
 
     def test_rejects_artifact_rebinding_or_extra_payload(self):
         for change in ('job', 'id', 'member'):
-            pin = fixture_pin()
+            pin = fixture_pin('windows')
             if change == 'job':
                 pin['artifacts']['windows-modern']['job'] = 'mouse-arm64'
             elif change == 'id':
                 pin['artifacts']['windows-modern']['id'] = pin['artifacts']['android']['id']
             else:
-                pin['files']['macos']['other.exe'] = {'size': 42, 'sha256': 'b' * 64}
+                pin['files']['windows']['other.exe'] = {'size': 42, 'sha256': 'b' * 64}
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.check(pin)
+
+    def test_scope_is_explicit_and_cannot_mix_or_drop_common_gates(self):
+        for scope in p.KINDS:
+            for key in p.COMMON_JOBS | p.PLATFORM_JOBS[scope]:
+                pin = fixture_pin(scope)
+                del pin['jobs'][key]
+                with self.subTest(scope=scope, key=key), self.assertRaises(ValueError):
+                    self.check(pin)
+        for value in (None, '', 'both', ['macos', 'windows']):
+            pin = fixture_pin()
+            pin['scope'] = value
+            with self.subTest(scope=value), self.assertRaises((ValueError, TypeError)):
+                self.check(pin)
+        pin = fixture_pin()
+        pin['jobs']['mouse-windows-x64'] = fixture_pin('windows')['jobs']['mouse-windows-x64']
+        with self.assertRaises(ValueError):
+            self.check(pin)
+
+    def test_successful_job_names_cannot_be_substituted(self):
+        for scope in p.KINDS:
+            for key in p.required_jobs(fixture_pin(scope)):
+                pin = fixture_pin(scope)
+                pin['jobs'][key]['name'] = 'public-readiness' if key != 'public-readiness' else 'mouse-arm64'
+                with self.subTest(scope=scope, key=key), self.assertRaises(ValueError):
+                    self.check(pin)
+
+    def test_windows_requires_exact_completed_mac_publication_anchor(self):
+        for key in fixture_macos_anchor():
+            pin = fixture_pin('windows')
+            del pin['macosPublished'][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.check(pin)
+        pin = fixture_pin('windows')
+        pin['macosPublished']['website']['artifact']['name'] = 'mouse56-publication-1'
+        with self.assertRaises(ValueError):
+            self.check(pin)
+        pin = fixture_pin()
+        pin['macosPublished'] = fixture_macos_anchor()
+        with self.assertRaises(ValueError):
+            self.check(pin)
 
 
 class ArchiveTests(unittest.TestCase):
@@ -125,34 +177,96 @@ class ArchiveTests(unittest.TestCase):
 
 
 class LeaseTests(unittest.TestCase):
-    def baseline(self):
-        return {'blobs': {**{value['feed']: value['previousBlob'] for value in p.KINDS.values()},
-                          'channels/mouse/home-android.json': 'a', 'platforms/linux/mouse-x64/latest.json': 'b', 'registry.json': 'c'}}
+    def baseline(self, scope='macos'):
+        before = {'blobs': {**{value['feed']: value['previousBlob'] for value in p.KINDS.values()},
+                            'channels/mouse/home-android.json': 'a', 'platforms/linux/mouse-x64/latest.json': 'b', 'registry.json': 'c'}}
+        if scope == 'windows':
+            before['blobs'][p.KINDS['macos']['feed']] = fixture_macos_anchor()['feedBlob']
+        return before
 
     def test_prior_feeds_must_be_exact(self):
         before = self.baseline()
-        p.validate_previous_registry(before)
+        p.validate_previous_registry(before, fixture_pin())
         before['blobs'][p.KINDS['windows']['feed']] = 'another-commit'
         with self.assertRaises(ValueError):
-            p.validate_previous_registry(before)
+            p.validate_previous_registry(before, fixture_pin())
+        before = self.baseline('windows')
+        p.validate_previous_registry(before, fixture_pin('windows'))
+        before['blobs'][p.KINDS['macos']['feed']] = p.KINDS['macos']['previousBlob']
+        with self.assertRaises(ValueError):
+            p.validate_previous_registry(before, fixture_pin('windows'))
 
-    def test_activation_is_exactly_two_feeds_preserving_every_other_blob(self):
-        before = self.baseline()
-        expected = {value['feed']: str(number) * 40 for number, value in enumerate(p.KINDS.values(), 1)}
-        after = copy.deepcopy(before)
-        after['blobs'].update(expected)
-        p.check_registry_change(before, after, expected)
-        after['blobs']['channels/mouse/home-android.json'] = 'changed'
-        with self.assertRaises(ValueError):
-            p.check_registry_change(before, after, expected)
-        after = copy.deepcopy(before)
-        after['blobs'].update(expected)
-        after['blobs']['unexpected'] = 'new'
-        with self.assertRaises(ValueError):
-            p.check_registry_change(before, after, expected)
+    def test_activation_is_exactly_one_feed_preserving_every_other_blob(self):
+        for scope in p.KINDS:
+            before = self.baseline(scope)
+            expected = {p.KINDS[scope]['feed']: '1' * 40}
+            after = copy.deepcopy(before)
+            after['blobs'].update(expected)
+            p.check_registry_change(before, after, expected, scope)
+            for key in before['blobs']:
+                if key in expected:
+                    continue
+                wrong = copy.deepcopy(after)
+                wrong['blobs'][key] = 'changed'
+                with self.subTest(scope=scope, preserved=key), self.assertRaises(ValueError):
+                    p.check_registry_change(before, wrong, expected, scope)
+            after['blobs']['unexpected'] = 'new'
+            with self.assertRaises(ValueError):
+                p.check_registry_change(before, after, expected, scope)
+            both = {value['feed']: '2' * 40 for value in p.KINDS.values()}
+            with self.assertRaises(ValueError):
+                p.check_registry_change(before, before, both, scope)
 
 
 class ProvenanceTests(unittest.TestCase):
+    def source_records(self, pin, status='completed', conclusion='failure'):
+        base = f'repos/{p.SOURCE_REPO}/actions'
+        run = {'id': pin['run'], 'run_attempt': pin['attempt'], 'head_sha': pin['source'],
+               'head_branch': pin['branch'], 'path': pin['workflow'], 'event': 'push',
+               'repository': {'full_name': p.SOURCE_REPO, 'id': 3},
+               'head_repository': {'full_name': p.SOURCE_REPO, 'id': 3}, 'status': status, 'conclusion': conclusion}
+        records = {f'{base}/runs/1/attempts/1': run}
+        for item in pin['jobs'].values():
+            records[f'{base}/jobs/{item["id"]}'] = {'id': item['id'], 'name': item['name'], 'labels': [item['runner']],
+                'run_id': 1, 'run_attempt': 1, 'head_sha': pin['source'], 'status': 'completed', 'conclusion': 'success',
+                'started_at': '2026-12-02T00:00:00Z', 'completed_at': '2026-12-02T01:00:00Z'}
+        for item in pin['artifacts'].values():
+            records[f'{base}/artifacts/{item["id"]}'] = {'id': item['id'], 'name': item['name'],
+                'size_in_bytes': item['size'], 'digest': 'sha256:' + item['sha256'], 'expired': False,
+                'created_at': '2026-12-02T00:20:00Z', 'updated_at': '2026-12-02T00:21:00Z',
+                'workflow_run': {'id': 1, 'head_sha': pin['source'], 'repository_id': 3, 'head_repository_id': 3}}
+        return records
+
+    def test_mac_common_gates_can_finish_before_unrelated_windows_run(self):
+        pin = fixture_pin()
+        for status, conclusion in (('in_progress', None), ('completed', 'failure'), ('completed', 'success'), ('completed', 'cancelled')):
+            records = self.source_records(pin, status, conclusion)
+            with self.subTest(status=status, conclusion=conclusion), patch.object(p, 'api', side_effect=lambda endpoint: records[endpoint]):
+                result = p.source_provenance(pin)
+                self.assertEqual(set(result['jobs']), p.COMMON_JOBS | {'mouse-arm64'})
+                self.assertEqual(set(result['artifacts']), {'macos-candidate', 'macos', 'android'})
+                self.assertEqual(result['run']['conclusion'], conclusion)
+
+    def test_every_scoped_source_gate_still_requires_exact_success_and_attempt(self):
+        for scope in p.KINDS:
+            pin = fixture_pin(scope)
+            for key, item in pin['jobs'].items():
+                for field, wrong in (('conclusion', 'failure'), ('status', 'in_progress'), ('run_attempt', 2),
+                                     ('head_sha', 'f' * 40), ('labels', ['ubuntu-latest'])):
+                    records = self.source_records(pin)
+                    records[f'repos/{p.SOURCE_REPO}/actions/jobs/{item["id"]}'][field] = wrong
+                    with self.subTest(scope=scope, job=key, field=field), patch.object(p, 'api', side_effect=lambda endpoint: records[endpoint]), self.assertRaises(ValueError):
+                        p.source_provenance(pin)
+
+    def test_source_run_identity_and_lifecycle_are_not_waived(self):
+        pin = fixture_pin()
+        for field, wrong in (('head_sha', 'f' * 40), ('head_branch', 'main'), ('run_attempt', 2),
+                             ('event', 'workflow_dispatch'), ('status', 'queued'), ('conclusion', 'action_required')):
+            records = self.source_records(pin)
+            records[f'repos/{p.SOURCE_REPO}/actions/runs/1/attempts/1'][field] = wrong
+            with self.subTest(field=field), patch.object(p, 'api', side_effect=lambda endpoint: records[endpoint]), self.assertRaises(ValueError):
+                p.source_provenance(pin)
+
     def test_old_main_target_label_keeps_its_exact_historical_tag(self):
         tag = 'mouse-windows-v6.0.46-x64'
         release = {'draft': False, 'tag_name': tag, 'target_commitish': 'main', 'assets': []}
@@ -237,11 +351,17 @@ class WebsiteTests(unittest.TestCase):
             s.validate_catalog(mutated, expected)
 
     def test_receipt_must_bind_successful_native_publication(self):
+        pin = fixture_pin()
+        before = LeaseTests().baseline()
+        after = copy.deepcopy(before)
+        expected = {p.KINDS['macos']['feed']: '1' * 40}
+        after['blobs'].update(expected)
         good = {'schema': 1, 'version': p.VERSION, 'pass': True, 'publisher': 'a' * 40,
+                'scope': 'macos', 'pin': pin, 'registryBefore': before, 'registryAfter': after,
                 'publisherRun': 1, 'publisherAttempt': 1, 'channelsActivated': True,
                 'freshPublisherInstallVerified': True, 'protectedFeedsAndPredecessorsPreserved': True,
                 'physicalPhoneVerified': False, 'fullAcceptance': False,
-                'releases': {'macos': {}, 'windows': {}}, 'feedIntent': {'feeds': {'macos': {}, 'windows': {}}}}
+                'releases': {'macos': {}}, 'feedIntent': {'feeds': {'macos': {}}, 'blobs': expected}}
         s.validate_receipt(good, 'a' * 40, 1, 1)
         for key in ('pass', 'channelsActivated', 'freshPublisherInstallVerified'):
             mutated = {**good, key: False}
@@ -249,6 +369,32 @@ class WebsiteTests(unittest.TestCase):
                 s.validate_receipt(mutated, 'a' * 40, 1, 1)
         with self.assertRaises(ValueError):
             s.validate_receipt(good, 'b' * 40, 1, 1)
+        with self.assertRaises(ValueError):
+            s.validate_receipt({**good, 'scope': 'windows'}, 'a' * 40, 1, 1)
+        wrong = copy.deepcopy(good)
+        wrong['registryAfter']['blobs'][p.KINDS['windows']['feed']] = 'changed'
+        with self.assertRaises(ValueError):
+            s.validate_receipt(wrong, 'a' * 40, 1, 1)
+
+    def test_mac_catalog_preserves_windows46_and_windows_catalog_preserves_mac56(self):
+        for scope in p.KINDS:
+            pin = fixture_pin(scope)
+            definition = p.KINDS[scope]
+            receipt = {'scope': scope, 'pin': pin, 'feedIntent': {'feeds': {scope: {
+                'version': p.VERSION, 'size': 42, 'digest': 'sha256:' + 'b' * 64}}}}
+            other = 'windows' if scope == 'macos' else 'macos'
+            versions = {other: '6.0.46' if other == 'windows' else p.VERSION, 'linux': '6.0.42', 'android': '6.0.55'}
+            unchanged = {kind: {'version': version, 'url': 'https://example.invalid/' + kind + '.bin',
+                                'size': 23, 'digest': 'sha256:' + 'c' * 64} for kind, version in versions.items()}
+            expected = s.expected_catalog(receipt, unchanged)
+            self.assertEqual(expected[scope]['filename'], definition['package'])
+            self.assertEqual(expected[other]['version'], versions[other])
+            catalog = {'schema': 1, 'version': p.VERSION, 'files': [expected[key] for key in ('macos', 'windows', 'linux')],
+                       'android': expected['android']}
+            s.validate_catalog(catalog, expected)
+            catalog['files'][0 if other == 'macos' else 1]['sha256'] = 'd' * 64
+            with self.assertRaises(ValueError):
+                s.validate_catalog(catalog, s.expected_catalog(receipt, unchanged))
 
 
 if __name__ == '__main__':

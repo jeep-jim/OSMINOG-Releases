@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the two reviewed desktop56 packages and atomically advance their feeds."""
+"""Publish one verified desktop56 platform, with Mac completed before Windows."""
 import argparse
 import base64
 import hashlib
@@ -35,8 +35,17 @@ KINDS = {
                 'tag': 'mouse-windows-v6.0.56-x64', 'feed': 'platforms/windows/mouse-x64/latest.json',
                 'previousVersion': '6.0.46', 'previousBlob': '28dc1d531bae7932b003e39ba56dc2ac43b14361'},
 }
-REQUIRED_JOBS = {'public-readiness', 'port-ui', 'port-android', 'port-android-native',
-                 'mouse-arm64', 'mouse-windows-x64', 'mouse-windows-x64-modern'}
+COMMON_JOBS = {'public-readiness', 'port-ui', 'port-android', 'port-android-native'}
+PLATFORM_JOBS = {'macos': {'mouse-arm64'},
+                 'windows': {'mouse-windows-x64', 'mouse-windows-x64-modern'}}
+PLATFORM_PROOFS = {'macos': ('macos', 'android'),
+                   'windows': ('windows', 'windows-modern', 'android')}
+JOB_NAMES = {'public-readiness': 'public-readiness',
+             'port-ui': 'Home56 connection flow before native build',
+             'port-android': 'Actual Android Home53 companion',
+             'port-android-native': 'Real Android53 native input and52 upgrade',
+             'mouse-arm64': 'mouse-arm64', 'mouse-windows-x64': 'mouse-windows-x64',
+             'mouse-windows-x64-modern': 'mouse-windows-x64-modern'}
 PROOF_NAMES = {
     'macos': 'mouse56-macos-arm64-verification-',
     'windows': 'mouse56-windows-x64-verification-',
@@ -103,6 +112,38 @@ def validate_file_pin(item):
             and exact_sha(item['sha256']), 'Exact bounded file identity required')
 
 
+def scoped_kinds(pin):
+    require(isinstance(pin.get('scope'), str) and pin['scope'] in KINDS,
+            'Publication scope must be exactly macos or windows')
+    return {pin['scope']: KINDS[pin['scope']]}
+
+
+def required_jobs(pin):
+    scoped_kinds(pin)
+    return COMMON_JOBS | PLATFORM_JOBS[pin['scope']]
+
+
+def validate_macos_publication_pin(anchor):
+    fields = {'publisher', 'source', 'sourceRun', 'sourceAttempt', 'releaseId', 'feedBlob',
+              'package', 'releaseSnapshotSHA256', 'publicationReceiptSHA256', 'website'}
+    require(isinstance(anchor, dict) and set(anchor) == fields, 'Exact published Mac56 anchor required')
+    require(all(exact_sha(anchor[key], 40) for key in ('publisher', 'source', 'feedBlob'))
+            and all(exact_sha(anchor[key]) for key in ('releaseSnapshotSHA256', 'publicationReceiptSHA256')),
+            'Published Mac56 source, feed and evidence hashes required')
+    require(all(type(anchor[key]) is int and anchor[key] > 0 for key in ('sourceRun', 'sourceAttempt', 'releaseId')),
+            'Published Mac56 release/source identities required')
+    validate_file_pin(anchor['package'])
+    website = anchor['website']
+    require(isinstance(website, dict) and set(website) == {'run', 'attempt', 'job', 'artifact'}
+            and all(type(website[key]) is int and website[key] > 0 for key in ('run', 'attempt', 'job')),
+            'Successful Mac website job must be pinned')
+    artifact = website['artifact']
+    require(isinstance(artifact, dict) and set(artifact) == {'id', 'name', 'size', 'sha256'}
+            and type(artifact['id']) is int and artifact['id'] > 0
+            and artifact['name'] == 'mouse56-website-' + str(website['attempt']), 'Exact Mac website artifact required')
+    validate_file_pin({key: artifact[key] for key in ('size', 'sha256')})
+
+
 def configure(path):
     pin = read(path)
     require(pin.get('schema') == 1 and pin.get('version') == VERSION and pin.get('template') is False,
@@ -114,19 +155,24 @@ def configure(path):
             and pin.get('branch') == 'mouse/desktop56', 'Exact reviewed desktop source required')
     require(all(type(pin.get(key)) is int and pin[key] > 0 for key in ('run', 'attempt')),
             'Exact source run and attempt required')
+    kinds = scoped_kinds(pin)
+    if pin['scope'] == 'windows':
+        validate_macos_publication_pin(pin.get('macosPublished'))
+    else:
+        require('macosPublished' not in pin, 'Mac publication must not claim a prior Mac56 release')
     jobs = pin.get('jobs', {})
-    require(isinstance(jobs, dict) and set(jobs) == REQUIRED_JOBS, 'Every desktop and retained native job is required')
+    require(isinstance(jobs, dict) and set(jobs) == required_jobs(pin), 'Every scoped desktop and retained native job is required')
     ids = []
     for key, job in jobs.items():
         expected_runner = 'macos-26' if key == 'mouse-arm64' else 'windows-2022' if key == 'mouse-windows-x64' else 'windows-latest' if key == 'mouse-windows-x64-modern' else 'ubuntu-22.04' if key == 'port-ui' else 'ubuntu-24.04'
         require(set(job) == {'id', 'name', 'runner'} and type(job['id']) is int and job['id'] > 0
-                and isinstance(job['name'], str) and 0 < len(job['name']) < 160
+                and job['name'] == JOB_NAMES[key]
                 and job['runner'] == expected_runner, 'Malformed native job pin: ' + key)
         ids.append(job['id'])
     require(len(set(ids)) == len(ids), 'Native jobs cannot reuse an identity')
     artifacts = pin.get('artifacts', {})
-    expected = {'macos-candidate', 'windows-candidate', *PROOF_NAMES}
-    require(isinstance(artifacts, dict) and set(artifacts) == expected, 'Both candidates and four proof archives required')
+    expected = {pin['scope'] + '-candidate', *PLATFORM_PROOFS[pin['scope']]}
+    require(isinstance(artifacts, dict) and set(artifacts) == expected, 'Scoped candidate and every retained proof archive required')
     artifact_ids = []
     for key, item in artifacts.items():
         require(set(item) == {'id', 'name', 'job', 'size', 'sha256'} and type(item['id']) is int and item['id'] > 0,
@@ -139,8 +185,8 @@ def configure(path):
         require(item['name'] == expected_name and item['job'] == expected_job[kind], 'Artifact purpose/job mismatch')
         artifact_ids.append(item['id'])
     require(len(set(artifact_ids)) == len(artifact_ids), 'Artifacts must be distinct')
-    require(isinstance(pin.get('files'), dict) and set(pin['files']) == set(KINDS), 'Both platforms require exact files')
-    for kind, definition in KINDS.items():
+    require(isinstance(pin.get('files'), dict) and set(pin['files']) == set(kinds), 'Scoped platform requires exact files')
+    for kind, definition in kinds.items():
         names = {definition['package'], definition['manifest'], 'SHA256SUMS.txt'}
         if kind == 'macos':
             names.add('Mouse-Browser-6.0.56-mac-arm64.zip')
@@ -171,8 +217,13 @@ def source_provenance(pin):
     require(run['id'] == pin['run'] and run['run_attempt'] == pin['attempt'] and run['head_sha'] == pin['source']
             and run['head_branch'] == pin['branch'] and run['path'] == SOURCE_WORKFLOW and run['event'] == 'push'
             and run['repository']['full_name'] == SOURCE_REPO and run['head_repository']['full_name'] == SOURCE_REPO
-            and run['status'] == 'completed' and run['conclusion'] == 'success', 'Source run is not the reviewed successful run')
-    result = {'run': run, 'jobs': {}, 'artifacts': {}}
+            and ((run['status'] == 'in_progress' and run['conclusion'] is None)
+                 or (run['status'] == 'completed' and run['conclusion'] in ('success', 'failure', 'cancelled', 'timed_out'))),
+            'Source run identity or lifecycle differs from the reviewed source')
+    # The owner requested Mac publication first. Only unrelated platform jobs
+    # may still be running or failed; every job in this exact scope must pass.
+    require(set(pin['jobs']) == required_jobs(pin), 'Scoped source gates are incomplete')
+    result = {'scope': pin['scope'], 'run': run, 'jobs': {}, 'artifacts': {}}
     for key, expected in pin['jobs'].items():
         job = api(f'{base}/jobs/{expected["id"]}')
         require(job['id'] == expected['id'] and job['name'] == expected['name'] and job['labels'] == [expected['runner']]
@@ -284,10 +335,12 @@ def verify_prepared(output, source_tree, pin):
     output = Path(output)
     verify_checkout(source_tree, pin)
     require(read(output / 'reviewed-pin.json') == pin, 'Prepared reviewed pin differs')
-    for kind in KINDS:
+    for kind in scoped_kinds(pin):
         verify_candidate(kind, output / 'candidates' / kind, pin)
     receipts = {}
-    for kind in ('macos', 'windows', 'windows-modern'):
+    for kind in PLATFORM_PROOFS[pin['scope']]:
+        if kind == 'android':
+            continue
         platform = 'windows' if kind.startswith('windows') else 'macos'
         receipts[kind] = native_verify(source_tree, output / 'proofs' / kind / 'mouse56-native',
                                       output / 'candidates' / platform / KINDS[platform]['package'], pin)
@@ -311,6 +364,8 @@ def prepare(output, source_tree, pin):
     verify_checkout(source_tree, pin)
     provenance = source_provenance(pin)
     write(output / 'source-provenance.json', provenance)
+    if pin['scope'] == 'windows':
+        verify_published_macos(pin, registry_state(), output / 'published-macos')
     for key, expected in pin['artifacts'].items():
         archive = output / (key + '.zip')
         download_artifact(SOURCE_REPO, expected, archive)
@@ -324,7 +379,7 @@ def prepare(output, source_tree, pin):
     result = verify_prepared(output, source_tree, pin)
     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
                     '--output', str(output / 'public-services.json'), '--require-ready'], check=True, timeout=90)
-    write(output / 'prepared.json', {'pass': True, 'source': pin['source'], 'sourceRun': pin['run'],
+    write(output / 'prepared.json', {'pass': True, 'scope': pin['scope'], 'source': pin['source'], 'sourceRun': pin['run'],
                                    'sourceAttempt': pin['attempt'], 'nativeSummaries': result})
 
 
@@ -337,13 +392,13 @@ def publisher_identity():
     return publisher
 
 
-def release_snapshot(tag):
+def release_snapshot(tag, expected_commit=None):
     item = api(f'repos/{RELEASE_REPO}/releases/tags/{tag}')
     require(item.get('draft') is False and item.get('tag_name') == tag, 'Published predecessor missing')
     tag_ref = api(f'repos/{RELEASE_REPO}/git/ref/tags/{tag}')
     # Older Windows46/Linux42 release metadata names main; the immutable tag
     # objects are pinned independently from their historical target label.
-    validate_release_tag(tag_ref, tag, PREDECESSOR_TAG_COMMITS[tag])
+    validate_release_tag(tag_ref, tag, expected_commit or PREDECESSOR_TAG_COMMITS[tag])
     fields = ('id', 'tag_name', 'target_commitish', 'name', 'body', 'draft', 'prerelease', 'published_at')
     asset_fields = ('id', 'name', 'size', 'digest', 'state', 'browser_download_url', 'created_at', 'updated_at')
     return {**{key: item.get(key) for key in fields}, 'tagObject': tag_ref['object'],
@@ -362,16 +417,20 @@ def registry_state():
     return {'commit': commit, 'tree': tree['sha'], 'blobs': blobs}
 
 
-def validate_previous_registry(state):
-    for definition in KINDS.values():
+def validate_previous_registry(state, pin):
+    for definition in scoped_kinds(pin).values():
         require(state['blobs'].get(definition['feed']) == definition['previousBlob'],
                 'Official predecessor feed changed; review the current channel before publishing')
+    other = 'windows' if pin['scope'] == 'macos' else 'macos'
+    expected = KINDS[other]['previousBlob'] if other == 'windows' else pin['macosPublished']['feedBlob']
+    require(state['blobs'].get(KINDS[other]['feed']) == expected, 'Other desktop feed differs from the reviewed publication order')
 
 
-def check_registry_change(before, after, expected):
+def check_registry_change(before, after, expected, scope):
+    require(scope in KINDS and set(expected) == {KINDS[scope]['feed']}, 'Only the selected desktop feed may change')
     require(set(before['blobs']) == set(after['blobs']), 'Unexpected registry files were added or removed')
     changed = {name for name in before['blobs'] if before['blobs'][name] != after['blobs'][name]}
-    require(changed == set(expected), 'Registry change is not exactly the two desktop feeds')
+    require(changed == set(expected), 'Registry change is not exactly the selected desktop feed')
     require(all(after['blobs'][name] == blob for name, blob in expected.items()), 'Activated feed blob differs')
 
 
@@ -425,6 +484,142 @@ def validate_release_tag(ref, tag, publisher):
             and ref['object'].get('sha') == publisher, 'Published tag differs from the exact publisher commit')
 
 
+def json_sha(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode('utf-8')).hexdigest()
+
+
+def verify_macos_website_result(result, anchor):
+    website = anchor['website']
+    require(result.get('schema') == 1 and result.get('version') == VERSION and result.get('scope') == 'macos'
+            and result.get('publisher') == anchor['publisher'] and result.get('publisherRun') == website['run']
+            and result.get('publisherAttempt') == website['attempt']
+            and result.get('receiptSHA256') == anchor['publicationReceiptSHA256']
+            and result.get('publishedPlatforms') == ['macos'], 'Mac website proof belongs to another publication')
+    require(all(result.get(key) is True for key in ('pass', 'publicFeedsVerified', 'catalogVerified',
+                'visibleLinksVerified', 'downloadScriptVerified', 'selectedInstallersVerified',
+                'metadataRecheckedAfterFullDownloads', 'otherPlatformsPreserved')),
+            'Mac website verification was not completed successfully')
+    require(set(result.get('websiteInstallers', {})) == {'macos'}, 'Mac website package proof is incomplete')
+    package = result['websiteInstallers']['macos']
+    require(package.get('url') == 'https://mouse.black/downloads/' + KINDS['macos']['package']
+            and all(package.get(key) == value for key, value in anchor['package'].items())
+            and all(package.get(key) is True for key in ('anonymousFullGet', 'sameOriginNoRedirect', 'headVerified', 'rangeVerified')),
+            'Mac website proof does not verify the exact published installer')
+
+
+class NoSiteRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        raise ValueError('Official website delivery must remain same-origin')
+
+
+def website_request(path, *, method='GET', headers=None):
+    require(path in ('/downloads.json', '/downloads/' + KINDS['macos']['package']), 'Unexpected Mac website endpoint')
+    url = 'https://mouse.black' + path
+    response = urllib.request.build_opener(NoSiteRedirect()).open(urllib.request.Request(
+        url, method=method, headers={'User-Agent': 'Mouse56-Mac-publication-order', 'Cache-Control': 'no-cache', **(headers or {})}), timeout=60)
+    require(response.geturl() == url, 'Mac website response changed origin')
+    return response
+
+
+def verify_current_macos_website(anchor):
+    definition = KINDS['macos']
+    expected = {'platform': 'macos', 'version': VERSION, 'filename': definition['package'],
+                'url': '/downloads/' + definition['package'], **anchor['package']}
+    with website_request('/downloads.json') as response:
+        raw = response.read(65537)
+        require(response.status == 200 and len(raw) <= 65536, 'Mac public catalog unavailable')
+    catalog = json.loads(raw)
+    files = catalog.get('files', [])
+    require(catalog.get('schema') == 1 and catalog.get('version') == VERSION and isinstance(files, list)
+            and [item for item in files if isinstance(item, dict) and item.get('platform') == 'macos'] == [expected],
+            'Official website no longer offers the pinned Mac56 installer')
+    with website_request(expected['url'], method='HEAD') as response:
+        require(response.status == 200 and int(response.headers.get('Content-Length', -1)) == expected['size']
+                and response.headers.get('Content-Disposition', '').split(';')[0].strip().lower() == 'attachment',
+                'Published Mac website HEAD differs')
+    digest, size, first = hashlib.sha256(), 0, b''
+    with website_request(expected['url']) as response:
+        require(response.status == 200 and int(response.headers.get('Content-Length', -1)) == expected['size']
+                and response.headers.get('Content-Disposition', '').split(';')[0].strip().lower() == 'attachment',
+                'Published Mac website GET differs')
+        deadline = time.monotonic() + 900
+        while True:
+            require(time.monotonic() < deadline, 'Published Mac website download exceeded deadline')
+            block = response.read1(1024 * 1024)
+            if not block:
+                break
+            if len(first) < 1024:
+                first += block[:1024 - len(first)]
+            size += len(block)
+            require(size <= expected['size'], 'Published Mac website download is oversized')
+            digest.update(block)
+    require({'size': size, 'sha256': digest.hexdigest()} == anchor['package'], 'Published Mac website bytes differ')
+    with website_request(expected['url'], headers={'Range': 'bytes=0-1023'}) as response:
+        require(response.status == 206 and response.headers.get('Content-Range') == f'bytes 0-1023/{size}'
+                and response.read(1025) == first, 'Published Mac website range differs')
+    return {'url': 'https://mouse.black' + expected['url'], **anchor['package'], 'anonymousFullGet': True,
+            'sameOriginNoRedirect': True, 'headVerified': True, 'rangeVerified': True}
+
+
+def verify_published_macos(pin, state, output):
+    """Require completed Mac publication and website proof before Windows writes."""
+    require(pin['scope'] == 'windows', 'Prior Mac publication is a Windows-only prerequisite')
+    anchor = pin['macosPublished']
+    validate_macos_publication_pin(anchor)
+    definition = KINDS['macos']
+    require(state['blobs'].get(definition['feed']) == anchor['feedBlob'], 'Published Mac feed has changed')
+    record = api(f'repos/{RELEASE_REPO}/contents/{definition["feed"]}?ref={state["commit"]}')
+    require(record.get('type') == 'file' and record.get('sha') == anchor['feedBlob']
+            and record.get('encoding') == 'base64', 'Published Mac feed identity differs')
+    raw = base64.b64decode(''.join(record['content'].split()), validate=True)
+    require(hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == anchor['feedBlob'],
+            'Published Mac feed bytes differ')
+    feed = json.loads(raw)
+    required = {'schema': 1, 'version': VERSION, 'platform': 'darwin', 'arch': 'arm64',
+                'source': anchor['source'], 'sourceRun': anchor['sourceRun'], 'sourceAttempt': anchor['sourceAttempt'],
+                'publisher': anchor['publisher'], 'size': anchor['package']['size'],
+                'digest': 'sha256:' + anchor['package']['sha256'], 'freshPublisherInstallVerified': True,
+                'physicalPhoneVerified': False, 'fullAcceptance': False, 'prerelease': True,
+                'url': f'https://github.com/{RELEASE_REPO}/releases/download/{definition["tag"]}/{definition["package"]}'}
+    require(all(feed.get(key) == value and type(feed.get(key)) is type(value) for key, value in required.items()),
+            'Published Mac feed is not the reviewed, freshly verified56')
+    snapshot = release_snapshot(definition['tag'], anchor['publisher'])
+    require(snapshot['id'] == anchor['releaseId'] and snapshot['target_commitish'] == anchor['publisher']
+            and snapshot['prerelease'] is True and snapshot['published_at'] == feed.get('publishedAt')
+            and json_sha(snapshot) == anchor['releaseSnapshotSHA256'], 'Published Mac release changed or is unreviewed')
+    packages = [item for item in snapshot['assets'] if item['name'] == definition['package']]
+    require(len(packages) == 1 and packages[0]['state'] == 'uploaded'
+            and packages[0]['size'] == anchor['package']['size']
+            and packages[0]['digest'] == 'sha256:' + anchor['package']['sha256']
+            and packages[0]['browser_download_url'] == required['url'], 'Published Mac release installer differs')
+    website = anchor['website']
+    base = f'repos/{RELEASE_REPO}/actions'
+    run = api(f'{base}/runs/{website["run"]}/attempts/{website["attempt"]}')
+    require(run['id'] == website['run'] and run['run_attempt'] == website['attempt']
+            and run['head_sha'] == anchor['publisher'] and run['path'] == WORKFLOW and run['head_branch'] == BRANCH
+            and run['event'] in ('push', 'workflow_dispatch') and run['status'] == 'completed' and run['conclusion'] == 'success'
+            and run['repository']['full_name'] == RELEASE_REPO and run['head_repository']['full_name'] == RELEASE_REPO,
+            'Prior Mac publisher run was not successfully completed')
+    job = api(f'{base}/jobs/{website["job"]}')
+    require(job['id'] == website['job'] and job['name'] == 'website' and job['labels'] == ['ubuntu-24.04']
+            and job['run_id'] == website['run'] and job['run_attempt'] == website['attempt']
+            and job['head_sha'] == anchor['publisher'] and job['status'] == 'completed' and job['conclusion'] == 'success',
+            'Prior Mac website verification job did not succeed')
+    artifact = api(f'{base}/artifacts/{website["artifact"]["id"]}')
+    verify_artifact_record(artifact, website['artifact'], run, job)
+    output = Path(output)
+    archive = output.with_suffix('.zip')
+    download_artifact(RELEASE_REPO, website['artifact'], archive)
+    extract(archive, output)
+    archive.unlink()
+    result = read(output / 'public-downloads.json')
+    verify_macos_website_result(result, anchor)
+    current = verify_current_macos_website(anchor)
+    return {'anchor': anchor, 'releaseSnapshot': snapshot, 'websiteJob': job,
+            'websiteArtifact': artifact, 'websiteResult': result, 'currentWebsiteInstaller': current}
+
+
 def archive_proof(directory, destination):
     directory = Path(directory)
     with zipfile.ZipFile(destination, 'x', zipfile.ZIP_DEFLATED) as bundle:
@@ -463,10 +658,15 @@ def read_publisher_artifact(artifact_id, purpose, output, publisher):
 
 def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows_artifact):
     publisher = publisher_identity()
+    kinds = scoped_kinds(pin)
+    artifact_ids = {'macos': macos_artifact, 'windows': windows_artifact}
+    require(type(artifact_ids[pin['scope']]) is int and artifact_ids[pin['scope']] > 0
+            and all(value is None for key, value in artifact_ids.items() if key != pin['scope']),
+            'Exactly the selected fresh native artifact is required')
     output = Path(output)
     require(not output.exists(), 'Publication output already exists')
     output.mkdir(parents=True)
-    receipt = {'schema': 1, 'version': VERSION, 'source': pin['source'], 'sourceRun': pin['run'],
+    receipt = {'schema': 1, 'version': VERSION, 'scope': pin['scope'], 'source': pin['source'], 'sourceRun': pin['run'],
                'sourceAttempt': pin['attempt'], 'publisher': publisher, 'publisherRun': int(os.environ['GITHUB_RUN_ID']),
                'publisherAttempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'pin': pin,
                'physicalPhoneVerified': False, 'fullAcceptance': False, 'pass': False}
@@ -476,8 +676,10 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         prepared = output / 'prepared'
         receipt['preparedProvenance'] = read_publisher_artifact(prepared_artifact, 'prepared', prepared, publisher)
         verify_prepared(prepared, source_tree, pin)
+        receipt['sourceProvenance'] = source_provenance(pin)
         receipt['fresh'] = {}
-        for kind, artifact_id in (('macos', macos_artifact), ('windows', windows_artifact)):
+        for kind in kinds:
+            artifact_id = artifact_ids[kind]
             directory = output / ('fresh-' + kind)
             provenance = read_publisher_artifact(artifact_id, kind, directory, publisher)
             summary = native_verify(source_tree, directory / 'mouse56-native', prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
@@ -486,19 +688,27 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
                         '--output', str(output / 'public-services.json'), '--require-ready'], check=True, timeout=90)
         before = registry_state()
-        validate_previous_registry(before)
+        validate_previous_registry(before, pin)
+        if pin['scope'] == 'windows':
+            receipt['publishedMac'] = verify_published_macos(pin, before, output / 'published-macos')
+            receipt['macosPublishedVerified'] = True
         predecessors = {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS}
         receipt['registryBefore'] = before
         receipt['predecessorsBefore'] = predecessors
         receipt['releases'] = {}
         record()
         base = f'repos/{RELEASE_REPO}'
-        # Both names must be unused before the first external publication mutation.
-        for definition in KINDS.values():
+        if pin['scope'] == 'macos':
+            other = KINDS['windows']
+            require(api(f'{base}/releases/tags/{other["tag"]}', missing=True) is None
+                    and api(f'{base}/git/ref/tags/{other["tag"]}', missing=True) is None,
+                    'Windows56 release already exists; inspect the required Mac-first order')
+        # The selected release must be absent. The other platform is protected.
+        for definition in kinds.values():
             require(api(f'{base}/releases/tags/{definition["tag"]}', missing=True) is None
                     and api(f'{base}/git/ref/tags/{definition["tag"]}', missing=True) is None,
                     'New desktop56 release/tag already exists; inspect before resuming')
-        for kind, definition in KINDS.items():
+        for kind, definition in kinds.items():
             release_dir = output / 'release' / kind
             release_dir.mkdir(parents=True)
             for name in pin['files'][kind]:
@@ -515,12 +725,16 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
                   'publisher': publisher, 'freshNative': receipt['fresh'][kind], 'pin': pin,
                   'physicalPhoneVerified': False, 'fullAcceptance': False})
             text = '\n'.join('- ' + value for value in pin['changes'])
-            notes = f'Mouse {VERSION} — macOS arm64 и Windows x64.\n\n{text}\n\n'
+            label = 'macOS Apple Silicon' if kind == 'macos' else 'Windows x64'
+            notes = f'Mouse {VERSION} — {label}.\n\n{text}\n\n'
             notes += f'Исходники `{pin["source"]}`, [native CI](https://github.com/{SOURCE_REPO}/actions/runs/{pin["run"]}), attempt{pin["attempt"]}. '
             notes += 'Пакет повторно установлен и проверен на отдельном native runner издателя; проверены реальные кнопки Флэш, полученные RTC-кадры, границы согласия и обновление с сохранением профиля.\n\n'
-            notes += 'Mac52/55→56 и Windows46→56; используются прежние каналы обновления и профили. Android55 и Linux42 сохранены. '
+            notes += ('Проверены обновления Mac52/55→56; Windows сохраняет прежний опубликованный46. ' if kind == 'macos'
+                      else 'Проверено обновление Windows46→56; ранее опубликованный и проверенный Mac56 сохранён. ')
+            notes += 'Используются прежние каналы обновления и профили. Android55 и Linux42 сохранены. '
             notes += 'Проверки Android выполнены на эмуляторе; физический телефон владельца не проверен. Прямое соединение зависит от сети и разрешений устройства.\n\n'
-            notes += 'Mac: ad-hoc подпись, без Developer ID/нотариализации и Touch ID entitlement. Windows: предварительная сборка без Authenticode. Защиту ОС отключать не требуется.\n'
+            notes += ('Mac: ad-hoc подпись, без Developer ID/нотариализации и Touch ID entitlement.\n' if kind == 'macos'
+                      else 'Windows: предварительная сборка без Authenticode.\n')
             (release_dir / 'README-Mouse-6.0.56.txt').write_text(notes, encoding='utf-8')
             checksum_files = sorted(file for file in release_dir.iterdir() if file.name != 'SHA256SUMS.txt')
             (release_dir / 'SHA256SUMS.txt').write_text(''.join(sha(file) + '  ' + file.name + '\n' for file in checksum_files))
@@ -536,6 +750,9 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             verify_release(release, kind, publisher, payload, True)
         require(registry_state() == before and {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS} == predecessors,
                 'Official registry or predecessor release changed before activation')
+        if pin['scope'] == 'windows':
+            require(release_snapshot(KINDS['macos']['tag'], pin['macosPublished']['publisher'])
+                    == receipt['publishedMac']['releaseSnapshot'], 'Mac56 release changed before Windows activation')
         for kind, item in receipt['releases'].items():
             release = api(f'{base}/releases/{item["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
             verify_release(release, kind, publisher, item['payload'], False)
@@ -548,10 +765,10 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
                 item['publicAssets'][asset['name']] = anonymous_asset(asset['browser_download_url'], item['payload'][asset['name']])
                 record()
         require(registry_state() == before, 'Main changed during publication; feed lease must be reviewed')
-        for definition in KINDS.values():
+        for definition in kinds.values():
             validate_release_tag(api(f'{base}/git/ref/tags/{definition["tag"]}'), definition['tag'], publisher)
         feeds, entries, expected_blobs = {}, [], {}
-        for kind, definition in KINDS.items():
+        for kind, definition in kinds.items():
             release = receipt['releases'][kind]['release']
             package = pin['files'][kind][definition['package']]
             feed = {'schema': 1, 'version': VERSION, 'platform': definition['platform'], 'arch': definition['arch'],
@@ -566,7 +783,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             entries.append({'path': definition['feed'], 'mode': '100644', 'type': 'blob', 'content': content})
             feeds[kind] = feed
         tree = api(f'{base}/git/trees', 'POST', {'base_tree': before['tree'], 'tree': entries})
-        commit = api(f'{base}/git/commits', 'POST', {'message': 'Publish verified Mouse56 Mac and Windows update feeds',
+        commit = api(f'{base}/git/commits', 'POST', {'message': 'Publish verified Mouse56 ' + pin['scope'] + ' update feed',
                                                   'tree': tree['sha'], 'parents': [before['commit']]})
         require(api(f'{base}/git/ref/heads/main')['object']['sha'] == before['commit'], 'Main lease changed before compare-and-swap')
         receipt['feedIntent'] = {'parent': before['commit'], 'commit': commit['sha'], 'blobs': expected_blobs, 'feeds': feeds}
@@ -574,8 +791,11 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         api(f'{base}/git/refs/heads/main', 'PATCH', {'sha': commit['sha'], 'force': False})
         after = registry_state()
         require(after['commit'] == commit['sha'], 'Main readback differs from activated commit')
-        check_registry_change(before, after, expected_blobs)
+        check_registry_change(before, after, expected_blobs, pin['scope'])
         require({tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS} == predecessors, 'Historical release mutated')
+        if pin['scope'] == 'windows':
+            require(release_snapshot(KINDS['macos']['tag'], pin['macosPublished']['publisher'])
+                    == receipt['publishedMac']['releaseSnapshot'], 'Mac56 release changed during Windows publication')
         receipt.update({'registryAfter': after, 'channelsActivated': True, 'protectedFeedsAndPredecessorsPreserved': True,
                         'freshPublisherInstallVerified': True, 'pass': True})
         record()
