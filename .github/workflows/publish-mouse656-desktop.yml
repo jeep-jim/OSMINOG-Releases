@@ -106,6 +106,18 @@ jobs:
       - name: Prepare immutable verifier dependencies
         working-directory: source/desktop
         run: npm ci --ignore-scripts
+      - name: Install pinned Electron for the retained source RTC preparation
+        working-directory: source/desktop
+        run: node node_modules/electron/install.js
+      - name: Repeat the source Mac file RTC preparation before native prompt preflight
+        working-directory: source/desktop
+        timeout-minutes: 6
+        env:
+          MOUSE_FLASH_SMOKE_ROOT: ${{ runner.temp }}/mouse56-publisher-file-rtc-profile
+          MOUSE_FLASH_EVIDENCE: ${{ runner.temp }}/mouse56-publisher-macos/preflight-file-rtc
+        run: |
+          mkdir -p "$MOUSE_FLASH_EVIDENCE"
+          node node_modules/electron/cli.js ../tools/mouse-flash-rtc-smoke.cjs > "$MOUSE_FLASH_EVIDENCE/file-rtc.log" 2>&1
       - name: Install exact DMG and repeat native UI, RTC and52/55 upgrade gates
         run: |
           python3 -B tools/mouse656-desktop-observe-native.py \
