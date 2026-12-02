@@ -1,14 +1,19 @@
 {
   "schema": 1,
+  "version": "6.0.56",
   "platform": "darwin",
   "arch": "arm64",
-  "version": "6.0.52",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.52-arm64/Mouse-Browser-6.0.52-mac-arm64.dmg",
-  "size": 146938734,
-  "digest": "sha256:56892cc67a6469a74a2146286fea9768fc22da4fc58820e2d2fa00ddaa48bca4",
-  "publishedAt": "2026-12-01T05:00:14Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.56-arm64/Mouse-Browser-6.0.56-mac-arm64.dmg",
+  "size": 147255147,
+  "digest": "sha256:a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633",
+  "publishedAt": "2026-12-02T17:11:56Z",
   "prerelease": true,
+  "source": "8d8c0421ff6ca612912556c731fb9bf75b5d973b",
+  "sourceRun": 46909520628,
+  "sourceAttempt": 1,
+  "publisher": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+  "freshPublisherInstallVerified": true,
+  "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "source": "ca1a125da020ae92b96c81f790bcb3e7ab68fca2",
-  "sourceRun": 46578026737
+  "notes": "Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.\nПоказ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.\nПароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.\nСохранены прежний профиль и канал обновления. Проверены обновления Mac 6.0.52 и 6.0.55 до 6.0.56."
 }
