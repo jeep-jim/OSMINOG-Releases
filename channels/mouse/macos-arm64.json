@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.56",
+  "version": "6.0.58",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.56-arm64/Mouse-Browser-6.0.56-mac-arm64.dmg",
-  "size": 147255147,
-  "digest": "sha256:a9ca158c41d76f1169616505ffa7eb05ac2f142dd7577af86b13ca26fb215633",
-  "publishedAt": "2026-12-02T17:11:56Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.58-arm64/Mouse-Browser-6.0.58-mac-arm64.dmg",
+  "size": 147306651,
+  "digest": "sha256:14344bc1ea663be29daaf424d7061ea1fba2b15207d57d46385d24057eacc9eb",
+  "publishedAt": "2026-12-03T11:30:08Z",
   "prerelease": true,
-  "source": "8d8c0421ff6ca612912556c731fb9bf75b5d973b",
-  "sourceRun": 46909520628,
+  "source": "f2a89f32f223e5033ab30336d608344054eedc31",
+  "sourceRun": 47080969328,
   "sourceAttempt": 1,
-  "publisher": "142f7818529d37ce06d75cb6d41cf2ffbee9ea82",
+  "publisher": "c8c6f95c0f964ce9c238dc66b2b847318149fc72",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Во Флэше доступны три действия: «Отправить», «Принять» и «Показать». При запуске показа панель освобождает видимые окна; сеанс продолжается.\nПоказ передаёт видимые обычные окна текущего Дома по прямому RTC-соединению с явным согласием. Индикатор и остановка доступны в нижней строке.\nПароли сайтов используют существующий пароль Mouse ID и хранятся локально. Гостю предлагается создать Mouse ID; управление паролями находится в настройках, значок ключа из нижней панели убран.\nСохранены прежний профиль и канал обновления. Проверены обновления Mac 6.0.52 и 6.0.55 до 6.0.56."
+  "notes": "Порт Mac↔Android: выбор подключения по Wi‑Fi, через USB или через приложение Mouse; USB остаётся резервным способом.\nЭкран и управление показывают независимые состояния разрешений, включая этап до появления первого кадра.\nФлэш: сокращено ожидание при подготовке соединения и добавлена разбивка времени передачи; прямой протокол сохранён.\nПроверяются обновления Mac 6.0.52, 6.0.55 и 6.0.56 до 6.0.58 с сохранением профиля."
 }
