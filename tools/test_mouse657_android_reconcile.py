@@ -56,18 +56,18 @@ def feed_fixture(output):
     current = {**previous, 'version': '6.0.57', 'versionCode': 657, 'source': R.SOURCE}
     raw = (json.dumps(current, ensure_ascii=False, indent=2) + '\n').encode()
     blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-    old_tree = {'sha': 'a' * 40, 'truncated': False, 'tree': [
+    old_tree = {'sha': R.PARENT_TREE, 'truncated': False, 'tree': [
         {'path': R.P.FEED, 'mode': '100644', 'type': 'blob', 'sha': old_blob},
         {'path': 'channels/mouse/macos-arm64.json', 'mode': '100644', 'type': 'blob', 'sha': 'd' * 40}]}
-    new_tree = deepcopy(old_tree); new_tree['sha'] = 'b' * 40; new_tree['tree'][0]['sha'] = blob
+    new_tree = deepcopy(old_tree); new_tree['sha'] = R.COMMIT_TREE; new_tree['tree'][0]['sha'] = blob
     contents = lambda data, sha: {'type': 'file', 'path': R.P.FEED, 'sha': sha, 'size': len(data), 'encoding': 'base64',
                                   'content': base64.b64encode(data).decode()}
     responses = {
         f'{R.BASE}/git/ref/heads/main': {'object': {'sha': R.COMMIT}},
-        f'{R.BASE}/git/commits/{R.PARENT}': {'sha': R.PARENT, 'tree': {'sha': 'a' * 40}, 'parents': []},
-        f'{R.BASE}/git/commits/{R.COMMIT}': {'sha': R.COMMIT, 'tree': {'sha': 'b' * 40}, 'parents': [{'sha': R.PARENT}]},
-        f'{R.BASE}/git/trees/{R.PARENT}?recursive=1': old_tree,
-        f'{R.BASE}/git/trees/{R.COMMIT}?recursive=1': new_tree,
+        f'{R.BASE}/git/commits/{R.PARENT}': {'sha': R.PARENT, 'tree': {'sha': R.PARENT_TREE}, 'parents': []},
+        f'{R.BASE}/git/commits/{R.COMMIT}': {'sha': R.COMMIT, 'tree': {'sha': R.COMMIT_TREE}, 'parents': [{'sha': R.PARENT}]},
+        f'{R.BASE}/git/trees/{R.PARENT_TREE}?recursive=1': old_tree,
+        f'{R.BASE}/git/trees/{R.COMMIT_TREE}?recursive=1': new_tree,
         f'{R.BASE}/contents/{R.P.FEED}?ref={R.PARENT}': contents(old_raw, old_blob),
         f'{R.BASE}/contents/{R.P.FEED}?ref={R.COMMIT}': contents(raw, blob),
     }
@@ -193,11 +193,33 @@ class ReconciliationTests(unittest.TestCase):
                 if case == 'main': responses[f'{R.BASE}/git/ref/heads/main']['object']['sha'] = '0' * 40
                 elif case == 'parent': responses[f'{R.BASE}/git/commits/{R.COMMIT}']['parents'] = []
                 elif case == 'tree': responses[f'{R.BASE}/git/commits/{R.COMMIT}']['tree']['sha'] = '0' * 40
-                elif case == 'desktop': responses[f'{R.BASE}/git/trees/{R.COMMIT}?recursive=1']['tree'][1]['sha'] = '0' * 40
-                elif case == 'truncated': responses[f'{R.BASE}/git/trees/{R.COMMIT}?recursive=1']['truncated'] = True
+                elif case == 'desktop': responses[f'{R.BASE}/git/trees/{R.COMMIT_TREE}?recursive=1']['tree'][1]['sha'] = '0' * 40
+                elif case == 'truncated': responses[f'{R.BASE}/git/trees/{R.COMMIT_TREE}?recursive=1']['truncated'] = True
                 elif case == 'old-bytes': responses[f'{R.BASE}/contents/{R.P.FEED}?ref={R.PARENT}']['content'] = base64.b64encode(b'{}').decode()
-                else: responses[f'{R.BASE}/git/trees/{R.COMMIT}?recursive=1']['tree'][0]['sha'] = '0' * 40
+                else: responses[f'{R.BASE}/git/trees/{R.COMMIT_TREE}?recursive=1']['tree'][0]['sha'] = '0' * 40
                 with self.subTest(case=case), self.assertRaises(ValueError): R.observe_feed(reader, value, intent)
+
+    def test_canonical_tree_requests_handle_real_commitish_echo_without_weakening_identity(self):
+        with tempfile.TemporaryDirectory() as folder:
+            reader, value, intent, responses, raw = feed_fixture(Path(folder) / 'actual-shapes')
+            canonical = set()
+            for commit, tree in ((R.PARENT, R.PARENT_TREE), (R.COMMIT, R.COMMIT_TREE)):
+                route = f'{R.BASE}/git/trees/{tree}?recursive=1'
+                legacy = f'{R.BASE}/git/trees/{commit}?recursive=1'
+                # Actual API response shape observed on failed reconciliation1:
+                # a commitish request echoes the commit SHA, not its tree SHA.
+                responses[legacy] = {**deepcopy(responses[route]), 'sha': commit}
+                self.assertNotEqual(commit, tree)
+                self.assertNotIn(legacy, reader.allowed)
+                self.assertIn(route, reader.allowed)
+                canonical.add(route)
+            _, observed = R.observe_feed(reader, value, intent)
+            self.assertEqual(observed, raw)
+            requested = {call.args[0] for call in reader.api.call_args_list if '/git/trees/' in call.args[0]}
+            self.assertEqual(requested, canonical)
+            responses[f'{R.BASE}/git/trees/{R.COMMIT_TREE}?recursive=1']['sha'] = R.COMMIT
+            with self.assertRaisesRegex(ValueError, 'Feed commit tree identity differs'):
+                R.observe_feed(reader, value, intent)
 
     def test_public_feed_must_match_exact_bytes_and_main_must_remain_same(self):
         with tempfile.TemporaryDirectory() as folder:

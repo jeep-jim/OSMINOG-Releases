@@ -45,6 +45,8 @@ PIN_SHA = '19a113c714e4454f2011101023abe693ad82b5244b077566e2436d48257a52a6'
 RELEASE = 467312038
 PARENT = 'be34cb2b0cd5d5ae4c3b6c80d426eefbd24128d3'
 COMMIT = '62f1f0baa649c9f62a792128982dcc007474f5b8'
+PARENT_TREE = 'adcc0a42bcab0ef362954d0ae3a9e2049d80f1bf'
+COMMIT_TREE = '0f5ad9ef8743593db39469a49dbfa53ccd4ed99e'
 FAILURE_STEP = 'Verify public bytes and advance only the pinned Home55 feed to Home57'
 REQUIRED_STEPS = (
     'Verify source run, both native jobs, exact artifact bytes and receipts',
@@ -85,9 +87,9 @@ class ReadOnly:
             f'{BASE}/git/ref/heads/main',
             f'{source}/runs/{pin["run"]}/attempts/{pin["attempt"]}',
         }
-        for commit in (PARENT, COMMIT):
+        for commit, tree in ((PARENT, PARENT_TREE), (COMMIT, COMMIT_TREE)):
             self.allowed.update({f'{BASE}/git/commits/{commit}',
-                                 f'{BASE}/git/trees/{commit}?recursive=1',
+                                 f'{BASE}/git/trees/{tree}?recursive=1',
                                  f'{BASE}/contents/{P.FEED}?ref={commit}'})
         self.archives = {f'{BASE}/actions/artifacts/{ARTIFACT["id"]}/zip': ARTIFACT}
         for item in pin['artifacts'].values():
@@ -288,7 +290,9 @@ def observe_feed(reader, pin, intent):
     parent, commit = (reader.api(f'{BASE}/git/commits/{sha}') for sha in (PARENT, COMMIT))
     need(parent['sha'] == PARENT and commit['sha'] == COMMIT
          and [p['sha'] for p in commit['parents']] == [PARENT], 'Feed commit parent differs')
-    old_tree, new_tree = (reader.api(f'{BASE}/git/trees/{sha}?recursive=1') for sha in (PARENT, COMMIT))
+    need(parent['tree']['sha'] == PARENT_TREE and commit['tree']['sha'] == COMMIT_TREE,
+         'Pinned commit-to-tree binding differs')
+    old_tree, new_tree = (reader.api(f'{BASE}/git/trees/{sha}?recursive=1') for sha in (PARENT_TREE, COMMIT_TREE))
     need(old_tree['sha'] == parent['tree']['sha'] and new_tree['sha'] == commit['tree']['sha'], 'Feed commit tree identity differs')
     before, after = P.leaf_map(old_tree), P.leaf_map(new_tree)
     with reader.publisher_reads():
