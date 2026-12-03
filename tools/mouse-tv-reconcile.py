@@ -103,7 +103,10 @@ def original_publisher(out):
     require(hashlib.sha256(workflow_bytes).hexdigest() == ORIGINAL_WORKFLOW_SHA256, 'Original publisher workflow changed')
     metadata = {'run': run, 'jobs': checked, 'workflowSha256': ORIGINAL_WORKFLOW_SHA256}
     write(out / 'metadata/original-publisher.json', metadata)
-    fetched = publisher.command(['gh', 'api', f'{BASE}/actions/jobs/{ORIGINAL_JOB}/logs'],
+    # ANSI-containing CI logs remain captured bytes, never terminal output.
+    # Only bounded matching failure lines are persisted through JSON escaping.
+    fetched = publisher.command(['gh', 'api', f'{BASE}/actions/jobs/{ORIGINAL_JOB}/logs',
+                                 '--allow-escape-sequences'],
                                 timeout=180, check=False)
     if fetched.returncode:
         # Keep a bounded transport diagnostic without exposing redirect tokens.
