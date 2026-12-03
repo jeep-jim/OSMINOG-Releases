@@ -101,13 +101,23 @@ def original_publisher(out):
     workflow = api(f'{BASE}/contents/{ORIGINAL_WORKFLOW}?ref={ORIGINAL}')
     workflow_bytes = base64.b64decode(workflow['content'])
     require(hashlib.sha256(workflow_bytes).hexdigest() == ORIGINAL_WORKFLOW_SHA256, 'Original publisher workflow changed')
-    log = publisher.command(['gh', 'api', f'{BASE}/actions/jobs/{ORIGINAL_JOB}/logs'], timeout=180).stdout
+    metadata = {'run': run, 'jobs': checked, 'workflowSha256': ORIGINAL_WORKFLOW_SHA256}
+    write(out / 'metadata/original-publisher.json', metadata)
+    fetched = publisher.command(['gh', 'api', f'{BASE}/actions/jobs/{ORIGINAL_JOB}/logs'],
+                                timeout=180, check=False)
+    if fetched.returncode:
+        # Keep a bounded transport diagnostic without exposing redirect tokens.
+        diagnostic = re.sub(r'https?://[^\s]+', '<redacted-url>',
+                            fetched.stderr.decode('utf-8', errors='replace'))[:2000]
+        write(out / 'metadata/original-log-download-failure.json',
+              {'job': ORIGINAL_JOB, 'returncode': fetched.returncode, 'stderr': diagnostic})
+        raise ValueError('Original publisher log GET failed: ' + diagnostic)
+    log = fetched.stdout
     text = log.decode('utf-8', errors='replace')
     error_lines = [line for line in text.splitlines() if 'Invalid pattern ' in line or "Relative pathing '.' and '..' is not allowed" in line]
     require(any('/../mouse-tv-publisher-stage/release/' in line for line in error_lines)
             and any("Relative pathing '.' and '..' is not allowed" in line for line in error_lines), 'Original upload-path failure not confirmed')
-    metadata = {'run': run, 'jobs': checked, 'workflowSha256': ORIGINAL_WORKFLOW_SHA256,
-                'jobLogSha256': hashlib.sha256(log).hexdigest(), 'uploadFailureLines': error_lines}
+    metadata.update({'jobLogSha256': hashlib.sha256(log).hexdigest(), 'uploadFailureLines': error_lines})
     write(out / 'metadata/original-publisher.json', metadata)
     return metadata
 
