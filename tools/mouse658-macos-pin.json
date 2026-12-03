@@ -2,82 +2,82 @@
   "schema": 1,
   "version": "6.0.58",
   "scope": "macos",
-  "template": true,
+  "template": false,
   "publicationMode": "desktop-channels-and-website",
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "source": null,
+  "source": "f2a89f32f223e5033ab30336d608344054eedc31",
   "workflow": ".github/workflows/mouse-macos-port58.yml",
   "branch": "mouse/port58-android-mac",
-  "run": null,
-  "attempt": null,
+  "run": 47080969328,
+  "attempt": 1,
   "jobs": {
     "public-readiness": {
-      "id": null,
+      "id": 144164488925,
       "name": "public-readiness",
       "runner": "ubuntu-24.04"
     },
     "port-ui": {
-      "id": null,
+      "id": 144164489059,
       "name": "Mouse58 connection flow before native build",
       "runner": "ubuntu-22.04"
     },
     "port-android": {
-      "id": null,
+      "id": 144164488440,
       "name": "Retained Android companion53 compatibility",
       "runner": "ubuntu-24.04"
     },
     "port-android-native": {
-      "id": null,
+      "id": 144165263606,
       "name": "Real Android53 native input and52 upgrade",
       "runner": "ubuntu-24.04"
     },
     "mouse-arm64": {
-      "id": null,
+      "id": 144165263628,
       "name": "mouse-arm64",
       "runner": "macos-26"
     }
   },
   "artifacts": {
     "macos-candidate": {
-      "id": null,
+      "id": 15705604989,
       "name": "mouse58-macos-arm64-candidate",
       "job": "mouse-arm64",
-      "size": null,
-      "sha256": null
+      "size": 294110151,
+      "sha256": "452012b5fe109a2cb2e57df5413b945c72ffa364708b3e4e3ca8363ef2837e02"
     },
     "macos": {
-      "id": null,
-      "name": "mouse58-macos-arm64-verification-{attempt}",
+      "id": 15708106526,
+      "name": "mouse58-macos-arm64-verification-1",
       "job": "mouse-arm64",
-      "size": null,
-      "sha256": null
+      "size": 17284531,
+      "sha256": "76a9a8254e4a3e6f59c07b4fd51f91fc5ab2678ee1a27b6e048e968d1737df2f"
     },
     "android": {
-      "id": null,
-      "name": "mouse58-native-android-{attempt}",
+      "id": 15707490669,
+      "name": "mouse58-native-android-1",
       "job": "port-android-native",
-      "size": null,
-      "sha256": null
+      "size": 1973265,
+      "sha256": "dc56ba0ce8873901a97d26f6afacc8fd6fb2b2eca9a4421a451425d1400546c9"
     }
   },
   "files": {
     "macos": {
       "Mouse-Browser-6.0.58-mac-arm64.dmg": {
-        "size": null,
-        "sha256": null
+        "size": 147306651,
+        "sha256": "14344bc1ea663be29daaf424d7061ea1fba2b15207d57d46385d24057eacc9eb"
       },
       "Mouse-Browser-6.0.58-mac-arm64.zip": {
-        "size": null,
-        "sha256": null
+        "size": 147378846,
+        "sha256": "d22107c2252315ea2c19d437d9380294860c5c6fde098a264f1e2235bbcda005"
       },
       "SHA256SUMS.txt": {
-        "size": null,
-        "sha256": null
+        "size": 202,
+        "sha256": "d131557891a2e657bf75c6669dac00fcaa6aad9b411919ba2fb33d84a190ad53"
       },
       "mouse-build.json": {
-        "size": null,
-        "sha256": null
+        "size": 1398,
+        "sha256": "31d7554772bb9b24e1e93b84acdf00d6cf209d0d3c756038c01bd30e126ddf0a"
       }
     }
   },
@@ -87,5 +87,5 @@
     "Флэш: сокращено ожидание при подготовке соединения и добавлена разбивка времени передачи; прямой протокол сохранён.",
     "Проверяются обновления Mac 6.0.52, 6.0.55 и 6.0.56 до 6.0.58 с сохранением профиля."
   ],
-  "workflowSha256": null
+  "workflowSha256": "d016655d689ba727cf948eced549e6069a46b237d3cd1af03bfa9bed22627dfd"
 }

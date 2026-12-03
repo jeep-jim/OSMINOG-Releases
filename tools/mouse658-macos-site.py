@@ -19,6 +19,49 @@ ORIGIN = 'https://mouse.black'
 RAW = 'https://raw.githubusercontent.com/' + publisher.RELEASE_REPO + '/main/'
 
 
+class OptionalCatalogError(ValueError):
+    pass
+
+
+def optional_require(condition, message):
+    if not condition:
+        raise OptionalCatalogError(message)
+
+
+def optional_downloads(catalog):
+    optional_require(isinstance(catalog, dict) and {'schema', 'version', 'files'} <= set(catalog)
+            <= {'schema', 'version', 'files', 'android', 'androidTv'}, 'Unknown public catalog fields')
+    if 'androidTv' not in catalog:
+        return {}
+    item = catalog['androidTv']
+    optional_require(isinstance(item, dict) and set(item) == {'platform', 'version', 'filename', 'url', 'size', 'sha256'},
+            'Closed optional Android TV record required')
+    version = item['version']
+    optional_require(isinstance(version, str) and len(version) <= 64
+            and re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', version)
+            and all(int(part) <= 9007199254740991 for part in version.split('.')), 'Invalid optional Android TV version')
+    filename = 'Mouse-TV-' + version + '-Android.apk'
+    optional_require(item['platform'] == 'androidTv' and item['filename'] == filename and item['url'] == '/downloads/' + filename
+            and type(item['size']) is int and 0 < item['size'] <= 512 * 1024 * 1024
+            and isinstance(item['sha256'], str) and re.fullmatch('[0-9a-f]{64}', item['sha256']),
+            'Invalid optional Android TV download identity')
+    return {'androidTv': item}
+
+
+def preserve_optional(before, after):
+    optional_require(all(after.get(key) == value for key, value in before.items()),
+            'Previously observed optional download disappeared or changed')
+    return after
+
+
+def compare_catalog(before, after):
+    previous, current = optional_downloads(before), optional_downloads(after)
+    require({key: value for key, value in before.items() if key != 'androidTv'} ==
+            {key: value for key, value in after.items() if key != 'androidTv'}, 'Mandatory public catalog changed')
+    preserve_optional(previous, current)
+    return after
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise ValueError('Same-origin public delivery must not redirect')
@@ -75,7 +118,8 @@ def expected_catalog(receipt, unchanged):
 
 
 def validate_catalog(data, expected):
-    require(isinstance(data, dict) and set(data) == {'schema', 'version', 'files', 'android'}
+    optional_downloads(data)
+    require({'schema', 'version', 'files', 'android'} <= set(data)
             and data['schema'] == 1 and data['version'] == publisher.VERSION, 'Public catalog schema/version differs')
     require(isinstance(data['files'], list) and len(data['files']) == 3, 'Three desktop records required')
     items = data['files'] + [data['android']]
@@ -133,7 +177,18 @@ def validate_page(raw, expected, path):
 
 def validate_script(raw, catalog):
     match = re.fullmatch(rb'\s*window\.MOUSE_DOWNLOADS_CURRENT\s*=\s*(\{.*\})\s*;\s*', raw, re.S)
-    require(match is not None and json.loads(match.group(1)) == catalog, 'Download script differs from public catalog')
+    require(match is not None, 'Download script differs from public catalog')
+    return compare_catalog(catalog, json.loads(match.group(1)))
+
+
+def read_script_catalog(raw, catalog):
+    observed = validate_script(raw, catalog)
+    if observed != catalog:
+        # A separately published optional channel may appear between metadata reads.
+        # Confirm it in the catalog before accepting the new script snapshot.
+        require(json.loads(get_small(ORIGIN + '/downloads.json', cache_control=True)) == observed,
+                'Optional download script addition is not confirmed by the catalog')
+    return observed
 
 
 def verify_feeds(receipt, publisher_sha, output, suffix):
@@ -211,6 +266,9 @@ def main():
             require(blob == receipt['registryBefore']['blobs'][path] == receipt['registryAfter']['blobs'][path], 'Preserved public feed differs')
             unchanged[kind] = json.loads(raw)
         expected = expected_catalog(receipt, unchanged)
+        initial_catalog = json.loads(get_small(ORIGIN + '/downloads.json', cache_control=True))
+        optional_seen = optional_downloads(initial_catalog)
+        result['optionalDownloadsBefore'] = optional_seen
         deadline = time.monotonic() + 900
         while True:
             try:
@@ -219,10 +277,14 @@ def main():
                     require(json.loads(raw) == receipt['feedIntent']['feeds'][kind], 'Public desktop feed is not56 yet')
                     (args.output / (kind + '-feed.json')).write_bytes(raw)
                 raw = get_small(ORIGIN + '/downloads.json', cache_control=True)
-                validate_catalog(json.loads(raw), expected)
+                current_catalog = json.loads(raw)
+                optional_seen = preserve_optional(optional_seen, optional_downloads(current_catalog))
+                validate_catalog(current_catalog, expected)
                 (args.output / 'downloads.json').write_bytes(raw)
                 break
             except (OSError, ValueError) as error:
+                if isinstance(error, OptionalCatalogError):
+                    raise
                 result['attempts'].append({'error': str(error)})
                 record()
                 require(time.monotonic() < deadline, 'Official website did not activate exact desktop58 before deadline')
@@ -237,7 +299,7 @@ def main():
             (args.output / name).write_bytes(html)
             result['pages'].append({'url': ORIGIN + path, 'sha256': hashlib.sha256(html).hexdigest(), 'visibleDownloadsVerified': True})
         script = get_small(ORIGIN + '/downloads-current.js')
-        validate_script(script, catalog)
+        catalog = read_script_catalog(script, catalog)
         (args.output / 'downloads-current.js').write_bytes(script)
         result['websiteInstallers'] = {}
         for kind in selected:
@@ -245,10 +307,15 @@ def main():
             record()
         after_catalog = get_small(ORIGIN + '/downloads.json', cache_control=True)
         validate_catalog(json.loads(after_catalog), expected)
-        require(json.loads(after_catalog) == catalog, 'Public catalog changed during installer downloads')
+        catalog = compare_catalog(catalog, json.loads(after_catalog))
         (args.output / 'downloads-after.json').write_bytes(after_catalog)
         require(verify_feeds(receipt, args.publisher, args.output, 'after') == before_feeds, 'Public feeds changed during installer downloads')
-        validate_script(get_small(ORIGIN + '/downloads-current.js'), catalog)
+        after_script = get_small(ORIGIN + '/downloads-current.js')
+        catalog = read_script_catalog(after_script, catalog)
+        (args.output / 'downloads-current-after.js').write_bytes(after_script)
+        result['optionalDownloadsAfter'] = optional_downloads(catalog)
+        result['optionalMetadataPreserved'] = True
+        result['optionalInstallerRequests'] = 0
         result.update({'pass': True, 'publicFeedsVerified': True, 'catalogVerified': True,
                        'visibleLinksVerified': True, 'downloadScriptVerified': True,
                        'selectedInstallersVerified': True, 'metadataRecheckedAfterFullDownloads': True,

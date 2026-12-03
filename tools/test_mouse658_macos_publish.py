@@ -27,9 +27,9 @@ def mac_pin():
     value.update(template=False, source='a' * 40, run=123, attempt=2, workflowSha256=hashlib.sha256(b'fixture workflow').hexdigest())
     for index, job in enumerate(value['jobs'].values(), 200):
         job['id'] = index
-    for index, item in enumerate(value['artifacts'].values(), 300):
+    for index, (key, item) in enumerate(value['artifacts'].items(), 300):
         item.update(id=index, size=100, sha256='b' * 64)
-        item['name'] = item['name'].replace('{attempt}', '2')
+        item['name'] = M.KINDS['macos']['candidate'] if key == 'macos-candidate' else M.PROOF_NAMES[key] + str(value['attempt'])
     for record in value['files']['macos'].values():
         record.update(size=100, sha256='c' * 64)
     return value
@@ -46,11 +46,15 @@ class Mac58Refusals(unittest.TestCase):
         file.write_text(json.dumps(value))
         return M.configure(file)
 
-    def test_checked_in_templates_refuse_all_external_work(self):
-        for module, name in ((M, 'mouse658-macos-pin.json'), (A, 'mouse658-android-pin.json')):
-            with patch.object(module.subprocess, 'run', side_effect=AssertionError('No external command allowed')):
+    def test_synthetic_templates_refuse_all_external_work(self):
+        for module, name, value in ((M, 'mac-template.json', mac_pin()), (A, 'android-template.json', F.pin_value())):
+            value['template'] = True
+            path = self.root / name
+            path.write_text(json.dumps(value))
+            with patch.object(module.subprocess, 'run', side_effect=AssertionError('No external command allowed')) as command:
                 with self.assertRaisesRegex(ValueError, 'template'):
-                    module.configure(Path(__file__).with_name(name))
+                    module.configure(path)
+                command.assert_not_called()
 
     def test_exact_mac_only_source_jobs_artifacts_and_packages_are_required(self):
         value = mac_pin()

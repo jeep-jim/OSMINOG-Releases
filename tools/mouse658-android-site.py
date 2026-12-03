@@ -160,7 +160,8 @@ def version(value):
 
 
 def desktop_records(catalog):
-    need(isinstance(catalog, dict) and set(catalog) in ({'schema', 'version', 'files'}, {'schema', 'version', 'files', 'android'})
+    optional_downloads(catalog)
+    need(isinstance(catalog, dict)
          and type(catalog.get('schema')) is int and catalog['schema'] == 1, 'Invalid public catalog schema')
     files = catalog['files']
     need(isinstance(files, list) and len(files) == 3, 'Exactly three desktop catalog records required')
@@ -177,6 +178,39 @@ def desktop_records(catalog):
         result[platform] = item
     need(version(catalog['version']) == max(version(item['version']) for item in files), 'Catalog summary must remain the newest desktop version')
     return result
+
+
+def optional_downloads(catalog):
+    need(isinstance(catalog, dict) and {'schema', 'version', 'files'} <= set(catalog)
+         <= {'schema', 'version', 'files', 'android', 'androidTv'}, 'Unknown public catalog fields')
+    if 'androidTv' not in catalog:
+        return {}
+    item = catalog['androidTv']
+    need(isinstance(item, dict) and set(item) == {'platform', 'version', 'filename', 'url', 'size', 'sha256'},
+         'Closed optional Android TV record required')
+    value = item['version']
+    need(isinstance(value, str) and len(value) <= 64 and re.fullmatch(VERSION_RE, value)
+         and all(int(part) <= 9007199254740991 for part in value.split('.')), 'Invalid optional Android TV version')
+    filename = 'Mouse-TV-' + value + '-Android.apk'
+    need(item['platform'] == 'androidTv' and item['filename'] == filename and item['url'] == '/downloads/' + filename
+         and type(item['size']) is int and 0 < item['size'] <= MAX_APK
+         and isinstance(item['sha256'], str) and re.fullmatch('[0-9a-f]{64}', item['sha256']),
+         'Invalid optional Android TV download identity')
+    return {'androidTv': item}
+
+
+def preserve_optional(before, after):
+    need(all(after.get(key) == value for key, value in before.items()),
+         'Previously observed optional download disappeared or changed')
+    return after
+
+
+def compare_catalog(before, after):
+    previous, current = optional_downloads(before), optional_downloads(after)
+    need({key: value for key, value in before.items() if key != 'androidTv'} ==
+         {key: value for key, value in after.items() if key != 'androidTv'}, 'Mandatory public catalog changed')
+    preserve_optional(previous, current)
+    return after
 
 
 def load_context(args, pin):
@@ -288,8 +322,9 @@ def verify_desktop_baseline(reader, output, parent, baseline):
     return expected
 
 
-def wait_catalog(reader, output, expected, baseline, report, clock=time.monotonic, sleep=time.sleep):
+def wait_catalog(reader, output, expected, baseline, report, clock=time.monotonic, sleep=time.sleep, optional=None):
     deadline, attempt = clock() + 600, 0
+    optional_seen = dict(optional or {})
     report['catalogPolls'] = []
     while clock() < deadline:
         attempt += 1
@@ -299,6 +334,7 @@ def wait_catalog(reader, output, expected, baseline, report, clock=time.monotoni
             raw = reader.small(ORIGIN + '/downloads.json?mouse57=' + str(time.time_ns()), deadline=deadline)
             catalog = decode(raw)
             need(desktop_records(catalog) == baseline, 'A desktop catalog record changed during Android verification')
+            optional_seen = preserve_optional(optional_seen, optional_downloads(catalog))
             (output / ('catalog-poll-%02d.json' % attempt)).write_bytes(raw)
             candidate = catalog.get('android')
             if candidate == expected:
@@ -350,11 +386,21 @@ class Page(HTMLParser):
             self.in_version = False
 
 
-def verify_cards(reader, output, catalog, report):
+def verify_download_script(reader, output, catalog, filename='downloads-current.js'):
     raw = reader.small(ORIGIN + '/downloads-current.js')
-    (output / 'downloads-current.js').write_bytes(raw)
+    (output / filename).write_bytes(raw)
     match = re.fullmatch(r'\s*window\.MOUSE_DOWNLOADS_CURRENT\s*=\s*(\{.*\})\s*;\s*', raw.decode('utf-8'), re.S)
-    need(match is not None and decode(match.group(1)) == catalog, 'Live page refresh data differs from public catalog')
+    need(match is not None, 'Live page refresh data differs from public catalog')
+    observed = compare_catalog(catalog, decode(match.group(1)))
+    if observed != catalog:
+        confirmation = reader.small(ORIGIN + '/downloads.json')
+        need(decode(confirmation) == observed, 'Optional download script addition is not confirmed by the catalog')
+        (output / 'catalog-optional-addition.json').write_bytes(confirmation)
+    return observed
+
+
+def verify_cards(reader, output, catalog, report):
+    catalog = verify_download_script(reader, output, catalog)
     report['cards'] = {}
     for language, label in [('ru', 'Mouse · Android'), ('en', 'Mouse · Android')]:
         raw = reader.small(ORIGIN + '/' + language + '/', 1024 * 1024)
@@ -370,6 +416,7 @@ def verify_cards(reader, output, catalog, report):
         need(not re.search(r'Дом\s+Мауса|Mouse\s+Home', link['text'] + ' ' + link['attrs'].get('aria-label', ''), re.I),
              'Every visible Android app label must use the Mouse brand')
         report['cards'][language] = {'href': PUBLIC_PATH, 'download': APK, 'version': VERSION, **byte_record(raw)}
+    return catalog
 
 
 def verify_apk_headers(response, size, status):
@@ -436,6 +483,7 @@ def run(args, reader, report):
     raw = reader.small(ORIGIN + '/downloads.json')
     baseline_catalog = decode(raw)
     baseline = desktop_records(baseline_catalog)
+    report['optionalDownloadsBefore'] = optional_downloads(baseline_catalog)
     (args.output / 'catalog-before.json').write_bytes(raw)
     report['desktopBefore'] = baseline
     report['stage'] = 'successful publisher evidence'
@@ -459,18 +507,24 @@ def run(args, reader, report):
     report['release'] = {'id': release['id'], 'tag': TAG, 'publishedAt': feed['publishedAt'],
                          'verificationAssetDigestBound': True, 'feedCommit': context['receipt']['channel']['commit']}
     report['stage'] = 'waiting for website catalog'
-    catalog = wait_catalog(reader, args.output, context['expected'], baseline, report)
+    catalog = wait_catalog(reader, args.output, context['expected'], baseline, report,
+                           optional=report['optionalDownloadsBefore'])
     write_json(args.output / 'catalog-matched.json', catalog)
     report['stage'] = 'visible download cards'
-    verify_cards(reader, args.output, catalog, report)
+    catalog = verify_cards(reader, args.output, catalog, report)
     report['stage'] = 'full anonymous APK download'
     verify_apk(reader, context['expected'], report)
     report['stage'] = 'final metadata consistency'
     after_raw = reader.small(ORIGIN + '/downloads.json')
     after = decode(after_raw)
-    need(after == catalog and desktop_records(after) == baseline, 'Website catalog changed during APK verification')
+    compare_catalog(catalog, after)
+    need(desktop_records(after) == baseline, 'Website catalog changed during APK verification')
     need(reader.small(FEED_URL + '?mouse57=' + str(time.time_ns())) == feed_raw, 'Published feed changed during APK verification')
     (args.output / 'catalog-after.json').write_bytes(after_raw)
+    after = verify_download_script(reader, args.output, after, 'downloads-current-after.js')
+    report['optionalDownloadsAfter'] = optional_downloads(after)
+    report['optionalMetadataPreserved'] = True
+    report['optionalInstallerRequests'] = 0
     report.update(passed=True, stage='complete', desktopAfter=desktop_records(after), desktopInstallerRequests=0,
                   publicationOperations=0, actualSignedApkEmulatorVerified=True)
 
