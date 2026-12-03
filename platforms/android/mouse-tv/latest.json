@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "platform": "android",
+  "arch": "universal",
+  "applicationId": "black.mouse.tv",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-tv-android-v1.0.0/Mouse-TV-1.0.0-Android.apk",
+  "size": 1213665,
+  "digest": "sha256:3005b13e25f3171c40597f73f22c9c7498a3db22c96d39702b6ab3e0bfafcc9c",
+  "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf",
+  "source": "7b6d5cb4c3769fee5c7bd24d52bfbb7d8ec996cf",
+  "sourceRun": 47092555674,
+  "sourceAttempt": 1,
+  "publishedAt": "2026-12-03T11:16:56Z",
+  "prerelease": true,
+  "physicalTvVerified": false,
+  "fullAcceptance": false,
+  "actualSignedApkEmulatorVerified": true,
+  "notes": "Mouse TV: Android TV / Google TV; поиск, курсор, две темы и фильтры Mouse."
+}
