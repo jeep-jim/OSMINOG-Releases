@@ -51,11 +51,15 @@ The Android native reader retains navigation/private sessions, reference layout,
 
 ### Signed preparation anchor: `signedPreflight`
 
-Required keys: `publisher`, `workflowSha256`, `run`, `attempt`, `job`, `artifact`.
+Required keys: `schema`, `publisher`, `workflowSha256`, `run`, `attempt`, `job`, `artifact`. The schema is `mouse-home58-signed-preflight-anchor/v2`; the earlier redundant-binary archive format is not accepted.
 
-`artifact` has `id`, `name`, `size`, `sha256`, `files`; `files` maps **every** safe ZIP member to `{size, sha256}`. Expected workflow: `.github/workflows/prepare-mouse658-android-home.yml`; expected job: `Sign and verify production57 to Mouse58` on `ubuntu-22.04`; expected artifact: `mouse-home58-signed-preflight-{attempt}`.
+`artifact` has `id`, `name`, `size`, `sha256`, `files`; `files` maps **every** safe ZIP member to `{size, sha256}`. Expected workflow: `.github/workflows/prepare-mouse658-android-home.yml`; expected job: `Sign and verify production57 to Mouse58` on `ubuntu-22.04`; expected artifact: `mouse-home58-signed-preflight-{attempt}`. The complete archive must be **smaller than 536870912 bytes**. A final read-only artifact API check runs **after upload** and fails the preparation job if the actual archive exceeds that review bound. Publication requires the complete successful preparation run, including this final step.
 
-The signing pin remains unchanged as `reviewed-pin.json`. The final publication pin is a separate `publication-pin.json`. `signed-preflight.json` records preparation only (`published: false`, `feedAdvanced: false`), source-pin digest, exact candidate, baseline, preparer identity and raw member map. Publication does not rewrite that receipt. `preflight-origin.json` preserves the API binding of the accepted preparation artifact.
+The signing pin remains unchanged as `reviewed-pin.json`. The final publication pin is a separate `publication-pin.json`. `signed-preflight.json` uses `mouse-home58-signed-preflight/v2` and records preparation only (`published: false`, `feedAdvanced: false`), source-pin digest, exact candidate, baseline, preparer identity and raw member map. Publication does not rewrite that receipt.
+
+The **only omitted archive member** is `input/unsigned/Mouse-Home-6.0.58-Android-unsigned.apk`, whose bytes already belong to the separately pinned successful source unsigned artifact. All three unsigned metadata files, all native/raw upgrade evidence and the complete signed APK remain in the preflight archive. The receipt's `omittedSourceBinary` records its exact path, source repository/commit/run/attempt, source artifact job/ID/ZIP size/SHA256 and original APK member size/SHA256. That reference must equal the unchanged source pin; a different omitted path, any other missing source member, or an added source member is rejected.
+
+Restore first checks the entire preflight ZIP/member map and receipt, with the omitted APK required to be absent. It revalidates source provenance, downloads the **full** pinned unsigned source ZIP separately (also below the review bound), and checks its archive SHA256 and every member through the existing exact extractor. The three source metadata files must match the sealed copies byte-for-byte. Only then is the original APK copied to a new exclusive path; the complete source member map and the unchanged unsigned-to-signed APK payload/signature/actual57→58 acceptance gates run again. `preflight-origin.json` preserves both the preparation artifact binding and the independently restored unsigned-source provenance. No existing source evidence is overwritten or regenerated.
 
 ### Completed Mac anchor: `macosPublished`
 

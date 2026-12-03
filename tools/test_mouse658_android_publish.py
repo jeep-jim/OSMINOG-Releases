@@ -51,7 +51,7 @@ def preflight_anchor():
     helper = M.preflight_helper()
     names = helper.ROOT_FILES | {'signed-preflight.json', 'signed/apk.json', 'signed/receipt.json',
                                 'signed/upgrade57/receipt.json', 'release/' + M.APK}
-    return {'publisher': '8' * 40, 'workflowSha256': '9' * 64, 'run': 60, 'attempt': 1, 'job': 70,
+    return {'schema': helper.ANCHOR_SCHEMA, 'publisher': '8' * 40, 'workflowSha256': '9' * 64, 'run': 60, 'attempt': 1, 'job': 70,
             'artifact': {'id': 80, 'name': 'mouse-home58-signed-preflight-1', 'size': 100, 'sha256': 'a' * 64,
                          'files': {name: record(b'fixture') for name in names}}}
 

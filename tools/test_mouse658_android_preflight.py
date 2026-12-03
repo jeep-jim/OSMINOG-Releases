@@ -3,9 +3,12 @@ import copy
 import hashlib
 import importlib.util
 import json
+import io
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from test_mouse658_android_publish import M as P, pin_value, preflight_anchor, record
@@ -46,12 +49,13 @@ class SignedPreparationBoundary(unittest.TestCase):
         self.prepared_stage()
         meta = {'fixture': True, 'signerSha256': P.SIGNER, **record((self.root / 'release' / P.APK).read_bytes())}
         anchor = preflight_anchor()
-        receipt = {'schema': 'mouse-home58-signed-preflight/v1', 'passed': True,
+        receipt = {'schema': F.RECEIPT_SCHEMA, 'passed': True,
             'preparer': {key: anchor[key] for key in ('publisher', 'run', 'attempt', 'workflowSha256')},
             'sourcePinSHA256': hashlib.sha256(json.dumps(P.source_pin(self.pin), sort_keys=True).encode()).hexdigest(),
             'candidate': meta, 'baseline': self.pin['upgradeBaseline'], 'actualSignedApkEmulatorVerified': True,
             'actualSigned57To58UpgradeVerified': True, 'published': False, 'feedAdvanced': False,
-            'physicalPhoneVerified': False, 'fullAcceptance': False, 'files': F.members(self.root, P)}
+            'physicalPhoneVerified': False, 'fullAcceptance': False, 'files': F.members(self.root, P),
+            'omittedSourceBinary': F.unsigned_reference(self.pin, P)}
         P.write_json(self.root / 'signed-preflight.json', receipt)
         anchor['artifact']['files'] = {**receipt['files'], 'signed-preflight.json': record((self.root / 'signed-preflight.json').read_bytes())}
         return meta, anchor, receipt
@@ -142,6 +146,136 @@ class SignedPreparationBoundary(unittest.TestCase):
                 F.seal(self.pin, self.root, self.root, P)
             identity.assert_not_called()
         self.assertFalse((self.root / 'signed-preflight.json').exists())
+
+    @staticmethod
+    def zip_bytes(files):
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for name, raw in sorted(files.items()):
+                archive.writestr(name, raw)
+        return stream.getvalue()
+
+    def transport_fixture(self):
+        """Two real ZIPs containing synthetic bytes; never an actual Android acceptance claim."""
+        meta, anchor, receipt = self.sealed_stage()
+        source = self.pin['artifacts']['unsigned']
+        source_zip = self.zip_bytes({name: (self.root / 'input/unsigned' / name).read_bytes() for name in source['files']})
+        source.update(record(source_zip))
+        P.write_json(self.root / 'reviewed-pin.json', self.pin)
+        P.write_json(self.root / 'prepared.json', {'schema': 'mouse-home58-prepared/v1',
+            'pinSHA256': hashlib.sha256(json.dumps(self.pin, sort_keys=True).encode()).hexdigest()})
+        P.write_json(self.root / 'signed/apk.json', meta)
+        receipt.update(sourcePinSHA256=hashlib.sha256(json.dumps(P.source_pin(self.pin), sort_keys=True).encode()).hexdigest(),
+                       omittedSourceBinary=F.unsigned_reference(self.pin, P), files=F.members(self.root, P))
+        P.write_json(self.root / 'signed-preflight.json', receipt)
+        anchor['artifact']['files'] = {**receipt['files'], 'signed-preflight.json': record((self.root / 'signed-preflight.json').read_bytes())}
+        preflight_zip = self.zip_bytes({name: (self.root / name).read_bytes() for name in anchor['artifact']['files']})
+        anchor['artifact'].update(record(preflight_zip))
+        final = copy.deepcopy(self.pin)
+        final.update(signedPreflight=anchor, macosPublished=self.final_pin['macosPublished'])
+        return final, meta, anchor, preflight_zip, source_zip
+
+    def test_v2_transport_omits_only_the_redundant_unsigned_apk(self):
+        final, meta, anchor, preflight_zip, _ = self.transport_fixture()
+        F.validate_anchor(anchor)
+        F.validate_source_transport(final, anchor['artifact']['files'])
+        with zipfile.ZipFile(io.BytesIO(preflight_zip)) as archive:
+            self.assertNotIn(F.OMITTED_UNSIGNED, archive.namelist())
+            self.assertEqual(set(archive.namelist()), set(anchor['artifact']['files']))
+        expected = {'input/' + kind + '/' + name for kind, artifact in final['artifacts'].items() for name in artifact['files']}
+        self.assertEqual(expected - set(anchor['artifact']['files']), {F.OMITTED_UNSIGNED})
+        F.verify_receipt(final, self.root, meta, P, anchor)
+        for mutation in (lambda files: files.pop('input/unsigned/badging.txt'),
+                         lambda files: files.pop('input/native/receipt.json'),
+                         lambda files: files.__setitem__('input/unsigned/unreviewed.txt', record(b'extra'))):
+            files = copy.deepcopy(anchor['artifact']['files']); mutation(files)
+            with self.assertRaisesRegex(ValueError, 'Only the exact unsigned APK'):
+                F.validate_source_transport(final, files)
+
+    def test_old_schema_duplicate_apk_and_changed_source_reference_refused(self):
+        final, meta, anchor, _, _ = self.transport_fixture()
+        for change in (lambda a: a.update(schema='mouse-home58-signed-preflight-anchor/v1'),
+                       lambda a: a['artifact']['files'].__setitem__(F.OMITTED_UNSIGNED, record(b'fixture'))):
+            invalid = copy.deepcopy(anchor); change(invalid)
+            with self.assertRaises(ValueError): F.validate_anchor(invalid)
+        original = P.read_json(self.root / 'signed-preflight.json')
+        for change in (lambda r: r.update(schema='mouse-home58-signed-preflight/v1'),
+                       lambda r: r['omittedSourceBinary'].update(path='input/unsigned/badging.txt'),
+                       lambda r: r['omittedSourceBinary']['artifact'].update(id=999),
+                       lambda r: r['omittedSourceBinary']['member'].update(sha256='0'*64)):
+            altered = copy.deepcopy(original); change(altered)
+            P.write_json(self.root / 'signed-preflight.json', altered)
+            with self.assertRaises(ValueError): F.verify_receipt(final, self.root, meta, P, anchor)
+
+    def test_complete_two_archive_roundtrip_restores_before_original_acceptance(self):
+        final, meta, anchor, preflight_zip, source_zip = self.transport_fixture()
+        pin_path = self.root / 'final-pin.json'; P.write_json(pin_path, final)
+        destination = self.root / 'restored'
+        downloaded = []
+        def download(command, stdout, **kwargs):
+            endpoint = command[2]; downloaded.append(endpoint)
+            payload = preflight_zip if endpoint == f'repos/{P.RELEASE_REPO}/actions/artifacts/{anchor["artifact"]["id"]}/zip' else source_zip
+            self.assertEqual(command[-2:], ['--method', 'GET'])
+            stdout.write(payload)
+            return SimpleNamespace(returncode=0)
+        def acceptance(pin, out, sdk):
+            # The real Android/SDK acceptance is retained in production. This fixture
+            # checks that every original source byte exists before that gate is called.
+            for kind, item in pin['artifacts'].items(): P.verify_members(out / 'input' / kind, item['files'])
+            self.assertEqual((out / F.OMITTED_UNSIGNED).read_bytes(), b'fixture')
+            self.assertEqual(P.read_json(out / 'reviewed-pin.json'), self.pin)
+            return meta
+        with patch.object(F, 'provenance', return_value={'anchor': anchor}), patch.object(F.subprocess, 'run', side_effect=download), \
+             patch.object(P, 'provenance', return_value={'fixture': True}), patch.object(P, 'verify_signed_acceptance', side_effect=acceptance) as accepted, \
+             patch.object(P, 'verify_macos_order', return_value={}) as mac:
+            F.restore(final, pin_path, destination, self.root, P)
+        self.assertEqual(downloaded, [f'repos/{P.RELEASE_REPO}/actions/artifacts/{anchor["artifact"]["id"]}/zip',
+                                     f'repos/{P.SOURCE_REPO}/actions/artifacts/{self.pin["artifacts"]["unsigned"]["id"]}/zip'])
+        accepted.assert_called_once(); mac.assert_called_once()
+        F.verify_restored(final, destination, meta)
+        self.assertEqual((destination / 'signed-preflight.json').read_bytes(), (self.root / 'signed-preflight.json').read_bytes())
+        self.assertEqual((destination / 'reviewed-pin.json').read_bytes(), (self.root / 'reviewed-pin.json').read_bytes())
+        (destination / F.OMITTED_UNSIGNED).write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'Exact original unsigned APK'):
+            F.verify_restored(final, destination, meta)
+
+    def test_unsigned_zip_tamper_or_metadata_mismatch_never_restores_apk(self):
+        final, _, _, _, source_zip = self.transport_fixture()
+        for name, payload, bad_metadata in (('bad-zip', source_zip + b'tamper', False), ('bad-metadata', source_zip, True)):
+            destination = self.root / name
+            (destination / 'input/unsigned').mkdir(parents=True)
+            for member in self.pin['artifacts']['unsigned']['files']:
+                if member != P.UNSIGNED:
+                    (destination / 'input/unsigned' / member).write_bytes(b'changed' if bad_metadata else b'fixture')
+            def download(command, stdout, **kwargs):
+                stdout.write(payload); return SimpleNamespace(returncode=0)
+            with patch.object(F.subprocess, 'run', side_effect=download):
+                with self.assertRaises(ValueError): F.restore_unsigned(final, destination, P, {'fixture': True})
+            self.assertFalse((destination / F.OMITTED_UNSIGNED).exists())
+
+    def test_missing_or_extra_raw_evidence_and_existing_binary_fail_closed(self):
+        final, meta, anchor, _, _ = self.transport_fixture()
+        with self.assertRaisesRegex(ValueError, 'unexpectedly supplied'):
+            F.verify_receipt(final, self.root, meta, P, anchor, source_binary_present=False)
+        with patch.object(F.subprocess, 'run') as command:
+            with self.assertRaisesRegex(ValueError, 'cannot replace'):
+                F.restore_unsigned(final, self.root, P, {'fixture': True})
+            command.assert_not_called()
+        self.write('signed/extra.json', b'extra')
+        with self.assertRaisesRegex(ValueError, 'raw files changed'):
+            F.verify_receipt(final, self.root, meta, P, anchor)
+
+    def test_uploaded_archive_and_review_anchor_must_be_below_512_mib(self):
+        anchor = preflight_anchor()
+        artifact = {'id': anchor['artifact']['id'], 'name': anchor['artifact']['name'], 'expired': False,
+                    'size_in_bytes': F.ARCHIVE_LIMIT - 1, 'digest': 'sha256:' + '1'*64,
+                    'workflow_run': {'id': anchor['run'], 'head_sha': anchor['publisher']}}
+        F.validate_uploaded_artifact(artifact, artifact['id'], anchor['run'], anchor['attempt'], anchor['publisher'])
+        for size in (0, True, F.ARCHIVE_LIMIT, F.ARCHIVE_LIMIT + 1):
+            with self.assertRaises(ValueError):
+                F.validate_uploaded_artifact({**artifact, 'size_in_bytes': size}, artifact['id'], anchor['run'], anchor['attempt'], anchor['publisher'])
+            changed = copy.deepcopy(anchor); changed['artifact']['size'] = size
+            with self.assertRaises(ValueError): F.validate_anchor(changed)
 
 
 if __name__ == '__main__':

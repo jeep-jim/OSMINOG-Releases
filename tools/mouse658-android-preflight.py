@@ -13,6 +13,10 @@ BRANCH = 'mouse/publish58-android-mac'
 JOB = 'Sign and verify production57 to Mouse58'
 REPO = 'jeep-jim/OSMINOG-Releases'
 LIMIT = 768 * 1024 * 1024
+ARCHIVE_LIMIT = 512 * 1024 * 1024
+RECEIPT_SCHEMA = 'mouse-home58-signed-preflight/v2'
+ANCHOR_SCHEMA = 'mouse-home58-signed-preflight-anchor/v2'
+OMITTED_UNSIGNED = 'input/unsigned/Mouse-Home-6.0.58-Android-unsigned.apk'
 ROOT_FILES = {'prepared.json', 'reviewed-pin.json', 'source-provenance.json', 'unsigned-entry-sha256.json'}
 FOLDERS = ('input/unsigned', 'input/native', 'release', 'signed')
 
@@ -40,16 +44,18 @@ def safe_file(name):
 
 
 def validate_anchor(anchor):
-    need(type(anchor) is dict and set(anchor) == {'publisher', 'workflowSha256', 'run', 'attempt', 'job', 'artifact'},
+    need(type(anchor) is dict and set(anchor) == {'schema', 'publisher', 'workflowSha256', 'run', 'attempt', 'job', 'artifact'}
+         and anchor['schema'] == ANCHOR_SCHEMA,
          'Exact signed preflight identity is required before publication')
     need(hex_value(anchor['publisher'], 40) and hex_value(anchor['workflowSha256'], 64)
          and all(positive(anchor[key]) for key in ('run', 'attempt', 'job')), 'Invalid signed preflight source/run/job')
     artifact = anchor['artifact']
     need(type(artifact) is dict and set(artifact) == {'id', 'name', 'size', 'sha256', 'files'}, 'Closed signed preflight artifact pin required')
-    need(positive(artifact['id']) and positive(artifact['size']) and artifact['size'] <= LIMIT
+    need(positive(artifact['id']) and positive(artifact['size']) and artifact['size'] < ARCHIVE_LIMIT
          and hex_value(artifact['sha256'], 64) and artifact['name'] == 'mouse-home58-signed-preflight-' + str(anchor['attempt']),
          'Signed preflight artifact identity differs')
     files = artifact['files']
+    need(type(files) is dict and OMITTED_UNSIGNED not in files, 'The redundant unsigned APK must be referenced, never archived')
     need(type(files) is dict and 1 <= len(files) <= 6000 and ROOT_FILES | {'signed-preflight.json', 'signed/apk.json',
          'signed/receipt.json', 'signed/upgrade57/receipt.json', 'release/Mouse-Home-6.0.58-Android.apk'} <= set(files),
          'All signed/source/upgrade evidence must be pinned')
@@ -60,6 +66,39 @@ def validate_anchor(anchor):
              and 0 <= record['size'] <= LIMIT and hex_value(record['sha256'], 64), 'Exact signed preflight member bytes required')
     need(sum(record['size'] for record in files.values()) <= LIMIT, 'Signed preflight expands beyond the reviewed limit')
     return anchor
+
+
+def unsigned_reference(pin, publisher):
+    """The sole omitted path is bound to the complete successful source ZIP."""
+    source = pin['artifacts']['unsigned']
+    need(OMITTED_UNSIGNED == 'input/unsigned/' + publisher.UNSIGNED, 'Unexpected unsigned APK identity')
+    need(positive(source['size']) and source['size'] < ARCHIVE_LIMIT, 'Unsigned source ZIP must fit the full review download bound')
+    return {'path': OMITTED_UNSIGNED, 'repository': publisher.SOURCE_REPO, 'source': pin['source'],
+            'run': pin['run'], 'attempt': pin['attempt'],
+            'artifact': {key: source[key] for key in ('job', 'id', 'size', 'sha256')},
+            'member': {'name': publisher.UNSIGNED, **source['files'][publisher.UNSIGNED]}}
+
+
+def source_transport_members(pin):
+    return {'input/' + kind + '/' + name: record for kind, artifact in pin['artifacts'].items()
+            for name, record in artifact['files'].items() if 'input/' + kind + '/' + name != OMITTED_UNSIGNED}
+
+
+def validate_source_transport(pin, files):
+    actual = {name: record for name, record in files.items() if name.startswith('input/')}
+    need(actual == source_transport_members(pin), 'Only the exact unsigned APK may be omitted from source evidence')
+
+
+def validate_uploaded_artifact(artifact, ident, run, attempt, publisher):
+    need(positive(ident) and positive(run) and positive(attempt) and hex_value(publisher, 40), 'Exact upload identity required')
+    need(artifact.get('id') == ident and artifact.get('name') == 'mouse-home58-signed-preflight-' + str(attempt)
+         and artifact.get('expired') is False and artifact.get('workflow_run', {}).get('id') == run
+         and artifact.get('workflow_run', {}).get('head_sha') == publisher, 'Uploaded preparation artifact identity differs')
+    need(positive(artifact.get('size_in_bytes')) and artifact['size_in_bytes'] < ARCHIVE_LIMIT,
+         'Uploaded preparation ZIP exceeds the full review download bound')
+    need(isinstance(artifact.get('digest'), str) and re.fullmatch('sha256:[0-9a-f]{64}', artifact['digest']),
+         'Uploaded preparation ZIP digest missing')
+    return artifact['size_in_bytes']
 
 
 def identity():
@@ -79,12 +118,13 @@ def members(out, publisher):
         paths.update(path for path in (out / folder).rglob('*') if path.is_file())
     need(paths and all(path.is_file() and not path.is_symlink() for path in paths), 'Preflight evidence missing or symlinked')
     need(not any(path.is_symlink() for folder in FOLDERS for path in (out / folder).rglob('*')), 'Preflight symlink refused')
-    return {path.relative_to(out).as_posix(): {'size': path.stat().st_size, 'sha256': publisher.digest(path)} for path in sorted(paths)}
+    return {path.relative_to(out).as_posix(): {'size': path.stat().st_size, 'sha256': publisher.digest(path)}
+            for path in sorted(paths) if path.relative_to(out).as_posix() != OMITTED_UNSIGNED}
 
 
-def verify_receipt(pin, out, meta, publisher, anchor=None):
+def verify_receipt(pin, out, meta, publisher, anchor=None, source_binary_present=True):
     receipt = publisher.read_json(out / 'signed-preflight.json')
-    need(receipt.get('schema') == 'mouse-home58-signed-preflight/v1' and receipt.get('passed') is True
+    need(receipt.get('schema') == RECEIPT_SCHEMA and receipt.get('passed') is True
          and receipt.get('published') is False and receipt.get('feedAdvanced') is False
          and receipt.get('physicalPhoneVerified') is False and receipt.get('fullAcceptance') is False,
          'A successful preparation receipt with no publication is required')
@@ -92,7 +132,16 @@ def verify_receipt(pin, out, meta, publisher, anchor=None):
          and receipt.get('candidate') == meta and receipt.get('baseline') == pin['upgradeBaseline']
          and receipt.get('actualSigned57To58UpgradeVerified') is True and receipt.get('actualSignedApkEmulatorVerified') is True,
          'Preparation source, signed bytes or actual upgrade binding changed')
+    reference = unsigned_reference(pin, publisher)
+    need(receipt.get('omittedSourceBinary') == reference, 'Omitted unsigned APK source binding differs')
+    binary = out / OMITTED_UNSIGNED
+    if source_binary_present:
+        need(binary.is_file() and not binary.is_symlink() and binary.stat().st_size == reference['member']['size']
+             and publisher.digest(binary) == reference['member']['sha256'], 'Exact original unsigned APK was not restored')
+    else:
+        need(not binary.exists() and not binary.is_symlink(), 'Preflight archive unexpectedly supplied the omitted APK')
     observed = members(out, publisher)
+    validate_source_transport(pin, observed)
     need(receipt.get('files') == observed, 'Preparation raw files changed after sealing')
     if anchor is not None:
         need(receipt.get('preparer') == {key: anchor[key] for key in ('publisher', 'run', 'attempt', 'workflowSha256')},
@@ -110,11 +159,12 @@ def seal(pin, out, sdk, publisher):
          and not publisher.run(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.strip(),
          'Clean exact preparation checkout required')
     publisher.provenance(pin)  # All source jobs/artifacts remain successful and exact.
-    receipt = {'schema': 'mouse-home58-signed-preflight/v1', 'passed': True, 'preparer': preparer,
+    receipt = {'schema': RECEIPT_SCHEMA, 'passed': True, 'preparer': preparer,
                'sourcePinSHA256': hashlib.sha256(json.dumps(publisher.source_pin(pin), sort_keys=True).encode()).hexdigest(),
                'candidate': meta, 'baseline': pin['upgradeBaseline'], 'actualSignedApkEmulatorVerified': True,
                'actualSigned57To58UpgradeVerified': True, 'published': False, 'feedAdvanced': False,
-               'physicalPhoneVerified': False, 'fullAcceptance': False, 'files': members(out, publisher)}
+               'physicalPhoneVerified': False, 'fullAcceptance': False, 'files': members(out, publisher),
+               'omittedSourceBinary': unsigned_reference(pin, publisher)}
     need(not (out / 'signed-preflight.json').exists(), 'Preparation receipt is immutable')
     publisher.write_json(out / 'signed-preflight.json', receipt)
     verify_receipt(pin, out, meta, publisher)
@@ -154,23 +204,49 @@ def restore(pin, pin_path, out, sdk, publisher):
     anchor = validate_anchor(pin['signedPreflight'])
     origin = provenance(anchor, publisher)
     item = anchor['artifact']
-    for kind, source in pin['artifacts'].items():
-        need(all(item['files'].get('input/' + kind + '/' + name) == record for name, record in source['files'].items()),
-             'Prepared source files differ from the final reviewed source pin')
+    validate_source_transport(pin, item['files'])
     archive = out / 'signed-preflight.zip'
     with archive.open('xb') as stream:
         result = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/artifacts/{item["id"]}/zip', '--method', 'GET'],
                                 stdout=stream, stderr=subprocess.DEVNULL, timeout=900)
     need(result.returncode == 0, 'Exact signed preparation artifact download failed')
     publisher.extract_artifact(archive, item, out)
-    publisher.configure(out / 'reviewed-pin.json', publication=False)
+    reviewed = publisher.configure(out / 'reviewed-pin.json', publication=False)
+    need(publisher.source_pin(reviewed) == publisher.source_pin(pin), 'Immutable signing source pin differs')
+    verify_receipt(pin, out, publisher.read_json(out / 'signed/apk.json'), publisher, anchor, source_binary_present=False)
+    source_proof = publisher.provenance(pin)
+    origin['restoredUnsignedSource'] = restore_unsigned(pin, out, publisher, source_proof)
     meta = publisher.verify_signed_acceptance(pin, out, sdk)
     verify_receipt(pin, out, meta, publisher, anchor)
     publisher.write_json(out / 'preflight-origin.json', origin)
     shutil.copyfile(pin_path, out / 'publication-pin.json')
-    publisher.provenance(pin)
     publisher.verify_macos_order(pin, out, fresh=True)
     print('MOUSE_HOME58_EXACT_PREPARED_SIGNED_BYTES_AND_MAC_FIRST_PUBLICATION_VERIFIED')
+
+
+def restore_unsigned(pin, out, publisher, source_proof):
+    reference = unsigned_reference(pin, publisher)
+    destination = out / OMITTED_UNSIGNED
+    need(not destination.exists() and not destination.is_symlink(), 'Unsigned restoration cannot replace an existing file')
+    source = pin['artifacts']['unsigned']
+    archive = out / 'source-unsigned.zip'
+    with archive.open('xb') as stream:
+        result = subprocess.run(['gh', 'api', f'repos/{publisher.SOURCE_REPO}/actions/artifacts/{source["id"]}/zip', '--method', 'GET'],
+                                stdout=stream, stderr=subprocess.DEVNULL, timeout=900)
+    need(result.returncode == 0, 'Exact unsigned source artifact download failed')
+    directory = out / 'restored-source/unsigned'
+    publisher.extract_artifact(archive, source, directory)
+    for name in source['files']:
+        if name != publisher.UNSIGNED:
+            retained = out / 'input/unsigned' / name
+            need(retained.is_file() and not retained.is_symlink() and retained.read_bytes() == (directory / name).read_bytes(),
+                 'Restored source metadata differs from the sealed evidence')
+    with (directory / publisher.UNSIGNED).open('rb') as stream, destination.open('xb') as target:
+        shutil.copyfileobj(stream, target, 1024 * 1024)
+    publisher.verify_members(out / 'input/unsigned', source['files'])
+    return {'schema': 'mouse-home58-unsigned-source-restoration/v1', 'reference': reference,
+            'sourceProvenance': source_proof, 'allSourceMembersVerified': True,
+            'retainedMetadataByteIdentical': True, 'restoredMember': source['files'][publisher.UNSIGNED]}
 
 
 def verify_restored(pin, out, meta):
@@ -181,5 +257,12 @@ def verify_restored(pin, out, meta):
     spec.loader.exec_module(publisher)
     validate_anchor(pin['signedPreflight'])
     need(publisher.read_json(out / 'publication-pin.json') == pin, 'Final publication pin changed')
-    need(publisher.read_json(out / 'preflight-origin.json').get('anchor') == pin['signedPreflight'], 'Preparation artifact origin changed')
+    origin = publisher.read_json(out / 'preflight-origin.json')
+    need(origin.get('anchor') == pin['signedPreflight'], 'Preparation artifact origin changed')
+    restored = origin.get('restoredUnsignedSource', {})
+    need(restored.get('schema') == 'mouse-home58-unsigned-source-restoration/v1'
+         and restored.get('reference') == unsigned_reference(pin, publisher)
+         and restored.get('allSourceMembersVerified') is True and restored.get('retainedMetadataByteIdentical') is True
+         and restored.get('restoredMember') == pin['artifacts']['unsigned']['files'][publisher.UNSIGNED],
+         'Original unsigned source artifact restoration proof missing')
     return verify_receipt(pin, out, meta, publisher, pin['signedPreflight'])

@@ -116,6 +116,7 @@ jobs:
           ${{ env.HOME58_STAGE }}/release/
           ${{ env.HOME58_STAGE }}/signed/
           ${{ env.HOME58_STAGE }}/input/
+          !${{ env.HOME58_STAGE }}/input/unsigned/Mouse-Home-6.0.58-Android-unsigned.apk
           ${{ env.HOME58_STAGE }}/prepared.json
           ${{ env.HOME58_STAGE }}/reviewed-pin.json
           ${{ env.HOME58_STAGE }}/source-provenance.json
@@ -123,6 +124,21 @@ jobs:
           ${{ env.HOME58_STAGE }}/signed-preflight.json
         if-no-files-found: warn
         retention-days: 14
+    - name: Require the uploaded complete artifact to fit the review download bound
+      env:
+        SIGNED_PREFLIGHT_ARTIFACT: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location('mouse58_upload_bound', 'tools/mouse658-android-publish.py')
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        ident = int(os.environ['SIGNED_PREFLIGHT_ARTIFACT'])
+        artifact = publisher.api(f'repos/{publisher.RELEASE_REPO}/actions/artifacts/{ident}')
+        size = publisher.preflight_helper().validate_uploaded_artifact(
+            artifact, ident, int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT']), os.environ['GITHUB_SHA'])
+        print('MOUSE_HOME58_FULL_PREFLIGHT_ARCHIVE_REVIEWABLE bytes=' + str(size))
+        PY
     name: Sign and verify production57 to Mouse58
 'on':
   push:
