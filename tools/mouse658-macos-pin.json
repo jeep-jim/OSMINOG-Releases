@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "version": "6.0.58",
+  "scope": "macos",
+  "template": true,
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-port58.yml",
+  "branch": "mouse/port58-android-mac",
+  "run": null,
+  "attempt": null,
+  "jobs": {
+    "public-readiness": {
+      "id": null,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "port-ui": {
+      "id": null,
+      "name": "Mouse58 connection flow before native build",
+      "runner": "ubuntu-22.04"
+    },
+    "port-android": {
+      "id": null,
+      "name": "Retained Android companion53 compatibility",
+      "runner": "ubuntu-24.04"
+    },
+    "port-android-native": {
+      "id": null,
+      "name": "Real Android53 native input and52 upgrade",
+      "runner": "ubuntu-24.04"
+    },
+    "mouse-arm64": {
+      "id": null,
+      "name": "mouse-arm64",
+      "runner": "macos-26"
+    }
+  },
+  "artifacts": {
+    "macos-candidate": {
+      "id": null,
+      "name": "mouse58-macos-arm64-candidate",
+      "job": "mouse-arm64",
+      "size": null,
+      "sha256": null
+    },
+    "macos": {
+      "id": null,
+      "name": "mouse58-macos-arm64-verification-{attempt}",
+      "job": "mouse-arm64",
+      "size": null,
+      "sha256": null
+    },
+    "android": {
+      "id": null,
+      "name": "mouse58-native-android-{attempt}",
+      "job": "port-android-native",
+      "size": null,
+      "sha256": null
+    }
+  },
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.58-mac-arm64.dmg": {
+        "size": null,
+        "sha256": null
+      },
+      "Mouse-Browser-6.0.58-mac-arm64.zip": {
+        "size": null,
+        "sha256": null
+      },
+      "SHA256SUMS.txt": {
+        "size": null,
+        "sha256": null
+      },
+      "mouse-build.json": {
+        "size": null,
+        "sha256": null
+      }
+    }
+  },
+  "changes": [
+    "Порт Mac↔Android: выбор подключения по Wi‑Fi, через USB или через приложение Mouse; USB остаётся резервным способом.",
+    "Экран и управление показывают независимые состояния разрешений, включая этап до появления первого кадра.",
+    "Флэш: сокращено ожидание при подготовке соединения и добавлена разбивка времени передачи; прямой протокол сохранён.",
+    "Проверяются обновления Mac 6.0.52, 6.0.55 и 6.0.56 до 6.0.58 с сохранением профиля."
+  ],
+  "workflowSha256": null
+}

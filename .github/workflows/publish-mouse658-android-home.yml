@@ -1,0 +1,150 @@
+name: Publish prepared Mouse58 Android after Mac website
+permissions:
+  contents: read
+concurrency:
+  group: mouse-home-android-v6.0.58
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify immutable-artifact and feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse658_android_*.py' -v
+    - name: Require a reviewed exact pin before obtaining signing access
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse658-android-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('home58', 'tools/mouse658-android-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        approved = False
+        if pin.get('template') is True:
+            print('Unreviewed template: signing and publication remain disabled.')
+        elif pin.get('macosPublished') is None and pin.get('signedPreflight') is None:
+            module.configure(path, publication=False)
+            print('Source preparation pin only: publication awaits both completed anchors.')
+        else:
+            module.configure(path)
+            approved = True
+            print('Exact completed signed preparation and Mac publication pins accepted.')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write('reviewed=' + str(approved).lower() + '\n')
+        PY
+  published-release:
+    needs: preflight
+    outputs:
+      publisher_artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      publisher_attempt: ${{ steps.publisher_identity.outputs.attempt }}
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish58-android-mac' && needs.preflight.outputs.reviewed
+      == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Allocate the private publisher stage
+      id: publisher_identity
+      run: |
+        echo "HOME58_STAGE=$RUNNER_TEMP/mouse-home58-publisher" >> "$GITHUB_ENV"
+        echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install exact Android36 package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Restore exact successful signed preflight and verify completed Mac58 public delivery
+      run: python3 -B tools/mouse658-android-publish.py --phase publication-prepare --output "$HOME58_STAGE"
+    - name: Publish prepared bytes and advance only the reviewed Android57 feed
+      run: python3 -B tools/mouse658-android-publish.py --phase publish --output "$HOME58_STAGE"
+    - name: Preserve signed candidate and publication evidence even on failure
+      id: publisher_evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home58-publisher-${{ github.run_attempt }}
+        path: |
+          ${{ env.HOME58_STAGE }}/release/
+          ${{ env.HOME58_STAGE }}/signed/
+          ${{ env.HOME58_STAGE }}/prepared.json
+          ${{ env.HOME58_STAGE }}/reviewed-pin.json
+          ${{ env.HOME58_STAGE }}/publication-pin.json
+          ${{ env.HOME58_STAGE }}/signed-preflight.json
+          ${{ env.HOME58_STAGE }}/preflight-origin.json
+          ${{ env.HOME58_STAGE }}/source-provenance*.json
+          ${{ env.HOME58_STAGE }}/public-services.json
+          ${{ env.HOME58_STAGE }}/feed-intent.json
+          ${{ env.HOME58_STAGE }}/receipt.json
+          ${{ env.HOME58_STAGE }}/macos-first.json
+          ${{ env.HOME58_STAGE }}/macos-order/
+        if-no-files-found: warn
+        retention-days: 14
+    name: Publish exact prepared Mouse58 Android
+  website:
+    name: Verify public Mouse Android website delivery
+    needs: published-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Read only the successful signing job's exact evidence artifact
+      uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.published-release.outputs.publisher_artifact }}
+        merge-multiple: true
+        path: ${{ runner.temp }}/mouse-home58-website-input
+    - name: Wait for the exact catalog and verify one anonymous website APK stream
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -B tools/mouse658-android-site.py \
+          --input "$RUNNER_TEMP/mouse-home58-website-input" \
+          --output "$RUNNER_TEMP/mouse-home58-website-evidence" \
+          --publisher-source "$GITHUB_SHA" \
+          --publisher-run "$GITHUB_RUN_ID" \
+          --publisher-attempt "${{ needs.published-release.outputs.publisher_attempt }}" \
+          --publisher-artifact "${{ needs.published-release.outputs.publisher_artifact }}" \
+          2>&1 | tee "$RUNNER_TEMP/mouse-home58-website.log"
+    - name: Preserve independent website receipt and raw public evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home58-website-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse-home58-website-evidence/
+          ${{ runner.temp }}/mouse-home58-website.log
+        if-no-files-found: warn
+        retention-days: 14
+'on':
+  push:
+    branches:
+    - mouse/publish58-android-mac
+    paths:
+    - .github/workflows/publish-mouse658-android-home.yml
+    - tools/mouse658-android-pin.json
+  workflow_dispatch: {}

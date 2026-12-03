@@ -1,0 +1,54 @@
+{
+  "schema": "mouse-home-android-pin/v1",
+  "template": true,
+  "version": "6.0.58",
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "debugApkSha256": null,
+  "artifacts": {
+    "unsigned": {
+      "job": null,
+      "id": null,
+      "size": null,
+      "sha256": null,
+      "files": {}
+    },
+    "native": {
+      "job": null,
+      "id": null,
+      "size": null,
+      "sha256": null,
+      "files": {}
+    }
+  },
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "729f61055fd91ab5e47604d0693bf56cd8f54cf2",
+    "size": 1284,
+    "sha256": "f7409e3d81bd784ff881a3d5fd05046dff0fd70ab55aceeec40c63ceee3eabc2",
+    "version": "6.0.57",
+    "versionCode": 657,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.57",
+    "versionCode": 657,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.57/Mouse-Home-6.0.57-Android.apk",
+    "size": 269949425,
+    "sha256": "dafd6ed5dda51a98b0077dd6bce82903e715ca5daf1df870ae2ae2756603e3d2",
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "macosPublished": null,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Название приложения на всех языках — Mouse; мышка на значке уменьшена, белый фон заменён оформлением под стекло.",
+    "Порт: разрешения показа экрана и управления разделены; добавлена диагностика доступности службы управления.",
+    "Флэш: сокращено ожидание при подготовке соединения, добавлены измерения этапов передачи и ускорен доступный нативный кодек.",
+    "Сохранены пакет black.mouse.home и действующая подпись; перед выпуском проверяется обновление установленной версии 6.0.57 с сохранением профиля."
+  ],
+  "signedPreflight": null
+}
