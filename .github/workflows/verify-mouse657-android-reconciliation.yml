@@ -1,0 +1,64 @@
+name: Observe published Mouse Home Android57 and verify website
+on:
+  push:
+    branches: ['mouse/verify57-public-delivery']
+    paths: ['.github/workflows/verify-mouse657-android-reconciliation.yml', 'tools/mouse657-android-reconcile.py', 'tools/test_mouse657_android_reconcile.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse-home57-read-only-reconciliation
+  cancel-in-progress: false
+jobs:
+  observe-and-verify:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify read-only reconciliation refusal cases
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse657_android_*.py' -v
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install exact Android verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+      - name: Observe exact failed publisher artifact and current release feed without writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/mouse657-android-reconcile.py \
+            --output "$RUNNER_TEMP/mouse-home57-reconciliation" \
+            2>&1 | tee "$RUNNER_TEMP/mouse-home57-reconciliation.log"
+      - name: Run unchanged independent website delivery verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/mouse657-android-site.py \
+            --input "$RUNNER_TEMP/mouse-home57-reconciliation/site-input" \
+            --output "$RUNNER_TEMP/mouse-home57-reconciled-website" \
+            --publisher-source 6b0fd3f8c773a4bd39579fd2de7438795cd55125 \
+            --publisher-run 47044576806 --publisher-attempt 1 \
+            --publisher-artifact 15690950015 \
+            2>&1 | tee "$RUNNER_TEMP/mouse-home57-reconciled-website.log"
+      - name: Preserve original failure and separate read-only observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-home57-reconciliation-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse-home57-reconciliation/reconciliation.json
+            ${{ runner.temp }}/mouse-home57-reconciliation/original-artifact-members.json
+            ${{ runner.temp }}/mouse-home57-reconciliation/original-publisher-receipt.json
+            ${{ runner.temp }}/mouse-home57-reconciliation/reconciled-publication-observation.json
+            ${{ runner.temp }}/mouse-home57-reconciliation/observations/
+            ${{ runner.temp }}/mouse-home57-reconciliation/site-input/
+            ${{ runner.temp }}/mouse-home57-reconciliation.log
+            ${{ runner.temp }}/mouse-home57-reconciled-website/
+            ${{ runner.temp }}/mouse-home57-reconciled-website.log
+          if-no-files-found: warn
+          retention-days: 14
