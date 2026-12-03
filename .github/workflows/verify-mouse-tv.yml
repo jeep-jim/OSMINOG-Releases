@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      TV_RECONCILE_STAGE: ${{ runner.temp }}/mouse-tv-reconcile
+      TV_RECONCILE_STAGE: ${{ github.workspace }}/mouse-tv-reconcile-stage
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
