@@ -1,0 +1,100 @@
+name: Publish verified Mouse TV Android
+on:
+  push:
+    branches: ['mouse/publish-tv-1']
+    paths: ['.github/workflows/publish-mouse-tv.yml', 'tools/mouse-tv-*', 'tools/test_mouse_tv_*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mouse-tv-android-v1.0.0
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify refusal of altered and unsafe publication artifacts
+        run: python3 -B -m unittest discover -s tools -p 'test_mouse_tv_*.py' -v
+      - name: Require a reviewed successful TV source pin
+        id: pin
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util, json, os
+          from pathlib import Path
+          path = Path('tools/mouse-tv-pin.json')
+          pin = json.loads(path.read_text())
+          approved = False
+          if pin.get('template') is True:
+              print('TV pin is an inactive template; signing and publication remain disabled.')
+          else:
+              spec = importlib.util.spec_from_file_location('tv', 'tools/mouse-tv-publish.py')
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              module.configure(path)
+              approved = True
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('reviewed=' + str(approved).lower() + '\n')
+          PY
+  signed-release:
+    name: Sign, install and publish exact Mouse TV APK
+    needs: preflight
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish-tv-1' && needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TV_STAGE: ${{ github.workspace }}/../mouse-tv-publisher-stage
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install the pinned package verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Verify exact source, successful TV native job and immutable artifacts
+        run: python3 -B tools/mouse-tv-publish.py --phase prepare --output "$TV_STAGE"
+      - name: Sign frozen TV app and instrumentation with the existing Android key
+        env:
+          SIGNING_BUNDLE_B64: ${{ secrets.OSMINOG_ANDROID_SIGNING_BUNDLE_B64 }}
+        run: python3 -B tools/mouse-tv-publish.py --phase sign --output "$TV_STAGE"
+      - name: Enable Android TV emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          emulator-boot-timeout: 360
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: python3 -B tools/mouse-tv-publish.py --phase smoke --output "$TV_STAGE"
+      - name: Publish exact signed bytes and the independent TV feed
+        run: python3 -B tools/mouse-tv-publish.py --phase publish --output "$TV_STAGE"
+      - name: Verify the live Mouse TV button and complete same-domain APK
+        timeout-minutes: 15
+        run: python3 -B tools/mouse-tv-publish.py --phase website --output "$TV_STAGE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse-tv-publisher-${{ github.run_attempt }}
+          path: |
+            ${{ env.TV_STAGE }}/release/
+            ${{ env.TV_STAGE }}/signed/
+            ${{ env.TV_STAGE }}/receipt.json
+            ${{ env.TV_STAGE }}/website.json
+            ${{ env.TV_STAGE }}/reviewed-pin.json
+            ${{ env.TV_STAGE }}/source-provenance*.json
+          if-no-files-found: warn
+          retention-days: 14
