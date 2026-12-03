@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "version": "6.0.59",
+  "scope": "macos",
+  "template": true,
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-tv59.yml",
+  "branch": "mouse/port59-tv-only",
+  "run": null,
+  "attempt": null,
+  "jobs": {
+    "public-readiness": {
+      "id": null,
+      "name": "Mouse59 public identity and file rendezvous readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "tv-contracts": {
+      "id": null,
+      "name": "Mouse59 TV crypto, migration and shipped interface contracts",
+      "runner": "ubuntu-24.04"
+    },
+    "mouse-arm64": {
+      "id": null,
+      "name": "Mouse59 installed macOS arm64 TV controller",
+      "runner": "macos-26"
+    }
+  },
+  "artifacts": {
+    "macos-candidate": {
+      "id": null,
+      "name": "mouse59-macos-arm64-candidate",
+      "job": "mouse-arm64",
+      "size": null,
+      "sha256": null
+    },
+    "macos": {
+      "id": null,
+      "name": "mouse59-macos-arm64-verification-1",
+      "job": "mouse-arm64",
+      "size": null,
+      "sha256": null
+    }
+  },
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.59-mac-arm64.dmg": {
+        "size": null,
+        "sha256": null
+      },
+      "Mouse-Browser-6.0.59-mac-arm64.zip": {
+        "size": null,
+        "sha256": null
+      },
+      "mouse-build.json": {
+        "size": null,
+        "sha256": null
+      },
+      "SHA256SUMS": {
+        "size": null,
+        "sha256": null
+      }
+    }
+  },
+  "changes": [
+    "Порт предназначен для подключения к Mouse TV, отправки ссылки и управления пультом.",
+    "Удалены подключение телефона к компьютеру, ADB, scrcpy и прежние разрешения управления телефоном.",
+    "Телевизор воспроизводит переданную ссылку самостоятельно; отключение пульта не останавливает просмотр."
+  ],
+  "workflowSha256": null
+}

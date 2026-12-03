@@ -1,0 +1,149 @@
+name: Prepare exact signed Mouse59 Android before publication
+permissions:
+  contents: read
+concurrency:
+  group: mouse59-android-signed-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify immutable-artifact and feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse659_android_*.py' -v
+    - name: Require a reviewed exact pin before obtaining signing access
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse659-android-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('home59', 'tools/mouse659-android-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        approved = False
+        if pin.get('template') is True or pin.get('enabled') is not True or pin.get('readiness') is not True:
+            print('Unreviewed template: signing and publication remain disabled.')
+        elif pin.get('macosPublished') is not None or pin.get('signedPreflight') is not None:
+            print('Publication anchors present: the sealed candidate will not be signed again.')
+        else:
+            module.configure(path, publication=False)
+            approved = True
+            print('Exact reviewed source accepted for signing preparation only.')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write('reviewed=' + str(approved).lower() + '\n')
+        PY
+  signed-preflight:
+    needs: preflight
+    outputs:
+      artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish59-tv-only' && needs.preflight.outputs.reviewed
+      == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Allocate the private publisher stage
+      id: publisher_identity
+      run: |
+        echo "HOME59_STAGE=$RUNNER_TEMP/mouse-home59-publisher" >> "$GITHUB_ENV"
+        echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install exact Android36 package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Require exact source/native artifacts and every raw acceptance gate
+      run: python3 -B tools/mouse659-android-publish.py --phase prepare --output "$HOME59_STAGE"
+    - name: Sign the frozen unsigned APK without rebuilding it
+      env:
+        SIGNING_BUNDLE_B64: ${{ secrets.OSMINOG_ANDROID_SIGNING_BUNDLE_B64 }}
+      run: python3 -B tools/mouse659-android-publish.py --phase sign --output "$HOME59_STAGE"
+    - name: Verify the immutable public signed Home58 upgrade baseline
+      timeout-minutes: 8
+      run: python3 -B tools/mouse659-android-publish.py --phase upgrade-prepare --output "$HOME59_STAGE"
+    - name: Enable emulator acceleration
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: 35
+        arch: x86_64
+        profile: pixel_6
+        emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front
+          emulated
+        script: python3 -B tools/mouse659-android-publish.py --phase smoke --output "$HOME59_STAGE"
+    - name: Preserve real production Home58 browser state through the signed Mouse59 APK update
+      uses: reactivecircus/android-emulator-runner@v2
+      timeout-minutes: 25
+      with:
+        api-level: 35
+        arch: x86_64
+        profile: pixel_6
+        avd-name: mouse-home59-upgrade
+        force-avd-creation: true
+        emulator-boot-timeout: 240
+        emulator-options: -no-window -no-snapshot -wipe-data -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          -camera-front emulated
+        script: timeout --signal=TERM 20m python3 -B tools/mouse659-android-publish.py --phase upgrade --output "$HOME59_STAGE"
+    - name: Seal the exact signed APK and real production58 to59 evidence without publication
+      run: python3 -B tools/mouse659-android-publish.py --phase preflight-seal --output "$HOME59_STAGE"
+    - name: Preserve exact signed candidate and raw preparation evidence
+      id: publisher_evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home59-signed-preflight-${{ github.run_attempt }}
+        path: |
+          ${{ env.HOME59_STAGE }}/release/
+          ${{ env.HOME59_STAGE }}/signed/
+          ${{ env.HOME59_STAGE }}/input/
+          !${{ env.HOME59_STAGE }}/input/unsigned/Mouse-Home-6.0.59-Android-unsigned.apk
+          ${{ env.HOME59_STAGE }}/prepared.json
+          ${{ env.HOME59_STAGE }}/reviewed-pin.json
+          ${{ env.HOME59_STAGE }}/source-provenance.json
+          ${{ env.HOME59_STAGE }}/unsigned-entry-sha256.json
+          ${{ env.HOME59_STAGE }}/signed-preflight.json
+        if-no-files-found: warn
+        retention-days: 14
+    - name: Require the uploaded complete artifact to fit the review download bound
+      env:
+        SIGNED_PREFLIGHT_ARTIFACT: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location('mouse59_upload_bound', 'tools/mouse659-android-publish.py')
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        ident = int(os.environ['SIGNED_PREFLIGHT_ARTIFACT'])
+        size = publisher.preflight_helper().verify_uploaded_artifact(
+            ident, int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT']), os.environ['GITHUB_SHA'])
+        print('MOUSE_HOME59_FULL_PREFLIGHT_ARCHIVE_REVIEWABLE bytes=' + str(size))
+        PY
+    name: Sign and verify production58 to Mouse59
+'on':
+  push:
+    branches:
+    - mouse/publish59-tv-only
+    paths:
+    - .github/workflows/prepare-mouse659-android-home.yml
+    - tools/mouse659-android-pin.json
+  workflow_dispatch: {}
