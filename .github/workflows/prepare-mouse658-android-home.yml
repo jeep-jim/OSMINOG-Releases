@@ -134,9 +134,8 @@ jobs:
         publisher = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(publisher)
         ident = int(os.environ['SIGNED_PREFLIGHT_ARTIFACT'])
-        artifact = publisher.api(f'repos/{publisher.RELEASE_REPO}/actions/artifacts/{ident}')
-        size = publisher.preflight_helper().validate_uploaded_artifact(
-            artifact, ident, int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT']), os.environ['GITHUB_SHA'])
+        size = publisher.preflight_helper().verify_uploaded_artifact(
+            ident, int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT']), os.environ['GITHUB_SHA'])
         print('MOUSE_HOME58_FULL_PREFLIGHT_ARCHIVE_REVIEWABLE bytes=' + str(size))
         PY
     name: Sign and verify production57 to Mouse58

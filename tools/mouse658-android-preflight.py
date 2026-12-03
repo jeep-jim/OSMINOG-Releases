@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import time
 
 WORKFLOW = '.github/workflows/prepare-mouse658-android-home.yml'
 BRANCH = 'mouse/publish58-android-mac'
@@ -99,6 +100,92 @@ def validate_uploaded_artifact(artifact, ident, run, attempt, publisher):
     need(isinstance(artifact.get('digest'), str) and re.fullmatch('sha256:[0-9a-f]{64}', artifact['digest']),
          'Uploaded preparation ZIP digest missing')
     return artifact['size_in_bytes']
+
+
+def upload_http_response(stdout, stderr):
+    """Read only HTTP codes, never echo remote bodies, headers or CLI errors."""
+    text = lambda value: value.decode('utf-8', errors='replace') if isinstance(value, bytes) else (value or '')
+    stdout, stderr = text(stdout).replace('\r\n', '\n'), text(stderr)
+    headers, separator, body = stdout.partition('\n\n')
+    match = re.match(r'^HTTP/[0-9.]+ ([1-5][0-9]{2})(?: [^\n]*)?(?:\n|$)', headers)
+    header_status = int(match[1]) if match else None
+    error_statuses = {int(value) for value in re.findall(r'(?m)^gh: [^\r\n]*\(HTTP ([1-5][0-9]{2})\)\s*$', stderr)}
+    statuses = error_statuses | ({header_status} if header_status is not None else set())
+    return (next(iter(statuses)) if len(statuses) == 1 else None,
+            len(statuses) > 1, body if header_status is not None and separator else None)
+
+
+def verify_uploaded_artifact(ident, run, attempt, publisher):
+    """Bounded GET-only observation after upload; all signing gates remain separate."""
+    need(positive(ident) and positive(run) and positive(attempt) and hex_value(publisher, 40), 'Exact upload identity required')
+    expected = {'repository': REPO, 'artifact': ident, 'name': 'mouse-home58-signed-preflight-' + str(attempt),
+                'run': run, 'attempt': attempt, 'publisher': publisher}
+    endpoint = f'repos/{REPO}/actions/artifacts/{ident}'
+    command = ['gh', 'api', endpoint, '--hostname', 'github.com', '--method', 'GET', '--include']
+    started = time.monotonic()
+    deadline = started + 45
+    for number in range(1, 5):
+        observation = {'schema': 'mouse-home58-upload-observation/v1', 'expected': expected, 'readAttempt': number,
+                       'returncode': None, 'timeout': False, 'httpStatus': None, 'retry': False}
+        remaining = deadline - time.monotonic()
+        stdout, stderr, client_error = b'', b'', False
+        if remaining > 0:
+            try:
+                result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                        stderr=subprocess.PIPE, timeout=min(10, remaining))
+                stdout, stderr = result.stdout, result.stderr
+                observation['returncode'] = result.returncode
+            except subprocess.TimeoutExpired as error:
+                stdout, stderr = error.stdout or b'', error.stderr or b''
+                observation['timeout'] = True
+            except OSError:
+                client_error = True
+        observation.update(stdoutBytes=len(stdout), stderrBytes=len(stderr))
+        # Bound diagnostic/JSON parsing; a remote message can never become a log line.
+        oversized = len(stdout) > 65536 or len(stderr) > 65536
+        status, conflict, body = upload_http_response(stdout, stderr) if not oversized else (None, False, None)
+        observation['httpStatus'] = status
+        transient = status in (404, 408, 429) or status is not None and 500 <= status <= 599
+        size = None
+        if remaining <= 0:
+            outcome = 'deadline-exhausted'
+        elif oversized:
+            outcome = 'oversized-response'
+        elif conflict:
+            outcome = 'conflicting-http-status'
+        elif client_error:
+            outcome = 'client-error'
+        elif status is not None and status != 200 and not transient:
+            outcome = 'permanent-http-error'
+        elif observation['timeout'] or transient:
+            outcome = 'transport-timeout' if observation['timeout'] else 'transient-http-error'
+            observation['retry'] = True
+        elif observation['returncode'] != 0 or status != 200 or body is None:
+            outcome = 'unknown-read-failure'
+        else:
+            try:
+                artifact = json.loads(body)
+                need(type(artifact) is dict, 'Artifact metadata must be an object')
+                size = validate_uploaded_artifact(artifact, ident, run, attempt, publisher)
+                outcome = 'verified'
+            except (ValueError, TypeError, AttributeError, KeyError):
+                outcome = 'invalid-metadata'
+        now = time.monotonic()
+        observation['elapsedMs'] = round((now - started) * 1000)
+        if now >= deadline:
+            outcome, size, observation['retry'] = 'deadline-exhausted', None, False
+        elif observation['retry']:
+            delay = 2 ** (number - 1)
+            if number == 4 or now + delay >= deadline:
+                outcome, observation['retry'] = 'retry-budget-exhausted', False
+            else:
+                observation['retryDelaySeconds'] = delay
+        observation['outcome'] = outcome
+        print('MOUSE_HOME58_UPLOAD_OBSERVATION ' + json.dumps(observation, sort_keys=True), flush=True)
+        if outcome == 'verified':
+            return size
+        need(observation['retry'], 'Uploaded artifact metadata verification failed: ' + outcome)
+        time.sleep(observation['retryDelaySeconds'])
 
 
 def identity():

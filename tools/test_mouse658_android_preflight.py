@@ -1,5 +1,6 @@
 """Synthetic artifact-boundary refusals; never run signing, an emulator or network traffic."""
 import copy
+from contextlib import redirect_stdout
 import hashlib
 import importlib.util
 import json
@@ -276,6 +277,133 @@ class SignedPreparationBoundary(unittest.TestCase):
                 F.validate_uploaded_artifact({**artifact, 'size_in_bytes': size}, artifact['id'], anchor['run'], anchor['attempt'], anchor['publisher'])
             changed = copy.deepcopy(anchor); changed['artifact']['size'] = size
             with self.assertRaises(ValueError): F.validate_anchor(changed)
+
+
+class UploadedMetadataObservation(unittest.TestCase):
+    def setUp(self):
+        anchor = preflight_anchor()
+        self.args = (anchor['artifact']['id'], anchor['run'], anchor['attempt'], anchor['publisher'])
+        self.artifact = {'id': self.args[0], 'name': anchor['artifact']['name'], 'expired': False,
+                         'size_in_bytes': 282409928, 'digest': 'sha256:' + '1' * 64,
+                         'workflow_run': {'id': self.args[1], 'head_sha': self.args[3]}}
+        self.secret = 'synthetic-token-do-not-log-58'
+        self.clock = 100.0
+        self.delays = []
+        self.output = io.StringIO()
+        self.addCleanup(patch.stopall)
+        patch.object(F.time, 'monotonic', side_effect=lambda: self.clock).start()
+        patch.object(F.time, 'sleep', side_effect=self.sleep).start()
+
+    def sleep(self, seconds):
+        self.delays.append(seconds)
+        self.clock += seconds
+
+    def response(self, status=200, artifact=None, stderr=None, body=None):
+        if body is None: body = json.dumps(self.artifact if artifact is None else artifact)
+        stdout = f'HTTP/2.0 {status} Status\r\nX-Diagnostic: {self.secret}\r\n\r\n{body}'.encode()
+        error = '' if status == 200 else f'gh: {self.secret} (HTTP {status})\n'
+        return SimpleNamespace(returncode=0 if status == 200 else 1, stdout=stdout,
+                               stderr=(error if stderr is None else stderr).encode())
+
+    def observations(self):
+        raw = self.output.getvalue()
+        self.assertNotIn(self.secret, raw)
+        rows = [json.loads(line.removeprefix('MOUSE_HOME58_UPLOAD_OBSERVATION ')) for line in raw.splitlines()]
+        for row in rows:
+            self.assertEqual(row['expected'], {'repository': F.REPO, 'artifact': self.args[0],
+                'name': self.artifact['name'], 'run': self.args[1], 'attempt': self.args[2], 'publisher': self.args[3]})
+        return rows
+
+    def test_only_explicit_transient_http_errors_retry_the_same_get(self):
+        for status in (404, 408, 429, 500, 503, 599):
+            with self.subTest(status=status):
+                self.output = io.StringIO(); self.delays = []
+                with patch.object(F.subprocess, 'run', side_effect=[self.response(status), self.response()]) as command, redirect_stdout(self.output):
+                    self.assertEqual(F.verify_uploaded_artifact(*self.args), self.artifact['size_in_bytes'])
+                self.assertEqual(command.call_count, 2)
+                self.assertEqual(command.call_args_list[0], command.call_args_list[1])
+                self.assertEqual(command.call_args.args[0], ['gh', 'api', f'repos/{F.REPO}/actions/artifacts/{self.args[0]}',
+                    '--hostname', 'github.com', '--method', 'GET', '--include'])
+                self.assertEqual(self.delays, [1])
+                rows = self.observations()
+                self.assertEqual([r['outcome'] for r in rows], ['transient-http-error', 'verified'])
+                self.assertEqual([r['httpStatus'] for r in rows], [status, 200])
+                self.assertEqual([r['returncode'] for r in rows], [1, 0])
+
+    def test_permanent_http_unknown_and_client_errors_never_retry(self):
+        cases = [self.response(status) for status in (400, 401, 403, 410, 422)] + [
+            SimpleNamespace(returncode=1, stdout=b'', stderr=self.secret.encode()),
+            self.response(200, stderr='gh: denied (HTTP 403)'),
+            OSError(self.secret),
+            F.subprocess.TimeoutExpired(['gh'], 10, output=b'HTTP/2.0 403 Forbidden\r\n\r\n', stderr=self.secret.encode())]
+        for result in cases:
+            with self.subTest(result=type(result).__name__):
+                self.output = io.StringIO(); self.delays = []
+                with patch.object(F.subprocess, 'run', side_effect=[result]) as command, redirect_stdout(self.output):
+                    with self.assertRaises(ValueError) as error: F.verify_uploaded_artifact(*self.args)
+                self.assertNotIn(self.secret, str(error.exception))
+                self.assertEqual(command.call_count, 1); self.assertEqual(self.delays, [])
+                self.assertFalse(self.observations()[0]['retry'])
+
+    def test_timeout_records_safe_diagnostics_then_retries(self):
+        timeout = F.subprocess.TimeoutExpired(['gh'], 10, output=b'HTTP/2.0 200 OK\r\n\r\n' + self.secret.encode(), stderr=self.secret.encode())
+        with patch.object(F.subprocess, 'run', side_effect=[timeout, self.response()]) as command, redirect_stdout(self.output):
+            self.assertEqual(F.verify_uploaded_artifact(*self.args), self.artifact['size_in_bytes'])
+        self.assertEqual(command.call_count, 2)
+        rows = self.observations()
+        self.assertTrue(rows[0]['timeout']); self.assertIsNone(rows[0]['returncode'])
+        self.assertEqual(rows[0]['httpStatus'], 200); self.assertEqual(rows[0]['outcome'], 'transport-timeout')
+        self.assertEqual(rows[1]['outcome'], 'verified')
+
+    def test_four_transient_failures_exhaust_attempt_budget(self):
+        with patch.object(F.subprocess, 'run', return_value=self.response(404)) as command, redirect_stdout(self.output):
+            with self.assertRaisesRegex(ValueError, 'retry-budget-exhausted'): F.verify_uploaded_artifact(*self.args)
+        self.assertEqual(command.call_count, 4); self.assertEqual(self.delays, [1, 2, 4])
+        rows = self.observations()
+        self.assertEqual([r['readAttempt'] for r in rows], [1, 2, 3, 4])
+        self.assertEqual([r['retry'] for r in rows], [True, True, True, False])
+
+    def test_timeouts_share_absolute_deadline_and_shrink_last_request(self):
+        limits = []
+        def timeout(command, **kwargs):
+            limits.append(kwargs['timeout']); self.clock += kwargs['timeout']
+            raise F.subprocess.TimeoutExpired(command, kwargs['timeout'])
+        with patch.object(F.subprocess, 'run', side_effect=timeout) as command, redirect_stdout(self.output):
+            with self.assertRaisesRegex(ValueError, 'deadline-exhausted'): F.verify_uploaded_artifact(*self.args)
+        self.assertEqual(command.call_count, 4); self.assertEqual(limits, [10, 10, 10, 8])
+        self.assertEqual(self.clock, 145); self.assertEqual(self.observations()[-1]['elapsedMs'], 45000)
+
+    def test_late_success_is_refused_after_absolute_deadline(self):
+        def late(command, **kwargs):
+            self.clock += 46
+            return self.response()
+        with patch.object(F.subprocess, 'run', side_effect=late) as command, redirect_stdout(self.output):
+            with self.assertRaisesRegex(ValueError, 'deadline-exhausted'): F.verify_uploaded_artifact(*self.args)
+        self.assertEqual(command.call_count, 1); self.assertEqual(self.delays, [])
+        self.assertEqual(self.observations()[0]['outcome'], 'deadline-exhausted')
+
+    def test_success_status_cannot_bypass_metadata_parser_or_identity(self):
+        variants = [self.response(body=body) for body in ('[]', '{malformed ' + self.secret, '{"message":"HTTP 404"}')]
+        for change in ({'id': self.args[0] + 1}, {'name': self.secret}, {'expired': True},
+                       {'size_in_bytes': F.ARCHIVE_LIMIT}, {'digest': self.secret},
+                       {'workflow_run': {'id': self.args[1] + 1, 'head_sha': self.args[3]}},
+                       {'workflow_run': {'id': self.args[1], 'head_sha': '0' * 40}}):
+            variants.append(self.response(artifact={**self.artifact, **change}))
+        variants.append(self.response(body='x' * 65537))
+        variants.append(SimpleNamespace(returncode=0, stdout=json.dumps(self.artifact).encode(), stderr=b''))
+        for response in variants:
+            self.output = io.StringIO(); self.delays = []
+            with patch.object(F.subprocess, 'run', return_value=response) as command, redirect_stdout(self.output):
+                with self.assertRaises(ValueError): F.verify_uploaded_artifact(*self.args)
+            self.assertEqual(command.call_count, 1); self.assertEqual(self.delays, [])
+            self.assertFalse(self.observations()[0]['retry'])
+
+    def test_cli_http_error_can_be_observed_without_a_response_body(self):
+        failure = SimpleNamespace(returncode=1, stdout=b'', stderr=f'gh: {self.secret} (HTTP 404)\n'.encode())
+        with patch.object(F.subprocess, 'run', side_effect=[failure, self.response()]), redirect_stdout(self.output):
+            F.verify_uploaded_artifact(*self.args)
+        rows = self.observations()
+        self.assertEqual(rows[0]['httpStatus'], 404); self.assertTrue(rows[0]['retry'])
 
 
 if __name__ == '__main__':
