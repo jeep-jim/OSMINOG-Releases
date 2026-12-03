@@ -53,6 +53,111 @@ def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
 
+def output_text(value):
+    return value.decode('utf-8', 'replace') if isinstance(value, bytes) else value or ''
+
+
+def fresh_hierarchy(command, folder, sequence, deadline, attempts=3):
+    """Observe fresh UI within one absolute budget; never retry an owner action."""
+    need(type(sequence) is int and sequence > 0 and attempts in (1, 2, 3), 'Bounded UI observation required')
+    records = []
+    evidence = folder / f'ui-hierarchy-{sequence}.json'
+    for attempt in range(1, attempts + 1):
+        # A late remote writer from an earlier adb call cannot satisfy this read.
+        remote = f'/sdcard/mouse-home55-upgrade-{sequence}-{attempt}.xml'
+        row = {'attempt': attempt, 'remote': remote, 'commands': [], 'retried': False}
+        records.append(row)
+
+        def observe(phase, args, maximum):
+            remaining = deadline - time.monotonic()
+            record = {'phase': phase, 'stderrMergedIntoStdout': True}
+            row['commands'].append(record)
+            if remaining <= 0:
+                record['deadlineExceeded'] = True
+                write(evidence, records)
+                raise ValueError('Production UI hierarchy deadline exceeded')
+            record['timeoutSeconds'] = min(maximum, remaining)
+            try:
+                result = command(*args, timeout=record['timeoutSeconds'], allow_failure=True)
+            except subprocess.TimeoutExpired as error:
+                record.update(returnCode=None, timedOut=True, combinedOutput=output_text(error.output))
+                if error.stderr is not None:
+                    record['exceptionStderr'] = output_text(error.stderr)
+                write(evidence, records)
+                raise
+            except Exception as error:
+                record.update(error=type(error).__name__, message=str(error))
+                write(evidence, records)
+                raise
+            record.update(returnCode=result.returncode, combinedOutput=output_text(result.stdout))
+            write(evidence, records)
+            need(time.monotonic() < deadline, 'Production UI hierarchy deadline exceeded')
+            return result
+
+        removed = observe('remove', ('shell', 'rm', '-f', remote), 10)
+        need(removed.returncode == 0, 'Fresh UI file removal failed; see ' + evidence.name)
+        dumped = observe('dump', ('shell', 'uiautomator', 'dump', remote), 35)
+        dump_text = output_text(dumped.stdout).strip()
+        generated = dumped.returncode == 0 and (not dump_text or re.fullmatch(
+            r'UI hier(?:archy|chary) dumped to:\s*' + re.escape(remote), dump_text) is not None)
+        unavailable = dumped.returncode in (0, 1) and re.fullmatch(
+            r'ERROR:\s*(?:null root node(?: returned by UiTestAutomationBridge)?|could not get idle state|no active window)\.?',
+            dump_text, re.I) is not None
+        need(generated or unavailable, 'Unknown UI dump failure; see ' + evidence.name)
+        read = observe('read', ('shell', 'cat', remote), 10)
+        raw = output_text(read.stdout)
+        if generated and read.returncode == 0:
+            try:
+                need(len(raw.encode('utf-8')) <= 8 * 1024 * 1024, 'Production UI hierarchy exceeds its XML limit')
+                tree = ET.fromstring(raw)
+                need(tree.tag == 'hierarchy' and list(tree.iter('node')), 'Actual UI hierarchy missing')
+            except (ET.ParseError, ValueError) as error:
+                row.update(error=type(error).__name__, message=str(error))
+                write(evidence, records)
+                raise
+            row['accepted'] = True
+            write(evidence, records)
+            return raw, tree
+        missing = read.returncode != 0 and re.fullmatch(
+            r'cat:\s*' + re.escape(remote) + r': No such file or directory', raw.strip()) is not None
+        retry = missing and attempt < attempts and deadline - time.monotonic() > .25
+        row['retried'] = retry
+        write(evidence, records)
+        need(retry, 'Fresh production UI hierarchy unavailable; see ' + evidence.name)
+        time.sleep(.25)
+    raise ValueError('Fresh production UI hierarchy did not become available')
+
+
+def failure_diagnostics(command, hierarchy, folder, deadline, error):
+    """Bounded observations of a failed gate; diagnostics cannot replace its error."""
+    result = {'error': type(error).__name__, 'message': str(error)}
+    end = min(deadline, time.monotonic() + 10)
+    for phase in ('screenshot', 'hierarchy'):
+        remaining = end - time.monotonic()
+        if remaining <= 0:
+            break
+        try:
+            if phase == 'screenshot':
+                captured = command('exec-out', 'screencap', '-p', timeout=min(5, remaining), allow_failure=True)
+                image = captured.stdout
+                result['screenshot'] = {'returnCode': captured.returncode, 'stderrMergedIntoStdout': True}
+                if captured.returncode == 0 and image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 1000:
+                    (folder / 'failure-window.png').write_bytes(image)
+                    result['screenshot']['saved'] = True
+                else:
+                    result['screenshot']['combinedOutput'] = output_text(image)
+            else:
+                hierarchy('failure-window', end=end, attempts=1)
+                result['freshXmlSaved'] = True
+        except Exception as diagnostic_error:
+            result.setdefault('diagnosticErrors', []).append(
+                {'phase': phase, 'error': type(diagnostic_error).__name__, 'message': str(diagnostic_error)})
+    try:
+        write(folder / 'failure.json', result)
+    except Exception:
+        pass
+
+
 def rect(node):
     match = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds', ''))
     if not match or node.get('enabled') != 'true':
@@ -70,6 +175,19 @@ def control(tree, tag):
     rows = [node for node in tree.iter('node') if node.get('package') == PACKAGE and tag_name(node) == tag and rect(node)]
     need(len(rows) <= 1, 'Ambiguous production Home control: ' + tag)
     return rows[0] if rows else None
+
+
+def wait_control(hierarchy, tag, deadline):
+    while time.monotonic() < deadline:
+        snapshot = hierarchy('current-window', end=deadline)
+        need(time.monotonic() < deadline, 'Production UI control deadline exceeded')
+        node = control(snapshot, tag)
+        if node is not None:
+            return node
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            time.sleep(min(.3, remaining))
+    raise ValueError('Production upgrade native control unavailable: ' + tag)
 
 
 def contains_text(node, value):
@@ -334,28 +452,30 @@ def run_upgrade(pin, out, sdk, publisher, meta):
     def text(*args, **kwargs):
         return command(*args, **kwargs).stdout.decode('utf-8', 'replace')
 
-    def hierarchy(name, image=False):
-        remote = '/sdcard/mouse-home55-upgrade.xml'
-        text('shell', 'rm', '-f', remote)
-        text('shell', 'uiautomator', 'dump', remote, timeout=35)
-        raw = text('shell', 'cat', remote)
-        tree = ET.fromstring(raw)
-        need(tree.tag == 'hierarchy' and list(tree.iter('node')), 'Actual UI hierarchy missing')
+    read_sequence = 0
+
+    def hierarchy(name, image=False, end=None, attempts=3):
+        nonlocal read_sequence
+        end = min(deadline, time.monotonic() + 60 if end is None else end)
+        # A failed observation must not leave an earlier local XML under its name.
+        (folder / (name + '.xml')).unlink(missing_ok=True)
+        if image:
+            (folder / (name + '.png')).unlink(missing_ok=True)
+        read_sequence += 1
+        raw, tree = fresh_hierarchy(command, folder, read_sequence, end, attempts)
         (folder / (name + '.xml')).write_text(raw)
         if image:
-            value = command('exec-out', 'screencap', '-p').stdout
+            remaining = end - time.monotonic()
+            need(remaining > 0, 'Production UI capture deadline exceeded')
+            value = command('exec-out', 'screencap', '-p', timeout=min(30, remaining)).stdout
+            need(time.monotonic() < end, 'Production UI capture deadline exceeded')
             need(value.startswith(b'\x89PNG\r\n\x1a\n') and len(value) > 1000, 'Actual upgrade screenshot missing')
             (folder / (name + '.png')).write_bytes(value)
         return tree
 
     def wait_tag(tag, timeout=60):
         end = min(deadline, time.monotonic() + timeout)
-        while time.monotonic() < end:
-            node = control(hierarchy('current-window'), tag)
-            if node is not None:
-                return node
-            time.sleep(.3)
-        raise ValueError('Production upgrade native control unavailable: ' + tag)
+        return wait_control(hierarchy, tag, end)
 
     def tap(node):
         bounds = rect(node)
@@ -494,6 +614,9 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         need('FATAL EXCEPTION' not in errors and 'Process: ' + PACKAGE not in errors, 'Production upgrade crashed')
         proof.update({name: True for name in FLAGS})
         proof.update(processBefore=process_before, processAfter=process_after, uid=before['uid'], emulatorApi=35)
+    except Exception as error:
+        failure_diagnostics(command, hierarchy, folder, deadline, error)
+        raise
     finally:
         write(folder / 'http.json', fixture.evidence())
         write(folder / 'receipt.json', proof)

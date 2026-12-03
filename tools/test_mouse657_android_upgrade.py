@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -246,6 +247,158 @@ class ProductionUpgradeTests(unittest.TestCase):
             pin['upgradeBaseline'][key] = value
             P.write_json(path, pin)
             with self.assertRaises(ValueError): P.configure(path)
+
+
+class ProductionHierarchyTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+        self.valid = ET.tostring(tree(node(**{'resource-id': 'home_address'})), encoding='utf-8')
+
+    @staticmethod
+    def generated(args):
+        return 0, 'UI hierchary dumped to: ' + args[-1] + '\n'
+
+    @staticmethod
+    def missing(args):
+        return 1, 'cat: ' + args[-1] + ': No such file or directory\n'
+
+    def observe(self, responses, deadline=60, sequence=1, delay=.01, remove=(0, b'')):
+        replies = iter(responses)
+        self.calls = []
+        self.now = [0.0]
+
+        def command(*args, timeout, allow_failure):
+            self.assertTrue(allow_failure)
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, deadline - self.now[0])
+            self.assertEqual(args[0], 'shell')
+            self.assertIn(args[1], ('rm', 'uiautomator', 'cat'))
+            self.calls.append((args, timeout))
+            self.now[0] += min(delay, timeout)
+            reply = remove if args[1] == 'rm' else next(replies)
+            if callable(reply): reply = reply(args)
+            if isinstance(reply, Exception): raise reply
+            code, output = reply
+            return subprocess.CompletedProcess(args, code, output.encode() if isinstance(output, str) else output)
+
+        with patch.object(U.time, 'monotonic', side_effect=lambda: self.now[0]), \
+                patch.object(U.time, 'sleep', side_effect=lambda seconds: self.now.__setitem__(0, self.now[0] + seconds)):
+            return U.fresh_hierarchy(command, self.folder, sequence, deadline)
+
+    def test_missing_fresh_file_retries_only_reads_with_unique_paths_and_raw_diagnostics(self):
+        # Synthetic observations exercise the missing-file case; publisher1 did
+        # not retain its failed command output and cannot establish that cause.
+        raw, result = self.observe([self.generated, self.missing, self.generated, (0, self.valid)])
+        self.assertEqual(raw.encode(), self.valid)
+        self.assertIsNotNone(U.control(result, 'home_address'))
+        self.assertEqual([args[1] for args, _ in self.calls], ['rm', 'uiautomator', 'cat'] * 2)
+        paths = [args[-1] for args, _ in self.calls]
+        self.assertEqual(len(set(paths)), 2)
+        self.assertNotEqual(paths[0], paths[3])
+        records = P.read_json(self.folder / 'ui-hierarchy-1.json')
+        self.assertEqual([row['retried'] for row in records], [True, False])
+        self.assertEqual(records[0]['commands'][2]['returnCode'], 1)
+        self.assertIn(paths[0], records[0]['commands'][2]['combinedOutput'])
+        self.assertTrue(all(command['stderrMergedIntoStdout'] for row in records for command in row['commands']))
+        self.assertTrue(records[1]['accepted'])
+        self.observe([self.generated, (0, self.valid)], sequence=2)
+        self.assertNotIn(self.calls[0][0][-1], paths)
+
+    def test_recognized_root_or_idle_unavailability_requires_missing_fresh_xml(self):
+        for message in ('ERROR: null root node returned by UiTestAutomationBridge.\n',
+                        'ERROR: could not get idle state.\n', 'ERROR: no active window\n'):
+            with self.subTest(message=message):
+                self.observe([(0, message), self.missing, self.generated, (0, self.valid)])
+                self.assertEqual(len(self.calls), 6)
+                with self.assertRaisesRegex(ValueError, 'Fresh production UI hierarchy unavailable'):
+                    self.observe([(0, message), (0, self.valid)])
+                self.assertEqual(len(self.calls), 3)
+
+    def test_unknown_device_permission_package_and_wrong_path_errors_fail_without_retry(self):
+        cases = [([(1, 'adb: device offline')], 2), ([(1, 'adb: device unauthorized')], 2),
+                 ([(0, 'ERROR: unknown package')], 2), ([(0, 'ERROR: null root node\nadb: device offline')], 2),
+                 ([self.generated, (1, 'cat: denied: Permission denied')], 3),
+                 ([self.generated, (1, 'cat: /sdcard/other.xml: No such file or directory')], 3)]
+        for replies, count in cases:
+            with self.subTest(replies=replies), self.assertRaises(ValueError):
+                self.observe(replies)
+            self.assertEqual(len(self.calls), count)
+        with self.assertRaisesRegex(ValueError, 'file removal failed'):
+            self.observe([], remove=(1, b'rm: Permission denied'))
+        self.assertEqual(len(self.calls), 1)
+
+    def test_malformed_empty_wrong_root_or_oversized_xml_never_retries(self):
+        for xml in (b'<broken', b'<unexpected/>', b'<hierarchy/>', b' ' * (8 * 1024 * 1024 + 1)):
+            with self.subTest(size=len(xml)), self.assertRaises((ValueError, ET.ParseError)):
+                self.observe([self.generated, (0, xml)])
+            self.assertEqual(len(self.calls), 3)
+
+    def test_timeouts_retain_partial_output_and_never_replay_actions_or_reads(self):
+        for partial in (b'partial merged adb output', 'partial merged adb output'):
+            failure = subprocess.TimeoutExpired(['adb', 'shell', 'uiautomator'], 35, output=partial)
+            with self.subTest(partial=type(partial).__name__), self.assertRaises(subprocess.TimeoutExpired) as caught:
+                self.observe([failure])
+            self.assertIs(caught.exception, failure)
+            self.assertEqual(len(self.calls), 2)
+            record = P.read_json(self.folder / 'ui-hierarchy-1.json')[0]['commands'][-1]
+            self.assertTrue(record['timedOut'])
+            self.assertIsNone(record['returnCode'])
+            self.assertEqual(record['combinedOutput'], 'partial merged adb output')
+
+    def test_three_attempts_and_one_absolute_deadline_cannot_expand(self):
+        with self.assertRaisesRegex(ValueError, 'Fresh production UI hierarchy unavailable'):
+            self.observe([self.generated, self.missing] * 3)
+        self.assertEqual(len(self.calls), 9)
+        self.assertEqual(len({args[-1] for args, _ in self.calls}), 3)
+        with self.assertRaisesRegex(ValueError, 'deadline exceeded'):
+            self.observe([self.generated, (0, self.valid)], deadline=.25, delay=.1)
+        self.assertEqual(len(self.calls), 3)
+        self.assertAlmostEqual(self.calls[-1][1], .05)
+        with self.assertRaisesRegex(ValueError, 'deadline exceeded'):
+            self.observe([], deadline=0)
+        self.assertEqual(self.calls, [])
+
+    def test_control_wait_forwards_one_caller_deadline_and_rejects_late_success(self):
+        now = [0.0]
+        ends = []
+        snapshots = iter([tree(node(package='another.app', **{'resource-id': 'home_address'})), ET.fromstring(self.valid)])
+        def hierarchy(name, end):
+            self.assertEqual(name, 'current-window')
+            ends.append(end)
+            return next(snapshots)
+        with patch.object(U.time, 'monotonic', side_effect=lambda: now[0]), \
+                patch.object(U.time, 'sleep', side_effect=lambda seconds: now.__setitem__(0, now[0] + seconds)):
+            self.assertIsNotNone(U.wait_control(hierarchy, 'home_address', 60))
+            self.assertEqual(ends, [60, 60])
+            def late(name, end):
+                now[0] = end
+                return ET.fromstring(self.valid)
+            with self.assertRaisesRegex(ValueError, 'control deadline exceeded'):
+                U.wait_control(late, 'home_address', 60)
+
+    def test_failure_diagnostics_are_bounded_and_cannot_replace_the_primary_error(self):
+        original = ValueError('primary UI read failure')
+        with patch.object(U.time, 'monotonic', return_value=100), \
+                patch.object(U, 'write', wraps=U.write):
+            command = unittest.mock.Mock(side_effect=subprocess.TimeoutExpired(['adb'], 5))
+            hierarchy = unittest.mock.Mock(side_effect=ValueError('diagnostic hierarchy unavailable'))
+            with self.assertRaises(ValueError) as caught:
+                try:
+                    raise original
+                except Exception as error:
+                    U.failure_diagnostics(command, hierarchy, self.folder, 108, error)
+                    raise
+            self.assertIs(caught.exception, original)
+            command.assert_called_once_with('exec-out', 'screencap', '-p', timeout=5, allow_failure=True)
+            hierarchy.assert_called_once_with('failure-window', end=108, attempts=1)
+            record = P.read_json(self.folder / 'failure.json')
+            self.assertEqual(record['message'], str(original))
+            self.assertEqual(len(record['diagnosticErrors']), 2)
+            command.reset_mock(); hierarchy.reset_mock()
+            U.failure_diagnostics(command, hierarchy, self.folder, 100, original)
+            command.assert_not_called(); hierarchy.assert_not_called()
 
 
 if __name__ == '__main__':
