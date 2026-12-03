@@ -1,0 +1,45 @@
+name: Reconcile published Mouse TV read-only
+on:
+  push:
+    branches: ['mouse/verify-tv-1']
+    paths: ['.github/workflows/verify-mouse-tv.yml', 'tools/mouse-tv-*']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse-tv-1.0.0-read-only-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    name: Verify original signed TV evidence and fresh public bytes
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/verify-tv-1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TV_RECONCILE_STAGE: ${{ runner.temp }}/mouse-tv-reconcile
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install pinned read-only APK verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Reconcile original upload-only failure and public TV delivery
+        run: python3 -B tools/mouse-tv-reconcile.py --output "$TV_RECONCILE_STAGE"
+      - name: Preserve fresh proof and original evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse-tv-reconciliation-${{ github.run_attempt }}
+          path: |
+            ${{ env.TV_RECONCILE_STAGE }}/proof.json
+            ${{ env.TV_RECONCILE_STAGE }}/metadata/
+            ${{ env.TV_RECONCILE_STAGE }}/original-evidence/
+            ${{ env.TV_RECONCILE_STAGE }}/public/
+            ${{ env.TV_RECONCILE_STAGE }}/package-verification/
+            ${{ env.TV_RECONCILE_STAGE }}/source/reviewed-pin.json
+            ${{ env.TV_RECONCILE_STAGE }}/source/source-provenance.json
+          if-no-files-found: error
+          retention-days: 14

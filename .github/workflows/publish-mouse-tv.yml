@@ -51,7 +51,7 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      TV_STAGE: ${{ github.workspace }}/../mouse-tv-publisher-stage
+      TV_STAGE: ${{ runner.temp }}/mouse-tv-publisher-stage
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
