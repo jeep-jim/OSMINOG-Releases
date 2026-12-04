@@ -2,65 +2,65 @@
   "schema": 1,
   "version": "6.0.59",
   "scope": "macos",
-  "template": true,
+  "template": false,
   "publicationMode": "desktop-channels-and-website",
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "source": null,
+  "source": "ee6a2de3dac61a6409a2b97aea9a6e386331fb60",
   "workflow": ".github/workflows/mouse-macos-tv59.yml",
   "branch": "mouse/home-avatar-collection",
-  "run": null,
-  "attempt": null,
+  "run": 47309168723,
+  "attempt": 1,
   "jobs": {
     "public-readiness": {
-      "id": null,
+      "id": 144959792704,
       "name": "Mouse59 public identity and file rendezvous readiness",
       "runner": "ubuntu-24.04"
     },
     "tv-contracts": {
-      "id": null,
+      "id": 144959792326,
       "name": "Mouse59 isolated Home Port and retained profile contracts",
       "runner": "ubuntu-24.04"
     },
     "mouse-arm64": {
-      "id": null,
+      "id": 144960968690,
       "name": "Mouse59 installed macOS arm64 Home Port",
       "runner": "macos-26"
     }
   },
   "artifacts": {
     "macos-candidate": {
-      "id": null,
+      "id": 15827534483,
       "name": "mouse59-macos-arm64-candidate",
-      "job": "mouse-arm64",
-      "size": null,
-      "sha256": null
+      "size": 268180728,
+      "sha256": "7fc25e5114dd7fda2404b77e26f04a288dfb6805bae48a3024a4d7fabdfe9b5c",
+      "job": "mouse-arm64"
     },
     "macos": {
-      "id": null,
+      "id": 15828458803,
       "name": "mouse59-macos-arm64-verification-1",
-      "job": "mouse-arm64",
-      "size": null,
-      "sha256": null
+      "size": 4335826,
+      "sha256": "95a46bbcdbe19d48694cebdad7f05461fbb5291e5d5508ac20b0a87d3ae09bd8",
+      "job": "mouse-arm64"
     }
   },
   "files": {
     "macos": {
       "Mouse-Browser-6.0.59-mac-arm64.dmg": {
-        "size": null,
-        "sha256": null
+        "size": 134332534,
+        "sha256": "3e723c573a8811f3b4736da5b2c81e7c7e2cd35e110f2b15a0c9fa818ff1ff56"
       },
       "Mouse-Browser-6.0.59-mac-arm64.zip": {
-        "size": null,
-        "sha256": null
-      },
-      "mouse-build.json": {
-        "size": null,
-        "sha256": null
+        "size": 134398055,
+        "sha256": "0ae7392bffa30a4efe3f51660defac279f445c4e342f56aed34325f227594167"
       },
       "SHA256SUMS": {
-        "size": null,
-        "sha256": null
+        "size": 202,
+        "sha256": "05e77b45b6c689f5334d3bcf47696613b05aef18d19343b03c2352b830b06a72"
+      },
+      "mouse-build.json": {
+        "size": 1560,
+        "sha256": "766a2cfef5d62c88b3e6b13f2d3b104402f3290f666849d8538ba5e42e931431"
       }
     }
   },
@@ -75,5 +75,5 @@
     "Сохранены профиль, комнаты, окна, Mouse ID и локальные пароли; установка обновления проверяется поверх macOS 6.0.58.",
     "Коллекция из 30 Маусов: 28 доступны сразу; Лев и Тая открываются за два действующих устройства одного Mouse ID. Полученная награда и выбор сохраняются в профиле."
   ],
-  "workflowSha256": null
+  "workflowSha256": "f08d69065d7462bcdb1a65051b09b53d50ca99e58a0ac26f58f8fbb8dae5f55a"
 }
