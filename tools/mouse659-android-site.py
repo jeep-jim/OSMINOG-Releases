@@ -245,9 +245,10 @@ def load_context(args, pin):
                                'actualSignedApkEmulatorVerified': True, 'actualSigned58To59UpgradeVerified': True,
                                'productionUpgradeFromCode': 658, 'productionUpgradeToCode': 659,
                                'upgradePreservesWindowsBookmarksThemeAndSiteData': True,
-                               'tvOnlyPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
+                               'isolatedHomePort': True, 'tvControlPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
                                'physicalTvVerified': False, 'physicalPhoneVerified': False, 'fullAcceptance': False},
                  'Signed APK/source/publisher identity differs')
+    need('tvOnlyPort' not in verification, 'Superseded TV-only capability claim is not valid for Home Port59')
     need(verification.get('sourceArtifacts') == pin['artifacts'], 'Source artifact identities differ')
     need(verification.get('macosPublished') == pin['macosPublished'], 'Prior successful Mac59 publication binding differs')
     need(verification.get('signedPreflight') == pin['signedPreflight'], 'Exact signed preparation identity differs')

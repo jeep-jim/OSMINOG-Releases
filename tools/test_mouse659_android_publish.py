@@ -58,11 +58,13 @@ def preflight_anchor():
 def synthetic_tv_port(directory):
     """Synthetic contract fixture only, never source/run or physical-device evidence."""
     values = {
-        'home59-tv-retired-phone': dict(oldPhoneServicesAbsent=True, oldPhonePermissionsAbsent=True, tvEntryVisible=True),
+        'home59-tv-retired-phone': dict(oldPhoneServicesAbsent=True, oldPhonePermissionsAbsent=True, tvEntryVisible=True,
+                                       newIsolatedHomePort=True, portComponentsNonExported=True),
         'home59-tv-phone-control': dict(realEncryptedSocket=True, localReceiverFixture=True, explicitUrlCommands=1,
             dpadOkReceived=True, phoneScreenOffDisconnect=True, wakeReconnectedWithoutNewApproval=True, automaticPlaybackStopSent=False,
             pointerShownOnConnection=True, touchpadSignedMotion=True, pointerClickReceived=True, pointerScrollReceived=True),
         'home59-tv-one-click': dict(rememberedPairUsed=True, requestedUrlCount=1, oldPhoneQrRejected=True, disconnectStoppedOnlyControl=True),
+        'home59-port-entry': dict(newIsolatedHomePort=True, tvAndHomeChoicesVisible=True),
     }
     def chunk(name, body):
         return struct.pack('>I', len(body)) + name + body + struct.pack('>I', zlib.crc32(name + body))
@@ -74,6 +76,10 @@ def synthetic_tv_port(directory):
         root = ET.Element('hierarchy')
         ET.SubElement(root, 'node', {'package': E.DEBUG_PACKAGE, 'resource-id': 'tv_port',
                                     'bounds': '[0,0][480,800]', 'enabled': 'true'})
+        if name == 'home59-port-entry':
+            for i, tag in enumerate(('port_television', 'port_home_share')):
+                ET.SubElement(root, 'node', {'package': E.DEBUG_PACKAGE, 'resource-id': E.DEBUG_PACKAGE + ':id/' + tag,
+                                            'bounds': f'[10,{100 + i * 120}][470,{200 + i * 120}]', 'enabled': 'true'})
         (directory / (name + '.xml')).write_bytes(ET.tostring(root))
         (directory / (name + '.png')).write_bytes(png)
 
@@ -101,7 +107,25 @@ def extended_native_fixture(folder, pin):
     write('screens/home54-evidence/home-share-native-permission.json', dict.fromkeys(
         ('fixture', 'providerOnly', 'nativePanelPaused', 'realWindowFocusPaused', 'privateRevoked', 'lateCaptureRevoked', 'oldGrantNotRevived'), True))
     write('screens/home54-evidence/home-share-native-preview-bounds.json', {
-        **dict.fromkeys(('fixture', 'providerOnly', 'actualJpegDecoded', 'lateDecodeRevoked', 'explicitPauseClearsPreview', 'privatePreviewRefused'), True), 'rejectedInputs': 9})
+        **dict.fromkeys(('fixture', 'providerOnly', 'actualJpegDecoded', 'lateDecodeRevoked', 'explicitPauseClearsPreview', 'privatePreviewRefused',
+                        'negotiatedLargeJpegDecoded', 'legacyLargeJpegRefused', 'negotiatedPixelAreaBound'), True), 'rejectedInputs': 10})
+    write('screens/home54-evidence/home-share-native-performance.json', {
+        **dict.fromkeys(('fixture', 'providerOnly', 'realGeckoPixels', 'legacyBudgetRejected', 'displayOffCapturePaused'), True),
+        'physicalPhone': False, 'profile': dict(E.HOME_PERFORMANCE), 'budgetBytes': 32768,
+        'width': 900, 'height': 1200, 'bytes': 30000, 'captureObservedMs': 500})
+    for surface in ('files', 'port'):
+        write(f'screens/home54-evidence/home59-surface-{surface}.json', {
+            **dict.fromkeys(('fixture', 'actualNativeBridge', 'blocked', 'oneFacade'), True), 'surface': surface,
+            'home': surface == 'port', 'nativePreview': False, 'performance': dict(E.HOME_PERFORMANCE) if surface == 'port' else None})
+    write('screens/home54-evidence/home59-port-viewer.json', dict.fromkeys(
+        ('fixture', 'nativeFullscreenAndBack', 'viewerSwitchDoesNotGrantCapture', 'realPeerPixels'), True))
+    write('screens/home54-evidence/flash-desktop-to-android.json', {'receivedDownloadCount': 3, 'receivedFolderActionVerified': True,
+        'verifiedFiles': [{'path': name, 'size': size, 'sha256': digest} for name, (size, digest) in E.FLASH_DOWNLOAD_FILES.items()]})
+    write('screens/home54-evidence/flash-unified-downloads.json', {'fixture': True, 'source': 'Flash', 'receivedDownloadCount': 3,
+        'nativeFileActionVerified': True, 'nativeFolderActionVerified': True,
+        'verifiedFiles': [{'name': name, 'size': size, 'sha256': digest,
+                           'uri': 'content://black.mouse.home.test.flash.files/tree/receive/document/receive%2F' + name.replace('/', '%2F')}
+                          for name, (size, digest) in E.FLASH_DOWNLOAD_FILES.items()]})
     def peer(color):
         return {'sent': 1000, 'received': 1000, 'maxFrame': 1024, 'openChannels': 1,
                 'direct': [{'local': 'host', 'remote': 'srflx'}], 'home': {'peer': {'present': True, 'rgb': color}}}
@@ -230,6 +254,31 @@ class PublicationRefusals(unittest.TestCase):
     def configure(self, value):
         p = self.root / 'pin.json'; p.write_text(json.dumps(value)); return M.configure(p)
 
+    def test_public_readiness_requires_exact_reviewed_probe_and_connection_requests(self):
+        # Mock only the downloaded probe boundary; no public request or fixture
+        # program is executed by this refusal test.
+        data = b'# Synthetic readiness probe fixture only.\n'.ljust(5312, b' ')
+        verified = record(data)
+        receipt = dict(ready=True, connectionRequestsRequired=True,
+                       identity={'connectionRequestsReady': True},
+                       accountsCreated=0, transferRoomsCreated=0, filesUploaded=0)
+        def execute(arguments, timeout):
+            self.assertIn('--require-ready', arguments)
+            self.assertIn('--require-connections', arguments)
+            self.assertEqual(timeout, 75)
+            Path(arguments[arguments.index('--output') + 1]).write_text(json.dumps(receipt))
+        with patch.object(M, 'PUBLIC_PROBE_SHA', verified['sha256']), \
+                patch.object(M, 'public_get', return_value=(verified, data)) as download, \
+                patch.object(M, 'run', side_effect=execute) as launch:
+            self.assertEqual(M.public_services({'source': 'b' * 40}, self.root), receipt)
+            self.assertIn('/' + 'b' * 40 + '/infra/mouse-services/public-probe.py', download.call_args.args[0])
+            for changed in ({**verified, 'size': 4707}, {**verified, 'sha256': '0' * 64}):
+                download.return_value = (changed, data)
+                launch.reset_mock()
+                with self.assertRaisesRegex(ValueError, 'Public probe differs'):
+                    M.public_services({'source': 'b' * 40}, self.root)
+                launch.assert_not_called()
+
     def test_template_missing_pins_wrong_package_and_boolean_ids_refused(self):
         valid = pin_value(); self.assertEqual(self.configure(valid), valid)
         for change in (lambda p: p.update(template=True), lambda p: p.update(enabled=False), lambda p: p.update(readiness=False),
@@ -334,6 +383,8 @@ class PublicationRefusals(unittest.TestCase):
              'flashDurabilityTests': 3, 'iconDecodeTests': 3, 'failedStages': [], 'flashProcessRestartTests': 2,
              'flashCheckpointSurvivesProcessDeath': True, 'flashResumeRequiresNewConsent': True,
              'homeShareProviderTests': 3, 'homeShareRtcVerified': True, 'updatePolicyTests': 3, 'updateButtonTests': 1,
+             'isolatedPortNativeVerified': True, 'receivedFlashDownloadsVerified': True, 'negotiatedHomeCaptureVerified': True,
+             'receivedFlashDownloadsSurviveProcessDeath': True,
              'actualSettingsUpdateVerified': True, 'updatePreservesHome': True, 'updateFixtureOnly': True,
              'updateFromCode': 659, 'updateToCode': 660, 'updateCandidateSha256': 'e' * 64, 'layoutTests': 3, 'referenceLayoutVerified': True}
         (folder / 'receipt.json').write_text(json.dumps(r))
@@ -362,12 +413,14 @@ class PublicationRefusals(unittest.TestCase):
             'contentTop': 310, 'contentBottom': 1600, 'roomsTop': 194, 'roomsBottom': 290, 'addressTop': 1610, 'addressBottom': 1754,
             'burrowInsideHeader': True, 'sheetLeft': 0, 'sheetRight': 800, 'screenWidth': 800, 'screenHeight': 1800, 'sheetBottom': 1800})
         M.write_json(folder / 'screens/home54-evidence/flash-process-prepare.json', {
-            'fixture': True, 'pid': 1234, 'checkpointBytes': M.FLASH_RESTART_OFFSET, 'totalBytes': M.FLASH_RESTART_BYTES, 'sha256': M.FLASH_RESTART_SHA})
+            'fixture': True, 'pid': 1234, 'checkpointBytes': M.FLASH_RESTART_OFFSET, 'totalBytes': M.FLASH_RESTART_BYTES, 'sha256': M.FLASH_RESTART_SHA,
+            'completedDownloadCount': 1})
         M.write_json(folder / 'flash-process-stop.json', {'processBefore': 1234, 'pidofExitCode': 1, 'pidofOutput': '', 'forceStopSucceeded': True})
         M.write_json(folder / 'screens/home54-evidence/flash-process-restart.json', {
             'fixture': True, 'processBefore': 1234, 'processAfter': 2345, 'resumedOffset': M.FLASH_RESTART_OFFSET,
             'verifiedBytes': M.FLASH_RESTART_BYTES, 'sha256': M.FLASH_RESTART_SHA, 'freshSourceCapability': True,
-            'freshReceiveCapability': True, 'newPeerApprovalRequired': True, 'automaticReconnect': False})
+            'freshReceiveCapability': True, 'newPeerApprovalRequired': True, 'automaticReconnect': False,
+            'receivedDownloadsSurviveProcessDeath': True, 'receivedDownloadUrisVerified': True, 'receivedDownloadCount': 2})
         extended_native_fixture(folder, p)
         layout_folder = L.write_layout_fixture(folder)
         root = ET.parse(layout_folder / 'home57-reference-light.xml').getroot()
@@ -571,6 +624,76 @@ class PublicationRefusals(unittest.TestCase):
             value = copy.deepcopy(original); change(value); M.write_json(path, value)
             with self.assertRaises(ValueError): M.validate_native(pin, folder)
         M.write_json(path, original)
+
+    def test_new_native_port_and_capture_evidence_cannot_be_replaced_with_legacy_or_unbounded_profile(self):
+        pin, folder, _ = self.native()
+        cases = {
+            'home59-surface-files.json': [{'blocked': False}, {'oneFacade': False}, {'home': True}, {'performance': E.HOME_PERFORMANCE}],
+            'home59-surface-port.json': [{'surface': 'files'}, {'actualNativeBridge': False}, {'nativePreview': True},
+                                        {'performance': None}, {'performance': {**E.HOME_PERFORMANCE, 'fps': True}}],
+            'home59-port-viewer.json': [{'nativeFullscreenAndBack': False}, {'viewerSwitchDoesNotGrantCapture': False}, {'realPeerPixels': False}],
+            'home-share-native-performance.json': [{'physicalPhone': True}, {'legacyBudgetRejected': False}, {'displayOffCapturePaused': False},
+                {'budgetBytes': 131072}, {'bytes': 32769}, {'bytes': True}, {'height': 1921}, {'width': 0}, {'captureObservedMs': -1},
+                {'profile': {**E.HOME_PERFORMANCE, 'extra': True}}, {'profile': {**E.HOME_PERFORMANCE, 'maxBytes': 1048576}}],
+            'home-share-native-preview-bounds.json': [{'rejectedInputs': 9}, {'negotiatedLargeJpegDecoded': False},
+                {'legacyLargeJpegRefused': False}, {'negotiatedPixelAreaBound': False}],
+            'home59-port-entry.json': [{'newIsolatedHomePort': False}, {'tvAndHomeChoicesVisible': False}, {'physicalTvVerified': True}],
+        }
+        for filename, changes in cases.items():
+            path = folder / 'screens/home54-evidence' / filename; original = json.loads(path.read_text())
+            for change in changes:
+                M.write_json(path, {**original, **change})
+                with self.subTest(file=filename, change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, original)
+        path = folder / 'screens/home54-evidence/home59-port-entry.xml'; original = path.read_text()
+        for changed in (original.replace(':id/port_home_share', ':id/unknown'), original.replace('enabled="true"', 'enabled="false"')):
+            path.write_text(changed)
+            with self.assertRaises(ValueError): M.validate_native(pin, folder)
+        path.write_text(original)
+
+    def test_downloads_need_real_completed_hashes_bound_saf_uris_and_native_actions(self):
+        pin, folder, _ = self.native()
+        path = folder / 'screens/home54-evidence/flash-unified-downloads.json'; original = json.loads(path.read_text())
+        changes = [lambda value: value.update(source='browser'), lambda value: value.update(nativeFileActionVerified=False),
+                   lambda value: value.update(nativeFolderActionVerified=False), lambda value: value.update(receivedDownloadCount=True),
+                   lambda value: value['verifiedFiles'].pop(), lambda value: value['verifiedFiles'][0].update(size=1),
+                   lambda value: value['verifiedFiles'][0].update(sha256='0' * 64),
+                   lambda value: value['verifiedFiles'][0].update(uri='file:///untrusted/path'),
+                   lambda value: value['verifiedFiles'][0].update(uri=value['verifiedFiles'][1]['uri']),
+                   lambda value: value['verifiedFiles'][0].update(uri=value['verifiedFiles'][0]['uri'] + '?path=other')]
+        for change in changes:
+            value = copy.deepcopy(original); change(value); M.write_json(path, value)
+            with self.subTest(change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+        path = folder / 'screens/home54-evidence/flash-desktop-to-android.json'; original = json.loads(path.read_text())
+        for change in ({'receivedFolderActionVerified': False}, {'receivedDownloadCount': 2}, {'verifiedFiles': []}):
+            M.write_json(path, {**original, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(path, original)
+
+    def test_new_port_download_and_restart_gates_are_mandatory_in_pins_and_raw_receipts(self):
+        new_files = ('home59-surface-files.json', 'home59-surface-port.json', 'home59-port-viewer.json',
+                     'home59-port-viewer.png', 'home59-port-entry.xml', 'home-share-native-performance.json',
+                     'flash-unified-downloads.json', 'flash-unified-downloads.png', 'flash-desktop-to-android.json')
+        for filename in new_files:
+            pin = pin_value(); pin['artifacts']['native']['files'].pop('screens/home54-evidence/' + filename)
+            with self.subTest(file=filename), self.assertRaises(ValueError): self.configure(pin)
+        pin, folder, original = self.native()
+        for key in ('isolatedPortNativeVerified', 'receivedFlashDownloadsVerified', 'negotiatedHomeCaptureVerified',
+                    'receivedFlashDownloadsSurviveProcessDeath'):
+            M.write_json(folder / 'receipt.json', {**original, key: False})
+            with self.subTest(key=key), self.assertRaises(ValueError): M.validate_native(pin, folder)
+        M.write_json(folder / 'receipt.json', original)
+        for filename, changes in {
+            'flash-process-prepare.json': [{'completedDownloadCount': 0}, {'completedDownloadCount': True}],
+            'flash-process-restart.json': [{'receivedDownloadsSurviveProcessDeath': False}, {'receivedDownloadUrisVerified': False},
+                                           {'receivedDownloadCount': 1}, {'receivedDownloadCount': True}],
+        }.items():
+            path = folder / 'screens/home54-evidence' / filename; good = json.loads(path.read_text())
+            for change in changes:
+                M.write_json(path, {**good, **change})
+                with self.subTest(file=filename, change=change), self.assertRaises(ValueError): M.validate_native(pin, folder)
+            M.write_json(path, good)
 
     def test_updater_requires_exact_baseline_higher_fixture_real_replacement_and_complete_download(self):
         pin, folder, original_receipt = self.native()

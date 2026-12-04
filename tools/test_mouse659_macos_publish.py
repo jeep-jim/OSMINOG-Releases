@@ -1,6 +1,7 @@
 """Synthetic refusal contracts only; no signing, CI, release or public network calls."""
 import base64
 import copy
+from contextlib import ExitStack
 import hashlib
 import importlib.util
 import json
@@ -69,6 +70,32 @@ class Mac59Refusals(unittest.TestCase):
         file = self.root / 'fixture-pin.json'
         file.write_text(json.dumps(value))
         return M.configure(file)
+
+    def test_connection_readiness_is_required_before_preparation_and_publication(self):
+        pin = mac_pin()
+        pin['artifacts'] = {}
+        def unavailable(arguments, **options):
+            self.assertIn('--require-ready', arguments)
+            self.assertIn('--require-connections', arguments)
+            self.assertIs(options['check'], True)
+            raise RuntimeError('Owned connection-readiness refusal fixture')
+        with ExitStack() as stack:
+            for name in ('verify_checkout', 'source_provenance', 'verify_prepared',
+                         'read_publisher_artifact', 'native_verify', 'upgrade_verify'):
+                stack.enter_context(patch.object(M, name, return_value={}))
+            stack.enter_context(patch.object(M, 'publisher_identity', return_value='f' * 40))
+            stack.enter_context(patch.dict(M.os.environ, {'GITHUB_RUN_ID': '10', 'GITHUB_RUN_ATTEMPT': '1'}))
+            launch = stack.enter_context(patch.object(M.subprocess, 'run', side_effect=unavailable))
+            registry = stack.enter_context(patch.object(M, 'registry_state', side_effect=AssertionError('No registry work allowed')))
+            network = stack.enter_context(patch.object(M, 'api', side_effect=AssertionError('No release work allowed')))
+            with self.assertRaisesRegex(RuntimeError, 'readiness refusal'):
+                M.prepare(self.root / 'prepare', self.root / 'source', pin)
+            with self.assertRaisesRegex(RuntimeError, 'readiness refusal'):
+                M.publish(self.root / 'publish', self.root / 'source', pin, 1, 2, None)
+            self.assertEqual(launch.call_count, 2)
+            registry.assert_not_called()
+            network.assert_not_called()
+            self.assertFalse(M.read(self.root / 'publish' / 'receipt.json')['pass'])
 
     def test_synthetic_templates_refuse_all_external_work(self):
         for module, name, value in ((M, 'mac-template.json', mac_pin()), (A, 'android-template.json', F.pin_value())):

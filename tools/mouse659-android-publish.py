@@ -33,7 +33,7 @@ UNSIGNED = 'Mouse-Home-6.0.59-Android-unsigned.apk'
 TAG = 'mouse-home-android-v6.0.59'
 FEED = 'channels/mouse/home-android.json'
 SIGNER = 'd0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf'
-PUBLIC_PROBE_SHA = 'eb7c06da2e6c7f5c546d1ce34daed0cbde8652e4d33629924714378032401a2d'
+PUBLIC_PROBE_SHA = '38a77fa10f978e181c7abbd056603992115db35d1b08c128cf474cbfc0796269'
 UNSIGNED_FILES = {UNSIGNED, 'build.json', 'badging.txt', 'manifest.txt', 'SHA256SUMS.txt'}
 PAYLOAD_FILES = {APK, 'SHA256SUMS.txt', 'verification.json', 'mouse-home59-evidence.zip'}
 JOBS = {'unsigned': ('Android Mouse source, filters, vault and APK', 'ubuntu-24.04'),
@@ -81,9 +81,11 @@ HOME59_FILES = ({f'screens/home54-evidence/{name}.{ext}' for name in WELCOME_CAP
                   'flash-process-stop.json', 'flash-process-prepare-instrumentation.txt', 'flash-process-restore-instrumentation.txt',
                   'after-process-restart.png', 'after-process-restart.xml'})
 HOME_SHARE_FILES = {f'screens/home54-evidence/{name}.json' for name in
-                    ('home-share-native-capture', 'home-share-native-permission', 'home-share-native-preview-bounds', 'flash-home-live')} | {
+                    ('home-share-native-capture', 'home-share-native-permission', 'home-share-native-preview-bounds', 'home-share-native-performance',
+                     'flash-home-live', 'home59-surface-files', 'home59-surface-port', 'home59-port-viewer', 'flash-unified-downloads', 'flash-desktop-to-android')} | {
                     'screens/home54-evidence/home-share-visible-page-and-peer.png',
-                    'screens/home54-evidence/flash-home-live.png', 'desktop-flash/flash-home-live.png'}
+                    'screens/home54-evidence/flash-home-live.png', 'desktop-flash/flash-home-live.png',
+                    'screens/home54-evidence/home59-port-viewer.png', 'screens/home54-evidence/flash-unified-downloads.png'}
 FLASH_COMPLETION_FILES = {f'screens/home54-evidence/{name}.json' for name in
                           ('flash-background-observation', 'flash-background-screen-off', 'flash-seventeen-file-timing')}
 UPDATE_CAPTURES = {'update-install-ready', 'update-install-return-ready', 'update-unknown-sources-before',
@@ -97,7 +99,7 @@ UPDATE_FILES = ({f'{name}.{ext}' for name in UPDATE_CAPTURES for ext in ('png', 
 NATIVE_REQUIRED_FILES = ({'receipt.json'} | {item[0] for item in NATIVE_GROUPS.values()} | CREDENTIAL_FILES
                          | WEB_FILE_FILES | HOME59_FILES | HOME_SHARE_FILES | FLASH_COMPLETION_FILES | UPDATE_FILES)
 TV59_FILES = {f'screens/home54-evidence/{name}.{ext}' for name in
-              ('home59-tv-retired-phone', 'home59-tv-phone-control', 'home59-tv-one-click')
+              ('home59-tv-retired-phone', 'home59-tv-phone-control', 'home59-tv-one-click', 'home59-port-entry')
               for ext in ('json', 'xml', 'png')}
 NATIVE_REQUIRED_FILES |= TV59_FILES
 FLASH_RESTART_BYTES, FLASH_RESTART_OFFSET = 2097243, 1048576
@@ -373,7 +375,9 @@ def validate_native(pin, directory):
     require(r.get('passed') is True and r.get('physicalPhoneVerified') is False and r.get('apkSha256') == pin['debugApkSha256'], 'Native APK or pass status differs')
     require(r.get('failedStages') == [], 'Every independent native gate must pass')
     require(all(r.get(key) is True for key in ('directFlashVerified', 'credentialSaveFillVerified', 'webFileInteractionsVerified',
-                                             'homeShareRtcVerified', 'actualSettingsUpdateVerified', 'updatePreservesHome', 'updateFixtureOnly', 'referenceLayoutVerified')),
+                                             'homeShareRtcVerified', 'actualSettingsUpdateVerified', 'updatePreservesHome', 'updateFixtureOnly', 'referenceLayoutVerified',
+                                             'isolatedPortNativeVerified', 'receivedFlashDownloadsVerified', 'negotiatedHomeCaptureVerified',
+                                             'receivedFlashDownloadsSurviveProcessDeath')),
             'Actual direct Flash/Home sharing, Gecko credentials/files and native Settings update gates required')
     require(type(r.get('updateFromCode')) is int and r['updateFromCode'] == 659
             and type(r.get('updateToCode')) is int and r['updateToCode'] == 660 and sha(r.get('updateCandidateSha256')),
@@ -425,6 +429,7 @@ def validate_native(pin, directory):
     layout_helper().verify(directory, read_json)
     reader.verify_flash_completion(directory, read_json)
     reader.verify_home_share(directory, read_json)
+    reader.verify_port_and_downloads(directory, read_json)
     candidate_sha = reader.verify_update(pin, directory, read_json)
     require(r['updateCandidateSha256'] == candidate_sha, 'Root native updater digest differs from installed-package evidence')
     return r
@@ -504,6 +509,10 @@ def validate_flash_restart(directory):
             and after.get('sha256') == FLASH_RESTART_SHA, 'Resumed Flash must publish the exact complete bytes from its acknowledged offset')
     require(all(after.get(key) is True for key in ('freshSourceCapability', 'freshReceiveCapability', 'newPeerApprovalRequired'))
             and after.get('automaticReconnect') is False, 'Restarted Flash requires new capabilities and owner approval')
+    require(type(before.get('completedDownloadCount')) is int and before['completedDownloadCount'] == 1
+            and type(after.get('receivedDownloadCount')) is int and after['receivedDownloadCount'] == 2
+            and after.get('receivedDownloadsSurviveProcessDeath') is True and after.get('receivedDownloadUrisVerified') is True,
+            'Completed Flash Downloads and their actual SAF URIs must survive force-stop and remain distinct after the resumed transfer')
 
 
 def badging(report):
@@ -537,36 +546,78 @@ def validate_tv_manifest(report):
     require(re.findall(r'(?m)^\s*N:\s+android=(\S+)(?:\s+\(line=\d+\))?\s*$', report) == [namespace],
             'Exactly one official Android XML namespace binding required')
     attribute_namespace = r'(?:android|http://schemas\.android\.com/apk/res/android)'
-    retired = ('PortActivity', 'PortService', 'PortAccessibility', 'PortNotifications', 'mouse-port',
+    retired = ('PortAccessibility', 'PortNotifications', 'mouse-port',
                'FOREGROUND_SERVICE_MEDIA_PROJECTION', 'FOREGROUND_SERVICE_CONNECTED_DEVICE', 'READ_PHONE_STATE',
                'BIND_ACCESSIBILITY_SERVICE', 'BIND_NOTIFICATION_LISTENER_SERVICE')
     require(not any(name in report for name in retired), 'Retired phone-control service, entry or permission remains in the APK')
-    blocks, current, indent = [], None, None
-    for line in report.splitlines():
+    # Build the actual element ancestry. Metadata attributes and nested fake
+    # components cannot impersonate a direct application entry.
+    nodes, stack = [], []
+    lines = report.splitlines()
+    for index, line in enumerate(lines):
         node = re.match(r'^(\s*)E:\s+(\S+)', line)
         if node:
             level = len(node[1])
-            if current is not None and level <= indent:
-                blocks.append((indent, current)); current = None
-            if node[2] == 'activity':
-                current, indent = [line], level
-                continue
-        if current is not None:
-            current.append(line)
-    if current is not None:
-        blocks.append((indent, current))
-    # Only direct Activity attributes count; nested metadata cannot impersonate a component.
-    attributes = ['\n'.join(line for line in lines[1:]
-                           if len(line) - len(line.lstrip()) == level + 2 and line.lstrip().startswith('A:'))
-                  for level, lines in blocks]
-    receiver = [block for block in attributes if re.search(
-        r'(?m)^\s*A:\s+' + attribute_namespace + r':name(?:\([^)]*\))?="black\.mouse\.home\.tv\.TvActivity"(?:\s|$)', block)]
-    require(len(receiver) == 1, 'Exactly one installed TV controller Activity required')
-    require(len(re.findall(r'(?m)^\s*A:\s+' + attribute_namespace + r':name(?:\([^)]*\))?=', receiver[0])) == 1,
-            'Exactly one TV controller Activity name required')
-    exports = re.findall(r'(?m)^\s*A:\s+' + attribute_namespace + r':exported(?:\([^)]*\))?=(.*)$', receiver[0])
-    require(len(exports) == 1 and re.fullmatch(r'\s*(?:\(type 0x12\)\s*)?(?:0x0|false)\s*', exports[0]),
-            'TV controller must explicitly be non-exported')
+            while stack and level <= stack[-1]['indent']:
+                stack.pop()
+            current = {'kind': node[2], 'indent': level, 'parent': stack[-1] if stack else None, 'attributes': []}
+            nodes.append(current); stack.append(current)
+        elif stack and len(line) - len(line.lstrip()) == stack[-1]['indent'] + 2 and line.lstrip().startswith('A:'):
+            stack[-1]['attributes'].append((index, line))
+    applications = [node for node in nodes if node['kind'] == 'application']
+    require(len(applications) == 1 and applications[0]['parent'] is not None
+            and applications[0]['parent']['kind'] == 'manifest', 'Exactly one manifest application required')
+    application = applications[0]
+
+    def attributes(node, key):
+        pattern = r'^\s*A:\s+' + attribute_namespace + ':' + key + r'(?:\([^)]*\))?=(.*)$'
+        return [(index, match[1]) for index, line in node['attributes'] if (match := re.match(pattern, line))]
+
+    def string_attribute(value):
+        match = re.fullmatch(r'"([^"\r\n]+)"(?:\s+\(Raw: "\1"\))?\s*', value)
+        require(match is not None, 'Unambiguous compiled component name required')
+        return match[1]
+
+    components = {}
+    for node in nodes:
+        if node['kind'] not in ('activity', 'activity-alias', 'service', 'receiver', 'provider'):
+            continue
+        require(node['parent'] is application, 'Nested component cannot impersonate an installed native entry')
+        names = attributes(node, 'name')
+        require(len(names) == 1, 'Exactly one direct native component name required')
+        name = string_attribute(names[0][1])
+        require(name not in components, 'Duplicate installed component')
+        node['name_line'] = names[0][0]; components[name] = node
+    home_port = {'black.mouse.home.port.PortEntryActivity': 'activity',
+                 'black.mouse.home.port.PortActivity': 'activity',
+                 'black.mouse.home.port.PortService': 'service'}
+    declared_port = {name for name in components if '.port.' in name or re.search(r'(?:^|\.)Port(?:EntryActivity|Activity|Service)$', name)}
+    require(declared_port == set(home_port), 'Only the exact three isolated Home Port components may be installed')
+    required = {**home_port, 'black.mouse.home.tv.TvActivity': 'activity'}
+    for name, kind in required.items():
+        require(name in components and components[name]['kind'] == kind, 'Required native feature component is absent or has the wrong kind')
+        node = components[name]; exported = attributes(node, 'exported')
+        require(len(exported) == 1 and re.fullmatch(r'\s*(?:\(type 0x12\)\s*)?(?:0x0+|false)\s*', exported[0][1]),
+                'TV and Home Port components must explicitly be non-exported')
+        if name in home_port:
+            for child in nodes:
+                if child['kind'] != 'intent-filter':
+                    continue
+                parent = child['parent']
+                while parent is not None and parent is not node:
+                    parent = parent['parent']
+                require(parent is not node, 'Home Port must not expose an intent filter')
+        if name == 'black.mouse.home.port.PortService':
+            service_type = attributes(node, 'foregroundServiceType')
+            require(len(service_type) == 1 and re.fullmatch(r'\s*(?:\(type 0x11\)\s*)?(?:0x0*1|1)\s*', service_type[0][1]),
+                    'Home Port foreground service must use only dataSync')
+    allowed_names = {components[name]['name_line'] for name in home_port}
+    for index, line in enumerate(lines):
+        if any(marker in line for marker in ('.port.', 'PortEntryActivity', 'PortActivity', 'PortService')):
+            require(index in allowed_names, 'Retired or indirect Port capability remains outside the exact allowlist')
+    for node in nodes:
+        for _, value in attributes(node, 'targetActivity'):
+            require(string_attribute(value) not in required, 'An Activity alias must not expose a private feature entry')
 
 
 def run(args, timeout=120, allow_failure=False):
@@ -666,7 +717,7 @@ def sign(pin, out, sdk):
     package_report = run([t['aapt2'], 'dump', 'badging', destination]).stdout.decode(); badging(package_report)
     signed_manifest = run([t['aapt2'], 'dump', 'xmltree', '--file', 'AndroidManifest.xml', destination]).stdout.decode()
     validate_tv_manifest(signed_manifest)
-    require(signed_manifest == source_manifest, 'Signing changed the independently inspected TV-only manifest')
+    require(signed_manifest == source_manifest, 'Signing changed the independently inspected Files/Home Port/TV manifest')
     (out / 'signed').mkdir(); (out / 'signed/signature.txt').write_text(report); (out / 'signed/badging.txt').write_text(package_report)
     (out / 'signed/manifest.txt').write_text(signed_manifest)
     write_json(out / 'unsigned-entry-sha256.json', original)
@@ -684,7 +735,7 @@ def verify_signed(pin, out, sdk):
     manifest = run([t['aapt2'], 'dump', 'xmltree', '--file', 'AndroidManifest.xml', apk]).stdout.decode()
     validate_tv_manifest(manifest)
     require(manifest == (out / 'signed/manifest.txt').read_text() == (out / 'input/unsigned/manifest.txt').read_text(),
-            'Signed TV-only manifest changed after preparation')
+            'Signed Files/Home Port/TV manifest changed after preparation')
     return r
 
 
@@ -913,9 +964,9 @@ def signed_smoke(pin, out, sdk):
 def public_services(pin, out):
     url = f'https://raw.githubusercontent.com/{SOURCE_REPO}/{pin["source"]}/infra/mouse-services/public-probe.py'
     record, data = public_get(url, 65536)
-    require(record['size'] == 4707 and record['sha256'] == PUBLIC_PROBE_SHA, 'Public probe differs from reviewed code')
+    require(record['size'] == 5312 and record['sha256'] == PUBLIC_PROBE_SHA, 'Public probe differs from reviewed code')
     script = out / 'public-probe.py'; script.write_bytes(data)
-    run([sys.executable, '-B', script, '--output', out / 'public-services.json', '--require-ready'], timeout=75)
+    run([sys.executable, '-B', script, '--output', out / 'public-services.json', '--require-ready', '--require-connections'], timeout=75)
     result = read_json(out / 'public-services.json')
     require(result.get('ready') is True and all(result.get(k) == 0 for k in ('accountsCreated', 'transferRoomsCreated', 'filesUploaded')), 'Mouse ID/Flash read-only readiness missing')
     return result
@@ -1054,7 +1105,7 @@ def publish(pin, out, sdk):
                     'productionUpgradeFromCode': 658, 'productionUpgradeToCode': 659,
                     'upgradePreservesWindowsBookmarksThemeAndSiteData': True, 'macosPublished': pin['macosPublished'],
                     'signedPreflight': pin['signedPreflight'],
-                    'tvOnlyPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
+                    'isolatedHomePort': True, 'tvControlPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
                     'physicalTvVerified': False, 'physicalPhoneVerified': False, 'fullAcceptance': False}
     write_json(release_dir / 'verification.json', verification)
     with zipfile.ZipFile(release_dir / 'mouse-home59-evidence.zip', 'x', zipfile.ZIP_DEFLATED) as bundle:

@@ -215,7 +215,7 @@ class WebsiteVerification(unittest.TestCase):
                         'productionUpgradeFromCode': 658, 'productionUpgradeToCode': 659,
                         'upgradePreservesWindowsBookmarksThemeAndSiteData': True, 'macosPublished': pin['macosPublished'],
                         'signedPreflight': pin['signedPreflight'],
-                        'tvOnlyPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
+                        'isolatedHomePort': True, 'tvControlPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
                         'physicalTvVerified': False, 'physicalPhoneVerified': False, 'fullAcceptance': False}
         verification_raw = json.dumps(verification).encode()
         files = {S.APK: S.byte_record(APK_BYTES), 'verification.json': S.byte_record(verification_raw),

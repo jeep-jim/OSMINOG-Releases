@@ -14,7 +14,16 @@ INSTALLERS = {'com.android.packageinstaller', 'com.google.android.packageinstall
               'com.android.permissioncontroller', 'com.google.android.permissioncontroller'}
 HOME_RTC_FLAGS = {'fixture', 'nativeAndroidGecko', 'nativeDesktopWebContents', 'authenticatedDirectRtc',
                  'independentAcceptance', 'independentCaptureOptIn', 'verifiedBidirectionalPixels',
-                 'independentOwnerStop', 'privateBoundaryClosedSession', 'privatePixelsExcluded', 'oldConsentNotRevived'}
+                 'independentOwnerStop', 'privateBoundaryClosedSession', 'privatePixelsExcluded', 'oldConsentNotRevived',
+                 'dedicatedPortSurface', 'nativeFullscreenAndBack', 'viewerSwitchDoesNotGrantCapture'}
+HOME_PERFORMANCE = {'v': 1, 'mode': 'latest-frame', 'maxBytes': 786432, 'maxWidth': 1920,
+                    'maxHeight': 1920, 'maxImages': 12, 'fps': 10}
+# Exact standard source bytes from home54-flash-desktop-fixture.cjs; independent of a pass flag.
+FLASH_DOWNLOAD_FILES = {
+    'Desktop/desktop.bin': (5243053, '1c7614dacab0fb8d9fc0c755e86164b9616b13f2cd59b7fd1b2e6215017f8098'),
+    'Desktop/empty.dat': (0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'),
+    'Desktop/notes.txt': (71, '5fa15ab4edd3137d649825107c4ffc6ec1c7a6dfb051c1cbc64ef0a62838c149'),
+}
 UPDATE_FLAGS = {'prepUsesNoRestart', 'rawPrepPassed', 'actualSettingsCheck', 'actualSettingsDownload', 'verifiedReady',
                 'unknownSourcesGrantedThroughUI', 'actualInstallButton', 'actualSystemConfirmation',
                 'packageReplacedBySystemInstaller', 'uidPreserved', 'updatePreservesHome', 'actualSettingsUpdateVerified',
@@ -197,8 +206,9 @@ def verify_home_share(directory, read):
     need(all_true(permission, ('fixture', 'providerOnly', 'nativePanelPaused', 'realWindowFocusPaused', 'privateRevoked',
                                'lateCaptureRevoked', 'oldGrantNotRevived')), 'Home capture privacy/revocation tests incomplete')
     preview = read(evidence / 'home-share-native-preview-bounds.json')
-    need(all_true(preview, ('fixture', 'providerOnly', 'actualJpegDecoded', 'lateDecodeRevoked', 'explicitPauseClearsPreview', 'privatePreviewRefused'))
-         and type(preview.get('rejectedInputs')) is int and preview['rejectedInputs'] == 9, 'Native peer preview bounds and late decode refusals required')
+    need(all_true(preview, ('fixture', 'providerOnly', 'actualJpegDecoded', 'lateDecodeRevoked', 'explicitPauseClearsPreview', 'privatePreviewRefused',
+                            'negotiatedLargeJpegDecoded', 'legacyLargeJpegRefused', 'negotiatedPixelAreaBound'))
+         and type(preview.get('rejectedInputs')) is int and preview['rejectedInputs'] == 10, 'Native peer preview bounds and late decode refusals required')
     rtc = read(evidence / 'flash-home-live.json')
     need(all_true(rtc, HOME_RTC_FLAGS) and rtc.get('physicalPhone') is False, 'Actual authenticated Android/desktop Home RTC evidence required')
     for side, color in (('android', [183, 28, 28]), ('desktop', [23, 71, 168])):
@@ -217,6 +227,74 @@ def verify_home_share(directory, read):
     ended = rtc.get('desktopAfterPrivate', {})
     need(ended.get('running') is False and ended.get('home', {}).get('peer', {}).get('present') is False,
          'A private Android window must close the peer session and erase the remote preview')
+
+
+def verify_port_and_downloads(directory, read):
+    """Require the new isolated native surface, bounded capture and actual persisted SAF receipt actions."""
+    evidence = directory / 'screens/home54-evidence'
+    def exact_profile(value):
+        return type(value) is dict and set(value) == set(HOME_PERFORMANCE) and all(
+            value.get(key) == expected and type(value.get(key)) is type(expected) for key, expected in HOME_PERFORMANCE.items())
+    for surface in ('files', 'port'):
+        boundary = read(evidence / f'home59-surface-{surface}.json')
+        need(all_true(boundary, ('fixture', 'actualNativeBridge', 'blocked', 'oneFacade')) and boundary.get('surface') == surface
+             and boundary.get('home') is (surface == 'port') and boundary.get('nativePreview') is False,
+             'Actual native Files/Port facades and cross-feature refusals required')
+        need(exact_profile(boundary.get('performance')) if surface == 'port' else boundary.get('performance') is None,
+             'Only Port may advertise the exact negotiated Home profile')
+    viewer = read(evidence / 'home59-port-viewer.json')
+    need(all_true(viewer, ('fixture', 'nativeFullscreenAndBack', 'viewerSwitchDoesNotGrantCapture', 'realPeerPixels')),
+         'The real fullscreen viewer and My/Theirs controls must preserve independent owner capture consent')
+    entry = read(evidence / 'home59-port-entry.json')
+    need(all_true(entry, ('fixture', 'newIsolatedHomePort', 'tvAndHomeChoicesVisible'))
+         and entry.get('physicalPhoneVerified') is False and entry.get('physicalTvVerified') is False,
+         'The installed native Port must expose both TV and Home sharing without claiming physical acceptance')
+    entry_tree = xml(evidence / 'home59-port-entry.xml')
+    for tag in ('port_television', 'port_home_share'):
+        controls = [node for node in entry_tree.iter('node') if node.get('package') == DEBUG_PACKAGE
+                    and node.get('resource-id') == DEBUG_PACKAGE + ':id/' + tag and visible(node)]
+        need(len(controls) == 1, 'Exactly one visible installed Port choice required: ' + tag)
+    retired = read(evidence / 'home59-tv-retired-phone.json')
+    need(all_true(retired, ('newIsolatedHomePort', 'portComponentsNonExported')),
+         'New Home Port components must remain separate non-exported native capabilities')
+    fast = read(evidence / 'home-share-native-performance.json')
+    need(all_true(fast, ('fixture', 'providerOnly', 'realGeckoPixels', 'legacyBudgetRejected', 'displayOffCapturePaused'))
+         and fast.get('physicalPhone') is False and exact_profile(fast.get('profile')),
+         'Actual bounded negotiated Gecko capture, legacy refusal and display-off privacy required')
+    need(type(fast.get('budgetBytes')) is int and fast['budgetBytes'] == 32768
+         and type(fast.get('bytes')) is int and 12 <= fast['bytes'] <= 32768
+         and all(positive(fast.get(key)) and fast[key] <= 1920 for key in ('width', 'height'))
+         and type(fast.get('captureObservedMs')) is int and fast['captureObservedMs'] >= 0,
+         'Measured native frame must fit the requested budget and exact negotiated dimensions; no speed threshold is assumed')
+    completed = read(evidence / 'flash-desktop-to-android.json')
+    downloads = read(evidence / 'flash-unified-downloads.json')
+    need(all_true(downloads, ('fixture', 'nativeFileActionVerified', 'nativeFolderActionVerified')) and downloads.get('source') == 'Flash'
+         and type(downloads.get('receivedDownloadCount')) is int and downloads['receivedDownloadCount'] == 3
+         and completed.get('receivedFolderActionVerified') is True
+         and type(completed.get('receivedDownloadCount')) is int and completed['receivedDownloadCount'] == 3,
+         'Completed receive and unified native Downloads must expose the actual file and folder actions')
+    files = downloads.get('verifiedFiles'); source = completed.get('verifiedFiles')
+    need(type(files) is list and len(files) == 3 and type(source) is list, 'Three exact completed file records required')
+    received, original, uris = {}, {}, set()
+    for item in files:
+        need(type(item) is dict and set(item) == {'name', 'size', 'sha256', 'uri'} and type(item.get('name')) is str
+             and item['name'] in FLASH_DOWNLOAD_FILES and item['name'] not in received
+             and type(item.get('size')) is int and item['size'] >= 0 and sha(item.get('sha256')) and type(item.get('uri')) is str,
+             'A completed Downloads record must identify one exact fixture file')
+        address = urllib.parse.urlparse(item['uri'])
+        need(address.scheme == 'content' and address.netloc == 'black.mouse.home.test.flash.files'
+             and not address.query and not address.fragment and not address.params
+             and urllib.parse.unquote(address.path) == '/tree/receive/document/receive/' + item['name']
+             and item['uri'] not in uris, 'The native action must resolve the actual approved fixture SAF document URI')
+        uris.add(item['uri']); received[item['name']] = (item['size'], item['sha256'])
+    for item in source:
+        need(type(item) is dict, 'Exact source file inventory required')
+        if item.get('directory') is True:
+            continue
+        need(type(item.get('path')) is str and item['path'] not in original and type(item.get('size')) is int and sha(item.get('sha256')),
+             'Source file inventory contains an ambiguous record')
+        original[item['path']] = (item['size'], item['sha256'])
+    need(received == original == FLASH_DOWNLOAD_FILES, 'Downloads hashes and sizes must match independently known full source bytes')
 
 
 def installed_dump(path, code):
@@ -371,7 +449,7 @@ def verify_policy(evidence, baseline, read):
 
 
 
-# Independent TV-only Port reader. Source screenshots/JSON are exact-artifact pinned.
+# Independent TV controller reader. Source screenshots/JSON are exact-artifact pinned.
 def verify_tv_port(directory, package):
     directory = Path(directory)
     need(package == DEBUG_PACKAGE, 'Exact native TV sender package required')

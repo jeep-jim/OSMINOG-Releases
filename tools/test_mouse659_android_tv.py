@@ -1,4 +1,4 @@
-"""Fail-closed contracts for the TV-only Android release, never device evidence."""
+"""Fail-closed contracts for Android TV controls and isolated Home Port, never device evidence."""
 import copy
 import importlib.util
 import json
@@ -23,13 +23,23 @@ MANIFEST = '''N: android=http://schemas.android.com/apk/res/android
         A: android:name(0x01010003)="black.mouse.home.tv.TvActivity" (Raw: "black.mouse.home.tv.TvActivity")
         A: android:exported(0x01010010)=(type 0x12)0x0
         A: android:launchMode(0x0101001d)=(type 0x10)0x1
+      E: activity (line=70)
+        A: android:name(0x01010003)="black.mouse.home.port.PortEntryActivity" (Raw: "black.mouse.home.port.PortEntryActivity")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+      E: activity (line=71)
+        A: android:name(0x01010003)="black.mouse.home.port.PortActivity" (Raw: "black.mouse.home.port.PortActivity")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+      E: service (line=72)
+        A: android:name(0x01010003)="black.mouse.home.port.PortService" (Raw: "black.mouse.home.port.PortService")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+        A: android:foregroundServiceType(0x01010599)=0x00000001
       E: provider (line=73)
         A: android:name(0x01010003)="androidx.core.content.FileProvider" (Raw: "androidx.core.content.FileProvider")
         A: android:exported(0x01010010)=(type 0x12)0x0
 '''
 
 
-class TvOnlyReleaseBoundary(unittest.TestCase):
+class TvAndHomePortReleaseBoundary(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='mouse59-tv-publisher-test-')
         self.addCleanup(self.temporary.cleanup)
@@ -125,6 +135,41 @@ class TvOnlyReleaseBoundary(unittest.TestCase):
                      'android.permission.BIND_ACCESSIBILITY_SERVICE', 'android.permission.BIND_NOTIFICATION_LISTENER_SERVICE'):
             report = MANIFEST + '    E: uses-permission (line=99)\n      A: android:name="' + name + '"\n'
             with self.subTest(name=name), self.assertRaises(ValueError): P.validate_tv_manifest(report)
+
+    def test_exact_three_home_port_components_are_required_without_aliases_or_extra_entries(self):
+        P.validate_tv_manifest(MANIFEST)
+        for name in ('PortEntryActivity', 'PortActivity', 'PortService'):
+            for report in (MANIFEST.replace('black.mouse.home.port.' + name, 'black.mouse.home.other.' + name),
+                           MANIFEST.replace('black.mouse.home.port.' + name, 'black.mouse.home.port.Other' + name)):
+                with self.subTest(name=name), self.assertRaises(ValueError): P.validate_tv_manifest(report)
+        for kind in ('activity', 'activity-alias', 'service', 'receiver', 'provider'):
+            report = MANIFEST + '      E: ' + kind + ' (line=99)\n        A: android:name="black.mouse.home.port.Extra"\n        A: android:exported=false\n'
+            with self.subTest(kind=kind), self.assertRaises(ValueError): P.validate_tv_manifest(report)
+        for target in ('black.mouse.home.port.PortEntryActivity', 'black.mouse.home.port.PortActivity', 'black.mouse.home.tv.TvActivity'):
+            report = MANIFEST + '      E: activity-alias (line=99)\n        A: android:name="black.mouse.home.ExternalAlias"\n        A: android:targetActivity="' + target + '"\n        A: android:exported=true\n'
+            with self.subTest(target=target), self.assertRaises(ValueError): P.validate_tv_manifest(report)
+        for old, new in (('E: activity (line=70)', 'E: service (line=70)'), ('E: activity (line=71)', 'E: activity-alias (line=71)'), ('E: service (line=72)', 'E: activity (line=72)')):
+            with self.subTest(kind=new), self.assertRaises(ValueError): P.validate_tv_manifest(MANIFEST.replace(old, new))
+
+    def test_home_port_export_filters_service_mask_and_nested_attributes_fail_closed(self):
+        for start in ('      E: activity (line=70)\n', '      E: activity (line=71)\n', '      E: service (line=72)\n'):
+            before, block = MANIFEST.split(start, 1)
+            for export in ('true', '(type 0x12)0xffffffff', 'falseExtra'):
+                report = before + start + block.replace('=(type 0x12)0x0', '=' + export, 1)
+                with self.subTest(start=start, export=export), self.assertRaises(ValueError): P.validate_tv_manifest(report)
+            report = before + start + block.replace('        A: android:exported(0x01010010)=(type 0x12)0x0\n', '', 1)
+            with self.assertRaises(ValueError): P.validate_tv_manifest(report)
+            report = before + start + block.replace('        A: android:exported(0x01010010)=(type 0x12)0x0\n',
+                '        A: android:exported(0x01010010)=(type 0x12)0x0\n        E: intent-filter (line=90)\n', 1)
+            with self.assertRaises(ValueError): P.validate_tv_manifest(report)
+        for value in ('0x0', '0x2', '0x3', '0x00000041', '0x1Extra', 'dataSync|mediaProjection'):
+            with self.subTest(mask=value), self.assertRaises(ValueError): P.validate_tv_manifest(MANIFEST.replace('=0x00000001', '=' + value))
+        for report in (MANIFEST.replace('        A: android:foregroundServiceType(0x01010599)=0x00000001\n', ''),
+                       MANIFEST.replace('        A: android:foregroundServiceType(0x01010599)=0x00000001\n', '        E: meta-data (line=90)\n          A: android:foregroundServiceType(0x01010599)=0x00000001\n'),
+                       MANIFEST.replace('        A: android:foregroundServiceType(0x01010599)=0x00000001\n', '        A: android:foregroundServiceType(0x01010599)=0x00000001\n        A: android:foregroundServiceType(0x01010599)=0x00000001\n'),
+                       MANIFEST.replace('      E: activity (line=70)\n', '      E: meta-data (line=80)\n        E: activity (line=70)\n').replace('        A: android:name(0x01010003)="black.mouse.home.port.PortEntryActivity"', '          A: android:name(0x01010003)="black.mouse.home.port.PortEntryActivity"')):
+            with self.assertRaises(ValueError): P.validate_tv_manifest(report)
+        P.validate_tv_manifest(MANIFEST.replace('=0x00000001', '=(type 0x11)0x1'))
 
     def test_tv_fixture_must_prove_single_url_no_stop_and_real_reconnect(self):
         directory = self.evidence()

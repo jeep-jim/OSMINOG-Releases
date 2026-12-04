@@ -35,8 +35,8 @@ COMMON_JOBS = {'public-readiness', 'tv-contracts'}
 PLATFORM_JOBS = {'macos': {'mouse-arm64'}}
 PLATFORM_PROOFS = {'macos': ('macos',)}
 JOB_NAMES = {'public-readiness': 'Mouse59 public identity and file rendezvous readiness',
-             'tv-contracts': 'Mouse59 desktop Port removal and retained profile contracts',
-             'mouse-arm64': 'Mouse59 installed macOS arm64 without Port'}
+             'tv-contracts': 'Mouse59 isolated Home Port and retained profile contracts',
+             'mouse-arm64': 'Mouse59 installed macOS arm64 Home Port'}
 PROOF_NAMES = {'macos': 'mouse59-macos-arm64-verification-'}
 PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/linux/mouse-x64/latest.json', 'registry.json')
 PROTECTED_BASELINE = {
@@ -380,7 +380,7 @@ def prepare(output, source_tree, pin):
         archive.unlink()
     result = verify_prepared(output, source_tree, pin)
     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                    '--output', str(output / 'public-services.json'), '--require-ready'], check=True, timeout=90)
+                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections'], check=True, timeout=90)
     write(output / 'prepared.json', {'pass': True, 'scope': pin['scope'], 'source': pin['source'], 'sourceRun': pin['run'],
                                    'sourceAttempt': pin['attempt'], 'nativeSummaries': result})
 
@@ -703,7 +703,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             upgrade = upgrade_verify(source_tree, directory / 'upgrades/mac58', prepared / 'candidates' / kind / KINDS[kind]['package'])
             receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary, 'actual58Upgrade': upgrade}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                        '--output', str(output / 'public-services.json'), '--require-ready'], check=True, timeout=90)
+                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections'], check=True, timeout=90)
         before = registry_state()
         validate_previous_registry(before, pin)
         predecessors = {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS}
@@ -735,7 +735,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             label = 'macOS Apple Silicon' if kind == 'macos' else 'Windows x64'
             notes = f'Mouse {VERSION} — {label}.\n\n{text}\n\n'
             notes += f'Исходники `{pin["source"]}`, [native CI](https://github.com/{SOURCE_REPO}/actions/runs/{pin["run"]}), attempt{pin["attempt"]}. '
-            notes += 'Пакет повторно установлен на отдельном native runner издателя. Проверены настоящее окно приложения, ввод, отсутствие интерфейса и фонового подключения Порта, а также сохранение профиля после перезапуска.\n\n'
+            notes += 'Пакет повторно установлен на отдельном native runner издателя. Проверены настоящее окно приложения, ввод, отдельный Порт показа Дома, отсутствие прежнего управления устройствами и сохранение профиля после перезапуска.\n\n'
             notes += 'Проверены замена опубликованной Mac 6.0.58 и её настоящая кнопка обновления до 6.0.59 с сохранением профиля. Тест кнопки использует изолированную доставку тех же байтов кандидата.\n\n'
             notes += ('Mac: ad-hoc подпись, без Developer ID/нотариализации и Touch ID entitlement.\n' if kind == 'macos'
                       else 'Windows: предварительная сборка без Authenticode.\n')
