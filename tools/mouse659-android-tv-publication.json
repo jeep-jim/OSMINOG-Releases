@@ -1,16 +1,24 @@
 {
   "schema": "mouse-home59-tv-before-phone/v1",
-  "template": true,
-  "source": null,
-  "publisher": null,
-  "run": null,
-  "attempt": null,
-  "job": null,
-  "workflowSha256": null,
-  "artifact": {"id": null, "name": null, "size": null, "sha256": null},
-  "publicationReceiptSHA256": null,
-  "websiteReceiptSHA256": null,
-  "releaseSnapshotSHA256": null,
-  "feedBlob": null,
-  "package": {"size": null, "sha256": null}
+  "template": false,
+  "source": "ee6a2de3dac61a6409a2b97aea9a6e386331fb60",
+  "publisher": "03358fe88687aba09c3c391a99594c291b3969b5",
+  "run": 47322271019,
+  "attempt": 1,
+  "job": 145004611288,
+  "workflowSha256": "c3d184e1d5841ba5360936349d3ca8cd16d89f27fd86c02d48e81e3a4475165a",
+  "artifact": {
+    "id": 15835291851,
+    "name": "mouse-tv101-publisher-1",
+    "size": 10865901,
+    "sha256": "4c21935a24535ae9839fd1f92823e021767aa1535fa10beada618bdfbc3c1f24"
+  },
+  "publicationReceiptSHA256": "84fe3e9db6afca35bda0d9ea9141a0283d32b39c3a7d6d727e34a06efe93ae19",
+  "websiteReceiptSHA256": "816c3ec5717dbe72e261e2a9c8616e24d0ed1923af5a0cad0e5c86761d8ce0b7",
+  "releaseSnapshotSHA256": "5808a9c9c29642139aa70b14218c9686da8ec3925657a0057d0064cbdc6a63da",
+  "feedBlob": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+  "package": {
+    "size": 1471713,
+    "sha256": "66e2fd71ff35bb66b7326b554471146fbcaaca8c6d9b3038cff43347f3277407"
+  }
 }
