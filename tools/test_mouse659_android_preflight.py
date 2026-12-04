@@ -228,11 +228,11 @@ class SignedPreparationBoundary(unittest.TestCase):
             return meta
         with patch.object(F, 'provenance', return_value={'anchor': anchor}), patch.object(F.subprocess, 'run', side_effect=download), \
              patch.object(P, 'provenance', return_value={'fixture': True}), patch.object(P, 'verify_signed_acceptance', side_effect=acceptance) as accepted, \
-             patch.object(P, 'verify_macos_order', return_value={}) as mac:
+             patch.object(P, 'verify_macos_order', return_value={}) as mac, patch.object(P, 'verify_tv_order', return_value={}) as tv:
             F.restore(final, pin_path, destination, self.root, P)
         self.assertEqual(downloaded, [f'repos/{P.RELEASE_REPO}/actions/artifacts/{anchor["artifact"]["id"]}/zip',
                                      f'repos/{P.SOURCE_REPO}/actions/artifacts/{self.pin["artifacts"]["unsigned"]["id"]}/zip'])
-        accepted.assert_called_once(); mac.assert_called_once()
+        accepted.assert_called_once(); mac.assert_called_once(); tv.assert_called_once()
         F.verify_restored(final, destination, meta)
         self.assertEqual((destination / 'signed-preflight.json').read_bytes(), (self.root / 'signed-preflight.json').read_bytes())
         self.assertEqual((destination / 'reviewed-pin.json').read_bytes(), (self.root / 'reviewed-pin.json').read_bytes())

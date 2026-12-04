@@ -1,4 +1,4 @@
-name: Publish prepared Mouse59 Android after Mac website
+name: Publish prepared Mouse59 Android after Mac and TV websites
 permissions:
   contents: read
 concurrency:
@@ -36,8 +36,13 @@ jobs:
             print('Source preparation pin only: publication awaits both completed anchors.')
         else:
             module.configure(path)
-            approved = True
-            print('Exact completed signed preparation and Mac publication pins accepted.')
+            tv = json.loads(Path('tools/mouse659-android-tv-publication.json').read_text())
+            if tv.get('template') is True:
+                print('Completed TV delivery is not yet pinned; phone publication remains disabled.')
+            else:
+                module.tv_order_helper().validate_anchor(tv, pin)
+                approved = True
+                print('Exact signed preparation, Mac and completed TV publication pins accepted.')
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             out.write('reviewed=' + str(approved).lower() + '\n')
         PY
@@ -71,7 +76,7 @@ jobs:
         java-version: '17'
     - name: Install exact Android36 package verification tools
       run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
-    - name: Restore exact successful signed preflight and verify completed Mac59 public delivery
+    - name: Restore exact signed preflight and verify completed Mac and TV public delivery
       run: python3 -B tools/mouse659-android-publish.py --phase publication-prepare --output "$HOME59_STAGE"
     - name: Publish prepared bytes and advance only the reviewed Android58 feed
       run: python3 -B tools/mouse659-android-publish.py --phase publish --output "$HOME59_STAGE"
@@ -95,6 +100,8 @@ jobs:
           ${{ env.HOME59_STAGE }}/receipt.json
           ${{ env.HOME59_STAGE }}/macos-first.json
           ${{ env.HOME59_STAGE }}/macos-order/
+          ${{ env.HOME59_STAGE }}/tv-first.json
+          ${{ env.HOME59_STAGE }}/tv-order/
         if-no-files-found: warn
         retention-days: 14
     name: Publish exact prepared Mouse59 Android
@@ -147,4 +154,5 @@ jobs:
     paths:
     - .github/workflows/publish-mouse659-android-home.yml
     - tools/mouse659-android-pin.json
+    - tools/mouse659-android-tv-publication.json
   workflow_dispatch: {}

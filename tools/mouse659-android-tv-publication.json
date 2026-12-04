@@ -1,0 +1,16 @@
+{
+  "schema": "mouse-home59-tv-before-phone/v1",
+  "template": true,
+  "source": null,
+  "publisher": null,
+  "run": null,
+  "attempt": null,
+  "job": null,
+  "workflowSha256": null,
+  "artifact": {"id": null, "name": null, "size": null, "sha256": null},
+  "publicationReceiptSHA256": null,
+  "websiteReceiptSHA256": null,
+  "releaseSnapshotSHA256": null,
+  "feedBlob": null,
+  "package": {"size": null, "sha256": null}
+}

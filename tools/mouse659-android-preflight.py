@@ -309,7 +309,8 @@ def restore(pin, pin_path, out, sdk, publisher):
     publisher.write_json(out / 'preflight-origin.json', origin)
     shutil.copyfile(pin_path, out / 'publication-pin.json')
     publisher.verify_macos_order(pin, out, fresh=True)
-    print('MOUSE_HOME59_EXACT_PREPARED_SIGNED_BYTES_AND_MAC_FIRST_PUBLICATION_VERIFIED')
+    publisher.verify_tv_order(pin, out)
+    print('MOUSE_HOME59_EXACT_PREPARED_SIGNED_BYTES_AND_MAC_TV_FIRST_PUBLICATION_VERIFIED')
 
 
 def restore_unsigned(pin, out, publisher, source_proof):

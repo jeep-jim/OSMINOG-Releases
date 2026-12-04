@@ -257,14 +257,15 @@ class PublicationRefusals(unittest.TestCase):
     def test_public_readiness_requires_exact_reviewed_probe_and_connection_requests(self):
         # Mock only the downloaded probe boundary; no public request or fixture
         # program is executed by this refusal test.
-        data = b'# Synthetic readiness probe fixture only.\n'.ljust(5312, b' ')
+        data = b'# Synthetic readiness probe fixture only.\n'.ljust(5780, b' ')
         verified = record(data)
-        receipt = dict(ready=True, connectionRequestsRequired=True,
-                       identity={'connectionRequestsReady': True},
+        receipt = dict(ready=True, connectionRequestsRequired=True, avatarPresetsRequired=True,
+                       identity={'connectionRequestsReady': True, 'avatarPresetsReady': True, 'pinnedIssuerMatches': True},
                        accountsCreated=0, transferRoomsCreated=0, filesUploaded=0)
         def execute(arguments, timeout):
             self.assertIn('--require-ready', arguments)
             self.assertIn('--require-connections', arguments)
+            self.assertIn('--require-avatars', arguments)
             self.assertEqual(timeout, 75)
             Path(arguments[arguments.index('--output') + 1]).write_text(json.dumps(receipt))
         with patch.object(M, 'PUBLIC_PROBE_SHA', verified['sha256']), \
@@ -278,6 +279,14 @@ class PublicationRefusals(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Public probe differs'):
                     M.public_services({'source': 'b' * 40}, self.root)
                 launch.assert_not_called()
+            download.return_value = (verified, data)
+            original = copy.deepcopy(receipt)
+            for mutate in (lambda value: value.update(avatarPresetsRequired=False),
+                           lambda value: value['identity'].update(avatarPresetsReady=False),
+                           lambda value: value['identity'].update(pinnedIssuerMatches=False)):
+                receipt.clear(); receipt.update(copy.deepcopy(original)); mutate(receipt)
+                with self.assertRaisesRegex(ValueError, 'read-only readiness'):
+                    M.public_services({'source': 'b' * 40}, self.root)
 
     def test_template_missing_pins_wrong_package_and_boolean_ids_refused(self):
         valid = pin_value(); self.assertEqual(self.configure(valid), valid)
@@ -377,7 +386,7 @@ class PublicationRefusals(unittest.TestCase):
         p = pin_value(); folder = self.root / 'native'; folder.mkdir(exist_ok=True)
         r = {'schema': 'mouse-home-android-native/v1', 'source': p['source'], 'run': str(p['run']), 'attempt': str(p['attempt']),
              'apkSha256': p['debugApkSha256'], 'passed': True, 'physicalPhoneVerified': False, 'instrumentedTests': 6,
-             'flashNativeTests': 6, 'directFlashVerified': True, 'normalWorkspaceSurvivesProcessDeath': True,
+             'avatarTests': 2, 'avatarChoiceVerified': True, 'flashNativeTests': 6, 'directFlashVerified': True, 'normalWorkspaceSurvivesProcessDeath': True,
              'credentialTests': 3, 'credentialSaveFillVerified': True, 'webFileTests': 2, 'webFileInteractionsVerified': True,
              'themeSurvivesProcessDeath': True, 'processRestartVisible': True, 'welcomeTests': 3, 'tvPortTests': 3,
              'flashDurabilityTests': 3, 'iconDecodeTests': 3, 'failedStages': [], 'flashProcessRestartTests': 2,
@@ -428,6 +437,8 @@ class PublicationRefusals(unittest.TestCase):
         (layout_folder / 'compact-home-light.xml').write_bytes(ET.tostring(root))
         (layout_folder / 'compact-home-light.png').write_bytes((layout_folder / 'home57-reference-light.png').read_bytes())
         synthetic_tv_port(folder / 'screens/home54-evidence')
+        from test_mouse659_android_avatars import native_fixture
+        native_fixture(folder)
         r.update(E.verify_tv_port(folder / 'screens/home54-evidence', E.DEBUG_PACKAGE))
         M.write_json(folder / 'receipt.json', r)
         return p, folder, r

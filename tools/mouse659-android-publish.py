@@ -15,6 +15,7 @@ import shutil
 import stat
 import subprocess
 import sys
+from types import SimpleNamespace
 import tempfile
 import time
 import urllib.error
@@ -25,7 +26,7 @@ import zipfile
 
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
-SOURCE_BRANCH = 'mouse/tv59-remote-desktop-off'
+SOURCE_BRANCH = 'mouse/home-avatar-collection'
 SOURCE_WORKFLOW = '.github/workflows/mouse-android-home59.yml'
 VERSION, CODE, PACKAGE = '6.0.59', 659, 'black.mouse.home'
 APK = 'Mouse-Home-6.0.59-Android.apk'
@@ -33,7 +34,7 @@ UNSIGNED = 'Mouse-Home-6.0.59-Android-unsigned.apk'
 TAG = 'mouse-home-android-v6.0.59'
 FEED = 'channels/mouse/home-android.json'
 SIGNER = 'd0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf'
-PUBLIC_PROBE_SHA = '38a77fa10f978e181c7abbd056603992115db35d1b08c128cf474cbfc0796269'
+PUBLIC_PROBE_SHA = '9d9865dd78ffe299599d91946ede04a545a43c02b3ed9727208c331467d54836'
 UNSIGNED_FILES = {UNSIGNED, 'build.json', 'badging.txt', 'manifest.txt', 'SHA256SUMS.txt'}
 PAYLOAD_FILES = {APK, 'SHA256SUMS.txt', 'verification.json', 'mouse-home59-evidence.zip'}
 JOBS = {'unsigned': ('Android Mouse source, filters, vault and APK', 'ubuntu-24.04'),
@@ -61,6 +62,7 @@ WEB_FILE_EVIDENCE = {
 WEB_FILE_FILES = {f'screens/home54-evidence/{name}.{ext}' for name in WEB_FILE_EVIDENCE for ext in ('json', 'png', 'xml')}
 NATIVE_GROUPS = {
     'instrumentedTests': ('instrumentation.txt', 6, True),
+    'avatarTests': ('avatar-instrumentation.txt', 2, False),
     'welcomeTests': ('welcome-instrumentation.txt', 3, True),
     'layoutTests': ('layout-instrumentation.txt', 3, False),
     'tvPortTests': ('tv-port-instrumentation.txt', 3, False),
@@ -102,6 +104,8 @@ TV59_FILES = {f'screens/home54-evidence/{name}.{ext}' for name in
               ('home59-tv-retired-phone', 'home59-tv-phone-control', 'home59-tv-one-click', 'home59-port-entry')
               for ext in ('json', 'xml', 'png')}
 NATIVE_REQUIRED_FILES |= TV59_FILES
+NATIVE_REQUIRED_FILES |= {'screens/home54-evidence/avatar-catalog.json', 'screens/home54-evidence/avatar-native-choice.json'} | {
+    f'screens/home54-evidence/{name}.{ext}' for name in ('avatars-first-choice-light', 'avatars-rare-locked-dark') for ext in ('png', 'xml')}
 FLASH_RESTART_BYTES, FLASH_RESTART_OFFSET = 2097243, 1048576
 # FlashProcessRestartTest.payload: byte[i]=(19*i+7)%251, 2 MiB + 91 bytes.
 FLASH_RESTART_SHA = '5d352492645e20cdf7ec7d4f743a3553fb656894604078260e5f593310b24401'
@@ -159,6 +163,24 @@ def layout_helper():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def avatar_helper():
+    spec = importlib.util.spec_from_file_location('home59_avatar_evidence', Path(__file__).with_name('mouse659-avatar-evidence.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def tv_order_helper():
+    spec = importlib.util.spec_from_file_location('home59_tv_publication_order', Path(__file__).with_name('mouse659-android-tv-order.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def verify_tv_order(pin, out):
+    return tv_order_helper().verify(pin, out, SimpleNamespace(**globals()))
 
 
 def upgrade_helper():
@@ -365,6 +387,7 @@ def validate_build(pin, directory):
     require((directory / 'SHA256SUMS.txt').read_text() == expected['sha256'] + '  ' + UNSIGNED + '\n', 'Unsigned checksum ledger differs')
     badging((directory / 'badging.txt').read_text())
     validate_tv_manifest((directory / 'manifest.txt').read_text())
+    avatar_helper().verify_apk(directory / UNSIGNED)
     return build
 
 
@@ -374,7 +397,7 @@ def validate_native(pin, directory):
             and str(r.get('run')) == str(pin['run']) and str(r.get('attempt')) == str(pin['attempt']), 'Native source/run/attempt binding differs')
     require(r.get('passed') is True and r.get('physicalPhoneVerified') is False and r.get('apkSha256') == pin['debugApkSha256'], 'Native APK or pass status differs')
     require(r.get('failedStages') == [], 'Every independent native gate must pass')
-    require(all(r.get(key) is True for key in ('directFlashVerified', 'credentialSaveFillVerified', 'webFileInteractionsVerified',
+    require(all(r.get(key) is True for key in ('avatarChoiceVerified', 'directFlashVerified', 'credentialSaveFillVerified', 'webFileInteractionsVerified',
                                              'homeShareRtcVerified', 'actualSettingsUpdateVerified', 'updatePreservesHome', 'updateFixtureOnly', 'referenceLayoutVerified',
                                              'isolatedPortNativeVerified', 'receivedFlashDownloadsVerified', 'negotiatedHomeCaptureVerified',
                                              'receivedFlashDownloadsSurviveProcessDeath')),
@@ -432,6 +455,7 @@ def validate_native(pin, directory):
     reader.verify_port_and_downloads(directory, read_json)
     candidate_sha = reader.verify_update(pin, directory, read_json)
     require(r['updateCandidateSha256'] == candidate_sha, 'Root native updater digest differs from installed-package evidence')
+    avatar_helper().verify_native(directory, read_json)
     return r
 
 
@@ -915,6 +939,31 @@ def signed_smoke(pin, out, sdk):
         require(bounds is not None, 'Native control bounds unavailable')
         x1, y1, x2, y2 = map(int, bounds.groups()); require(x2 > x1 and y2 > y1, 'Invalid native target')
         adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+    def wait_gone(tag):
+        end = time.monotonic() + 35
+        while time.monotonic() < end:
+            if not any(node.get('resource-id', '').split('/')[-1] == tag for node in ET.fromstring(hierarchy()).iter('node')):
+                return
+            time.sleep(1)
+        raise ValueError('Signed APK native control did not close: ' + tag)
+    def avatar_state(tag, **expected):
+        end = time.monotonic() + 35
+        while time.monotonic() < end:
+            try:
+                return avatar_helper().node(ET.fromstring(hierarchy()), tag, PACKAGE, **expected)
+            except ValueError:
+                time.sleep(.3)
+        raise ValueError('Signed avatar control did not reach the required state: ' + tag)
+    def scroll_to_avatar(tag):
+        for _ in range(8):
+            if any(node.get('resource-id', '').split('/')[-1] == tag for node in ET.fromstring(hierarchy()).iter('node')):
+                return
+            grid = avatar_state('avatar_grid')
+            x1, y1, x2, y2 = map(int, re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', grid.get('bounds')).groups())
+            require(x2 > x1 and y2 - y1 > 40, 'Actual avatar scroll region unavailable')
+            adb('shell', 'input', 'swipe', str((x1 + x2) // 2), str(y2 - 12), str((x1 + x2) // 2), str(y1 + 12), '400')
+            time.sleep(.3)
+        raise ValueError('Reviewed rare avatar not visible after bounded native scrolling')
     try:
         prepare_signed_emulator(evidence)
         adb('logcat', '-c')
@@ -927,13 +976,22 @@ def signed_smoke(pin, out, sdk):
         require('Status: ok' in started and 'Error:' not in started, 'Signed APK launch failed')
         wait_for('welcome_screen'); wait_for('welcome_continue'); capture('00-signed-welcome')
         click('welcome_language_en'); capture('00b-signed-language-choice'); click('welcome_continue')
+        wait_for('avatar_picker'); avatar_state('avatar_choose', enabled=False); capture('00c-signed-avatar-first')
+        click('avatar_mouse-m01-erik'); avatar_state('avatar_mouse-m01-erik', selected=True)
+        avatar_state('avatar_choose', enabled=True); capture('00d-signed-avatar-selected')
+        click('avatar_choose'); wait_gone('avatar_picker')
         wait_for('home_address'); wait_for('home_burrow'); capture('01-signed-home')
         wait_for('home_grid'); wait_for('home_rooms_strip'); wait_for('home_private_toggle')
         layout_helper().reference_snapshot(ET.fromstring(hierarchy()), PACKAGE)
-        click('home_quick_port'); wait_for('tv_port'); wait_for('tv_scan'); capture('01b-signed-tv-port')
+        click('home_quick_port'); wait_for('port_television'); wait_for('port_home_share')
+        capture('01a-signed-port-entry'); click('port_television')
+        wait_for('tv_port'); wait_for('tv_scan'); capture('01b-signed-tv-port')
         require(not any('mouse-port' in node.get('text', '') or 'PortAccessibility' in node.get('text', '')
                         for node in ET.fromstring(hierarchy()).iter('node')), 'Retired phone-control UI reappeared')
-        adb('shell', 'input', 'keyevent', '4'); wait_for('home_address')
+        adb('shell', 'input', 'keyevent', '4')
+        if any(node.get('resource-id', '').split('/')[-1] == 'port_television' for node in ET.fromstring(hierarchy()).iter('node')):
+            adb('shell', 'input', 'keyevent', '4')
+        wait_for('home_address')
         click('home_menu'); click('home_rooms'); wait_for('room_*'); capture('02-signed-rooms'); adb('shell', 'input', 'keyevent', '4')
         click('home_menu'); click('home_windows'); wait_for('new_window'); capture('03-signed-windows'); click('new_window'); wait_for('home_address')
         before_pid = adb('shell', 'pidof', PACKAGE).strip()
@@ -949,12 +1007,29 @@ def signed_smoke(pin, out, sdk):
         require(re.fullmatch('[1-9][0-9]*', after_pid) and after_pid != before_pid, 'A new production process must restore Home')
         require(not any(node.get('resource-id', '').split('/')[-1] == 'welcome_screen' for node in ET.fromstring(hierarchy()).iter('node')),
                 'Completed welcome must not return after process death')
+        require(not any(node.get('resource-id', '').split('/')[-1] == 'avatar_picker' for node in ET.fromstring(hierarchy()).iter('node')),
+                'Completed avatar introduction must not return after process death')
+        click('home_menu'); click('home_account'); click('profile_choose_mouse'); wait_for('avatar_picker')
+        avatar_state('avatar_mouse-m01-erik', selected=True); avatar_state('avatar_choose', enabled=True)
+        capture('04a-signed-avatar-restored')
+        scroll_to_avatar('avatar_mouse-m10-lev'); click('avatar_mouse-m10-lev')
+        avatar_state('avatar_mouse-m10-lev', selected=True); avatar_state('avatar_choose', enabled=False)
+        capture('04b-signed-avatar-rare-locked'); click('avatar_skip'); wait_gone('avatar_picker')
+        click('home_menu'); click('home_account'); click('profile_choose_mouse'); wait_for('avatar_picker')
+        avatar_state('avatar_mouse-m01-erik', selected=True); avatar_state('avatar_choose', enabled=True)
+        capture('04c-signed-avatar-unchanged'); click('avatar_skip'); wait_gone('avatar_picker')
         errors = adb('logcat', '-d', '-s', 'AndroidRuntime:E')
         require('FATAL EXCEPTION' not in errors and 'Process: ' + PACKAGE not in errors, 'Signed release crashed')
-        receipt.update(passed=True, actualSignedApkInstalled=True, firstLaunchWelcomeVisible=True, explicitLanguageChoice=True,
+        receipt.update(actualSignedApkInstalled=True, firstLaunchWelcomeVisible=True, explicitLanguageChoice=True,
                        nativeTvPortVisible=True, retiredPhoneControlAbsent=True, physicalTvVerified=False,
                        welcomeNotRepeatedAfterRestart=True, nativeHomeVisible=True, topHomeVisible=True, newWindowVisible=True,
                        processRestartVisible=True, processIdBefore=int(before_pid), processIdAfter=int(after_pid), emulatorApi=35)
+        selected = next(item for item in avatar_helper().catalog()[1]['items'] if item['presetId'] == 'mouse-m01-erik')
+        receipt.update(firstLaunchAvatarVisible=True, nativeAvatarSelected=True, avatarPreservedAfterProcessDeath=True,
+                       avatarRareDisabled=True, avatarCancelPreservesChoice=True, nativePortEntryVisible=True,
+                       avatarCollection=avatar_helper().COLLECTION, avatarPresetId=selected['presetId'], avatarSha256=selected['sha256'])
+        avatar_helper().verify_signed(evidence, receipt)
+        receipt['passed'] = True
     finally:
         (evidence / 'runtime-errors.txt').write_text(adb('logcat', '-d', '-s', 'AndroidRuntime:E', allow_failure=True))
         write_json(evidence / 'receipt.json', receipt)
@@ -964,11 +1039,15 @@ def signed_smoke(pin, out, sdk):
 def public_services(pin, out):
     url = f'https://raw.githubusercontent.com/{SOURCE_REPO}/{pin["source"]}/infra/mouse-services/public-probe.py'
     record, data = public_get(url, 65536)
-    require(record['size'] == 5312 and record['sha256'] == PUBLIC_PROBE_SHA, 'Public probe differs from reviewed code')
+    require(record['size'] == 5780 and record['sha256'] == PUBLIC_PROBE_SHA, 'Public probe differs from reviewed code')
     script = out / 'public-probe.py'; script.write_bytes(data)
-    run([sys.executable, '-B', script, '--output', out / 'public-services.json', '--require-ready', '--require-connections'], timeout=75)
+    run([sys.executable, '-B', script, '--output', out / 'public-services.json', '--require-ready', '--require-connections', '--require-avatars'], timeout=75)
     result = read_json(out / 'public-services.json')
-    require(result.get('ready') is True and all(result.get(k) == 0 for k in ('accountsCreated', 'transferRoomsCreated', 'filesUploaded')), 'Mouse ID/Flash read-only readiness missing')
+    require(result.get('ready') is True and result.get('avatarPresetsRequired') is True
+            and result.get('connectionRequestsRequired') is True
+            and all(result.get('identity', {}).get(key) is True for key in ('avatarPresetsReady', 'pinnedIssuerMatches', 'connectionRequestsReady'))
+            and all(type(result.get(k)) is int and result[k] == 0 for k in ('accountsCreated', 'transferRoomsCreated', 'filesUploaded')),
+            'Pinned Mouse ID/avatar/Flash read-only readiness missing')
     return result
 
 
@@ -1082,6 +1161,7 @@ def verify_signed_acceptance(pin, out, sdk):
             and positive(native.get('processIdBefore')) and positive(native.get('processIdAfter'))
             and native['processIdBefore'] != native['processIdAfter'], 'Actual signed production APK welcome and process-restart acceptance required')
     upgrade_helper().verify_upgrade_evidence(pin, out / 'signed/upgrade58', meta, read_json)
+    avatar_helper().verify_signed(out / 'signed', native)
     return meta
 
 
@@ -1089,6 +1169,7 @@ def publish(pin, out, sdk):
     meta = verify_signed_acceptance(pin, out, sdk)
     preflight_helper().verify_restored(pin, out, meta)
     recheck_macos_before_publication(pin, out)
+    tv_first = verify_tv_order(pin, out)
     publisher = run(['git', 'rev-parse', 'HEAD']).stdout.decode().strip()
     require(re.fullmatch('[0-9a-f]{40}', publisher) and publisher == os.environ.get('GITHUB_SHA') and os.environ.get('GITHUB_REPOSITORY') == RELEASE_REPO, 'Exact trusted publisher checkout required')
     require(not run(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.strip(), 'Publisher checkout has uncommitted tracked edits')
@@ -1105,12 +1186,14 @@ def publish(pin, out, sdk):
                     'productionUpgradeFromCode': 658, 'productionUpgradeToCode': 659,
                     'upgradePreservesWindowsBookmarksThemeAndSiteData': True, 'macosPublished': pin['macosPublished'],
                     'signedPreflight': pin['signedPreflight'],
+                    'tvPublished': tv_first['anchor'], 'avatarCollection': avatar_helper().COLLECTION,
+                    'avatarCatalogSHA256': avatar_helper().CATALOG_SHA256, 'actualSignedAvatarChoiceVerified': True,
                     'isolatedHomePort': True, 'tvControlPort': True, 'oldPhoneControlRetired': True, 'nativeTvPortVisible': True,
                     'physicalTvVerified': False, 'physicalPhoneVerified': False, 'fullAcceptance': False}
     write_json(release_dir / 'verification.json', verification)
     with zipfile.ZipFile(release_dir / 'mouse-home59-evidence.zip', 'x', zipfile.ZIP_DEFLATED) as bundle:
         for name in ('reviewed-pin.json', 'publication-pin.json', 'signed-preflight.json', 'preflight-origin.json',
-                     'source-provenance.json', 'source-provenance-final.json', 'unsigned-entry-sha256.json', 'public-services.json', 'macos-first.json'):
+                     'source-provenance.json', 'source-provenance-final.json', 'unsigned-entry-sha256.json', 'public-services.json', 'macos-first.json', 'tv-first.json'):
             bundle.write(out / name, name)
         for folder in ('input/native', 'signed'):
             for p in sorted((out / folder).rglob('*')):

@@ -18,9 +18,12 @@ must come from the exact successful source run, not from local test fixtures.
 3. Pin the complete successful signed-preflight archive and the successful
    **Mac 6.0.59 publication plus verified website delivery**. The original
    source pin must remain byte-for-byte equivalent except for these two anchors.
+   After successful TV publication and website delivery, separately review
+   `mouse659-android-tv-publication.json`; this final-stage anchor does not enter
+   the sealed phone source pin.
 4. `publish-mouse659-android-home.yml` restores those exact signed bytes. It
    rechecks source provenance, signature, manifest, native evidence, upgrade
-   evidence and Mac delivery before creating the Android release. It performs
+   evidence, canonical avatar bytes/selection and Mac/TV delivery before creating the Android release. It performs
    compare-and-swap of only the Android feed, then verifies public APK download
    and website delivery. It cannot silently replace a release or feed.
 
@@ -31,7 +34,7 @@ mocked or bypassed in production code.
 ## Source run to pin
 
 - Repository: `jeep-jim/OSMINOG`.
-- Branch: `mouse/port59-tv-only`.
+- Branch: `mouse/home-avatar-collection`.
 - Workflow: `.github/workflows/mouse-android-home59.yml`.
 - Build job: `Android Mouse source, filters, vault and APK`, `ubuntu-24.04`.
 - Native job: `Actual Android TV controller and retained Home`, `ubuntu-22.04`.

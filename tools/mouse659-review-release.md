@@ -5,6 +5,37 @@ artifacts are accepted. Earlier source and signed-preflight artifacts for the
 superseded Port interface must not be reused. The last published versions are the
 exact 6.0.58 Mac/phone and TV 1.0.0 baselines already recorded in the publishers.
 
+The accepted-source branch is exactly `mouse/home-avatar-collection`; the
+publisher destination remains `mouse/publish59-tv-only`. All four source runs
+must belong to the final accepted source SHA after the avatar verifier supports
+separate source and publisher execution identities. This review branch does not
+activate any pin or authorize publication by itself.
+
+## Required avatar proof
+
+The Mac source artifact must contain `mouse59-avatars`. Preparation verifies it
+with the pinned source `mouse659-avatar-native.py:verify` reader. The fresh Mac
+publisher installs the same DMG and repeats that exercise. Source receipts bind
+execution to the source run; fresh receipts bind execution to the actual
+publisher run. Both retain the accepted product source identity. No `GITHUB_*`
+variable is substituted to make one identity resemble the other.
+
+The Android native artifact requires the two exact `HomeAvatarNativeTest`
+methods, `avatarTests=2`, `avatarChoiceVerified=true`, the canonical catalog and
+choice JSON, and both light/dark PNG/XML captures. The unsigned production APK
+must contain the exact reviewed `mouse659-avatar-catalog.json` bytes and all 30
+canonical PNG hashes. Signing still verifies every APK payload entry. The actual
+signed APK exercise selects an avatar, enters Television through the visible Port
+chooser, force-stops the app, verifies the restored choice, and refuses a locked
+rare preset. All new signed evidence is sealed with the existing preparation
+artifact before either later phone publication anchor is added.
+
+Both publishers run the exact reviewed public probe with
+`--require-ready --require-connections --require-avatars`. Public receipts retain
+the pinned issuer, `avatarPresetsRequired=true`, `identity.avatarPresetsReady=true`,
+and zero account/room/file mutations. This is a capability check; it does not
+register live accounts or grant rare characters.
+
 ## Capture source evidence once
 
 For each accepted source run, save the complete raw GitHub REST JSON objects as
@@ -128,6 +159,30 @@ sealed signed APK and evidence; it does not rebuild or sign a replacement. Its
 final job publishes those exact bytes and advances only the phone feed. The
 separate website job verifies the public phone download. Do not treat skipped
 publication jobs as completion.
+
+The phone publisher also requires the separate
+`tools/mouse659-android-tv-publication.json` anchor. It remains `template=true`
+until the TV signing/publication job, including its website step, completes.
+This anchor is outside the sealed phone source pin; it adds no exception to
+`source_pin()` and cannot change the prepared APK or its evidence.
+
+| TV anchor field | Evidence to review |
+| --- | --- |
+| `source` | Same final source SHA as Mac, phone, TV and cross |
+| `publisher`, `run`, `attempt`, `job` | Exact successful `publish-mouse-tv101.yml` execution and `Sign, install and publish exact Mouse TV APK` job |
+| `workflowSha256` | Exact workflow bytes at that TV publisher commit |
+| `artifact` | ID/name/size/SHA-256 of the downloaded `mouse-tv101-publisher-{attempt}` ZIP |
+| `publicationReceiptSHA256`, `websiteReceiptSHA256` | Raw `receipt.json` and `website.json` bytes inside that ZIP |
+| `package` | Signed TV APK size/SHA-256 from that publication receipt |
+| `feedBlob` | Current `platforms/android/mouse-tv/latest.json` Git blob |
+| `releaseSnapshotSHA256` | Mac helper `json_sha(release_snapshot(TV.TAG, publisher))`, including immutable tag and sorted asset identities |
+
+The TV order reader checks the successful website step, exact job-attempt
+artifact, Mac anchor equality, signed TV1-to2 upgrade metadata, and the cross
+test's actual phone APK hash with locked-screen/unlock evidence. It rechecks the
+current TV feed/release and downloads the complete same-origin website APK before
+phone publication. Missing, skipped, changed or different-cohort TV proof refuses
+publication even when Mac and signed phone preparation have succeeded.
 
 ## Remaining runtime gates
 

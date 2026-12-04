@@ -21,7 +21,7 @@ import zipfile
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 WORKFLOW = '.github/workflows/mouse-tv-port59.yml'
-SOURCE_BRANCH = 'mouse/tv59-remote-desktop-off'
+SOURCE_BRANCH = 'mouse/home-avatar-collection'
 PUBLISH_BRANCH = 'mouse/publish59-tv-only'
 PUBLISH_WORKFLOW = '.github/workflows/publish-mouse-tv101.yml'
 CROSS_WORKFLOW = '.github/workflows/mouse-tv-cross59.yml'

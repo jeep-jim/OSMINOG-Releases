@@ -97,6 +97,8 @@ def archive_json(path, name):
 
 
 def load_bundle(directory, source, workflow):
+    need(PHONE.SOURCE_BRANCH == TV.SOURCE_BRANCH == MAC.SOURCE_BRANCH == 'mouse/home-avatar-collection',
+         'All release readers must review the same exact avatar source branch')
     run = read(directory / 'run.json')
     jobs = read(directory / 'jobs.json')
     artifacts = read(directory / 'artifacts.json')

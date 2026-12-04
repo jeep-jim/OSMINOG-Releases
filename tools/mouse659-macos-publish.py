@@ -23,6 +23,7 @@ VERSION = '6.0.59'
 BRANCH = 'mouse/publish59-tv-only'
 WORKFLOW = '.github/workflows/publish-mouse659-macos.yml'
 SOURCE_WORKFLOW = '.github/workflows/mouse-macos-tv59.yml'
+SOURCE_BRANCH = 'mouse/home-avatar-collection'
 PIN_PATH = 'tools/mouse659-macos-pin.json'
 KINDS = {
     'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
@@ -156,7 +157,7 @@ def configure(path):
             and pin.get('physicalPhoneVerified') is False and pin.get('fullAcceptance') is False,
             'Publication scope must remain explicit and truthful')
     require(exact_sha(pin.get('source'), 40) and pin.get('workflow') == SOURCE_WORKFLOW
-            and pin.get('branch') == 'mouse/tv59-remote-desktop-off', 'Exact reviewed desktop source required')
+            and pin.get('branch') == SOURCE_BRANCH, 'Exact reviewed desktop source required')
     require(exact_sha(pin.get('workflowSha256')), 'Exact source workflow bytes required')
     require(all(type(pin.get(key)) is int and pin[key] > 0 for key in ('run', 'attempt')),
             'Exact source run and attempt required')
@@ -297,7 +298,7 @@ def verify_checkout(source_tree, pin):
     source_tree = Path(source_tree).resolve()
     commit = subprocess.check_output(['git', '-C', str(source_tree), 'rev-parse', 'HEAD'], text=True).strip()
     require(commit == pin['source'], 'Verifier checkout is not exact pinned source')
-    result = subprocess.run(['git', '-C', str(source_tree), 'diff', '--quiet', 'HEAD', '--', 'tools', 'desktop', 'infra/mouse-services'], check=False)
+    result = subprocess.run(['git', '-C', str(source_tree), 'diff', '--quiet', 'HEAD', '--', 'tools', 'desktop', 'shared/mouse-avatars', 'infra/mouse-services'], check=False)
     require(result.returncode == 0, 'Verifier source files have changed')
     return source_tree
 
@@ -335,6 +336,19 @@ def native_verify(source_tree, proof_dir, package, pin, execution=None):
     return identity(Path(proof_dir) / 'summary.json')
 
 
+def avatar_verify(source_tree, proof_dir, package, pin, execution=None):
+    """Use the exact reviewed source reader with separate source/execution bindings."""
+    tree = verify_checkout(source_tree, pin)
+    binding = {'sha': pin['source'], 'runId': str(pin['run']), 'attempt': str(pin['attempt'])}
+    expected = execution or binding
+    expected_execution(read(Path(proof_dir) / 'avatar-summary.json'), pin, expected)
+    spec = importlib.util.spec_from_file_location('mouse59_avatar_source_reader', tree / 'tools/mouse659-avatar-native.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.verify(Path(proof_dir), Path(package), tree, binding, expected)
+    return identity(Path(proof_dir) / 'avatar-summary.json')
+
+
 def upgrade_verify(source_tree, proof_dir, package):
     path = Path(source_tree) / 'tools/mouse659-upgrade-evidence.py'
     spec = importlib.util.spec_from_file_location('mouse659_published_predecessor_evidence', path)
@@ -356,8 +370,9 @@ def verify_prepared(output, source_tree, pin):
         verify_candidate(kind, output / 'candidates' / kind, pin)
     package = output / 'candidates/macos' / KINDS['macos']['package']
     receipt = native_verify(source_tree, output / 'proofs/macos/mouse59-native', package, pin)
+    avatars = avatar_verify(source_tree, output / 'proofs/macos/mouse59-avatars', package, pin)
     upgrade = upgrade_verify(source_tree, output / 'proofs/macos/upgrades/mac58', package)
-    return {'macos': receipt, 'actual58Upgrade': upgrade}
+    return {'macos': receipt, 'avatars': avatars, 'actual58Upgrade': upgrade}
 
 
 def prepare(output, source_tree, pin):
@@ -380,7 +395,7 @@ def prepare(output, source_tree, pin):
         archive.unlink()
     result = verify_prepared(output, source_tree, pin)
     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections'], check=True, timeout=90)
+                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars'], check=True, timeout=90)
     write(output / 'prepared.json', {'pass': True, 'scope': pin['scope'], 'source': pin['source'], 'sourceRun': pin['run'],
                                    'sourceAttempt': pin['attempt'], 'nativeSummaries': result})
 
@@ -700,10 +715,12 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             provenance = read_publisher_artifact(artifact_id, kind, directory, publisher)
             summary = native_verify(source_tree, directory / 'mouse59-native', prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
                                     {'sha': publisher, 'runId': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT']})
+            avatars = avatar_verify(source_tree, directory / 'mouse59-avatars', prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
+                                    {'sha': publisher, 'runId': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT']})
             upgrade = upgrade_verify(source_tree, directory / 'upgrades/mac58', prepared / 'candidates' / kind / KINDS[kind]['package'])
-            receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary, 'actual58Upgrade': upgrade}
+            receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary, 'avatars': avatars, 'actual58Upgrade': upgrade}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections'], check=True, timeout=90)
+                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars'], check=True, timeout=90)
         before = registry_state()
         validate_previous_registry(before, pin)
         predecessors = {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS}

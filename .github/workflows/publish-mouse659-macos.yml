@@ -123,6 +123,15 @@ jobs:
       run: |
         mkdir -p "$MOUSE_FLASH_EVIDENCE"
         node node_modules/electron/cli.js ../tools/mouse-flash-rtc-smoke.cjs > "$MOUSE_FLASH_EVIDENCE/file-rtc.log" 2>&1
+    - name: Verify avatar choice and restart in the exact installed DMG
+      run: |
+        python3 -B source/tools/mouse659-avatar-native.py \
+          --package "$RUNNER_TEMP/mouse59-prepared/candidates/macos/Mouse-Browser-6.0.59-mac-arm64.dmg" \
+          --output "$RUNNER_TEMP/mouse59-publisher-macos/mouse59-avatars" \
+          --source-tree "$GITHUB_WORKSPACE/source" \
+          --source '${{ needs.preflight.outputs.source }}' \
+          --run '${{ needs.preflight.outputs.source_run }}' \
+          --attempt '${{ needs.preflight.outputs.source_attempt }}'
     - name: Install exact DMG and verify Home Port, retained profile and 58 to 59 upgrade
       run: |
         python3 -B tools/mouse659-macos-observe-native.py \

@@ -77,11 +77,12 @@ class Mac59Refusals(unittest.TestCase):
         def unavailable(arguments, **options):
             self.assertIn('--require-ready', arguments)
             self.assertIn('--require-connections', arguments)
+            self.assertIn('--require-avatars', arguments)
             self.assertIs(options['check'], True)
             raise RuntimeError('Owned connection-readiness refusal fixture')
         with ExitStack() as stack:
             for name in ('verify_checkout', 'source_provenance', 'verify_prepared',
-                         'read_publisher_artifact', 'native_verify', 'upgrade_verify'):
+                         'read_publisher_artifact', 'native_verify', 'avatar_verify', 'upgrade_verify'):
                 stack.enter_context(patch.object(M, name, return_value={}))
             stack.enter_context(patch.object(M, 'publisher_identity', return_value='f' * 40))
             stack.enter_context(patch.dict(M.os.environ, {'GITHUB_RUN_ID': '10', 'GITHUB_RUN_ATTEMPT': '1'}))
@@ -119,6 +120,48 @@ class Mac59Refusals(unittest.TestCase):
             mutate(changed)
             with self.assertRaises(ValueError):
                 self.configure(changed)
+
+    def test_avatar_source_branch_is_exact_and_publisher_branch_is_unchanged(self):
+        value = mac_pin()
+        self.assertEqual(value['branch'], 'mouse/home-avatar-collection')
+        self.assertEqual(M.BRANCH, 'mouse/publish59-tv-only')
+        for branch in ('main', 'mouse/tv59-remote-desktop-off', 'mouse/publish59-tv-only'):
+            with self.subTest(branch=branch), self.assertRaises(ValueError):
+                self.configure({**value, 'branch': branch})
+
+    def test_avatar_reader_binds_source_and_publisher_execution_without_environment_overrides(self):
+        pin = mac_pin()
+        tree = self.root / 'source'; (tree / 'tools').mkdir(parents=True)
+        (tree / 'tools/mouse659-avatar-native.py').write_text(
+            'import json\n'
+            'def verify(output, package, tree, source, execution):\n'
+            '    report=json.loads((output/"avatar-summary.json").read_text())\n'
+            '    if report["source"]!=source or report["execution"]!=execution or report.get("passed") is not True:\n'
+            '        raise ValueError("Synthetic source avatar reader refused incomplete evidence")\n'
+            '    (output/"reader-called.json").write_text(json.dumps({"source":source,"execution":execution}))\n')
+        proof = self.root / 'avatars'; proof.mkdir()
+        source = {'sha': pin['source'], 'runId': str(pin['run']), 'attempt': str(pin['attempt'])}
+        execution = {'sha': 'f' * 40, 'runId': '876', 'attempt': '3'}
+        with patch.object(M, 'verify_checkout', return_value=tree) as checkout:
+            for expected in (source, execution):
+                M.write(proof / 'avatar-summary.json', {'source': source, 'execution': expected, 'passed': True})
+                result = M.avatar_verify(tree, proof, self.root / 'candidate.dmg', pin, expected)
+                self.assertEqual(result, M.identity(proof / 'avatar-summary.json'))
+                self.assertEqual(M.read(proof / 'reader-called.json'), {'source': source, 'execution': expected})
+            with self.assertRaisesRegex(ValueError, 'another execution'):
+                M.avatar_verify(tree, proof, self.root / 'candidate.dmg', pin, source)
+            M.write(proof / 'avatar-summary.json', {'source': source, 'execution': execution, 'passed': False})
+            with self.assertRaisesRegex(ValueError, 'reader refused'):
+                M.avatar_verify(tree, proof, self.root / 'candidate.dmg', pin, execution)
+            self.assertEqual(checkout.call_count, 4)
+
+    def test_preparation_cannot_omit_avatar_proof_even_when_old_native_and_upgrade_pass(self):
+        pin = mac_pin(); output = self.root / 'prepared'; output.mkdir()
+        M.write(output / 'reviewed-pin.json', pin)
+        with patch.object(M, 'verify_checkout', return_value=self.root), patch.object(M, 'verify_candidate'), \
+             patch.object(M, 'native_verify', return_value={'passed': True}), patch.object(M, 'upgrade_verify', return_value={'passed': True}):
+            with self.assertRaises(FileNotFoundError):
+                M.verify_prepared(output, self.root, pin)
 
     def test_failed_or_still_running_source_workflow_cannot_publish(self):
         pin = mac_pin()
