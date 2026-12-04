@@ -32,11 +32,13 @@ def png():
             + chunk(b'IDAT', zlib.compress((b'\0' + b'\x80\x80\x80' * 480) * 800)) + chunk(b'IEND', b''))
 
 
-def hierarchy(tags, package='black.mouse.home.debug', disabled=(), selected=(), texts=()):
+def hierarchy(tags, package='black.mouse.home.debug', disabled=(), checked=(), texts=()):
     root = ET.Element('hierarchy')
     for index, tag in enumerate(tags):
-        ET.SubElement(root, 'node', {'package': package, 'resource-id': tag, 'enabled': str(tag not in disabled).lower(),
-            'selected': str(tag in selected).lower(), 'bounds': f'[10,{100 + index * 30}][470,{(325 if tag == "avatar_grid" else 125) + index * 30}]'})
+        ET.SubElement(root, 'node', {'package': package, 'resource-id': tag, 'class': 'android.view.View',
+            'enabled': str(tag not in disabled).lower(), 'checkable': str(tag.startswith('avatar_mouse-')).lower(),
+            'checked': str(tag in checked).lower(), 'selected': 'false',
+            'bounds': f'[10,{100 + index * 30}][470,{(325 if tag == "avatar_grid" else 125) + index * 30}]'})
     for text in texts:
         ET.SubElement(root, 'node', {'package': package, 'text': text})
     return ET.tostring(root)
@@ -58,7 +60,7 @@ def native_fixture(directory):
         locked = name.endswith('dark')
         tags = ['avatar_picker', 'avatar_choose'] + (['avatar_' + V.RARE] if locked else [])
         (evidence / (name + '.xml')).write_bytes(hierarchy(tags, disabled=['avatar_choose'],
-            selected=['avatar_' + V.RARE] if locked else [], texts=['Sign in to one Mouse ID on two devices'] if locked else []))
+            checked=['avatar_' + V.RARE] if locked else [], texts=['Sign in to one Mouse ID on two devices'] if locked else []))
         (evidence / (name + '.png')).write_bytes(png())
 
 
@@ -98,6 +100,21 @@ class AvatarEvidenceTests(unittest.TestCase):
         native_fixture(self.root)
         V.verify_native(self.root, M.read_json)
         evidence = self.root / 'screens/home54-evidence'
+        locked = evidence / 'avatars-rare-locked-dark.xml'
+        original_locked = locked.read_bytes()
+        for attributes in ({'checked': 'false', 'selected': 'true'}, {'checkable': 'false'},
+                           {'checked': None}, {'checkable': None}):
+            tree = ET.fromstring(original_locked)
+            radio = next(node for node in tree.iter('node') if node.get('resource-id') == 'avatar_' + V.RARE)
+            for key, value in attributes.items():
+                if value is None:
+                    radio.attrib.pop(key)
+                else:
+                    radio.set(key, value)
+            locked.write_bytes(ET.tostring(tree))
+            with self.assertRaisesRegex(ValueError, 'Avatar (checked|checkable) state differs'):
+                V.verify_native(self.root, M.read_json)
+        locked.write_bytes(original_locked)
         for name, mutation in (
             ('avatar-catalog.json', lambda value: value['images'][0].update(sha256='0' * 64)),
             ('avatar-catalog.json', lambda value: value['images'].pop()),
@@ -136,9 +153,16 @@ class AvatarEvidenceTests(unittest.TestCase):
         self.assertEqual(device.saved, V.COMMON)
         # A changed post-restart selection or an unlocked rare cannot be sealed.
         target = self.root / 'signed/04a-signed-avatar-restored.xml'
-        original = target.read_bytes(); target.write_bytes(original.replace(b'selected="true"', b'selected="false"'))
-        with self.assertRaisesRegex(ValueError, 'selected state'):
-            V.verify_signed(self.root / 'signed', receipt)
+        original = target.read_bytes()
+        for attributes in ({'checked': 'false', 'selected': 'true'}, {'checkable': 'false'}):
+            tree = ET.fromstring(original)
+            radio = next(node for node in tree.iter('node') if node.get('resource-id') == 'avatar_' + V.COMMON)
+            self.assertEqual({key: radio.get(key) for key in ('checkable', 'checked', 'selected')},
+                             {'checkable': 'true', 'checked': 'true', 'selected': 'false'})
+            radio.attrib.update(attributes)
+            target.write_bytes(ET.tostring(tree))
+            with self.assertRaisesRegex(ValueError, 'Avatar (checked|checkable) state differs'):
+                V.verify_signed(self.root / 'signed', receipt)
         target.write_bytes(original)
         receipt['avatarPreservedAfterProcessDeath'] = False
         with self.assertRaises(ValueError):
@@ -168,7 +192,7 @@ class FakeDevice:
                 tags.append('avatar_' + V.RARE)
         self.mapping = {112 + index * 30: tag for index, tag in enumerate(tags)}
         return hierarchy(tags, 'black.mouse.home', disabled=['avatar_choose'] if self.choice in (None, V.RARE) else [],
-                         selected=['avatar_' + self.choice] if self.choice else [],
+                         checked=['avatar_' + self.choice] if self.choice else [],
                          texts=['Sign in to one Mouse ID on two devices'] if self.choice == V.RARE else []).decode()
 
     def click(self, tag):

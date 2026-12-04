@@ -71,7 +71,7 @@ def capture(directory, name):
     return ET.fromstring(tree.read_bytes()), (width, height)
 
 
-def node(tree, tag, package, *, enabled=None, selected=None):
+def node(tree, tag, package, *, enabled=None, checked=None):
     matches = [item for item in tree.iter('node') if item.get('package') == package
                and item.get('resource-id', '').split('/')[-1] == tag]
     need(len(matches) == 1, 'One exact avatar UI control required: ' + tag)
@@ -82,8 +82,11 @@ def node(tree, tag, package, *, enabled=None, selected=None):
     need(x2 > x1 and y2 > y1, 'Avatar control is not visible: ' + tag)
     if enabled is not None:
         need(item.get('enabled') == str(enabled).lower(), 'Avatar enabled state differs: ' + tag)
-    if selected is not None:
-        need(item.get('selected') == str(selected).lower(), 'Avatar selected state differs: ' + tag)
+    if checked is not None:
+        # Compose RadioButton semantics export checkable/checked on android.view.View;
+        # the actual selected card still has selected="false" in native UI XML.
+        need(item.get('checkable') == 'true', 'Avatar checkable state differs: ' + tag)
+        need(item.get('checked') == str(checked).lower(), 'Avatar checked state differs: ' + tag)
     return item
 
 
@@ -114,7 +117,7 @@ def verify_native(directory, read):
     for tree in (first, locked):
         node(tree, 'avatar_picker', 'black.mouse.home.debug')
         node(tree, 'avatar_choose', 'black.mouse.home.debug', enabled=False)
-    node(locked, 'avatar_' + RARE, 'black.mouse.home.debug', selected=True)
+    node(locked, 'avatar_' + RARE, 'black.mouse.home.debug', checked=True)
     need(any(item.get('text') == 'Sign in to one Mouse ID on two devices' for item in locked.iter('node')),
          'Native rare achievement explanation missing')
     return value
@@ -133,10 +136,10 @@ def verify_signed(directory, receipt):
     node(first, 'avatar_picker', package)
     node(first, 'avatar_choose', package, enabled=False)
     for name in ('00d-signed-avatar-selected', '04a-signed-avatar-restored', '04c-signed-avatar-unchanged'):
-        node(captures[name], 'avatar_' + COMMON, package, selected=True)
+        node(captures[name], 'avatar_' + COMMON, package, checked=True)
         node(captures[name], 'avatar_choose', package, enabled=True)
     locked = captures['04b-signed-avatar-rare-locked']
-    node(locked, 'avatar_' + RARE, package, selected=True)
+    node(locked, 'avatar_' + RARE, package, checked=True)
     node(locked, 'avatar_choose', package, enabled=False)
     need(any(item.get('text') == 'Sign in to one Mouse ID on two devices' for item in locked.iter('node')),
          'Signed rare achievement explanation missing')
