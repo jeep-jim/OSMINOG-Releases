@@ -224,3 +224,41 @@ requires Home with no picker inside the original single60-second post-launch
 budget, retaining all subsequent production58 preservation checks. Preparation
 must run fully again from the same frozen unsigned APK and existing signer;
 only a complete newly sealed candidate may supply a later publication anchor.
+
+## Published Mac with an unfinished website check
+
+Mac run `47313060735/2` completed preflight, prepare, fresh installed Mac and
+publication successfully. Release `469005265`, its tag at publisher `6418a5a1`,
+and the Mac59 feed were already public when the website job failed. That failure
+was a socket connection timeout for the first HTML page; the saved result has
+`pages: []`, `pass: false`, and no installer GET. The cause of the failed network
+connection is not established. The complete original attempt remains failed.
+
+The separate `verify-mouse659-macos-website.yml` continuation has only read
+permissions. Its closed pin identifies all five original jobs and all four
+attempt2 archives, including the failed website evidence. It checks the exact
+original publisher checkout, repeats the source/fresh/avatar/upgrade portable
+readers, and executes the original website verifier without changing its bytes,
+network limits or content checks. Original publication arguments remain
+`6418a5a1 / 47313060735 / 2`; actual new workflow identity is recorded separately,
+without environment overrides. The published registry and release snapshot must
+match before and after the complete website verification.
+
+The legacy Mac anchor still requires its original whole workflow to succeed.
+The explicit continuation variant additionally binds a distinct, wholly
+successful verifier workflow and its complete artifact to the original failed
+attempt with four successful publication stages. It cannot relabel that old run
+as successful, replace native evidence, rebuild a package or publish anything.
+TV activation still requires a completed and independently reviewed website
+result. The reviewed continuation pin is not itself website acceptance.
+
+The full Android preparation `47317010357/1` at publisher `e403d9cd` succeeded.
+Its sealed archive is `15831039682`, 292102258 bytes, SHA-256
+`acbe1726e438e82100601547923ad91e81fc0cf282706aea3672202db9d97400`.
+The signed APK is 272303425 bytes, SHA-256
+`e150fc6ea3d6b983444237f0c328f8224dd70db6f6aa8eb878f033ce19b4ad2c`.
+The real production58-to59 upgrade completed, including one actual Skip action
+and restored Home capture at 13.825 seconds within the original60-second budget.
+All old profile-preservation checks passed. This accepted seal belongs to the
+new preparation; the failed and unsealed `47313059591/1` is not reused as proof.
+Phone publication remains ordered after accepted Mac and TV website evidence.

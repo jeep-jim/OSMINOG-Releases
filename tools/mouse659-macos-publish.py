@@ -136,13 +136,25 @@ def validate_macos_publication_pin(anchor):
             'Published Mac59 release/source identities required')
     validate_file_pin(anchor['package'])
     website = anchor['website']
-    require(isinstance(website, dict) and set(website) == {'run', 'attempt', 'job', 'artifact'}
+    website_fields = {'run', 'attempt', 'job', 'artifact'}
+    require(isinstance(website, dict) and set(website) in (website_fields, website_fields | {'continuation'})
             and all(type(website[key]) is int and website[key] > 0 for key in ('run', 'attempt', 'job')),
             'Successful Mac website job must be pinned')
+    continuation = website.get('continuation')
+    if 'continuation' in website:
+        require(isinstance(continuation, dict)
+                and set(continuation) == {'schema', 'publisher', 'pinSHA256', 'publicationRun', 'publicationAttempt'}
+                and continuation['schema'] == 'mouse-mac59-website-continuation/v1'
+                and exact_sha(continuation['publisher'], 40) and exact_sha(continuation['pinSHA256'])
+                and all(type(continuation[key]) is int and continuation[key] > 0
+                        for key in ('publicationRun', 'publicationAttempt'))
+                and (continuation['publicationRun'], continuation['publicationAttempt']) != (website['run'], website['attempt']),
+                'Closed original publication and independent continuation identities required')
     artifact = website['artifact']
+    prefix = 'mouse59-website-continuation-' if continuation else 'mouse59-website-'
     require(isinstance(artifact, dict) and set(artifact) == {'id', 'name', 'size', 'sha256'}
             and type(artifact['id']) is int and artifact['id'] > 0
-            and artifact['name'] == 'mouse59-website-' + str(website['attempt']), 'Exact Mac website artifact required')
+            and artifact['name'] == prefix + str(website['attempt']), 'Exact Mac website artifact required')
     validate_file_pin({key: artifact[key] for key in ('size', 'sha256')})
 
 
@@ -522,9 +534,12 @@ def json_sha(value):
 
 def verify_macos_website_result(result, anchor):
     website = anchor['website']
+    continuation = website.get('continuation')
+    publication_run = continuation['publicationRun'] if continuation else website['run']
+    publication_attempt = continuation['publicationAttempt'] if continuation else website['attempt']
     require(result.get('schema') == 1 and result.get('version') == VERSION and result.get('scope') == 'macos'
-            and result.get('publisher') == anchor['publisher'] and result.get('publisherRun') == website['run']
-            and result.get('publisherAttempt') == website['attempt']
+            and result.get('publisher') == anchor['publisher'] and result.get('publisherRun') == publication_run
+            and result.get('publisherAttempt') == publication_attempt
             and result.get('receiptSHA256') == anchor['publicationReceiptSHA256']
             and result.get('publishedPlatforms') == ['macos'], 'Mac website proof belongs to another publication')
     require(all(result.get(key) is True for key in ('pass', 'publicFeedsVerified', 'catalogVerified',
@@ -625,17 +640,26 @@ def verify_published_macos(pin, state, output):
             and packages[0]['digest'] == 'sha256:' + anchor['package']['sha256']
             and packages[0]['browser_download_url'] == required['url'], 'Published Mac release installer differs')
     website = anchor['website']
+    continuation = website.get('continuation')
+    helper = None
+    if continuation:
+        spec = importlib.util.spec_from_file_location('mac59_site_continuation',
+                    Path(__file__).with_name('mouse659-macos-site-continuation.py'))
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+    verifier_sha = continuation['publisher'] if continuation else anchor['publisher']
+    verifier_workflow = helper.WORKFLOW if continuation else WORKFLOW
     base = f'repos/{RELEASE_REPO}/actions'
     run = api(f'{base}/runs/{website["run"]}/attempts/{website["attempt"]}')
     require(run['id'] == website['run'] and run['run_attempt'] == website['attempt']
-            and run['head_sha'] == anchor['publisher'] and run['path'] == WORKFLOW and run['head_branch'] == BRANCH
+            and run['head_sha'] == verifier_sha and run['path'] == verifier_workflow and run['head_branch'] == BRANCH
             and run['event'] in ('push', 'workflow_dispatch') and run['status'] == 'completed' and run['conclusion'] == 'success'
             and run['repository']['full_name'] == RELEASE_REPO and run['head_repository']['full_name'] == RELEASE_REPO,
             'Prior Mac publisher run was not successfully completed')
     job = api(f'{base}/jobs/{website["job"]}')
     require(job['id'] == website['job'] and job['name'] == 'website' and job['labels'] == ['ubuntu-24.04']
             and job['run_id'] == website['run'] and job['run_attempt'] == website['attempt']
-            and job['head_sha'] == anchor['publisher'] and job['status'] == 'completed' and job['conclusion'] == 'success',
+            and job['head_sha'] == verifier_sha and job['status'] == 'completed' and job['conclusion'] == 'success',
             'Prior Mac website verification job did not succeed')
     artifact = api(f'{base}/artifacts/{website["artifact"]["id"]}')
     verify_artifact_record(artifact, website['artifact'], run, job)
@@ -644,11 +668,15 @@ def verify_published_macos(pin, state, output):
     download_artifact(RELEASE_REPO, website['artifact'], archive)
     extract(archive, output)
     archive.unlink()
-    result = read(output / 'public-downloads.json')
+    continuation_result = helper.verify_completed(anchor, run, job, output) if helper else None
+    result = read(output / ('website/public-downloads.json' if helper else 'public-downloads.json'))
     verify_macos_website_result(result, anchor)
     current = verify_current_macos_website(anchor)
-    return {'anchor': anchor, 'releaseSnapshot': snapshot, 'websiteJob': job,
-            'websiteArtifact': artifact, 'websiteResult': result, 'currentWebsiteInstaller': current}
+    proof = {'anchor': anchor, 'releaseSnapshot': snapshot, 'websiteJob': job,
+             'websiteArtifact': artifact, 'websiteResult': result, 'currentWebsiteInstaller': current}
+    if continuation_result:
+        proof['continuation'] = continuation_result
+    return proof
 
 
 def archive_proof(directory, destination):

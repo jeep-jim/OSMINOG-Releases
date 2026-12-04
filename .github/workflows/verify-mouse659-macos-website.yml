@@ -1,0 +1,59 @@
+name: Verify published Mouse59 Mac website continuation
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse59-macos-website-continuation
+  cancel-in-progress: false
+jobs:
+  website:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify continuation refusal and original website contracts
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse659_macos_*.py' -v
+    - name: Require activated exact original publication pins
+      id: pin
+      run: python3 -B tools/mouse659-macos-site-continuation.py check-pin
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG-Releases
+        ref: ${{ steps.pin.outputs.publisher }}
+        path: original-publisher
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ steps.pin.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Recheck original proof chain and unchanged website gates without republishing
+      run: |
+        python3 -B tools/mouse659-macos-site-continuation.py run \
+          --original-tree "$GITHUB_WORKSPACE/original-publisher" \
+          --source-tree "$GITHUB_WORKSPACE/source" \
+          --output "$RUNNER_TEMP/mouse59-website-continuation"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: mouse59-website-continuation-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse59-website-continuation/
+        if-no-files-found: warn
+        retention-days: 14
+'on':
+  push:
+    branches:
+    - mouse/publish59-tv-only
+    paths:
+    - tools/mouse659-macos-site-continuation.json
+  workflow_dispatch: {}

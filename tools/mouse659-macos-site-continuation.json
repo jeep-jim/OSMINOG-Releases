@@ -1,0 +1,74 @@
+{
+  "schema": "mouse-mac59-website-continuation/v1",
+  "template": false,
+  "published": {
+    "publisher": "6418a5a1e74bcb2ffeb783bc2b72529911a193bb",
+    "source": "ee6a2de3dac61a6409a2b97aea9a6e386331fb60",
+    "sourceRun": 47309168723,
+    "sourceAttempt": 1,
+    "releaseId": 469005265,
+    "feedBlob": "b1661476e1ea537e4f843a51018a35fe9ff8c4ba",
+    "package": {
+      "size": 134332534,
+      "sha256": "3e723c573a8811f3b4736da5b2c81e7c7e2cd35e110f2b15a0c9fa818ff1ff56"
+    },
+    "releaseSnapshotSHA256": "2bc308d15baa930aae3d14b522aeff7835805bc1599797a0d3ff3c2d68c16b3a",
+    "publicationReceiptSHA256": "25c881210f50e76b7142617823be6458e34afb28e69aa68a77ee482077250625"
+  },
+  "publication": {
+    "run": 47313060735,
+    "attempt": 2,
+    "receiptSize": 2684420,
+    "jobs": {
+      "preflight": 144980119804,
+      "prepare": 144980277278,
+      "fresh-macos": 144980665063,
+      "publish": 144983707638,
+      "website": 144984953682
+    },
+    "artifacts": {
+      "prepared": {
+        "id": 15831585601,
+        "name": "mouse59-publisher-prepared-2",
+        "size": 272526993,
+        "sha256": "c98d00e651240c60b2b3b380be78c75b422e11af8c43916e3292e73e9a8ec7e0"
+      },
+      "fresh": {
+        "id": 15830717261,
+        "name": "mouse59-publisher-macos-2",
+        "size": 12433905,
+        "sha256": "5e047fbbe14eb2b15a4f645cbcd7b566c55e0382dcf2620bbf0392d8efe6ca9f"
+      },
+      "publication": {
+        "id": 15830697416,
+        "name": "mouse59-publication-2",
+        "size": 614016,
+        "sha256": "47f33eb43a1a21c6e79401dc5a445a914664b6af3ebfeb97ff683c2746e885ab"
+      },
+      "website": {
+        "id": 15830328839,
+        "name": "mouse59-website-2",
+        "size": 7492,
+        "sha256": "4eddb4729cf77d5581ae77f42aa6063b445983bdcef4e29aa71f2a459a4b33cf"
+      }
+    }
+  },
+  "verifiers": {
+    "tools/mouse659-macos-site.py": {
+      "size": 18008,
+      "sha256": "6f8a45093c63192d4a02e221c550b1b3eb9d752fcf77bfed20ce6ae4315e7441"
+    },
+    "tools/mouse659-macos-publish.py": {
+      "size": 53395,
+      "sha256": "ee6c221cc5b37c92abfbcdf6b16e67acfcd67f523c90b77fd14c68a41dba1eed"
+    },
+    ".github/workflows/publish-mouse659-macos.yml": {
+      "size": 9657,
+      "sha256": "368b2aba89e58eca3a82f5c656dae70033a3728243d9432a32b4cad20d838037"
+    },
+    "tools/mouse659-macos-pin.json": {
+      "size": 5048,
+      "sha256": "5c97a3eeb9583a909adec93bef5c385a53fc882e4ba5f9b5d5d7c3b13d974aa7"
+    }
+  }
+}
