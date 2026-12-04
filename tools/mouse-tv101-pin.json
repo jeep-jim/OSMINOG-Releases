@@ -1,0 +1,40 @@
+{
+  "schema": "mouse-tv-pin/v2",
+  "template": true,
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "artifacts": {
+    "candidate": {
+      "id": null,
+      "job": null,
+      "size": null,
+      "sha256": null,
+      "files": {}
+    },
+    "native": {
+      "id": null,
+      "job": null,
+      "size": null,
+      "sha256": null,
+      "files": {}
+    }
+  },
+  "existingFeed": {
+    "gitBlobSha": "a8e099f3396b8595d592890801978a1aba07d971",
+    "size": 883,
+    "sha256": "3b4115578697b480b23b342f2961c8dc83508786f1115a5a9026926633c90a61"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.tv",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-tv-android-v1.0.0/Mouse-TV-1.0.0-Android.apk",
+    "size": 1213665,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf",
+    "sha256": "3005b13e25f3171c40597f73f22c9c7498a3db22c96d39702b6ab3e0bfafcc9c"
+  },
+  "macosPublished": null,
+  "cross": null
+}

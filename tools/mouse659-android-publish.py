@@ -25,7 +25,7 @@ import zipfile
 
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
-SOURCE_BRANCH = 'mouse/port59-tv-only'
+SOURCE_BRANCH = 'mouse/tv59-remote-desktop-off'
 SOURCE_WORKFLOW = '.github/workflows/mouse-android-home59.yml'
 VERSION, CODE, PACKAGE = '6.0.59', 659, 'black.mouse.home'
 APK = 'Mouse-Home-6.0.59-Android.apk'

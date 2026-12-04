@@ -35,8 +35,8 @@ COMMON_JOBS = {'public-readiness', 'tv-contracts'}
 PLATFORM_JOBS = {'macos': {'mouse-arm64'}}
 PLATFORM_PROOFS = {'macos': ('macos',)}
 JOB_NAMES = {'public-readiness': 'Mouse59 public identity and file rendezvous readiness',
-             'tv-contracts': 'Mouse59 TV crypto, migration and shipped interface contracts',
-             'mouse-arm64': 'Mouse59 installed macOS arm64 TV controller'}
+             'tv-contracts': 'Mouse59 desktop Port removal and retained profile contracts',
+             'mouse-arm64': 'Mouse59 installed macOS arm64 without Port'}
 PROOF_NAMES = {'macos': 'mouse59-macos-arm64-verification-'}
 PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/linux/mouse-x64/latest.json', 'registry.json')
 PROTECTED_BASELINE = {
@@ -156,7 +156,7 @@ def configure(path):
             and pin.get('physicalPhoneVerified') is False and pin.get('fullAcceptance') is False,
             'Publication scope must remain explicit and truthful')
     require(exact_sha(pin.get('source'), 40) and pin.get('workflow') == SOURCE_WORKFLOW
-            and pin.get('branch') == 'mouse/port59-tv-only', 'Exact reviewed desktop source required')
+            and pin.get('branch') == 'mouse/tv59-remote-desktop-off', 'Exact reviewed desktop source required')
     require(exact_sha(pin.get('workflowSha256')), 'Exact source workflow bytes required')
     require(all(type(pin.get(key)) is int and pin[key] > 0 for key in ('run', 'attempt')),
             'Exact source run and attempt required')
@@ -174,7 +174,7 @@ def configure(path):
     require(len(set(ids)) == len(ids), 'Native jobs cannot reuse an identity')
     artifacts = pin.get('artifacts', {})
     expected = {pin['scope'] + '-candidate', *PLATFORM_PROOFS[pin['scope']]}
-    require(isinstance(artifacts, dict) and set(artifacts) == expected, 'Scoped candidate and every TV controller proof archive required')
+    require(isinstance(artifacts, dict) and set(artifacts) == expected, 'Scoped candidate and every desktop removal proof archive required')
     artifact_ids = []
     for key, item in artifacts.items():
         require(set(item) == {'id', 'name', 'job', 'size', 'sha256'} and type(item['id']) is int and item['id'] > 0,
@@ -217,7 +217,8 @@ def source_provenance(pin):
     base = f'repos/{SOURCE_REPO}/actions'
     run = api(f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}')
     require(run['id'] == pin['run'] and run['run_attempt'] == pin['attempt'] and run['head_sha'] == pin['source']
-            and run['head_branch'] == pin['branch'] and run['path'] == SOURCE_WORKFLOW and run['event'] == 'push'
+            and run['head_branch'] == pin['branch'] and run['path'] == SOURCE_WORKFLOW
+            and run['event'] in ('push', 'workflow_dispatch')
             and run['repository']['full_name'] == SOURCE_REPO and run['head_repository']['full_name'] == SOURCE_REPO
             and run['status'] == 'completed' and run['conclusion'] == 'success',
             'Source run identity or lifecycle differs from the reviewed source')
@@ -734,10 +735,8 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             label = 'macOS Apple Silicon' if kind == 'macos' else 'Windows x64'
             notes = f'Mouse {VERSION} — {label}.\n\n{text}\n\n'
             notes += f'Исходники `{pin["source"]}`, [native CI](https://github.com/{SOURCE_REPO}/actions/runs/{pin["run"]}), attempt{pin["attempt"]}. '
-            notes += 'Пакет повторно установлен на отдельном native runner издателя. Проверены настоящее окно приложения, ввод, шифрованное соединение с тестовым ТВ-приёмником и сохранение профиля после перезапуска.\n\n'
+            notes += 'Пакет повторно установлен на отдельном native runner издателя. Проверены настоящее окно приложения, ввод, отсутствие интерфейса и фонового подключения Порта, а также сохранение профиля после перезапуска.\n\n'
             notes += 'Проверены замена опубликованной Mac 6.0.58 и её настоящая кнопка обновления до 6.0.59 с сохранением профиля. Тест кнопки использует изолированную доставку тех же байтов кандидата.\n\n'
-            notes += 'Подключение телефона к ПК удалено. Порт отправляет ссылки и команды в Mouse TV. '
-            notes += 'Физический телевизор владельца не проверен. Android TV/Google TV и VIDAA — разные платформы; нативное приложение Mouse TV предназначено для Android TV/Google TV.\n\n'
             notes += ('Mac: ad-hoc подпись, без Developer ID/нотариализации и Touch ID entitlement.\n' if kind == 'macos'
                       else 'Windows: предварительная сборка без Authenticode.\n')
             (release_dir / 'README-Mouse-6.0.59.txt').write_text(notes, encoding='utf-8')

@@ -35,6 +35,30 @@ def mac_pin():
     return value
 
 
+def source_fixture(pin, event):
+    base = 'repos/' + M.SOURCE_REPO + '/actions'
+    repository = {'full_name': M.SOURCE_REPO, 'id': 11}
+    records = {f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}': {
+        'id': pin['run'], 'run_attempt': pin['attempt'], 'head_sha': pin['source'],
+        'head_branch': pin['branch'], 'path': M.SOURCE_WORKFLOW, 'event': event,
+        'repository': repository, 'head_repository': repository, 'status': 'completed', 'conclusion': 'success'},
+        f'repos/{M.SOURCE_REPO}/contents/{M.SOURCE_WORKFLOW}?ref={pin["source"]}': {
+            'type': 'file', 'encoding': 'base64', 'content': base64.b64encode(b'fixture workflow').decode()}}
+    for job in pin['jobs'].values():
+        records[f'{base}/jobs/{job["id"]}'] = {
+            'id': job['id'], 'name': job['name'], 'labels': [job['runner']],
+            'run_id': pin['run'], 'run_attempt': pin['attempt'], 'head_sha': pin['source'],
+            'status': 'completed', 'conclusion': 'success',
+            'started_at': '2026-12-04T00:00:00Z', 'completed_at': '2026-12-04T00:02:00Z'}
+    for item in pin['artifacts'].values():
+        records[f'{base}/artifacts/{item["id"]}'] = {
+            'id': item['id'], 'name': item['name'], 'expired': False,
+            'size_in_bytes': item['size'], 'digest': 'sha256:' + item['sha256'],
+            'workflow_run': {'id': pin['run'], 'head_sha': pin['source'], 'repository_id': 11, 'head_repository_id': 11},
+            'created_at': '2026-12-04T00:00:30Z', 'updated_at': '2026-12-04T00:01:00Z'}
+    return records
+
+
 class Mac59Refusals(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -89,6 +113,40 @@ class Mac59Refusals(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'workflow bytes'):
                 M.source_provenance(pin)
             self.assertEqual(api.call_count,2)
+
+    def test_only_push_or_manual_dispatch_may_supply_complete_exact_source_evidence(self):
+        pin = mac_pin()
+        for event in ('push', 'workflow_dispatch'):
+            records = source_fixture(pin, event)
+            with self.subTest(event=event), patch.object(M, 'api', side_effect=records.__getitem__) as api:
+                proof = M.source_provenance(pin)
+                self.assertEqual(proof['run']['event'], event)
+                self.assertEqual(set(proof['jobs']), set(pin['jobs']))
+                self.assertEqual(set(proof['artifacts']), set(pin['artifacts']))
+                self.assertEqual(api.call_count, len(records))
+        for event in ('pull_request', 'pull_request_target', 'workflow_run', 'schedule', 'repository_dispatch'):
+            records = source_fixture(pin, event)
+            with self.subTest(event=event), patch.object(M, 'api', side_effect=records.__getitem__) as api:
+                with self.assertRaisesRegex(ValueError, 'Source run identity'):
+                    M.source_provenance(pin)
+                self.assertEqual(api.call_count, 1)
+
+    def test_manual_dispatch_preserves_exact_commit_branch_job_and_artifact_attempt_checks(self):
+        pin = mac_pin()
+        base = 'repos/' + M.SOURCE_REPO + '/actions'
+        run_key = f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}'
+        job_key = f'{base}/jobs/{pin["jobs"]["mouse-arm64"]["id"]}'
+        artifact_key = f'{base}/artifacts/{pin["artifacts"]["macos"]["id"]}'
+        for key, field, value in (
+                (run_key, 'head_sha', 'f' * 40), (run_key, 'head_branch', 'main'),
+                (run_key, 'path', '.github/workflows/unreviewed.yml'),
+                (job_key, 'head_sha', 'f' * 40), (job_key, 'run_attempt', pin['attempt'] + 1),
+                (job_key, 'conclusion', 'skipped'), (artifact_key, 'created_at', '2026-12-03T23:59:00Z')):
+            records = source_fixture(pin, 'workflow_dispatch')
+            records[key][field] = value
+            with self.subTest(field=field, value=value), patch.object(M, 'api', side_effect=records.__getitem__):
+                with self.assertRaises(ValueError):
+                    M.source_provenance(pin)
 
     def test_registry_reads_canonical_tree_identity_and_refuses_truncation(self):
         commit, tree = '1'*40, '2'*40

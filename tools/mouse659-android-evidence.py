@@ -396,7 +396,8 @@ def verify_tv_port(directory, package):
         'home59-tv-retired-phone': {'oldPhoneServicesAbsent': True, 'oldPhonePermissionsAbsent': True, 'tvEntryVisible': True},
         'home59-tv-phone-control': {'realEncryptedSocket': True, 'localReceiverFixture': True, 'explicitUrlCommands': 1,
             'dpadOkReceived': True, 'phoneScreenOffDisconnect': True, 'wakeReconnectedWithoutNewApproval': True,
-            'automaticPlaybackStopSent': False},
+            'automaticPlaybackStopSent': False, 'pointerShownOnConnection': True,
+            'touchpadSignedMotion': True, 'pointerClickReceived': True, 'pointerScrollReceived': True},
         'home59-tv-one-click': {'rememberedPairUsed': True, 'requestedUrlCount': 1,
             'oldPhoneQrRejected': True, 'disconnectStoppedOnlyControl': True},
     }

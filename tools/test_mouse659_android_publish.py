@@ -60,7 +60,8 @@ def synthetic_tv_port(directory):
     values = {
         'home59-tv-retired-phone': dict(oldPhoneServicesAbsent=True, oldPhonePermissionsAbsent=True, tvEntryVisible=True),
         'home59-tv-phone-control': dict(realEncryptedSocket=True, localReceiverFixture=True, explicitUrlCommands=1,
-            dpadOkReceived=True, phoneScreenOffDisconnect=True, wakeReconnectedWithoutNewApproval=True, automaticPlaybackStopSent=False),
+            dpadOkReceived=True, phoneScreenOffDisconnect=True, wakeReconnectedWithoutNewApproval=True, automaticPlaybackStopSent=False,
+            pointerShownOnConnection=True, touchpadSignedMotion=True, pointerClickReceived=True, pointerScrollReceived=True),
         'home59-tv-one-click': dict(rememberedPairUsed=True, requestedUrlCount=1, oldPhoneQrRejected=True, disconnectStoppedOnlyControl=True),
     }
     def chunk(name, body):
