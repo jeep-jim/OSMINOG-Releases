@@ -1,24 +1,230 @@
 {
   "schema": "mouse-tv-pin/v2",
-  "template": true,
-  "source": null,
-  "run": null,
-  "attempt": null,
-  "workflowSha256": null,
+  "template": false,
+  "source": "ee6a2de3dac61a6409a2b97aea9a6e386331fb60",
+  "run": 47309168731,
+  "attempt": 1,
+  "workflowSha256": "f5c43e036de478e0d7b307c36f5696082e5a5fb75fecf4dc2409048b65109868",
   "artifacts": {
     "candidate": {
-      "id": null,
-      "job": null,
-      "size": null,
-      "sha256": null,
-      "files": {}
+      "id": 15828795288,
+      "size": 6253356,
+      "sha256": "39893329d3a19a1013c00c8c5e8487279918036004050b58aa307ddfbc043f38",
+      "job": 144959792506,
+      "files": {
+        "Mouse-TV-1.0.1-Android-unsigned.apk": {
+          "size": 1459573,
+          "sha256": "c6526b9c143da2307451e0e66661a8bdc2fa66ff43b9d34a02bb85765ad007be"
+        },
+        "app-debug.apk": {
+          "size": 1725906,
+          "sha256": "8685a88739e606bf414c41a525e8f198fa6cf92a21d9acde7f96a810b68b953d"
+        },
+        "app-debug-androidTest.apk": {
+          "size": 1834305,
+          "sha256": "4bc2e2e9e581561094fc6480ad5c3ba0fdd55cb7653d3394f079faf08a1b6788"
+        },
+        "app-release-androidTest.apk": {
+          "size": 1404187,
+          "sha256": "1cfa4f58f4218a0eea1d2c73bd5547b6cdc87b2bf8a5f78af23bffc664eba906"
+        },
+        "badging.txt": {
+          "size": 1131,
+          "sha256": "e53229908a6f8146204611da4eb11624698f14ae5b267cdbbbd65c649ad014bf"
+        },
+        "build.json": {
+          "size": 911,
+          "sha256": "c0f679a339de841c545ecce9e3ffad4217069b49906bafccdee0208b38875d96"
+        },
+        "manifest.txt": {
+          "size": 4720,
+          "sha256": "85f843c2686bd04210376556dc9356174c7761438caf1fcf7e4581fd5bab1819"
+        }
+      }
     },
     "native": {
-      "id": null,
-      "job": null,
-      "size": null,
-      "sha256": null,
-      "files": {}
+      "id": 15827567965,
+      "size": 1823501,
+      "sha256": "a76a16c2bd083efd08c2d30014b8122b17139f9678727da9ce6140f5b7eb9d8a",
+      "job": 144960600310,
+      "files": {
+        "device-properties.txt": {
+          "size": 16896,
+          "sha256": "986b00dd55ab9f3ae880219684d49d19cec3c585662f5d68dc5688a6822c0338"
+        },
+        "final-window.xml": {
+          "size": 34499,
+          "sha256": "b425d34a4016fe383cac80bb394f1e9bfe0094f321cc102461fe3bb87cbd5dec"
+        },
+        "final-screen.png": {
+          "size": 708740,
+          "sha256": "09152232069abbb5fae56c726d04de0f07c2ee478ae95ca3e9e88c8bf7dc5074"
+        },
+        "instrumentation.txt": {
+          "size": 5344,
+          "sha256": "36fcd043a783c87abf4a7f05c9d248993d108d3f2df26cf3178b889fce6d3f39"
+        },
+        "leanback-resolution.txt": {
+          "size": 125,
+          "sha256": "03ea2abf6dc668d78248ab8a7d44ce729d73b743b036e7809e295f1a349f63c8"
+        },
+        "logcat.txt": {
+          "size": 409294,
+          "sha256": "9c79313db55ecc1f15330130a094a8a4ceda4e282226c59449b35666277e7cda"
+        },
+        "native.json": {
+          "size": 1133,
+          "sha256": "1fb0a66832e3bfbaef2825b6e68609728160cc94753e471990e44dbe7bfe8f92"
+        },
+        "screenshots/filter-off-page.png": {
+          "size": 107686,
+          "sha256": "774133d167a31329b2e238a72942addb779f466911225f2ff801d487403f6318"
+        },
+        "screenshots/filter-off-page.xml": {
+          "size": 13335,
+          "sha256": "8a9de4720658eb4d0b17b317f3711dc732ecd5fa060dad7bde45ea1f24946a41"
+        },
+        "screenshots/filter-on-page.png": {
+          "size": 58967,
+          "sha256": "81169996b701bb06cfd599c79d6a8d02e6c3332c4d227c51dcf21ef741043f9e"
+        },
+        "screenshots/filter-on-page.xml": {
+          "size": 8362,
+          "sha256": "155ec6658944c51667990add74966f02cd97f4836381d46827b022f2f0290594"
+        },
+        "screenshots/home-dark.png": {
+          "size": 77651,
+          "sha256": "e26c95339543a43eb8758f47d9dfcc662b383d6714495f1fc4dfe93ab2d51667"
+        },
+        "screenshots/home-dark.xml": {
+          "size": 8895,
+          "sha256": "44f385e3dfbd60036259c726e21de29ae4a20f079eead2fde875451b16032bc2"
+        },
+        "screenshots/home-light.png": {
+          "size": 79847,
+          "sha256": "2844b27aac8be793372c4b7f9f2d2974cf9c698baa25c3110b798136be54f12d"
+        },
+        "screenshots/home-light.xml": {
+          "size": 8897,
+          "sha256": "4e0a95bdbb6fa01bcec6d2c08a33696afdd46774e4fcfbb613caa55e23a3f181"
+        },
+        "screenshots/keyboard-en-dpad.xml": {
+          "size": 35424,
+          "sha256": "410db0f2fd5e9e8449df7d498ede10bff1d826b54dd4da49e55254d45b51fa0c"
+        },
+        "screenshots/keyboard-en-dpad.png": {
+          "size": 130944,
+          "sha256": "3531d8140058382ec4700ad4563be5bdc908d52fdbcde4fad0a170876da60283"
+        },
+        "screenshots/keyboard-ru-dpad.png": {
+          "size": 139361,
+          "sha256": "c94af8d876dc9e98e05105023ade8f73240e19689f96393035f1f2a85c154e5f"
+        },
+        "screenshots/keyboard-ru-dpad.xml": {
+          "size": 38381,
+          "sha256": "274e60817f422e3433693a7ca0d34df6d7d02189a72783f8bdd38db2336cc62c"
+        },
+        "screenshots/phone-cursor-native-page-targets.png": {
+          "size": 17012,
+          "sha256": "bc2827a4e93dcd757f3d5f7a6e880ba4cb7c7f279110b96a9cb47153ec4076e8"
+        },
+        "screenshots/phone-cursor-native-page-targets.xml": {
+          "size": 4754,
+          "sha256": "7bf412d0c299a2b0d3fbef05da152e6791b17d1abd19176fa94103b3b44df672"
+        },
+        "screenshots/phone-dpad-viewport.json": {
+          "size": 156,
+          "sha256": "8dfbd9017ce7e4533e240caafd5c86e7e76fd3769e42acf288bdcc1f745565eb"
+        },
+        "screenshots/pointer-before-native-click.png": {
+          "size": 57738,
+          "sha256": "1684fc48bd2a23cfc0211b327d5f2579759188d17f23a5cad18f0e3b61558a6e"
+        },
+        "screenshots/pointer-before-native-click.xml": {
+          "size": 8372,
+          "sha256": "c6c266ecd2951be667b749b212db4812bb76bd5a253a64a2fef08e37d8647cba"
+        },
+        "screenshots/pointer-input-state.txt": {
+          "size": 56273,
+          "sha256": "3d96e95535c6263301f0e3ede47bb52f211a7284af72490c02a5a723ba37b2b4"
+        },
+        "screenshots/pointer-native-click-result.png": {
+          "size": 58251,
+          "sha256": "95b4171197564bbfb321740f6de468215f4cbb8ef346870d110af836236c9e9d"
+        },
+        "screenshots/pointer-native-click-result.xml": {
+          "size": 8373,
+          "sha256": "2bf10436a6ad67171cf320447bc77cd905b870b9e53ec4d783d35849eef2751e"
+        },
+        "screenshots/pointer-physical-and-dpad.png": {
+          "size": 58251,
+          "sha256": "95b4171197564bbfb321740f6de468215f4cbb8ef346870d110af836236c9e9d"
+        },
+        "screenshots/pointer-physical-and-dpad.xml": {
+          "size": 8373,
+          "sha256": "2bf10436a6ad67171cf320447bc77cd905b870b9e53ec4d783d35849eef2751e"
+        },
+        "screenshots/port-local-approval-and-dpad.png": {
+          "size": 79389,
+          "sha256": "1967b51a855c67e35a1706e3f1eaa978d2cdbf3410640e1e7f99ac8416dc9843"
+        },
+        "screenshots/port-local-approval-and-dpad.xml": {
+          "size": 9334,
+          "sha256": "456aed433f2bc56286fe3eea8647f1f45f4c50fabc5c54b2f2e8ea9df70073bd"
+        },
+        "screenshots/port-rejected-auth-and-replay.png": {
+          "size": 79436,
+          "sha256": "487dcfe09c84bbb7f8193f70720b53d7ee366b02ba3ca57d6644751bec03abe0"
+        },
+        "screenshots/port-rejected-auth-and-replay.xml": {
+          "size": 9334,
+          "sha256": "ff5358e9342a252eda1f025ec5e631385187ee14ecdf1844b336d04c70072b21"
+        },
+        "screenshots/port-video-after-controller-disconnect.png": {
+          "size": 8606,
+          "sha256": "b854faf79c7d4b85526d7395602eb7f0fd1c61bc0d751868491f95c69a97131d"
+        },
+        "screenshots/port-video-after-controller-disconnect.xml": {
+          "size": 4769,
+          "sha256": "13089bbcd6d245f4c3313e331bec8d5a3807e7656eb6bee6e1ff5b5defca9810"
+        },
+        "screenshots/settings-light.png": {
+          "size": 87961,
+          "sha256": "7feea89defe8faca1e2cf8d0c2b102cca141439c1bfbccd6549888318a1332fe"
+        },
+        "screenshots/settings-light.xml": {
+          "size": 14336,
+          "sha256": "1076667b0359fc6da82b2a914b00ba1e1dfd002d12e2b9ca71f2b15ceb1fc60a"
+        },
+        "screenshots/settings-persisted.png": {
+          "size": 89926,
+          "sha256": "3e12fc6df5f38e7d4553454e560f96c4ac17fbf224bf7058b9c8d71502efa0a8"
+        },
+        "screenshots/settings-persisted.xml": {
+          "size": 14339,
+          "sha256": "aaa403c274280bad57ca6347f79fc363a9dcb467c59e2e180dbc6112be782924"
+        },
+        "screenshots/video-back-to-browser.png": {
+          "size": 34790,
+          "sha256": "471d7c8aab009630f34dacdfcbf33d383825867d20551010ddd4303092d18935"
+        },
+        "screenshots/video-back-to-browser.xml": {
+          "size": 12712,
+          "sha256": "c7d5d00928d510a06ac4a1f0b3605b50b1f5185f1bde29c538ad0f3d704649ec"
+        },
+        "screenshots/video-fullscreen.png": {
+          "size": 23580,
+          "sha256": "32e5b09a7e0a567136f42424e004af81c359efcfbe82d253100fd5439a3ca96d"
+        },
+        "screenshots/video-fullscreen.xml": {
+          "size": 2642,
+          "sha256": "080089bb33bff7eb240e0c4b8f80d40f5426acd904c860cfb272cca385bee01b"
+        },
+        "uinput-environment.txt": {
+          "size": 129,
+          "sha256": "2f49cab31900cbafd5a084e9344f8bc09aa0e66b4434137f035203280d5a0060"
+        }
+      }
     }
   },
   "existingFeed": {
@@ -35,6 +241,113 @@
     "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf",
     "sha256": "3005b13e25f3171c40597f73f22c9c7498a3db22c96d39702b6ab3e0bfafcc9c"
   },
-  "macosPublished": null,
-  "cross": null
+  "macosPublished": {
+    "publisher": "6418a5a1e74bcb2ffeb783bc2b72529911a193bb",
+    "source": "ee6a2de3dac61a6409a2b97aea9a6e386331fb60",
+    "sourceRun": 47309168723,
+    "sourceAttempt": 1,
+    "releaseId": 469005265,
+    "feedBlob": "b1661476e1ea537e4f843a51018a35fe9ff8c4ba",
+    "package": {
+      "size": 134332534,
+      "sha256": "3e723c573a8811f3b4736da5b2c81e7c7e2cd35e110f2b15a0c9fa818ff1ff56"
+    },
+    "releaseSnapshotSHA256": "2bc308d15baa930aae3d14b522aeff7835805bc1599797a0d3ff3c2d68c16b3a",
+    "publicationReceiptSHA256": "25c881210f50e76b7142617823be6458e34afb28e69aa68a77ee482077250625",
+    "website": {
+      "run": 47321634450,
+      "attempt": 1,
+      "job": 145002322869,
+      "artifact": {
+        "id": 15834275804,
+        "name": "mouse59-website-continuation-1",
+        "size": 18094646,
+        "sha256": "10b3b64d6af570c3c1a48f7e662d793a71bf1bb50cb17dcc5de97c57e3b3b712"
+      },
+      "continuation": {
+        "schema": "mouse-mac59-website-continuation/v1",
+        "publisher": "3a9f5c458a2bf14418de8be8a1a47a9eb3e2858c",
+        "pinSHA256": "01d68a0f1a899b5967e6553972c657ae0af1b133721a620ec728405d3d26c966",
+        "publicationRun": 47313060735,
+        "publicationAttempt": 2
+      }
+    }
+  },
+  "cross": {
+    "run": 47309168634,
+    "attempt": 1,
+    "workflowSha256": "c0fbdd2f1eaf575a83c6386d7e81c5a7d8bcbcba10359c8975653d6caf3e7b3d",
+    "job": 144959792606,
+    "artifact": {
+      "id": 15827957282,
+      "size": 268938,
+      "sha256": "699e8c16b38da353c4e464ffc6ae61c89998dd54330c0d390714a7f1558d8066",
+      "files": {
+        "black.mouse.home.debug-device-properties.txt": {
+          "size": 24813,
+          "sha256": "4aa897284ff39b5630cfa35e2cc5bf5b957d6e6e0c4ba91aa95144c4d141d79d"
+        },
+        "black.mouse.tv.debug-device-properties.txt": {
+          "size": 16921,
+          "sha256": "b3f2f2d36a85626636dbf91200a508d9036e1a4fdca31f89212432baa873120f"
+        },
+        "boot/boot.json": {
+          "size": 1177,
+          "sha256": "1033735d42420f437ce4074801765b250474ea8941fde2903be8bf5e24a5432b"
+        },
+        "boot/phone-emulator.txt": {
+          "size": 13676,
+          "sha256": "31566e7cb613eb6b9c19b16a9b0b2a641e936315598d09ce0897ecc11536a6cc"
+        },
+        "boot/tv-emulator.txt": {
+          "size": 13954,
+          "sha256": "c642b1fa8e02d3b107471627c951a96581b29b21bcf9ff8a12ca6cb7d2e94262"
+        },
+        "cross.json": {
+          "size": 3421,
+          "sha256": "7d87d6149ed1bb6048f367861a011a58a226d781ec812dfa18c9ca9a4d2a5999"
+        },
+        "phone-after-wake.png": {
+          "size": 213441,
+          "sha256": "8531fb3d491a7cfd0c5ce2c2571abad634c7656383bb2e3c9702b284c64291f3"
+        },
+        "phone-after-wake.xml": {
+          "size": 36416,
+          "sha256": "a0e5e3c3105d12e74b07caa7eb890e90eb21c4116b6e6f2fab88c1a6eb4b3a6d"
+        },
+        "phone-instrumentation.txt": {
+          "size": 802,
+          "sha256": "6ef7a3cd0ba8763b17f7d59bee8f5095895cb0675dad1446987dcc39eec50637"
+        },
+        "phone-screen-off-power.txt": {
+          "size": 229534,
+          "sha256": "c8f20190ac8cb7201eb9f45877e8475a2549d3130e85e0f6980fbf403d3279bd"
+        },
+        "phone-unlock-pre-entry.json": {
+          "size": 26596,
+          "sha256": "d41c300e5fa6b332cc26224b89ab2e66413131f2219b08220cdf00b172d7ff35"
+        },
+        "phone-wake-diagnostics.json": {
+          "size": 17933,
+          "sha256": "905ea50f7507ca9d68027d397b37d22238fb1d3d178b9f06ed3aa40e502d2bf3"
+        },
+        "power-polls/001.txt": {
+          "size": 229534,
+          "sha256": "c8f20190ac8cb7201eb9f45877e8475a2549d3130e85e0f6980fbf403d3279bd"
+        },
+        "tv-after-phone-screen-off.png": {
+          "size": 8606,
+          "sha256": "b854faf79c7d4b85526d7395602eb7f0fd1c61bc0d751868491f95c69a97131d"
+        },
+        "tv-after-phone-screen-off.xml": {
+          "size": 4754,
+          "sha256": "ce68eaf223291e6d184700d0d5aecbee6970d606c76cd8ec518e088d8a9601c8"
+        },
+        "tv-instrumentation.txt": {
+          "size": 872,
+          "sha256": "7f0229636204144ac49eac7462a0d2d136e1c8691bc005723539412d34948323"
+        }
+      }
+    }
+  }
 }
