@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 spec = importlib.util.spec_from_file_location('publisher', Path(__file__).with_name('mouse-tv101-publish.py'))
@@ -75,6 +76,70 @@ class ArtifactRefusalTests(unittest.TestCase):
     def test_public_downloads_reject_unrelated_origins(self):
         with self.assertRaises(ValueError):
             publisher.public_bytes('https://example.com/foreign.apk', 1000)
+
+
+class CrossKeyguardEvidenceTests(unittest.TestCase):
+    """Parser refusal fixtures only; these do not claim an installed phone test."""
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.folder = self.root / 'input/cross'
+        self.folder.mkdir(parents=True)
+        self.pin = {'source': 'a' * 40, 'cross': {'run': 123, 'attempt': 1},
+                    'artifacts': {'candidate': {'files': {'app-debug.apk': {'sha256': 'b' * 64},
+                                                         'app-debug-androidTest.apk': {'sha256': 'c' * 64}}}}}
+        self.proof = {'schema': 'mouse659-tv101-cross/v1', 'source': 'a' * 40, 'harnessSource': 'a' * 40,
+                      'run': 123, 'attempt': 1, 'passed': True, 'twoInstalledApps': True,
+                      'phoneDisplayOffVerified': True, 'phoneKeyguardLockedVerified': True,
+                      'physicalPhoneVerified': False, 'physicalTvVerified': False,
+                      'tv': {'appSha256': 'b' * 64, 'testSha256': 'c' * 64},
+                      'phone': {'appSha256': 'd' * 64},
+                      'tvPlaybackWhilePhoneOff': {'continuedAfterPhoneScreenOff': True,
+                                                 'actualVideoRequests': 2, 'beforeSeconds': 3., 'afterSeconds': 4.5},
+                      'phoneAfterWake': {key: True for key in ('phoneDisplayOff', 'phoneKeyguardLocked',
+                          'phoneSecureKeyguardConfigured', 'phoneKeyguardUnlockedAfterWake',
+                          'reconnectedAfterWake', 'actualTvPauseObserved', 'actualTvPlayObserved')},
+                      'tests': list(publisher.CROSS_TESTS)}
+        for name, selector in zip(('phone-instrumentation.txt', 'tv-instrumentation.txt'), publisher.CROSS_TESTS):
+            cls, method = selector.split('#')
+            (self.folder / name).write_text('INSTRUMENTATION_STATUS: class=' + cls +
+                '\nINSTRUMENTATION_STATUS: test=' + method + '\nINSTRUMENTATION_STATUS_CODE: 0\nOK (1 test)\n')
+        original_read = publisher.read
+        patch = mock.patch.object(publisher, 'read', side_effect=lambda path:
+            {'source': 'a' * 40, 'debugApkSha256': 'd' * 64} if Path(path).name == 'mouse659-android-pin.json' else original_read(path))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def verify(self):
+        publisher.write(self.folder / 'cross.json', self.proof)
+        return publisher.verify_cross_receipt(self.pin, self.root)
+
+    def test_complete_synthetic_locked_playback_receipt_is_readable(self):
+        self.assertTrue(self.verify()['passed'])
+
+    def test_display_sleep_without_actual_secure_keyguard_is_refused(self):
+        targets = [(self.proof, 'phoneKeyguardLockedVerified')] + [
+            (self.proof['phoneAfterWake'], key) for key in
+            ('phoneKeyguardLocked', 'phoneSecureKeyguardConfigured', 'phoneKeyguardUnlockedAfterWake')]
+        for value, key in targets:
+            for invalid in (False, None, 1, 'true'):
+                value[key] = invalid
+                with self.subTest(key=key, invalid=invalid), self.assertRaises(ValueError):
+                    self.verify()
+            del value[key]
+            with self.subTest(key=key, missing=True), self.assertRaises(ValueError):
+                self.verify()
+            value[key] = True
+        self.verify()
+
+    def test_lock_flags_do_not_replace_actual_decoding_or_real_test_completion(self):
+        self.proof['tvPlaybackWhilePhoneOff']['afterSeconds'] = 3.1
+        with self.assertRaises(ValueError): self.verify()
+        self.proof['tvPlaybackWhilePhoneOff']['afterSeconds'] = 4.5
+        path = self.folder / 'phone-instrumentation.txt'
+        path.write_text(path.read_text().replace('STATUS_CODE: 0', 'STATUS_CODE: -3'))
+        with self.assertRaises(ValueError): self.verify()
 
 
 class UpgradeEvidenceTests(unittest.TestCase):

@@ -126,7 +126,10 @@ def draft(args):
         need(proof.get('source') == args.source and proof.get('harnessSource') == args.source
              and str(proof.get('run')) == str(shared['run']) and str(proof.get('attempt')) == str(shared['attempt'])
              and proof.get('passed') is True and proof.get('twoInstalledApps') is True
-             and proof.get('phoneDisplayOffVerified') is True, 'Cross artifact has no accepted two-app receipt')
+             and proof.get('phoneDisplayOffVerified') is True and proof.get('phoneKeyguardLockedVerified') is True
+             and all(proof.get('phoneAfterWake', {}).get(key) is True for key in
+                     ('phoneKeyguardLocked', 'phoneSecureKeyguardConfigured', 'phoneKeyguardUnlockedAfterWake')),
+             'Cross artifact has no accepted two-app secure-keyguard receipt')
         return {key: value for key, value in shared.items() if key != 'source'} | {
             'job': job['id'], 'artifact': {key: item[key] for key in ('id', 'size', 'sha256')} | {'files': files}}
 

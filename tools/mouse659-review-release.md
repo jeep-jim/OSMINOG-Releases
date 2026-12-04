@@ -53,6 +53,10 @@ though the final cross subobject has no separate source field.
 The phone debug APK digest comes from its exact successful native receipt. The TV
 publisher compares that digest with the actual phone APK installed in the two-app
 run, and compares both TV app and instrumentation digests with the TV candidate.
+The two-app receipt must now prove an actually configured, locked secure keyguard
+as well as the independently observed sleeping display. It must retain those
+sleep-time observations, genuine system unlock, subsequent reconnection and real
+TV pause/play. Earlier display-off-only receipts are refused even when successful.
 
 ## Activate the reviewed Mac and phone preparation pins
 

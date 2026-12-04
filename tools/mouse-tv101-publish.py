@@ -232,8 +232,9 @@ def verify_cross_receipt(pin, out):
             and proof.get('harnessSource') == pin['source'] and str(proof.get('run')) == str(cross['run'])
             and str(proof.get('attempt')) == str(cross['attempt']) and proof.get('passed') is True
             and proof.get('twoInstalledApps') is True and proof.get('phoneDisplayOffVerified') is True
+            and proof.get('phoneKeyguardLockedVerified') is True
             and proof.get('physicalPhoneVerified') is False and proof.get('physicalTvVerified') is False,
-            'Exact two-installed-app screen-off proof required')
+            'Exact two-installed-app secure-keyguard and screen-off proof required')
     tv = proof.get('tv', {})
     expected = pin['artifacts']['candidate']['files']
     require(tv.get('appSha256') == expected['app-debug.apk']['sha256']
@@ -246,8 +247,9 @@ def verify_cross_receipt(pin, out):
             and playback.get('afterSeconds', 0) - playback.get('beforeSeconds', 0) > .7,
             'Actual TV playback must progress with the phone display off')
     require(all(proof.get('phoneAfterWake', {}).get(k) is True for k in
-                ('phoneDisplayOff', 'reconnectedAfterWake', 'actualTvPauseObserved', 'actualTvPlayObserved')),
-            'Actual phone must reconnect and control the playing TV')
+                ('phoneDisplayOff', 'phoneKeyguardLocked', 'phoneSecureKeyguardConfigured',
+                 'phoneKeyguardUnlockedAfterWake', 'reconnectedAfterWake', 'actualTvPauseObserved', 'actualTvPlayObserved')),
+            'Actual phone must remain securely locked during playback, then unlock and control the playing TV')
     require(proof.get('tests') == list(CROSS_TESTS), 'Exact cross-device tests required')
     for file, test in zip(('phone-instrumentation.txt', 'tv-instrumentation.txt'), CROSS_TESTS):
         verify_instrumentation((directory / file).read_text(), test)
