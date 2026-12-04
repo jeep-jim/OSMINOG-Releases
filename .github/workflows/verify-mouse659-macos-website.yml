@@ -50,10 +50,12 @@ jobs:
         path: ${{ runner.temp }}/mouse59-website-continuation/
         if-no-files-found: warn
         retention-days: 14
+        include-hidden-files: true
 'on':
   push:
     branches:
     - mouse/publish59-tv-only
     paths:
     - tools/mouse659-macos-site-continuation.json
+    - .github/workflows/verify-mouse659-macos-website.yml
   workflow_dispatch: {}

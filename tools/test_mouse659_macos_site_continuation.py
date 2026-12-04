@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -332,6 +333,21 @@ class WebsiteContinuationRefusals(unittest.TestCase):
         for forbidden in ('contents: write', 'actions: write', 'secrets.', ' publish --', 'GITHUB_SHA:',
                           'GITHUB_RUN_ID:', 'GITHUB_RUN_ATTEMPT:', 'continue-on-error:', 'npm run build'):
             self.assertNotIn(forbidden, text)
+
+    def test_upload_retains_hidden_verifier_only_inside_the_owned_proof_directory(self):
+        text = (Path(__file__).resolve().parent.parent / C.WORKFLOW).read_text()
+        uploads = re.findall(r"    - uses: actions/upload-artifact@v4\n(.*?)(?=\n    - |\n'on':|\Z)", text, re.S)
+        self.assertEqual(len(uploads), 1)
+        values = dict(re.findall(r'^        ([a-z-]+): (.+)$', uploads[0], re.M))
+        self.assertEqual(values, {'name': 'mouse59-website-continuation-${{ github.run_attempt }}',
+            'path': '${{ runner.temp }}/mouse59-website-continuation/', 'if-no-files-found': 'warn',
+            'retention-days': '14', 'include-hidden-files': 'true'})
+        paths = text.split('    paths:\n', 1)[1].split('  workflow_dispatch:', 1)[0]
+        self.assertEqual(paths.splitlines(), ['    - ' + C.PIN_PATH, '    - ' + C.WORKFLOW])
+        # Uploading only the owned proof tree retains the pinned public original
+        # workflow under .github; the workspace and runner home are never inputs.
+        self.assertNotIn('github.workspace', uploads[0])
+        self.assertNotIn('~/', uploads[0])
 
 
 if __name__ == '__main__':

@@ -262,3 +262,11 @@ and restored Home capture at 13.825 seconds within the original60-second budget.
 All old profile-preservation checks passed. This accepted seal belongs to the
 new preparation; the failed and unsealed `47313059591/1` is not reused as proof.
 Phone publication remains ordered after accepted Mac and TV website evidence.
+
+Continuation `47320333253/1` at `7186b962` completed every website check, but its
+uploaded proof archive failed the independent consumer: the upload action's
+default hidden-file exclusion omitted the pinned original `.github/workflows`
+file. That archive is not an accepted Mac anchor. The narrow correction includes
+hidden files only within this workflow's isolated proof output and reruns the
+read-only continuation; the original verifier, pin, installer and all consumer
+requirements remain unchanged. The earlier incomplete archive is retained.
