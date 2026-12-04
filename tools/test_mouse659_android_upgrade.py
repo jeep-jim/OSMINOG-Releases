@@ -1,5 +1,6 @@
 """Refusals and real loopback fixture checks; synthetic receipts never publish."""
 import copy
+import hashlib
 from http.cookiejar import CookieJar
 import importlib.util
 import json
@@ -36,6 +37,25 @@ def tree(*nodes):
     root = ET.Element('hierarchy')
     root.extend(nodes)
     return root
+
+
+def failed_upgrade_avatar_xml():
+    folder = Path(__file__).with_name('testfixtures') / 'mouse659-upgrade-avatar-offer'
+    record = json.loads((folder / 'manifest.json').read_text())
+    raw = (folder / record['file']).read_bytes()
+    assert record['run'] == 47313059591 and record['wholeRunConclusion'] == 'failure'
+    assert len(raw) == record['bytes'] == 36089
+    assert hashlib.sha256(raw).hexdigest() == record['sha256'] == '7c32c94076ef2413d847afa6bff561b3e1f7fb5894994d64784fc2b091e3f7cd'
+    return raw
+
+
+def unit_avatar_action(folder):
+    bounds = list(U.rect(U.avatar_offer_skip_control(ET.fromstring((folder / 'new-avatar-offer.xml').read_bytes()))))
+    left, top, right, bottom = bounds
+    return {'schema': 'mouse-home58-upgrade-avatar-skip/v1', 'package': U.PACKAGE, 'control': 'avatar_skip',
+            'bounds': bounds, 'command': ['shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2)],
+            'beforeXmlSha256': U.sha(folder / 'new-avatar-offer.xml'), 'beforePngSha256': U.sha(folder / 'new-avatar-offer.png'),
+            'budgetSeconds': 60, 'tapStartedSeconds': 2, 'tapCompletedSeconds': 3, 'homeVisibleSeconds': 5, 'returnCode': 0}
 
 
 def actual_http_fixture(folder):
@@ -118,6 +138,8 @@ class ProductionUpgradeTests(unittest.TestCase):
             self.xml(name, tree(node(**{'resource-id': 'welcome_screen'}), node(**{'resource-id': 'welcome_continue'}),
                                 node(**{'resource-id': 'welcome_language_en', 'selected': 'true'})))
         self.xml('new-restored-home', tree(node(**{'resource-id': 'home_address'})))
+        (self.folder / 'new-avatar-offer.xml').write_bytes(failed_upgrade_avatar_xml())
+        write('avatar-skip.json', unit_avatar_action(self.folder))
         (self.folder / 'runtime-errors.txt').write_text('')
         U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
         return pin, meta, proof
@@ -158,7 +180,8 @@ class ProductionUpgradeTests(unittest.TestCase):
     def test_signed_upgrade_requires_real_baseline_exact_installed_bytes_and_distinct_process(self):
         pin, meta, proof = self.fixture()
         for change in ({'inAppUpdaterUsed': True}, {'physicalPhoneVerified': True}, {'processAfter': 1234}, {'fromCode': 653},
-                       {'uidPreserved': False}, {'cookiePreserved': False}, {'explicitBaselineWelcomeChoice': False}):
+                       {'uidPreserved': False}, {'cookiePreserved': False}, {'explicitBaselineWelcomeChoice': False},
+                       {'upgradeAvatarOfferVisible': False}, {'upgradeAvatarSkipped': False}):
             P.write_json(self.folder / 'receipt.json', {**proof, **change})
             with self.subTest(change=change), self.assertRaises(ValueError): U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
         P.write_json(self.folder / 'receipt.json', proof)
@@ -195,6 +218,28 @@ class ProductionUpgradeTests(unittest.TestCase):
         path = self.folder / 'old-windows.png'
         path.unlink()
         with self.assertRaises(ValueError): U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
+
+    def test_upgrade_avatar_flags_cannot_replace_raw_offer_native_skip_and_home(self):
+        pin, meta, _ = self.fixture()
+        path = self.folder / 'avatar-skip.json'
+        original = P.read_json(path)
+        changes = ({'returnCode': 1}, {'returnCode': False}, {'package': 'foreign.application'},
+                   {'command': ['shell', 'input', 'tap', '1', '1']}, {'bounds': [1, 1, 2, 2]},
+                   {'beforeXmlSha256': '0' * 64}, {'beforePngSha256': '0' * 64},
+                   {'budgetSeconds': 61}, {'tapStartedSeconds': -1}, {'tapCompletedSeconds': 1},
+                   {'homeVisibleSeconds': 60}, {'budgetSeconds': float('inf')}, {'homeVisibleSeconds': float('nan')})
+        for change in changes:
+            P.write_json(path, {**original, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
+        P.write_json(path, original)
+        self.xml('new-restored-home', tree(node(**{'resource-id': 'home_address'}),
+                                          node(**{'resource-id': 'avatar_picker', 'enabled': 'false'})))
+        with self.assertRaises(ValueError): U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
+        self.xml('new-restored-home', tree(node(**{'resource-id': 'home_address'})))
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing or oversized private stage record'):
+            U.verify_upgrade_evidence(pin, self.folder, meta, P.read_json)
 
     def test_raw_server_evidence_rejects_reseeding_replayed_challenge_or_cookie_loss(self):
         pin, meta, _ = self.fixture()
@@ -399,6 +444,110 @@ class ProductionHierarchyTests(unittest.TestCase):
             command.reset_mock(); hierarchy.reset_mock()
             U.failure_diagnostics(command, hierarchy, self.folder, 100, original)
             command.assert_not_called(); hierarchy.assert_not_called()
+
+
+class UpgradeAvatarTransitionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+        self.offer = ET.fromstring(failed_upgrade_avatar_xml())
+        self.home = tree(node(**{'resource-id': 'home_address'}))
+
+    def exercise(self, steps, *, global_deadline=100, command_delay=1, return_code=0):
+        """Actual failed XML plus synthetic clock/command results; no Android pass claim."""
+        steps = iter(steps)
+        self.now, self.actions, self.reads = [0.0], [], []
+        end = min(60, global_deadline)
+
+        def hierarchy(name, image=False, *, end):
+            expected_name, value, observed_at = next(steps)
+            self.assertEqual(name, expected_name)
+            self.assertEqual(end, min(60, global_deadline))
+            self.reads.append((name, image, end))
+            self.now[0] = max(self.now[0], observed_at)
+            (self.folder / (name + '.xml')).write_bytes(ET.tostring(value))
+            if image:
+                # Structural unit fixture only; the real runner takes an unmodified screencap.
+                (self.folder / (name + '.png')).write_bytes(b'\x89PNG\r\n\x1a\n' + bytes(1001))
+            return copy.deepcopy(value)
+
+        def command(*args, timeout, allow_failure):
+            self.assertTrue(allow_failure)
+            self.assertEqual(args, ('shell', 'input', 'tap', '249', '2158'))
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, end - self.now[0])
+            self.actions.append((args, timeout))
+            self.now[0] += command_delay
+            return subprocess.CompletedProcess(args, return_code, b'')
+
+        with patch.object(U.time, 'monotonic', side_effect=lambda: self.now[0]), \
+                patch.object(U.time, 'sleep', side_effect=lambda seconds: self.now.__setitem__(0, self.now[0] + seconds)):
+            return U.skip_upgrade_avatar_offer(hierarchy, command, self.folder, global_deadline)
+
+    def test_actual_failed_offer_requires_one_native_skip_before_restored_home(self):
+        self.assertEqual(U.rect(U.avatar_offer_skip_control(self.offer)), (42, 2095, 457, 2221))
+        restored = self.exercise([('current-window', self.home, 1), ('current-window', self.offer, 2),
+                                 ('new-avatar-offer', self.offer, 3), ('current-window', self.offer, 5),
+                                 ('current-window', self.home, 6), ('new-restored-home', self.home, 7)], global_deadline=8)
+        self.assertTrue(U.upgrade_home_visible(restored))
+        self.assertEqual(len(self.actions), 1)
+        self.assertEqual(self.actions[0][1], 5)
+        self.assertEqual([name for name, image, end in self.reads if image], ['new-avatar-offer', 'new-restored-home'])
+        proof = U.verify_upgrade_avatar_transition(self.folder, P.read_json)
+        self.assertEqual(proof['budgetSeconds'], 8)
+        self.assertEqual(proof['homeVisibleSeconds'], 7)
+
+    def test_locked_foreign_missing_duplicate_or_disabled_offer_never_taps(self):
+        def find(value, tag):
+            return next(n for n in value.iter('node') if U.tag_name(n) == tag)
+        changes = (
+            lambda v: find(v, 'avatar_skip').set('enabled', 'false'),
+            lambda v: find(v, 'avatar_skip').set('package', 'foreign.application'),
+            lambda v: find(v, 'avatar_skip').set('resource-id', 'missing_skip'),
+            lambda v: find(v, 'avatar_skip').set('bounds', '[0,0][0,0]'),
+            lambda v: find(v, 'avatar_picker').set('package', 'foreign.application'),
+            lambda v: find(v, 'avatar_choose').set('enabled', 'true'),
+            lambda v: find(v, 'avatar_mouse-m10-lev').set('checked', 'true'),
+            lambda v: v.append(copy.deepcopy(find(v, 'avatar_skip'))),
+        )
+        for change in changes:
+            offered = copy.deepcopy(self.offer)
+            change(offered)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.exercise([('current-window', self.offer, 1), ('new-avatar-offer', offered, 2)])
+            self.assertEqual(self.actions, [])
+
+    def test_early_home_without_actual_offer_cannot_satisfy_upgrade(self):
+        with self.assertRaisesRegex(ValueError, 'control deadline exceeded'):
+            self.exercise([('current-window', self.home, 60)])
+        self.assertEqual(self.actions, [])
+
+    def test_offer_action_home_and_capture_cannot_extend_original_deadline(self):
+        cases = [
+            ([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 60)], 1, 0),
+            ([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 10)], 50, 1),
+            ([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 2), ('current-window', self.home, 60)], 1, 1),
+            ([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 2),
+              ('current-window', self.home, 4), ('new-restored-home', self.home, 60)], 1, 1),
+        ]
+        for steps, delay, actions in cases:
+            with self.subTest(steps=steps), self.assertRaisesRegex(ValueError, 'deadline exceeded'):
+                self.exercise(steps, command_delay=delay)
+            self.assertEqual(len(self.actions), actions)
+            if actions:
+                self.assertNotIn('homeVisibleSeconds', P.read_json(self.folder / 'avatar-skip.json'))
+
+    def test_failed_skip_or_remaining_overlay_cannot_be_accepted(self):
+        with self.assertRaisesRegex(ValueError, 'Skip action failed'):
+            self.exercise([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 2)], return_code=1)
+        self.assertEqual(len(self.actions), 1)
+        overlay = copy.deepcopy(self.home)
+        overlay.append(node(**{'resource-id': 'avatar_picker', 'enabled': 'false'}))
+        with self.assertRaisesRegex(ValueError, 'deadline exceeded'):
+            self.exercise([('current-window', self.offer, 1), ('new-avatar-offer', self.offer, 2),
+                           ('current-window', overlay, 59), ('current-window', overlay, 60)])
+        self.assertEqual(len(self.actions), 1)
 
 
 if __name__ == '__main__':

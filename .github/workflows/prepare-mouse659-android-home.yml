@@ -146,4 +146,7 @@ jobs:
     paths:
     - .github/workflows/prepare-mouse659-android-home.yml
     - tools/mouse659-android-pin.json
+    - tools/mouse659-android-upgrade.py
+    - tools/test_mouse659_android_upgrade.py
+    - tools/testfixtures/mouse659-upgrade-avatar-offer/**
   workflow_dispatch: {}

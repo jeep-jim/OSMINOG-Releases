@@ -27,12 +27,13 @@ BASELINE = {
     'signerSha256': SIGNER,
 }
 CAPTURES = {'old-appearance', 'seed-a', 'seed-b', 'old-windows', 'old-bookmarks',
-            'old-welcome', 'old-welcome-choice', 'new-restored-home', 'new-home', 'new-windows',
+            'old-welcome', 'old-welcome-choice', 'new-avatar-offer', 'new-restored-home', 'new-home', 'new-windows',
             'restored-a', 'restored-b', 'new-appearance', 'new-bookmarks', 'bookmark-opened'}
 FLAGS = {'passed', 'emptyOwnedEmulator', 'actualSigned58Installed', 'sameSigner', 'actualApkOverInstall',
          'uidPreserved', 'processReplaced', 'twoWindowIdsPreserved', 'twoWindowUrlsPreserved',
          'bookmarkPreserved', 'themePreserved', 'languagePreserved', 'cookiePreserved',
-         'localStoragePreserved', 'readOnlyAfterBoundary', 'baselineWelcomeVisible', 'explicitBaselineWelcomeChoice', 'completedWelcomePreserved'}
+         'localStoragePreserved', 'readOnlyAfterBoundary', 'baselineWelcomeVisible', 'explicitBaselineWelcomeChoice', 'completedWelcomePreserved',
+         'upgradeAvatarOfferVisible', 'upgradeAvatarSkipped'}
 
 
 def need(value, message):
@@ -188,6 +189,94 @@ def wait_control(hierarchy, tag, deadline):
         if remaining > 0:
             time.sleep(min(.3, remaining))
     raise ValueError('Production upgrade native control unavailable: ' + tag)
+
+
+def avatar_offer_skip_control(tree):
+    """Require the new, unselected offer for this old58 guest without an avatar."""
+    controls = {}
+    for tag, enabled in (('avatar_picker', 'true'), ('avatar_skip', 'true'), ('avatar_choose', 'false')):
+        rows = [node for node in tree.iter('node') if node.get('package') == PACKAGE and tag_name(node) == tag]
+        need(len(rows) == 1 and rows[0].get('enabled') == enabled, 'Actual unselected upgrade avatar offer required: ' + tag)
+        bounds = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', rows[0].get('bounds', ''))
+        need(bounds is not None, 'Upgrade avatar control bounds missing: ' + tag)
+        left, top, right, bottom = map(int, bounds.groups())
+        need(right > left and bottom > top, 'Upgrade avatar control is not visible: ' + tag)
+        controls[tag] = rows[0]
+    presets = [node for node in tree.iter('node') if node.get('package') == PACKAGE
+               and tag_name(node).startswith('avatar_mouse-')]
+    need(presets and all(node.get('checkable') == 'true' and node.get('checked') == 'false' for node in presets),
+         'Upgrade offer must not contain a preselected or locked selected avatar')
+    return controls['avatar_skip']
+
+
+def upgrade_home_visible(tree):
+    return (control(tree, 'home_address') is not None
+            and not any(node.get('package') == PACKAGE and tag_name(node) in ('avatar_picker', 'welcome_screen')
+                        for node in tree.iter('node')))
+
+
+def skip_upgrade_avatar_offer(hierarchy, command, folder, global_deadline):
+    """One native Skip; offer, action and restored Home share the old60s budget."""
+    started = time.monotonic()
+    end = min(global_deadline, started + 60)
+    wait_control(hierarchy, 'avatar_picker', end)  # An early Home cannot hide a later asynchronous offer.
+    offered = hierarchy('new-avatar-offer', image=True, end=end)
+    skip = avatar_offer_skip_control(offered)
+    left, top, right, bottom = rect(skip)
+    args = ('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
+    action = {'schema': 'mouse-home58-upgrade-avatar-skip/v1', 'package': PACKAGE, 'control': 'avatar_skip',
+              'bounds': [left, top, right, bottom], 'command': list(args),
+              'beforeXmlSha256': sha(folder / 'new-avatar-offer.xml'),
+              'beforePngSha256': sha(folder / 'new-avatar-offer.png'), 'budgetSeconds': end - started}
+    tap_started = time.monotonic()
+    remaining = end - tap_started
+    need(remaining > 0, 'Production upgrade avatar deadline exceeded before Skip')
+    action['tapStartedSeconds'] = tap_started - started
+    result = command(*args, timeout=min(45, remaining), allow_failure=True)
+    action.update(returnCode=result.returncode, tapCompletedSeconds=time.monotonic() - started)
+    write(folder / 'avatar-skip.json', action)
+    need(result.returncode == 0, 'Actual production avatar Skip action failed')
+    need(time.monotonic() < end, 'Production upgrade avatar deadline exceeded after Skip')
+    while time.monotonic() < end:
+        snapshot = hierarchy('current-window', end=end)
+        need(time.monotonic() < end, 'Production upgrade avatar deadline exceeded after Skip')
+        if upgrade_home_visible(snapshot):
+            restored = hierarchy('new-restored-home', image=True, end=end)
+            visible_at = time.monotonic()
+            need(visible_at < end, 'Production upgrade avatar capture deadline exceeded')
+            need(upgrade_home_visible(restored), 'Actual Home must remain visible after avatar Skip')
+            action['homeVisibleSeconds'] = visible_at - started
+            write(folder / 'avatar-skip.json', action)
+            return restored
+        remaining = end - time.monotonic()
+        if remaining > 0:
+            time.sleep(min(.3, remaining))
+    raise ValueError('Production upgrade Home unavailable after avatar Skip')
+
+
+def verify_upgrade_avatar_transition(folder, read):
+    """Read the actual offer, one bounded native tap and the resulting Home."""
+    skip = avatar_offer_skip_control(read_tree(folder, 'new-avatar-offer'))
+    bounds = list(rect(skip))
+    left, top, right, bottom = bounds
+    action = read(folder / 'avatar-skip.json')
+    need(type(action) is dict and set(action) == {'schema', 'package', 'control', 'bounds', 'command',
+         'beforeXmlSha256', 'beforePngSha256', 'budgetSeconds', 'tapStartedSeconds', 'tapCompletedSeconds',
+         'returnCode', 'homeVisibleSeconds'}, 'Complete actual upgrade avatar Skip observation required')
+    need(action['schema'] == 'mouse-home58-upgrade-avatar-skip/v1' and action['package'] == PACKAGE
+         and action['control'] == 'avatar_skip' and action['bounds'] == bounds
+         and action['command'] == ['shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2)]
+         and type(action['returnCode']) is int and action['returnCode'] == 0
+         and action['beforeXmlSha256'] == sha(folder / 'new-avatar-offer.xml')
+         and action['beforePngSha256'] == sha(folder / 'new-avatar-offer.png'),
+         'Actual native Skip must match the captured enabled control')
+    fields = ('budgetSeconds', 'tapStartedSeconds', 'tapCompletedSeconds', 'homeVisibleSeconds')
+    need(all(type(action[name]) in (int, float) for name in fields)
+         and 0 < action['budgetSeconds'] <= 60
+         and 0 <= action['tapStartedSeconds'] <= action['tapCompletedSeconds'] <= action['homeVisibleSeconds'] < action['budgetSeconds'],
+         'Avatar offer, Skip and restored Home must share the original60-second deadline')
+    need(upgrade_home_visible(read_tree(folder, 'new-restored-home')), 'Raw Home must be visible without avatar or welcome overlays')
+    return action
 
 
 def contains_text(node, value):
@@ -584,8 +673,7 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         need(after['uid'] == before['uid'], 'Production update replaced the existing application identity')
         installed_bytes('installed59-apk', meta)
         launch('launch59')
-        wait_tag('home_address')
-        restored = hierarchy('new-restored-home', image=True)
+        restored = skip_upgrade_avatar_offer(hierarchy, command, folder, deadline)
         need(control(restored, 'welcome_screen') is None, 'Completed Home58 welcome must not repeat after the update')
         check_page('b', 'restored', 'new-home', fixture.sealed_at)
         process_after = pid()
@@ -743,6 +831,7 @@ def verify_upgrade_evidence(pin, folder, meta, read):
     restored = read_tree(folder, 'new-restored-home')
     need(control(restored, 'home_address') is not None and control(restored, 'welcome_screen') is None,
          'Completed welcome must remain completed in the real updated production UI')
+    verify_upgrade_avatar_transition(folder, read)
     errors = (folder / 'runtime-errors.txt').read_text()
     need('FATAL EXCEPTION' not in errors and 'Process: ' + PACKAGE not in errors, 'Production upgrade runtime crash evidence found')
     return proof

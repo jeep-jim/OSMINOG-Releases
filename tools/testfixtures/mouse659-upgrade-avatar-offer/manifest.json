@@ -1,0 +1,19 @@
+{
+  "schema": "mouse59-upgrade-avatar-fixture/v1",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "publisher": "6418a5a1e74bcb2ffeb783bc2b72529911a193bb",
+  "run": 47313059591,
+  "attempt": 1,
+  "wholeRunConclusion": "failure",
+  "artifact": {
+    "id": 15830665552,
+    "size": 290904715,
+    "sha256": "a9fc03e0285f584dfa0f96914bbddf9bb6253907f5e5ef9fc06ad9295ad2b716"
+  },
+  "member": "signed/upgrade58/failure-window.xml",
+  "file": "failure-window.xml",
+  "bytes": 36089,
+  "sha256": "7c32c94076ef2413d847afa6bff561b3e1f7fb5894994d64784fc2b091e3f7cd",
+  "unalteredArchivedBytes": true,
+  "purpose": "Read-only regression input showing the new first-avatar offer; not successful Android upgrade acceptance."
+}

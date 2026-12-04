@@ -192,3 +192,35 @@ readbacks. Keep all pins inactive until their required real run identities and
 bytes exist. If a publication has already created its release or advanced its
 feed before a later failure, inspect the exact receipt and public state before
 resuming; the existing tools refuse blind recreation of an existing release.
+
+## Source10 preparation record — 4 December 2026
+
+Accepted product source: `ee6a2de3dac61a6409a2b97aea9a6e386331fb60`.
+Complete source runs: Mac `47309168723/1`, Android `47309168653/1`,
+TV `47309168731/1`, cross `47309168634/1`. The Android native receipt and
+cross run bind the same debug APK. Initial publisher commit:
+`6418a5a1e74bcb2ffeb783bc2b72529911a193bb`.
+
+Mac publisher `47313060735/1` was rejected before publication. The installed
+read process returned renderer timestamps `[20546.066, 20546.066]`, which the
+existing Glass guard correctly refused before its first native capture. The
+cause of those equal engine timestamps is unknown; no material/compositor
+failure or cause-fixed claim follows from the missing capture. Full raw evidence
+and the unchanged Mac58 feed/release state were retained. One complete unchanged
+attempt2 was started from the root preflight job, which also reruns every
+dependent job. Source, publisher, pins, packages, assertions and deadlines stay
+identical; attempt1 remains rejected. A later success must supply its own fresh
+native, upgrade and public delivery evidence.
+
+Android preparation `47313059591/1` also remains rejected and unsealed. Its
+actual signed59 install, avatar selection, process death and restored-choice
+checks passed. The production58-to59 exercise then encountered the new first
+avatar offer and incorrectly waited directly for `home_address`. The retained
+actual PNG/XML show the restored owned page behind `avatar_picker`, enabled
+`avatar_skip`, and disabled `avatar_choose`. This is a missing fixture action;
+the failed preparation is not accepted as a completed upgrade or a sealed APK.
+The scoped correction observes that offer, performs its real Skip action and
+requires Home with no picker inside the original single60-second post-launch
+budget, retaining all subsequent production58 preservation checks. Preparation
+must run fully again from the same frozen unsigned APK and existing signer;
+only a complete newly sealed candidate may supply a later publication anchor.
