@@ -1,0 +1,267 @@
+name: Audit completed Mouse60 Android publication
+'on':
+  push:
+    branches: [mouse/audit60-android-publication]
+    paths:
+      - .github/workflows/audit-mouse660-android-publication.yml
+      - tools/mouse660-publication-audit-android.py
+      - tools/mouse660-android-publication-audit-context.json
+      - tools/mouse660-reviewed-signed21-audit.json
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse60-android-publication-audit
+  cancel-in-progress: false
+jobs:
+  android-publication-artifact:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/audit-mouse660-android-publication.yml
+            /tools/mouse660-publication-audit-android.py
+            /tools/mouse660-android-publication-audit-context.json
+            /tools/mouse660-reviewed-signed21-audit.json
+      - name: Require actual successful Android publication and reviewed Mac audit
+        id: binding
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, json, os, re, shutil, subprocess
+          from pathlib import Path
+          def need(value, message):
+              if not value:
+                  raise ValueError(message)
+          def parse(raw):
+              def unique(rows):
+                  result = dict(rows)
+                  need(len(result) == len(rows), 'Duplicate review context field')
+                  return result
+              def invalid(value):
+                  raise ValueError('Non-finite review context number')
+              return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+          def hex_value(value, length):
+              return type(value) is str and re.fullmatch('[0-9a-f]{' + str(length) + '}', value)
+          def positive(value):
+              return type(value) is int and value > 0
+          root = Path('audit')
+          path = root / 'tools/mouse660-android-publication-audit-context.json'
+          need(path.is_file() and not path.is_symlink() and path.stat().st_size < 65536, 'Bounded actual audit context required')
+          context = parse(path.read_bytes())
+          fields = {'schema', 'template', 'readiness', 'source', 'sourceTree', 'sourceRun', 'sourceAttempt',
+                    'publisher', 'publisherTree', 'finalPinSHA256', 'macosPinSHA256', 'run', 'attempt',
+                    'publisherArtifact', 'websiteArtifact', 'macosAuditProof', 'macosAuditProofSHA256'}
+          need(type(context) is dict and set(context) == fields
+               and context['schema'] == 'mouse60-android-publication-audit-context/v1'
+               and context['template'] is False and context['readiness'] == 'READY',
+               'NOT_READY context cannot represent a completed Android publication')
+          need(context['source'] == '9641b69d560d044e3833b3259818e9432f78d31a'
+               and context['sourceTree'] == '0abe0279e48b0051ea3b5454fcdd07ce617ed28f'
+               and type(context['sourceRun']) is int and context['sourceRun'] == 47459702327
+               and type(context['sourceAttempt']) is int and context['sourceAttempt'] == 1,
+               'Only accepted Source21 may be audited')
+          need(all(hex_value(context[key], 40) for key in ('publisher', 'publisherTree'))
+               and all(hex_value(context[key], 64) for key in ('finalPinSHA256', 'macosPinSHA256', 'macosAuditProofSHA256'))
+               and all(positive(context[key]) for key in ('run', 'attempt', 'publisherArtifact', 'websiteArtifact'))
+               and context['publisherArtifact'] != context['websiteArtifact'], 'Actual reviewed Android identities are incomplete')
+          files = {
+              'tools/mouse660-publication-audit-android.py': ('cd49bc8439c58d699c2a189fcf1a79cc81f71598', '99c2d3f3345ffd37c6eef43a4eb08369fa76ad50becf947cfb17ebf537a9e822'),
+              'tools/mouse660-reviewed-signed21-audit.json': ('097e2badab4275d6d23f5178b9d0705ae1a59352', 'eb3da4211f9afc1197c47b63896be9606a39eae402fe51355b427236bf0887dc'),
+          }
+          for name, (expected_blob, digest) in files.items():
+              path = root / name
+              need(path.is_file() and not path.is_symlink(), 'Missing immutable audit input')
+              raw = path.read_bytes()
+              need(hashlib.sha256(raw).hexdigest() == digest and
+                   hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == expected_blob,
+                   'Reviewed audit helper/proof bytes changed: ' + name)
+              if name.endswith('.py'):
+                  compile(raw, name, 'exec')
+          need(subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip() == os.environ['GITHUB_SHA']
+               and not subprocess.check_output(['git', '-C', str(root), 'status', '--porcelain', '--untracked-files=all']).strip(),
+               'Audit checkout differs from its immutable workflow commit')
+          proof = context['macosAuditProof']
+          proof_fields = {'schema', 'repository', 'publisher', 'workflow', 'branch', 'run', 'attempt', 'job', 'jobName', 'artifact', 'member', 'reportSHA256'}
+          need(type(proof) is dict and set(proof) == proof_fields
+               and proof['schema'] == 'mouse60-reviewed-audit-output/v1'
+               and proof['repository'] == 'jeep-jim/OSMINOG-Releases'
+               and proof['workflow'] == '.github/workflows/audit-mouse660-macos-publication.yml'
+               and proof['branch'] == 'mouse/audit60-macos-publication'
+               and proof['jobName'] == 'macos-publication-artifact'
+               and proof['member'] == 'mac-publication-review.json'
+               and hex_value(proof['publisher'], 40) and hex_value(proof['reportSHA256'], 64)
+               and all(positive(proof[key]) for key in ('run', 'attempt', 'job')), 'Actual reviewed Mac audit report origin required')
+          artifact = proof['artifact']
+          need(type(artifact) is dict and set(artifact) == {'id', 'name', 'size', 'sha256'}
+               and positive(artifact['id']) and positive(artifact['size']) and artifact['size'] <= 768 * 1024 * 1024
+               and artifact['name'] == 'mouse60-macos-publication-audit-' + str(proof['attempt'])
+               and hex_value(artifact['sha256'], 64), 'Actual Mac audit artifact identity required')
+          proof_raw = (json.dumps(proof, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8')
+          need(hashlib.sha256(proof_raw).hexdigest() == context['macosAuditProofSHA256'], 'Reviewed canonical Mac audit proof bytes changed')
+          need(shutil.which('gh') is not None, 'Read-only GitHub CLI required')
+          def api(endpoint):
+              return parse(subprocess.check_output(['gh', 'api', endpoint, '--method', 'GET'], timeout=120))
+          base = 'repos/jeep-jim/OSMINOG-Releases/actions/runs/' + str(context['run'])
+          run = api(base)
+          need(run['id'] == context['run'] and run['run_attempt'] == context['attempt']
+               and run['head_sha'] == context['publisher'] and run['head_commit']['tree_id'] == context['publisherTree']
+               and run['repository']['full_name'] == run['head_repository']['full_name'] == 'jeep-jim/OSMINOG-Releases'
+               and run['head_branch'] == 'mouse/publish60-ui' and run['path'] == '.github/workflows/publish-mouse660-android-home.yml'
+               and run['event'] in ('push', 'workflow_dispatch') and run['status'] == 'completed' and run['conclusion'] == 'success',
+               'Whole exact final Android publication must already be successful')
+          listing = api(base + '/attempts/' + str(context['attempt']) + '/jobs?per_page=100')
+          required = {'preflight': 'ubuntu-24.04', 'Publish exact prepared Mouse60 Android': 'ubuntu-22.04',
+                      'Verify public Mouse Android website delivery': 'ubuntu-24.04'}
+          need(listing['total_count'] == len(listing['jobs']) == 3 and {job['name'] for job in listing['jobs']} == set(required),
+               'All three final Android jobs required')
+          for job in listing['jobs']:
+              need(job['run_id'] == context['run'] and job['run_attempt'] == context['attempt']
+                   and job['head_sha'] == context['publisher'] and job['labels'] == [required[job['name']]]
+                   and job['status'] == 'completed' and job['conclusion'] == 'success', 'A final Android job did not succeed in the exact attempt')
+          rows = api(base + '/artifacts?per_page=100')
+          need(rows['total_count'] == len(rows['artifacts']), 'Complete final Android artifact list required')
+          for key, prefix in (('publisherArtifact', 'mouse-home60-publisher-'), ('websiteArtifact', 'mouse-home60-website-')):
+              matches = [item for item in rows['artifacts'] if item['name'] == prefix + str(context['attempt'])]
+              need(len(matches) == 1 and matches[0]['id'] == context[key] and matches[0]['expired'] is False,
+                   'Actual unique final artifact differs: ' + key)
+          (Path(os.environ['RUNNER_TEMP']) / 'mouse60-reviewed-macos-audit-output.json').write_bytes(proof_raw)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key in ('source', 'publisher', 'publisherTree', 'finalPinSHA256', 'macosPinSHA256',
+                          'run', 'attempt', 'publisherArtifact', 'websiteArtifact', 'macosAuditProofSHA256'):
+                  output.write(key + '=' + str(context[key]) + '\n')
+          print('Actual complete three-job Android publication and reviewed upstream proof identities accepted.')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: 9641b69d560d044e3833b3259818e9432f78d31a
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b3d09a644feca80687e82ee101a46e198ab9de2
+          path: preparer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /.github/workflows/
+      - uses: actions/checkout@v4
+        with:
+          ref: c4430039bb223d9113181dfba611190ae1aa33cb
+          path: publisher-original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /.github/workflows/
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.binding.outputs.publisher }}
+          path: publisher
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /.github/workflows/
+      - name: Verify immutable sparse source and preparation identities
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, subprocess
+          from pathlib import Path
+          expected = {
+              'source': ('9641b69d560d044e3833b3259818e9432f78d31a', '0abe0279e48b0051ea3b5454fcdd07ce617ed28f'),
+              'preparer': ('7b3d09a644feca80687e82ee101a46e198ab9de2', '5cb092eef8848a9e258f7d6aff19c81197a3c9fb'),
+              'publisher-original': ('c4430039bb223d9113181dfba611190ae1aa33cb', '599a0f087caa9b81941be8fb79ce5532fa4bad76'),
+          }
+          for path, (head, tree) in expected.items():
+              assert subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD'], text=True).strip() == head
+              assert subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD^{tree}'], text=True).strip() == tree
+              assert not subprocess.check_output(['git', '-C', path, 'status', '--porcelain', '--untracked-files=all']).strip()
+          assert hashlib.sha256(Path('preparer/tools/mouse660-android-prepare-pin.json').read_bytes()).hexdigest() == '3e3bb8c52e83bfad5f81d3af1f09fcb8909d2f47bbb4ed6109cbcea0740d35ec'
+          print('Immutable accepted source, preparation and original reader identities verified; no native execution.')
+          PY
+      - name: Verify exact published bytes and replay original archived and live website readers
+        shell: bash
+        run: |
+          python3 -B audit/tools/mouse660-publication-audit-android.py \
+            --publisher "$GITHUB_WORKSPACE/publisher" \
+            --publisher-original "$GITHUB_WORKSPACE/publisher-original" \
+            --publisher-sha '${{ steps.binding.outputs.publisher }}' \
+            --publisher-tree '${{ steps.binding.outputs.publisherTree }}' \
+            --final-pin-sha256 '${{ steps.binding.outputs.finalPinSHA256 }}' \
+            --macos-pin-sha256 '${{ steps.binding.outputs.macosPinSHA256 }}' \
+            --run '${{ steps.binding.outputs.run }}' --attempt '${{ steps.binding.outputs.attempt }}' \
+            --publisher-artifact '${{ steps.binding.outputs.publisherArtifact }}' \
+            --website-artifact '${{ steps.binding.outputs.websiteArtifact }}' \
+            --sealed-review-proof "$GITHUB_WORKSPACE/audit/tools/mouse660-reviewed-signed21-audit.json" \
+            --sealed-review-proof-sha256 eb3da4211f9afc1197c47b63896be9606a39eae402fe51355b427236bf0887dc \
+            --macos-review-proof "$RUNNER_TEMP/mouse60-reviewed-macos-audit-output.json" \
+            --macos-review-proof-sha256 '${{ steps.binding.outputs.macosAuditProofSHA256 }}' \
+            --macos-review-runner ubuntu-24.04 \
+            --macos-review-workflow-blob 8fe68737251165423831820806e956b2794678e9 \
+            --macos-review-helper-path tools/mouse660-publication-audit-macos.py \
+            --macos-review-helper-blob 72b84977ef15320ec0967c24a3438dd85316a076 \
+            --output "$RUNNER_TEMP/mouse60-android-publication-audit"
+      - name: Confirm every immutable checkout remained unchanged
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import subprocess
+          for path in ('audit', 'source', 'preparer', 'publisher-original', 'publisher'):
+              assert not subprocess.check_output(['git', '-C', path, 'status', '--porcelain', '--untracked-files=all']).strip()
+          print('All immutable audit, source and reader checkouts unchanged.')
+          PY
+      - name: Preserve reviewed context bytes
+        if: always()
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          target = Path(os.environ['RUNNER_TEMP']) / 'mouse60-android-publication-audit/review-context'
+          target.mkdir(parents=True, exist_ok=True)
+          for path in (Path('audit/tools/mouse660-android-publication-audit-context.json'),
+                       Path('audit/tools/mouse660-reviewed-signed21-audit.json'),
+                       Path(os.environ['RUNNER_TEMP']) / 'mouse60-reviewed-macos-audit-output.json'):
+              if path.is_file() and not path.is_symlink():
+                  shutil.copyfile(path, target / path.name)
+          PY
+      - name: Preserve complete maps, reports and original raw public evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse60-android-publication-audit-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse60-android-publication-audit/*.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/api/
+            ${{ runner.temp }}/mouse60-android-publication-audit/review-context/
+            ${{ runner.temp }}/mouse60-android-publication-audit/publisher-artifact/*.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/publisher-artifact/release/verification.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/publisher-artifact/release/SHA256SUMS.txt
+            ${{ runner.temp }}/mouse60-android-publication-audit/publisher-artifact/signed/
+            ${{ runner.temp }}/mouse60-android-publication-audit/sealed-review/*.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/macos-review/mac-publication-review.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/macos-review/macos-published-anchor.json
+            ${{ runner.temp }}/mouse60-android-publication-audit/public-assets/
+            ${{ runner.temp }}/mouse60-android-publication-audit/public-proof/
+            ${{ runner.temp }}/mouse60-android-publication-audit/website-artifact/
+            ${{ runner.temp }}/mouse60-android-publication-audit/archived-metadata-replay/
+            ${{ runner.temp }}/mouse60-android-publication-audit/current-website/
+          if-no-files-found: warn
+          retention-days: 14

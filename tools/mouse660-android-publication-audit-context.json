@@ -1,0 +1,37 @@
+{
+  "schema": "mouse60-android-publication-audit-context/v1",
+  "template": false,
+  "readiness": "READY",
+  "source": "9641b69d560d044e3833b3259818e9432f78d31a",
+  "sourceTree": "0abe0279e48b0051ea3b5454fcdd07ce617ed28f",
+  "sourceRun": 47459702327,
+  "sourceAttempt": 1,
+  "publisher": "3af094d1eb6e6a0fa9ac95f3a0e77f05c0da7f31",
+  "publisherTree": "fcc58d62cce740a10f564b5861a6d8b7e41801c4",
+  "finalPinSHA256": "f701dacf67d5edb46abc0293532b79db5e38a3ec595edf241851f1a47b091af9",
+  "macosPinSHA256": "5b1b3b7259723a5ab254ad577d623ea13508cd632a1afb5deca0b230acf170e2",
+  "run": 47469164140,
+  "attempt": 1,
+  "publisherArtifact": 15911456166,
+  "websiteArtifact": 15911737438,
+  "macosAuditProof": {
+    "artifact": {
+      "id": 15910995877,
+      "name": "mouse60-macos-publication-audit-1",
+      "sha256": "837e46ab41c870ca49b438b0f482c08a2ae23a3526777e66c14ddc093c09ac68",
+      "size": 36919830
+    },
+    "attempt": 1,
+    "branch": "mouse/audit60-macos-publication",
+    "job": 145511544925,
+    "jobName": "macos-publication-artifact",
+    "member": "mac-publication-review.json",
+    "publisher": "618958a1bf379eac4032197ee86be67a0d898840",
+    "reportSHA256": "18ada67d1ed8abc27eca762132eb3b10950eca188a4efbce938041aa2894a348",
+    "repository": "jeep-jim/OSMINOG-Releases",
+    "run": 47468637487,
+    "schema": "mouse60-reviewed-audit-output/v1",
+    "workflow": ".github/workflows/audit-mouse660-macos-publication.yml"
+  },
+  "macosAuditProofSHA256": "eb58103bbd1e8963d84781971200e154d40562d85bcf1d4223066641dfdfd285"
+}
