@@ -158,4 +158,5 @@ jobs:
     - mouse/publish61-android
     paths:
     - tools/mouse661-android-prepare-pin.json
+    - tools/mouse661-android-upgrade.py
     - .github/workflows/prepare-mouse661-android-home.yml

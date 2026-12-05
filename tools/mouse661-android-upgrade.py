@@ -230,7 +230,7 @@ def skip_baseline_avatar_offer(hierarchy, command, folder, global_deadline):
     action = {'schema': 'mouse-home60-baseline-avatar-skip/v1', 'package': PACKAGE, 'control': 'avatar_skip',
               'bounds': [left, top, right, bottom], 'command': list(args),
               'beforeXmlSha256': sha(folder / 'old-avatar-offer.xml'),
-              'beforePngSha256': sha(folder / 'old-avatar-offer.png'), 'budgetSeconds': end - started}
+              'beforePngSha256': sha(folder / 'old-avatar-offer.png'), 'budgetSeconds': min(60.0, end - started)}
     tap_started = time.monotonic()
     remaining = end - tap_started
     need(remaining > 0, 'Production baseline avatar deadline exceeded before Skip')

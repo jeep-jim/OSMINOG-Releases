@@ -338,6 +338,96 @@ class SignedHierarchy(unittest.TestCase):
         self.assertEqual(sum(args[2] == 'cat' for args, _ in calls), 1)
 
 
+class BaselineAvatarBudget(unittest.TestCase):
+    """Synthetic monotonic clock and UI records; no device or native acceptance."""
+    OFFER = ('<hierarchy>'
+             '<node package="black.mouse.home" resource-id="avatar_picker" enabled="true" bounds="[42,434][1038,2242]" />'
+             '<node package="black.mouse.home" resource-id="avatar_skip" enabled="true" bounds="[42,2095][457,2221]" />'
+             '<node package="black.mouse.home" resource-id="avatar_choose" enabled="false" bounds="[478,2095][1038,2221]" />'
+             '<node package="black.mouse.home" resource-id="avatar_mouse-fixture" checkable="true" checked="false" />'
+             '</hierarchy>')
+    HOME = ('<hierarchy><node package="black.mouse.home" resource-id="home_address" '
+            'enabled="true" bounds="[305,2127][1006,2253]" /></hierarchy>')
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def transition(self, start=100.0, global_budget=180.0, home_at=9.0, capture_at=11.0):
+        self.now = start
+        self.actions, self.deadlines = [], []
+        end = min(start + global_budget, start + 60)
+
+        def hierarchy(name, image=False, end=None):
+            self.deadlines.append(end)
+            if name == 'current-window':
+                self.now = start + (home_at if self.actions else 1.0)
+                raw = self.HOME if self.actions else self.OFFER
+            elif name == 'old-avatar-offer':
+                self.now = start + 6.25
+                raw = self.OFFER
+            else:
+                self.assertEqual(name, 'old-onboarded-home')
+                self.now = start + capture_at
+                raw = self.HOME
+            (self.root / (name + '.xml')).write_text(raw)
+            if image:
+                (self.root / (name + '.png')).write_bytes(b'explicit synthetic screenshot bytes')
+            return U.ET.fromstring(raw)
+
+        def command(*args, timeout, allow_failure):
+            self.assertEqual(args, ('shell', 'input', 'tap', '249', '2158'))
+            self.assertTrue(allow_failure)
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, min(45, end - self.now))
+            self.actions.append(args)
+            self.assertEqual(len(self.actions), 1, 'Skip must never be replayed')
+            self.now += .025
+            return SimpleNamespace(returncode=0, stdout=b'')
+
+        with patch.object(U.time, 'monotonic', side_effect=lambda: self.now), \
+                patch.object(U.time, 'sleep', side_effect=AssertionError('Unexpected extra polling')):
+            result = U.skip_baseline_avatar_offer(hierarchy, command, self.root, start + global_budget)
+        self.assertTrue(U.upgrade_home_visible(result))
+        self.assertTrue(self.deadlines and all(value == end for value in self.deadlines))
+        self.assertEqual(len(self.actions), 1)
+        return U.verify_baseline_avatar_transition(self.root, P.read_json)
+
+    def test_float_round_trip_over_sixty_does_not_reject_timely_native_transition(self):
+        # Crossing a binary precision boundary reproduces Preparation1's recorded excess.
+        start = 1000.0000000000003
+        self.assertGreater((start + 60) - start, 60)
+        action = self.transition(start=start)
+        self.assertEqual(action['budgetSeconds'], 60.0)
+        self.assertLess(action['homeVisibleSeconds'], 60)
+        self.assertEqual(self.deadlines, [start + 60] * 4)
+
+    def test_shorter_global_deadline_keeps_its_actual_budget(self):
+        action = self.transition(global_budget=20.0)
+        self.assertEqual(action['budgetSeconds'], 20.0)
+        self.assertEqual(action['homeVisibleSeconds'], 11.0)
+        self.assertEqual(self.deadlines, [120.0] * 4)
+
+    def test_home_observed_after_deadline_is_still_rejected_without_another_skip(self):
+        with self.assertRaisesRegex(ValueError, 'deadline exceeded after Skip'):
+            self.transition(home_at=60.25)
+        self.assertEqual(len(self.actions), 1)
+        self.assertNotIn('homeVisibleSeconds', P.read_json(self.root / 'baseline-avatar-skip.json'))
+
+    def test_home_capture_at_deadline_is_still_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'capture deadline exceeded'):
+            self.transition(capture_at=60.0)
+        self.assertEqual(len(self.actions), 1)
+        self.assertNotIn('homeVisibleSeconds', P.read_json(self.root / 'baseline-avatar-skip.json'))
+
+    def test_original_reader_still_rejects_a_recorded_budget_above_sixty(self):
+        action = self.transition()
+        action['budgetSeconds'] = 60.000000000000114
+        P.write_json(self.root / 'baseline-avatar-skip.json', action)
+        with self.assertRaisesRegex(ValueError, 'original 60-second deadline'):
+            U.verify_baseline_avatar_transition(self.root, P.read_json)
+
+
 class RendererProof(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
