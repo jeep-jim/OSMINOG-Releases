@@ -1,0 +1,137 @@
+{
+  "allArtifactProducerTimesBound": true,
+  "allFourArchiveFullDigestsAndCrcVerified": true,
+  "allJobsSameAttemptSuccessful": true,
+  "allOuterMemberBytesVerified": true,
+  "allRequiredStepsSuccessful": true,
+  "appZipAllMemberBytesVerified": true,
+  "appZipMemberCount": 339,
+  "appZipSymlinksReadWithoutExtraction": 14,
+  "archivedUpgradeReceiptTypeExact": true,
+  "artifacts": {
+    "candidate": {
+      "id": 15905409204,
+      "name": "mouse60-macos-arm64-candidate",
+      "sha256": "c5369e87e04666e550eb7211f60e86884129e683664816a5ebbbbb56167a125c",
+      "size": 268116607
+    },
+    "contracts": {
+      "id": 15906348222,
+      "name": "mouse60-tv-contracts-1",
+      "sha256": "d250435c88fbebfe930d8fc65e99ba06b1f665bb5bab8028211d5e5ce04e8ccc",
+      "size": 4729832
+    },
+    "native": {
+      "id": 15905384531,
+      "name": "mouse60-macos-arm64-verification-1",
+      "sha256": "2ca136d363c5b344f442dc2bc6412ef22e8cb9623cd44915247f7e4cf99ffaf0",
+      "size": 3497463
+    },
+    "readiness": {
+      "id": 15906233087,
+      "name": "mouse60-public-readiness-1",
+      "sha256": "9974253b9461711b0c2905ae072d3ffdd095d48591d4c17adedea7b65516e767",
+      "size": 469
+    }
+  },
+  "attempt": 1,
+  "auditHelper": {
+    "name": "mouse660-source-audit-macos.py",
+    "sha256": "e2853cf52e7564bb7ec66ddaba9ce09ff49636527b1a347e683ae3e048d79431",
+    "size": 28238
+  },
+  "avatarReader": "PASS",
+  "candidateFiles": {
+    "Mouse-Browser-6.0.60-mac-arm64.dmg": {
+      "sha256": "b423a583633f0bfbe93c358e45e2410f02acbe3fc07f4cc191b4fd46fc722c64",
+      "size": 134298170
+    },
+    "Mouse-Browser-6.0.60-mac-arm64.zip": {
+      "sha256": "20ebeb7c381ab537e94ffe9be877198ddabb7045302758e4b8fe2daa3bba0b03",
+      "size": 134369033
+    },
+    "SHA256SUMS": {
+      "sha256": "601e136dc0cf7dfd2dc180202880ddaeae2972cbb62557b37e1aa2e80dba85c6",
+      "size": 202
+    },
+    "mouse-build.json": {
+      "sha256": "e55df952069d495c6f36d51cb40d3cf3305b02674cc250b60c01e6c68aab5cc9",
+      "size": 1519
+    }
+  },
+  "candidateManifestBound": true,
+  "checkedAt": "2026-12-05T01:40:22.462708+00:00",
+  "freshPublisherInstallVerified": false,
+  "nativeInventoryFiles": 48,
+  "nativeReader": "PASS",
+  "nativeSourceFiles": 73,
+  "originalReaderSha256": {
+    "mouse660-avatar-native.py": "99e1707402c2196bf9ca74d651b43a0b1e67299367dc291285ec6046591510b7",
+    "mouse660-avatar-pixels.py": "e51c461f76eb5a1b2850f9d363a45564c46f4c8af9155899ec6051d53c9ea857",
+    "mouse660-macos-native.py": "353a770546ab8ed00eb441add437bc7973dca978ee62fe284bc925c73ed8d2d0",
+    "mouse660-update-button.py": "73a37b186981f242cbdeaaa58228d82056d18ecd3d21e89ecf24591e08abfd32",
+    "mouse660-upgrade-evidence.py": "a679cb30ece9992c4348056a424736d0d3a490c77764ae0dbf4baeacf1666e90",
+    "mouse660-upgrade.py": "bd5e139abadcc7596c2b8504d3b48d0fe9e8d4db80010f63c77d7c125bbca0be"
+  },
+  "outerFileCount": 146,
+  "packages": [
+    {
+      "name": "Mouse-Browser-6.0.60-mac-arm64.dmg",
+      "sha256": "b423a583633f0bfbe93c358e45e2410f02acbe3fc07f4cc191b4fd46fc722c64",
+      "size": 134298170
+    },
+    {
+      "name": "Mouse-Browser-6.0.60-mac-arm64.zip",
+      "sha256": "20ebeb7c381ab537e94ffe9be877198ddabb7045302758e4b8fe2daa3bba0b03",
+      "size": 134369033
+    }
+  ],
+  "passed": true,
+  "physicalUserDeviceVerified": false,
+  "pngLogExport": {
+    "rawLogBudgetBytes": 3145728,
+    "status": "complete",
+    "visualReviewPerformedByHelper": false
+  },
+  "publicReleaseVerified": false,
+  "publicationEnabled": false,
+  "publisherCommit": "c4430039bb223d9113181dfba611190ae1aa33cb",
+  "publisherTree": "599a0f087caa9b81941be8fb79ce5532fa4bad76",
+  "releasePinCreated": false,
+  "repository": "jeep-jim/OSMINOG",
+  "run": 47459702377,
+  "schema": "mouse60-macos-artifact-audit/v1",
+  "scope": "Independent portable replay of immutable Source21 Mac CI artifact bytes; no new native execution or publication.",
+  "selectedPngFiles": [
+    {
+      "name": "read-chrome-light-rounded.png",
+      "path": "native/mouse60-native/read-chrome-light-rounded.png",
+      "sha256": "b8a084dbd416a084d2d8c16fc64fe242b3e84af97c187ce96c85593119f8172e",
+      "size": 30185
+    },
+    {
+      "name": "read-chrome-dark-square.png",
+      "path": "native/mouse60-native/read-chrome-dark-square.png",
+      "sha256": "83cff4f3df235b1d1dbb6951387488149d6d66e74e5721038c4b2f27dfe5edcb",
+      "size": 34326
+    },
+    {
+      "name": "avatar-write-first-light.png",
+      "path": "native/mouse60-avatars/avatar-write-first-light.png",
+      "sha256": "b70425873f535ac471c0fa2af2b958cf416b150bdffa3a28f3f6e5baea83f23e",
+      "size": 276272
+    },
+    {
+      "name": "mouse-637-update-button-available.png",
+      "path": "native/upgrades/mac59/mouse-637-update-button-available.png",
+      "sha256": "486d17c18ecb85dcf51731660bc5cf17427a23450553b55c63dfc6ac53d79a76",
+      "size": 170736
+    }
+  ],
+  "source": "9641b69d560d044e3833b3259818e9432f78d31a",
+  "sourceWorkflow": ".github/workflows/mouse-macos-ui60.yml",
+  "sourceWorkflowSha256": "3d84727f92f97da8be68879862248f0cbd69e250e4d47e69379a4685cc9c7fb5",
+  "tree": "0abe0279e48b0051ea3b5454fcdd07ce617ed28f",
+  "upgradeRawRecords": 20,
+  "upgradeReader": "PASS"
+}

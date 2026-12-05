@@ -1,0 +1,32 @@
+{
+  "schema": "mouse60-macos-publication-audit-context/v1",
+  "template": false,
+  "readiness": "READY",
+  "source": "9641b69d560d044e3833b3259818e9432f78d31a",
+  "sourceTree": "0abe0279e48b0051ea3b5454fcdd07ce617ed28f",
+  "sourceRun": 47459702377,
+  "sourceAttempt": 1,
+  "publisher": "db5dc49ae4cc7cca84c8109702fac2ac6ef564e8",
+  "publisherTree": "8406ca86161ddc1c0aac8e5b44623d6368317925",
+  "run": 47467106644,
+  "attempt": 1,
+  "androidAuditProof": {
+    "schema": "mouse60-reviewed-audit-output/v1",
+    "repository": "jeep-jim/OSMINOG-Releases",
+    "publisher": "b5984518caf1afb654bc6d3bbbc1b62d10b05313",
+    "workflow": ".github/workflows/audit-mouse660-signed-source21.yml",
+    "branch": "mouse/audit60-signed-source21",
+    "run": 47466133460,
+    "attempt": 1,
+    "job": 145503280187,
+    "jobName": "sealed-artifact",
+    "artifact": {
+      "id": 15910086704,
+      "name": "mouse60-source21-sealed-audit-1",
+      "size": 10636622,
+      "sha256": "c32db210dc7505858baaa5aaeb0d6a1f6b4f89f380efbae1279d0ebc773bf15a"
+    },
+    "member": "sealed-audit-report.json",
+    "reportSHA256": "5ae470acd8e5523062923541ac1915173ea44d845d495b1b93a0d42987a39088"
+  }
+}

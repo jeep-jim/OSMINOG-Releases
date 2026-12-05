@@ -1,0 +1,190 @@
+name: Audit completed Mouse60 Mac publication
+on:
+  push:
+    branches: [mouse/audit60-macos-publication]
+    paths:
+      - .github/workflows/audit-mouse660-macos-publication.yml
+      - tools/mouse660-publication-audit-macos.py
+      - tools/mouse660-source-audit-macos.py
+      - tools/mouse660-macos-publication-audit-context.json
+      - tools/mouse660-accepted-source21-macos/**
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse60-macos-publication-audit
+  cancel-in-progress: false
+jobs:
+  macos-publication-artifact:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/audit-mouse660-macos-publication.yml
+            /tools/mouse660-publication-audit-macos.py
+            /tools/mouse660-source-audit-macos.py
+            /tools/mouse660-macos-publication-audit-context.json
+            /tools/mouse660-accepted-source21-macos/
+      - name: Require reviewed actual publication and sealed-audit bindings
+        id: binding
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          root = Path('audit')
+          def need(value, message):
+              if not value:
+                  raise ValueError(message)
+          def parse(raw):
+              def unique(rows):
+                  result = dict(rows)
+                  need(len(result) == len(rows), 'Duplicate context JSON field')
+                  return result
+              def invalid(value):
+                  raise ValueError('Non-finite context JSON number')
+              return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+          def api(path):
+              return parse(subprocess.check_output(['gh', 'api', path, '--method', 'GET'], timeout=90))
+          files = {
+              'tools/mouse660-publication-audit-macos.py': '4fbad82590ec970018a492a3e86557ac45a61889015ff1d01ff36b5ea4ddc2e4',
+              'tools/mouse660-source-audit-macos.py': 'e2853cf52e7564bb7ec66ddaba9ce09ff49636527b1a347e683ae3e048d79431',
+              'tools/mouse660-accepted-source21-macos/mac-review.json': '67adf4fe589a7555909229f34d0e080d9900822d7d7a335f9fb87a6b3caaca11',
+              'tools/mouse660-accepted-source21-macos/archive-review.json': '18da9e820bc3ff5a16d56211ebee21052887209bad8e4160cfa9beea54b339f4',
+          }
+          for name, digest in files.items():
+              path = root / name
+              need(path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                   'Reviewed immutable audit input changed: ' + name)
+              if name.endswith('.py'):
+                  compile(path.read_bytes(), name, 'exec')
+          need(subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip() == os.environ['GITHUB_SHA'],
+               'Audit checkout differs from its actual workflow commit')
+          need(not subprocess.check_output(['git', '-C', str(root), 'status', '--porcelain', '--untracked-files=all']).strip(),
+               'Audit checkout is not clean')
+          path = root / 'tools/mouse660-macos-publication-audit-context.json'
+          need(path.is_file() and not path.is_symlink() and path.stat().st_size < 65536, 'Bounded actual review context required')
+          context = parse(path.read_bytes())
+          fields = {'schema', 'template', 'readiness', 'source', 'sourceTree', 'sourceRun', 'sourceAttempt',
+                    'publisher', 'publisherTree', 'run', 'attempt', 'androidAuditProof'}
+          need(type(context) is dict and set(context) == fields
+               and context['schema'] == 'mouse60-macos-publication-audit-context/v1'
+               and context['template'] is False and context['readiness'] == 'READY',
+               'NOT_READY context cannot represent a completed publication')
+          need(context['source'] == '9641b69d560d044e3833b3259818e9432f78d31a'
+               and context['sourceTree'] == '0abe0279e48b0051ea3b5454fcdd07ce617ed28f'
+               and type(context['sourceRun']) is int and context['sourceRun'] == 47459702377
+               and type(context['sourceAttempt']) is int and context['sourceAttempt'] == 1,
+               'Only the accepted Source21 identity may be audited')
+          need(all(type(context[key]) is str and re.fullmatch('[0-9a-f]{40}', context[key])
+                   for key in ('publisher', 'publisherTree')), 'Exact reviewed Mac publisher commit/tree required')
+          need(all(type(context[key]) is int and context[key] > 0 for key in ('run', 'attempt')),
+               'Exact completed Mac publication run/attempt required')
+          proof = context['androidAuditProof']
+          proof_fields = {'schema', 'repository', 'publisher', 'workflow', 'branch', 'run', 'attempt',
+                          'job', 'jobName', 'artifact', 'member', 'reportSHA256'}
+          need(type(proof) is dict and set(proof) == proof_fields
+               and proof['schema'] == 'mouse60-reviewed-audit-output/v1'
+               and proof['repository'] == 'jeep-jim/OSMINOG-Releases'
+               and proof['workflow'] == '.github/workflows/audit-mouse660-signed-source21.yml'
+               and proof['branch'] == 'mouse/audit60-signed-source21'
+               and proof['jobName'] == 'sealed-artifact' and proof['member'] == 'sealed-audit-report.json',
+               'Reviewed completed sealed-audit report origin required')
+          need(type(proof['publisher']) is str and re.fullmatch('[0-9a-f]{40}', proof['publisher'])
+               and type(proof['reportSHA256']) is str and re.fullmatch('[0-9a-f]{64}', proof['reportSHA256'])
+               and all(type(proof[key]) is int and proof[key] > 0 for key in ('run', 'attempt', 'job')),
+               'Actual sealed-audit identity/report hash is incomplete')
+          artifact = proof['artifact']
+          need(type(artifact) is dict and set(artifact) == {'id', 'name', 'size', 'sha256'}
+               and type(artifact['id']) is int and artifact['id'] > 0
+               and type(artifact['size']) is int and 0 < artifact['size'] <= 1024**3
+               and artifact['name'] == 'mouse60-source21-sealed-audit-' + str(proof['attempt'])
+               and type(artifact['sha256']) is str and re.fullmatch('[0-9a-f]{64}', artifact['sha256']),
+               'Actual sealed-audit artifact identity is incomplete')
+          base = 'repos/jeep-jim/OSMINOG-Releases/actions/runs/' + str(context['run'])
+          run = api(base)
+          need(run['id'] == context['run'] and run['run_attempt'] == context['attempt']
+               and run['head_sha'] == context['publisher']
+               and run['head_commit']['tree_id'] == context['publisherTree']
+               and run['repository']['full_name'] == run['head_repository']['full_name'] == 'jeep-jim/OSMINOG-Releases'
+               and run['head_branch'] == 'mouse/publish60-ui'
+               and run['path'] == '.github/workflows/publish-mouse660-macos.yml'
+               and run['event'] in ('push', 'workflow_dispatch')
+               and run['status'] == 'completed' and run['conclusion'] == 'success',
+               'The whole exact Mac publication attempt must already be successful')
+          rows = api(base + '/attempts/' + str(context['attempt']) + '/jobs?per_page=100')
+          need(rows['total_count'] == len(rows['jobs']) == 5
+               and {job['name'] for job in rows['jobs']} == {'preflight', 'prepare', 'fresh-macos', 'publish', 'website'},
+               'Every required Mac publication job must be present')
+          for job in rows['jobs']:
+              need(job['run_id'] == context['run'] and job['run_attempt'] == context['attempt']
+                   and job['head_sha'] == context['publisher']
+                   and job['status'] == 'completed' and job['conclusion'] == 'success',
+                   'A Mac publication job belongs to another attempt or did not succeed')
+          target = Path(os.environ['RUNNER_TEMP']) / 'mouse60-reviewed-signed-audit-output.json'
+          target.write_text(json.dumps(proof, ensure_ascii=False, sort_keys=True, indent=2) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key in ('source', 'publisher', 'publisherTree', 'run', 'attempt'):
+                  output.write(key + '=' + str(context[key]) + '\n')
+          print('Exact completed five-job Mac publication and reviewed sealed-audit origin are bound.')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ steps.binding.outputs.source }}
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.binding.outputs.publisher }}
+          path: publisher
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /.github/workflows/
+      - name: Replay immutable native, publication and live website readers
+        shell: bash
+        run: |
+          python3 -B audit/tools/mouse660-publication-audit-macos.py \
+            --source "$GITHUB_WORKSPACE/source" \
+            --publisher "$GITHUB_WORKSPACE/publisher" \
+            --publisher-sha '${{ steps.binding.outputs.publisher }}' \
+            --publisher-tree '${{ steps.binding.outputs.publisherTree }}' \
+            --run '${{ steps.binding.outputs.run }}' --attempt '${{ steps.binding.outputs.attempt }}' \
+            --source-review "$GITHUB_WORKSPACE/audit/tools/mouse660-accepted-source21-macos" \
+            --android-review-proof "$RUNNER_TEMP/mouse60-reviewed-signed-audit-output.json" \
+            --output "$RUNNER_TEMP/mouse60-mac-publication-audit"
+      - name: Check the audit helper checkout stayed unchanged
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import subprocess
+          assert not subprocess.check_output(['git', '-C', 'audit', 'status', '--porcelain', '--untracked-files=all']).strip()
+          print('Immutable audit helper checkout unchanged.')
+          PY
+      - name: Preserve complete review records and original raw evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse60-macos-publication-audit-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse60-mac-publication-audit/*.json
+            ${{ runner.temp }}/mouse60-mac-publication-audit/publication/
+            ${{ runner.temp }}/mouse60-mac-publication-audit/fresh/
+            ${{ runner.temp }}/mouse60-mac-publication-audit/prepared/proofs/macos/
+            ${{ runner.temp }}/mouse60-mac-publication-audit/website/
+            ${{ runner.temp }}/mouse60-mac-publication-audit/website-replay/
+            ${{ runner.temp }}/mouse60-mac-publication-audit/public-raw/
+          if-no-files-found: warn
+          retention-days: 14
