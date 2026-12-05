@@ -1,0 +1,113 @@
+name: Audit exact signed Mouse60 Source21 preparation
+on:
+  push:
+    branches: [mouse/audit60-signed-source21]
+    paths:
+      - .github/workflows/audit-mouse660-signed-source21.yml
+      - tools/mouse660-sealed-audit.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse60-source21-sealed-audit
+  cancel-in-progress: false
+jobs:
+  sealed-artifact:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b3d09a644feca80687e82ee101a46e198ab9de2
+          path: preparer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c4430039bb223d9113181dfba611190ae1aa33cb
+          path: publisher
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install exact Android36 package verification tools
+        run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+      - name: Bind the actual completed preparation and its one sealed artifact
+        id: binding
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import json, os, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', path, '--method', 'GET'], timeout=90))
+          prefix = 'repos/jeep-jim/OSMINOG-Releases/actions/runs/47463421646'
+          run = api(prefix + '/attempts/1')
+          assert (run['head_sha'], run['run_attempt'], run['status'], run['conclusion']) == ('7b3d09a644feca80687e82ee101a46e198ab9de2', 1, 'completed', 'success')
+          rows = api(prefix + '/artifacts?per_page=100')
+          assert rows['total_count'] == len(rows['artifacts'])
+          matches = [item for item in rows['artifacts'] if item['name'] == 'mouse-home60-signed-preflight-1']
+          assert len(matches) == 1 and matches[0]['expired'] is False
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as target:
+              target.write('artifact=' + str(matches[0]['id']) + '\n')
+          print('Completed exact preparation; actual sealed artifact ID=' + str(matches[0]['id']))
+          PY
+      - name: Replay unchanged source, signature, payload and actual59-to60 evidence readers
+        shell: bash
+        run: |
+          python3 -B -m py_compile audit/tools/mouse660-sealed-audit.py
+          python3 -B audit/tools/mouse660-sealed-audit.py \
+            --publisher-root preparer \
+            --publisher-original publisher \
+            --publisher-sha 7b3d09a644feca80687e82ee101a46e198ab9de2 \
+            --prepare-pin-sha256 3e3bb8c52e83bfad5f81d3af1f09fcb8909d2f47bbb4ed6109cbcea0740d35ec \
+            --run 47463421646 --attempt 1 \
+            --artifact-id '${{ steps.binding.outputs.artifact }}' \
+            --sdk "$ANDROID_HOME" --output "$RUNNER_TEMP/mouse60-sealed-audit"
+      - name: Export exact accepted public-fixture Android images for visual review
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'mouse60-sealed-audit'
+          review = json.loads((root / 'sealed-audit-report.json').read_text())
+          assert review['passed'] is True
+          stage = root / 'stage'
+          pin = json.loads((stage / 'reviewed-pin.json').read_text())
+          for filename in ('home60-page-light.png', 'home60-page-dark.png', 'home60-drawer-light.png', 'home60-drawer-dark.png'):
+              name = 'screens/home54-evidence/' + filename
+              path = stage / 'input/native' / name
+              assert path.is_file() and not path.is_symlink()
+              raw = path.read_bytes()
+              sha = hashlib.sha256(raw).hexdigest()
+              assert {'size': len(raw), 'sha256': sha} == pin['artifacts']['native']['files'][name]
+              assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) < 1024 * 1024
+              encoded = base64.b64encode(raw).decode()
+              parts = [encoded[i:i + 6000] for i in range(0, len(encoded), 6000)]
+              meta = {'name': name, 'bytes': len(raw), 'sha256': sha, 'parts': len(parts)}
+              print('MOUSE60_ANDROID_PNG_BEGIN ' + json.dumps(meta), flush=True)
+              for index, value in enumerate(parts):
+                  print('MOUSE60_ANDROID_PNG_PART ' + json.dumps({'name': name, 'index': index, 'data': value}), flush=True)
+              print('MOUSE60_ANDROID_PNG_END ' + json.dumps(meta), flush=True)
+          PY
+      - name: Preserve complete audit records without signing or publication
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse60-source21-sealed-audit-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mouse60-sealed-audit/*.json
+            ${{ runner.temp }}/mouse60-sealed-audit/api/
+            ${{ runner.temp }}/mouse60-sealed-audit/stage/signed/
+            ${{ runner.temp }}/mouse60-sealed-audit/stage/reviewed-pin.json
+            ${{ runner.temp }}/mouse60-sealed-audit/stage/signed-preflight.json
+          if-no-files-found: warn
+          retention-days: 14
