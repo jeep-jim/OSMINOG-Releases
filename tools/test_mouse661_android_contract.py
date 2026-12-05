@@ -1,0 +1,404 @@
+"""Focused Android61 refusal fixtures. No signing, publication or device runs."""
+import base64
+import copy
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+import zipfile
+
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(file))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+P = load('android61_publisher_contract', 'mouse661-android-publish.py')
+F = P.preflight_helper()
+U = P.upgrade_helper()
+E = P.source61_helper()
+S = load('android61_site_contract', 'mouse661-android-site.py')
+
+
+def record(raw=b'explicit synthetic fixture'):
+    return {'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def disabled_pin_value(snapshot):
+    """Synthetic refusal input; committed pins may already be legitimately active."""
+    value = copy.deepcopy(snapshot)
+    value.update(template=True, enabled=False, readiness=False, source=None, run=None, attempt=None,
+                 workflowSha256=None, debugApkSha256=None, signedPreflight=None,
+                 artifacts={kind: None for kind in P.JOBS})
+    return value
+
+
+def pin_value():
+    value = P.read_json(Path(__file__).with_name('mouse661-android-prepare-pin.json'))
+    value.update(template=False, enabled=True, readiness=True, source='a'*40, run=123, attempt=2,
+                 workflowSha256='b'*64, debugApkSha256='c'*64)
+    for index, kind in enumerate(P.JOBS):
+        files = P.UNSIGNED_FILES if kind == 'unsigned' else (P.NATIVE_REQUIRED_FILES | P.layout_helper().REQUIRED
+            | {'desktop-flash/fixture.png'} if kind == 'native' else {'mouse61-flash-layout.json', 'mouse61-flash-layout.log'})
+        value['artifacts'][kind] = {'id': 101 + index, 'job': 501 if kind != 'native' else 502,
+            'size': 5000, 'sha256': str(index+1)*64, 'files': {name: record() for name in files}}
+    return value
+
+
+def anchor_value(pin):
+    files = {'input/' + kind + '/' + name: value for kind, artifact in pin['artifacts'].items()
+             for name, value in artifact['files'].items() if 'input/' + kind + '/' + name != F.OMITTED_UNSIGNED}
+    files.update({name: record() for name in F.ROOT_FILES | {'signed-preflight.json', 'signed/apk.json',
+        'signed/receipt.json', 'signed/upgrade60/receipt.json', 'release/' + P.APK}})
+    return {'schema': F.ANCHOR_SCHEMA, 'publisher':'d'*40, 'workflowSha256':'e'*64, 'run':201,
+            'attempt':1, 'job':601, 'artifact':{'id':301, 'name':'mouse-home61-signed-preflight-1',
+            'size':10000, 'sha256':'f'*64, 'files':files}}
+
+
+class AndroidOnlyPins(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def configure(self, value, publication=False):
+        file = self.root/'pin.json'; P.write_json(file,value)
+        return P.configure(file, publication=publication)
+
+    def test_both_disabled_templates_refuse_before_any_external_io(self):
+        with patch.object(P, 'api', side_effect=AssertionError('Unexpected network')):
+            for file in ('mouse661-android-prepare-pin.json','mouse661-android-pin.json'):
+                value=disabled_pin_value(P.read_json(Path(__file__).with_name(file)))
+                self.assertEqual((value['template'],value['enabled'],value['readiness']), (True,False,False))
+                self.assertTrue(all(value[key] is None for key in ('source','run','attempt','workflowSha256','debugApkSha256','signedPreflight')))
+                self.assertEqual(value['artifacts'], {kind: None for kind in P.JOBS})
+                with self.subTest(file=file), self.assertRaises(ValueError): self.configure(value)
+
+    def test_disabled_fixture_is_independent_of_committed_activation(self):
+        names = ('mouse661-android-prepare-pin.json', 'mouse661-android-pin.json')
+        committed = {name: P.read_json(Path(__file__).with_name(name)) for name in names}
+        disabled = copy.deepcopy(committed[names[0]])
+        disabled.update(template=True, enabled=False, readiness=False, source=None, run=None, attempt=None,
+                        workflowSha256=None, debugApkSha256=None, signedPreflight=None,
+                        artifacts={kind: None for kind in P.JOBS})
+        prepared = pin_value()
+        final = copy.deepcopy(prepared); final['signedPreflight'] = anchor_value(prepared)
+        read_json = P.read_json
+        for phase, snapshots in (
+                ('disabled', dict.fromkeys(names, disabled)),
+                ('prepare-active', {names[0]: prepared, names[1]: disabled}),
+                ('final-active', {names[0]: prepared, names[1]: final})):
+            before = copy.deepcopy(snapshots)
+            def read_snapshot(path):
+                name = Path(path).name
+                return copy.deepcopy(snapshots[name]) if name in snapshots else read_json(path)
+            with self.subTest(phase=phase), patch.object(P, 'read_json', side_effect=read_snapshot), \
+                    patch.object(P, 'api', side_effect=AssertionError('Unexpected network')), \
+                    patch.object(P, 'public_get', side_effect=AssertionError('Unexpected download')), \
+                    patch.object(P, 'run', side_effect=AssertionError('Unexpected external command')):
+                self.assertEqual(pin_value(), prepared)
+                self.test_both_disabled_templates_refuse_before_any_external_io()
+            self.assertEqual(snapshots, before)
+        self.assertEqual({name: P.read_json(Path(__file__).with_name(name)) for name in names}, committed)
+
+    def test_exact_android_only_source_accepts_without_a_mac_anchor(self):
+        value=pin_value()
+        self.assertEqual(self.configure(value),value)
+        final=copy.deepcopy(value);final['signedPreflight']=anchor_value(value)
+        self.assertEqual(self.configure(final,True),final)
+        self.assertEqual(P.source_pin(value),P.source_pin(final))
+
+    def test_foreign_scope_and_old_mac_dependency_are_closed_out(self):
+        for change in ({'scope':'desktop'},{'scope':'android'},{'schema':'mouse-home-android-pin/v1'}, {'macosPublished':None}):
+            value=pin_value();value.update(change)
+            with self.subTest(change=change),self.assertRaises(ValueError):self.configure(value)
+
+    def test_signed_anchor_cannot_be_reused_for_signing_or_omitted_for_publication(self):
+        value=pin_value()
+        with self.assertRaises(ValueError):self.configure(value,True)
+        value['signedPreflight']=anchor_value(value)
+        with self.assertRaises(ValueError):self.configure(value)
+
+    def test_unknown_source_partial_maps_and_forged_success_are_rejected(self):
+        edits=(lambda v:v.update(source=None),lambda v:v.update(attempt=True),lambda v:v.update(physicalPhoneVerified=True),
+               lambda v:v['artifacts'].pop('flashLayout'),lambda v:v['artifacts']['native']['files'].pop('home61-boundaries.json'),
+               lambda v:v['artifacts']['flashLayout'].update(job=999),lambda v:v['artifacts']['flashLayout'].update(id=101))
+        for edit in edits:
+            value=pin_value();edit(value)
+            with self.subTest(edit=edit),self.assertRaises(ValueError):self.configure(value)
+
+    def test_real_previous660_apk_feed_and_existing_signer_are_immutable(self):
+        value=pin_value()
+        self.assertEqual(U.BASELINE['versionCode'],660)
+        self.assertEqual(U.BASELINE['version'],'6.0.60')
+        self.assertEqual(U.BASELINE['size'],272282490)
+        self.assertEqual(U.BASELINE['sha256'],'42a08d783efc79c2a112636ef6b139391b21aa82dde0034faa16c39944c2394a')
+        self.assertEqual(value['existingFeed']['gitBlobSha'],'c03444ff7b75ed7a9b0a87ab64681476e5d55c3f')
+        for edit in (lambda v:v['upgradeBaseline'].update(versionCode=659),lambda v:v['upgradeBaseline'].update(sha256='0'*64),
+                     lambda v:v['existingFeed'].update(versionCode=659),lambda v:v['existingFeed'].update(signerSha256='0'*64)):
+            changed=copy.deepcopy(value);edit(changed)
+            with self.subTest(edit=edit),self.assertRaises(ValueError):self.configure(changed)
+
+    def test_all_three_source_artifact_transports_are_sealed_except_exact_unsigned_apk(self):
+        value=pin_value();anchor=anchor_value(value)
+        F.validate_anchor(anchor)
+        F.validate_source_transport(value,anchor['artifact']['files'])
+        self.assertNotIn(F.OMITTED_UNSIGNED,anchor['artifact']['files'])
+        for path in ('input/flashLayout/mouse61-flash-layout.json','input/native/home61-boundaries.json'):
+            altered=copy.deepcopy(anchor['artifact']['files']);altered.pop(path)
+            with self.subTest(path=path),self.assertRaises(ValueError):F.validate_source_transport(value,altered)
+        changed=copy.deepcopy(anchor);changed['artifact']['files'][F.OMITTED_UNSIGNED]=record()
+        with self.assertRaises(ValueError):F.validate_anchor(changed)
+
+    def test_preflight_anchor_requires661_candidate_and660_upgrade_evidence(self):
+        value=pin_value();anchor=anchor_value(value)
+        for change in (lambda a:a.update(schema='mouse-home60-signed-preflight-anchor/v2'),
+                       lambda a:a['artifact'].update(name='mouse-home60-signed-preflight-1'),
+                       lambda a:a['artifact']['files'].pop('signed/upgrade60/receipt.json'),
+                       lambda a:a['artifact']['files'].pop('release/'+P.APK)):
+            altered=copy.deepcopy(anchor);change(altered)
+            with self.subTest(change=change),self.assertRaises(ValueError):F.validate_anchor(altered)
+
+    def test_previous_feed_bytes_are_verified_not_only_version_labels(self):
+        pin=pin_value();previous=pin['existingFeed']
+        raw=(Path(__file__).parents[1]/P.FEED).read_bytes()
+        metadata={'path':P.FEED,'sha':previous['gitBlobSha'],'size':len(raw),'type':'file','encoding':'base64','content':base64.b64encode(raw).decode()}
+        leaves={P.FEED:('100644','blob',previous['gitBlobSha'])}
+        with patch.object(P,'api',return_value=metadata):self.assertEqual(P.require_existing_feed(pin,'a'*40,leaves)['versionCode'],660)
+        metadata['content']=base64.b64encode(raw.replace(b'6.0.60',b'6.0.59')).decode()
+        with patch.object(P,'api',return_value=metadata),self.assertRaises(ValueError):P.require_existing_feed(pin,'a'*40,leaves)
+
+
+class SourceProvenance(unittest.TestCase):
+    def records(self,pin):
+        repository={'full_name':P.SOURCE_REPO,'id':71}
+        run={'id':pin['run'],'run_attempt':pin['attempt'],'head_sha':pin['source'],'repository':repository,
+             'head_repository':repository,'path':P.SOURCE_WORKFLOW,'head_branch':P.SOURCE_BRANCH,
+             'event':'push','status':'completed','conclusion':'success'}
+        jobs={};artifacts={}
+        for kind,item in pin['artifacts'].items():
+            name,runner=P.JOBS[kind]
+            jobs[item['job']]={'id':item['job'],'run_id':pin['run'],'run_attempt':pin['attempt'],'head_sha':pin['source'],
+                'name':name,'labels':[runner],'status':'completed','conclusion':'success','started_at':'2026-12-05T01:00:00Z','completed_at':'2026-12-05T02:00:00Z'}
+            name={'unsigned':'mouse-home61-unsigned','native':'mouse-home61-native-2','flashLayout':'mouse-home61-flash-layout-2'}[kind]
+            artifacts[item['id']]={'id':item['id'],'name':name,'expired':False,'size_in_bytes':item['size'],'digest':'sha256:'+item['sha256'],
+                'workflow_run':{'id':pin['run'],'head_sha':pin['source'],'repository_id':71,'head_repository_id':71},
+                'created_at':'2026-12-05T01:10:00Z','updated_at':'2026-12-05T01:11:00Z'}
+        def api(endpoint,*args,**kwargs):
+            if '/runs/' in endpoint:return run
+            if '/jobs/' in endpoint:return jobs[int(endpoint.rsplit('/',1)[1])]
+            if '/artifacts/' in endpoint:return artifacts[int(endpoint.rsplit('/',1)[1])]
+            raise AssertionError('Unexpected API '+endpoint)
+        return run,jobs,artifacts,api
+
+    def test_same_attempt_whole_source_and_renderer_owner_required(self):
+        pin=pin_value();run,jobs,artifacts,api=self.records(pin)
+        with patch.object(P,'api',side_effect=api),patch.object(P,'public_get',return_value=({'sha256':pin['workflowSha256']},b'')):
+            self.assertEqual(set(P.provenance(pin)['artifacts']),set(P.JOBS))
+            jobs[502]['run_attempt']=1
+            with self.assertRaises(ValueError):P.provenance(pin)
+            jobs[502]['run_attempt']=2;run['conclusion']='failure'
+            with self.assertRaises(ValueError):P.provenance(pin)
+
+    def test_renderer_artifact_from_another_source_or_early_attempt_is_rejected(self):
+        pin=pin_value();run,jobs,artifacts,api=self.records(pin)
+        with patch.object(P,'api',side_effect=api),patch.object(P,'public_get',return_value=({'sha256':pin['workflowSha256']},b'')):
+            artifacts[103]['workflow_run']['head_sha']='f'*40
+            with self.assertRaises(ValueError):P.provenance(pin)
+            artifacts[103]['workflow_run']['head_sha']=pin['source'];artifacts[103]['created_at']='2026-12-05T00:59:00Z'
+            with self.assertRaises(ValueError):P.provenance(pin)
+
+
+class ArchiveAndCertificate(unittest.TestCase):
+    def test_complete_zip_bytes_member_map_and_crc_are_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory);archive=folder/'artifact.zip';payload=b'explicit synthetic archive member'
+            with zipfile.ZipFile(archive,'w',zipfile.ZIP_STORED) as bundle:bundle.writestr('proof.json',payload)
+            item={**record(archive.read_bytes()),'files':{'proof.json':record(payload)}}
+            P.extract_artifact(archive,item,folder/'correct')
+            self.assertEqual((folder/'correct/proof.json').read_bytes(),payload)
+            changed=copy.deepcopy(item);changed['files']['proof.json']['sha256']='0'*64
+            with self.assertRaises(ValueError):P.extract_artifact(archive,changed,folder/'changed')
+            raw=bytearray(archive.read_bytes());offset=raw.index(payload);raw[offset]^=1;archive.write_bytes(raw)
+            item.update(record(raw))
+            with self.assertRaises(zipfile.BadZipFile):P.extract_artifact(archive,item,folder/'corrupt')
+
+    def test_original_production_certificate_and_v2_are_mandatory(self):
+        good='Verified using v2 scheme (APK Signature Scheme v2): true\nSigner #1 certificate SHA-256 digest: '+P.SIGNER+'\n'
+        with patch.object(P,'run',return_value=SimpleNamespace(stdout=good.encode())):P.signature_report('unused-signer','synthetic.apk')
+        for bad in (good.replace(P.SIGNER,'0'*64),good.replace('): true','): false'),good+'Signer #2 certificate SHA-256 digest: '+P.SIGNER+'\n'):
+            with self.subTest(bad=bad),patch.object(P,'run',return_value=SimpleNamespace(stdout=bad.encode())),self.assertRaises(ValueError):
+                P.signature_report('unused-signer','synthetic.apk')
+
+    def test661_release_manifest_cannot_be_a_downgrade_or_debug_package(self):
+        good="package: name='black.mouse.home' versionCode='661' versionName='6.0.61'\nsdkVersion:'26'\ntargetSdkVersion:'35'\nlaunchable-activity: name='black.mouse.home.MainActivity'\napplication-label:'Mouse'\n"
+        P.badging(good)
+        for bad in (good.replace("'661'","'660'"),good.replace("'6.0.61'","'6.0.60'"),good.replace("name='black.mouse.home'","name='black.mouse.home.debug'"),good+'application-debuggable\n'):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):P.badging(bad)
+
+
+class SignedHierarchy(unittest.TestCase):
+    """Synthetic adb readbacks; these do not establish native APK acceptance."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.now = 100.0
+        for change in (patch.object(P, 'upgrade_helper', return_value=U),
+                       patch.object(P.time, 'monotonic', side_effect=lambda: self.now),
+                       patch.object(P.time, 'sleep', side_effect=self.advance)):
+            change.start(); self.addCleanup(change.stop)
+
+    def advance(self, seconds):
+        self.now += seconds
+
+    def test_source12_null_root_retries_only_fresh_reads_then_accepts_actual_xml(self):
+        xml = '<hierarchy><node resource-id="home_settings" package="black.mouse.home" /></hierarchy>'
+        files = {'/sdcard/mouse-home61.xml': '<hierarchy><node resource-id="stale" /></hierarchy>'}
+        removed, dumped = [], []
+
+        def command(args, timeout, allow_failure):
+            self.assertTrue(allow_failure)
+            self.assertLessEqual(timeout, 135 - self.now)
+            remote = args[-1]
+            if args[:4] == ['adb', 'shell', 'rm', '-f']:
+                removed.append(remote); files.pop(remote, None)
+                return SimpleNamespace(returncode=0, stdout=b'')
+            if args[:4] == ['adb', 'shell', 'uiautomator', 'dump']:
+                self.assertIn(remote, removed); dumped.append(remote)
+                if len(dumped) == 1:
+                    return SimpleNamespace(returncode=0, stdout=b'ERROR: null root node returned by UiTestAutomationBridge.\n')
+                files[remote] = xml
+                return SimpleNamespace(returncode=0, stdout=('UI hierchary dumped to: ' + remote).encode())
+            self.assertEqual(args[:3], ['adb', 'shell', 'cat'])
+            if remote not in files:
+                return SimpleNamespace(returncode=1, stdout=('cat: ' + remote + ': No such file or directory\n').encode())
+            return SimpleNamespace(returncode=0, stdout=files[remote].encode())
+
+        with patch.object(P, 'run', side_effect=command):
+            hierarchy = P.signed_hierarchy_reader(self.root)
+            self.assertEqual(hierarchy(135), xml)
+            self.assertEqual(hierarchy(135), xml)
+        self.assertEqual(len(dumped), 3)
+        self.assertEqual(len(set(dumped)), 3)
+        self.assertEqual(removed, dumped)
+        first = P.read_json(self.root / 'ui-hierarchy-1.json')
+        self.assertTrue(first[0]['retried']); self.assertTrue(first[1]['accepted'])
+        self.assertTrue(P.read_json(self.root / 'ui-hierarchy-2.json')[0]['accepted'])
+
+    def test_stale_xml_after_failed_dump_and_unknown_dump_errors_are_refused(self):
+        for output in ('ERROR: null root node returned by UiTestAutomationBridge.', 'ERROR: unrecognized observer failure'):
+            calls = []
+
+            def command(args, **kwargs):
+                calls.append(args)
+                if args[:4] == ['adb', 'shell', 'rm', '-f']:
+                    return SimpleNamespace(returncode=0, stdout=b'')
+                if args[:4] == ['adb', 'shell', 'uiautomator', 'dump']:
+                    return SimpleNamespace(returncode=0, stdout=output.encode())
+                self.assertEqual(args[:3], ['adb', 'shell', 'cat'])
+                return SimpleNamespace(returncode=0, stdout=b'<hierarchy><node resource-id="stale" /></hierarchy>')
+
+            with self.subTest(output=output), patch.object(P, 'run', side_effect=command), self.assertRaises(ValueError):
+                P.signed_hierarchy_reader(self.root)(135)
+            records = P.read_json(self.root / 'ui-hierarchy-1.json')
+            self.assertFalse(any(row.get('accepted') for row in records))
+            self.assertEqual(sum(args[2:4] == ['uiautomator', 'dump'] for args in calls), 1)
+
+    def test_all_retries_share_original_deadline_and_cap_each_command_to_remaining_time(self):
+        calls, dump_count = [], 0
+
+        def command(args, timeout, allow_failure):
+            nonlocal dump_count
+            self.assertTrue(allow_failure)
+            self.assertLessEqual(timeout, 135 - self.now)
+            calls.append((args, timeout))
+            if args[:4] == ['adb', 'shell', 'rm', '-f']:
+                self.advance(1)
+                return SimpleNamespace(returncode=0, stdout=b'')
+            if args[:4] == ['adb', 'shell', 'uiautomator', 'dump']:
+                dump_count += 1
+                self.advance(30 if dump_count == 1 else timeout)
+                return SimpleNamespace(returncode=0, stdout=b'ERROR: null root node returned by UiTestAutomationBridge.\n')
+            self.assertEqual(args[:3], ['adb', 'shell', 'cat'])
+            self.advance(1)
+            return SimpleNamespace(returncode=1, stdout=('cat: ' + args[-1] + ': No such file or directory').encode())
+
+        with patch.object(P, 'run', side_effect=command), self.assertRaisesRegex(ValueError, 'deadline exceeded'):
+            P.signed_hierarchy_reader(self.root)(135)
+        self.assertEqual(self.now, 135)
+        self.assertEqual(dump_count, 2)
+        self.assertEqual(calls[-1][1], 1.75)
+        self.assertEqual(sum(args[2] == 'cat' for args, _ in calls), 1)
+
+
+class RendererProof(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name);self.apk=self.root/'synthetic.apk';css=b'/* synthetic unit stylesheet; not a product APK */'
+        with zipfile.ZipFile(self.apk,'w') as bundle:bundle.writestr('assets/flash/mobile.css',css)
+        self.value={'schema':'mouse61-flash-layout/v1','browser':'Chromium synthetic test identity','mobileSHA256':hashlib.sha256(css).hexdigest(),
+            'androidWebViewExecuted':False,'physicalPhoneVerified':False,
+            'baselineReproduced':{'width':320,'height':640,'fontScale':1,'theme':'light','passed':False,'issues':['mode-overlaps-id:send','transfer-word-split:0']},'cases':[]}
+        for theme in ('light','dark'):
+            for width,height,scale in ((320,640,1),(360,640,1.5),(412,640,2),(360,360,2)):
+                self.value['cases'].append({'theme':theme,'width':width,'height':height,'fontScale':scale,'viewport':width,'passed':True,'issues':[],
+                    'rows':[{'entryWidth':280,'rowWidth':300,'wordLines':1,'actions':2}for _ in range(3)],
+                    'modes':[{'mode':mode,'inputTop':100,'inputWidth':250,'navBottom':60,'overlap':False}for mode in ('send','receive')]})
+        (self.root/'mouse61-flash-layout.log').write_text('# tests 9\n# pass 9\n# fail 0\n')
+
+    def verify(self,value):
+        P.write_json(self.root/'mouse61-flash-layout.json',value)
+        return E.verify_flash_layout(self.root,self.apk,P.read_json)
+
+    def test_full_eight_case_scope_and_exact_packaged_stylesheet(self):
+        self.assertEqual(self.verify(self.value)['cases'],8)
+
+    def test_failing_renderer_geometry_cannot_be_replaced_with_pass_flags(self):
+        edits=(lambda v:v['cases'].pop(),lambda v:v['cases'][0]['rows'][0].update(wordLines=3),
+               lambda v:v['cases'][0]['rows'][0].update(entryWidth=40),lambda v:v['cases'][0]['modes'][1].update(overlap=True),
+               lambda v:v['cases'][0].update(issues=['mode-overlaps-id:send']),lambda v:v.update(androidWebViewExecuted=True))
+        for edit in edits:
+            value=copy.deepcopy(self.value);edit(value)
+            with self.subTest(edit=edit),self.assertRaises(ValueError):self.verify(value)
+
+    def test_wrong_packaged_css_or_absent_original_regression_is_rejected(self):
+        for edit in (lambda v:v.update(mobileSHA256='0'*64),lambda v:v['baselineReproduced'].update(passed=True),
+                     lambda v:v['baselineReproduced'].update(issues=['transfer-word-split:0'])):
+            value=copy.deepcopy(self.value);edit(value)
+            with self.subTest(edit=edit),self.assertRaises(ValueError):self.verify(value)
+
+    def test_nonzero_or_incomplete_actual_test_result_is_rejected(self):
+        for log in ('# tests 9\n# pass 8\n# fail 1\n','# tests 8\n# pass 8\n# fail 0\n', '# tests 9\n# pass 9\n# fail 0\nnot ok 4 - regression\n'):
+            (self.root/'mouse61-flash-layout.log').write_text(log)
+            with self.subTest(log=log),self.assertRaises(ValueError):self.verify(self.value)
+
+    def test_pass_flags_cannot_contradict_measured_navigation_and_input_geometry(self):
+        value=copy.deepcopy(self.value)
+        value['cases'][0]['modes'][0].update(inputTop=100,navBottom=200,overlap=False)
+        with self.assertRaisesRegex(ValueError,'navigation cannot cover'):self.verify(value)
+        value['cases'][0]['modes'][0].update(navBottom=100.5)
+        self.assertEqual(self.verify(value)['cases'],8)
+        value['cases'][0]['modes'][0].update(navBottom=100.5001)
+        with self.assertRaisesRegex(ValueError,'navigation cannot cover'):self.verify(value)
+
+    def test_boolean_and_nonfinite_scale_or_dimension_values_cannot_match_expected_cases(self):
+        for container in ('case','baseline'):
+            for key,bad in (('fontScale',True),('fontScale',float('nan')),('fontScale',float('inf')),
+                            ('width',True),('height',True),('width',320.0),('height',640.0)):
+                value=copy.deepcopy(self.value)
+                target=value['cases'][0] if container=='case' else value['baselineReproduced']
+                target[key]=bad
+                with self.subTest(container=container,key=key,bad=bad),self.assertRaises(ValueError):self.verify(value)
+        value=copy.deepcopy(self.value);value['cases'][0]['viewport']=True
+        with self.assertRaises(ValueError):self.verify(value)
+
+
+if __name__ == '__main__':
+    unittest.main()
