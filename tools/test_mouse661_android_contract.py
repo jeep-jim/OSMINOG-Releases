@@ -428,6 +428,186 @@ class BaselineAvatarBudget(unittest.TestCase):
             U.verify_baseline_avatar_transition(self.root, P.read_json)
 
 
+class FixtureUrlInput(unittest.TestCase):
+    """Synthetic native input/readbacks, never a substitute for the signed AVD run."""
+    URL = 'http://127.0.0.1:36875/a/0123456789abcdef0123456789abcdef'
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.case = 0
+
+    def run_case(self, fault=None, global_budget=180.0):
+        self.case += 1
+        self.folder = self.root / str(self.case); self.folder.mkdir()
+        state = self.state = SimpleNamespace(now=100.0, end=min(160.0, 100.0 + global_budget),
+            value='previous address', focused=False, selected=False, actions=[], chunks=[],
+            names=[], deadlines=[], full_samples=0, focus_taps=0, go_taps=0)
+
+        def hierarchy(name, image=False, end=None):
+            self.assertFalse(image)
+            self.assertEqual(end, state.end)
+            self.assertNotIn(name, state.names)
+            state.names.append(name); state.deadlines.append(end)
+            state.now += 2.0
+            if state.value == self.URL:
+                state.full_samples += 1
+                if fault == 'full-text-drifts' and state.full_samples == 2:
+                    state.value = self.URL[:-1]
+            tree = U.ET.Element('hierarchy')
+            editor = U.ET.SubElement(tree, 'node', {'resource-id': 'home_address', 'package': U.PACKAGE,
+                'class': 'android.widget.EditText', 'enabled': 'true', 'clickable': 'true',
+                'focused': str(state.focused).lower(), 'bounds': '[74,1352][775,1478]', 'text': state.value})
+            bar = U.ET.SubElement(tree, 'node', {'resource-id': 'home_address_bar', 'package': U.PACKAGE,
+                'enabled': 'true', 'bounds': '[0,1331][1080,1499]'})
+            go = U.ET.SubElement(tree, 'node', {'resource-id': 'home_reload', 'package': U.PACKAGE,
+                'enabled': 'true', 'clickable': 'true', 'bounds': '[775,1352][901,1478]'})
+            if fault == 'foreign-editor':
+                editor.set('package', 'foreign.app'); editor.set('resource-id', 'foreign.app:id/home_address')
+            if fault == 'ambiguous-editor':
+                tree.append(copy.deepcopy(editor))
+            if state.value == self.URL:
+                if fault == 'foreign-go':
+                    go.set('package', 'foreign.app')
+                if fault == 'ambiguous-go':
+                    tree.append(copy.deepcopy(go))
+                if fault == 'go-outside-bar':
+                    go.set('bounds', '[775,1500][901,1626]')
+                if fault == 'moving-go' and state.full_samples == 2:
+                    bar.set('bounds', '[0,1379][1080,1547]')
+                    go.set('bounds', '[775,1400][901,1526]')
+            (self.folder / (name + '.xml')).write_bytes(U.ET.tostring(tree))
+            return tree
+
+        def command(*args, timeout, allow_failure):
+            self.assertTrue(allow_failure)
+            self.assertGreater(timeout, 0)
+            self.assertLessEqual(timeout, min(45, state.end - state.now))
+            self.assertEqual(args[:2], ('shell', 'input'))
+            state.actions.append(args)
+            state.now += .02
+            if args[2] == 'tap':
+                if state.focus_taps == 0:
+                    state.focus_taps += 1
+                    state.focused = fault != 'no-focus'
+                else:
+                    state.go_taps += 1
+                    self.assertEqual(state.value, self.URL)
+                    self.assertTrue(state.focused)
+                    self.assertEqual(args[3:], ('838', '1415'))
+                    if fault == 'late-go':
+                        state.now = state.end
+                    if fault == 'failed-go':
+                        return SimpleNamespace(returncode=1, stdout=b'explicit synthetic tap failure')
+            elif args[2] == 'keycombination':
+                self.assertEqual(args[3:], ('113', '29'))
+                self.assertTrue(state.focused)
+                state.selected = True
+            else:
+                self.assertEqual(args[2], 'text')
+                self.assertTrue(state.focused)
+                chunk = args[3]
+                self.assertTrue(chunk.isascii() and 0 < len(chunk) <= 4)
+                state.chunks.append(chunk)
+                state.value = chunk if state.selected else state.value + chunk
+                state.selected = False
+                if len(state.chunks) == 2 and fault in ('truncated-prefix', 'mismatching-prefix'):
+                    state.value = state.value[:-1] + ('!' if fault == 'mismatching-prefix' else '')
+                if len(state.chunks) == 11 and fault == 'actual-41-of44':
+                    state.value = state.value[:41]
+                if fault == 'lost-focus':
+                    state.focused = False
+                if fault == 'late-input':
+                    state.now = state.end
+            return SimpleNamespace(returncode=0, stdout=b'')
+
+        def sleep(seconds):
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, state.end - state.now)
+            state.now += seconds
+
+        with patch.object(U.time, 'monotonic', side_effect=lambda: state.now), \
+                patch.object(U.time, 'sleep', side_effect=sleep):
+            U.submit_fixture_url(hierarchy, command, self.folder, 100.0 + global_budget, self.URL, 'a')
+        return self.ledger()
+
+    def ledger(self):
+        return P.read_json(self.folder / 'seed-input-a.json')
+
+    def test_exact_chunks_acknowledged_before_one_go_with_two_stable_readbacks(self):
+        proof = self.run_case()
+        self.assertEqual(self.state.chunks, [self.URL[i:i + 4] for i in range(0, len(self.URL), 4)])
+        self.assertEqual((self.state.focus_taps, self.state.go_taps), (1, 1))
+        self.assertEqual(sum(a[2] == 'keycombination' for a in self.state.actions), 1)
+        prefixes = [row for row in proof['observations'] if row['phase'] == 'prefix']
+        self.assertEqual([row['editorText'] for row in prefixes],
+                         [self.URL[:i] for i in range(4, len(self.URL), 4)] + [self.URL])
+        stable = [row for row in proof['observations'] if row['phase'] == 'go-ready']
+        self.assertEqual([row['consecutiveStableSamples'] for row in stable], [1, 2])
+        self.assertNotEqual(stable[0]['xml'], stable[1]['xml'])
+        self.assertTrue(proof['submitted'] and proof['goAttempted'])
+        for row in proof['observations']:
+            self.assertEqual(P.digest(self.folder / row['xml']), row['xmlSha256'])
+
+    def test_truncated_or_mismatching_prefix_blocks_remaining_chunks_and_go(self):
+        for fault, count in (('truncated-prefix', 2), ('mismatching-prefix', 2), ('actual-41-of44', 11)):
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, 'input deadline exceeded'):
+                self.run_case(fault)
+            self.assertEqual(self.state.chunks, [self.URL[i:i + 4] for i in range(0, count * 4, 4)])
+            self.assertEqual(self.state.go_taps, 0)
+            self.assertFalse(self.ledger()['goAttempted'])
+            if fault == 'actual-41-of44':
+                self.assertEqual(len(self.URL), 57)
+                pending = [row for row in self.ledger()['observations'] if row['expectedPrefixLength'] == 44]
+                self.assertTrue(pending)
+                self.assertTrue(all(row['editorText'] == self.URL[:41] for row in pending))
+
+    def test_focus_is_required_before_input_and_after_each_chunk(self):
+        for fault, expected_chunks in (('no-focus', 0), ('lost-focus', 1)):
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, 'input deadline exceeded'):
+                self.run_case(fault)
+            self.assertEqual(len(self.state.chunks), expected_chunks)
+            self.assertEqual(self.state.go_taps, 0)
+            self.assertFalse(self.ledger()['submitted'])
+
+    def test_foreign_or_ambiguous_controls_cannot_own_the_actions(self):
+        for fault in ('foreign-editor', 'ambiguous-editor', 'foreign-go', 'ambiguous-go'):
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, 'Foreign|Ambiguous'):
+                self.run_case(fault)
+            self.assertEqual(self.state.go_taps, 0)
+            if fault.endswith('editor'):
+                self.assertEqual(self.state.actions, [])
+
+    def test_full_url_and_contained_stable_go_are_required(self):
+        for fault in ('full-text-drifts', 'go-outside-bar'):
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, 'input deadline exceeded'):
+                self.run_case(fault)
+            self.assertEqual(self.state.go_taps, 0)
+        proof = self.run_case('moving-go')
+        stable = [row for row in proof['observations'] if row['phase'] == 'go-ready']
+        self.assertEqual([row['consecutiveStableSamples'] for row in stable], [1, 1, 2])
+        self.assertEqual(self.state.go_taps, 1)
+
+    def test_one_shared_deadline_refuses_late_input_without_replaying_a_chunk(self):
+        for fault, budget in (('late-input', 180.0), (None, 12.0)):
+            with self.subTest(fault=fault, budget=budget), self.assertRaisesRegex(ValueError, 'input deadline exceeded'):
+                self.run_case(fault, global_budget=budget)
+            self.assertEqual(self.state.go_taps, 0)
+            self.assertEqual(self.state.chunks, [self.URL[i:i + 4] for i in range(0, len(self.state.chunks) * 4, 4)])
+            self.assertTrue(all(value == min(160.0, 100.0 + budget) for value in self.state.deadlines))
+            self.assertEqual(self.ledger()['budgetSeconds'], min(60.0, budget))
+
+    def test_failed_or_late_go_is_never_repeated(self):
+        for fault, message in (('failed-go', 'input action failed: go'), ('late-go', 'input deadline exceeded')):
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, message):
+                self.run_case(fault)
+            self.assertEqual(self.state.go_taps, 1)
+            proof = self.ledger()
+            self.assertTrue(proof['goAttempted'])
+            self.assertFalse(proof['submitted'])
+            self.assertEqual(sum(row['kind'] == 'go' for row in proof['actions']), 1)
+
+
 class RendererProof(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)

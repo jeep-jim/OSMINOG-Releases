@@ -194,6 +194,127 @@ def wait_control(hierarchy, tag, deadline):
     raise ValueError('Production upgrade native control unavailable: ' + tag)
 
 
+def submit_fixture_url(hierarchy, command, folder, global_deadline, url, page):
+    """Acknowledge each planned input chunk before one native Go, within 60 seconds."""
+    need(page in ('a', 'b') and isinstance(url, str) and url.isascii() and 0 < len(url) <= 128,
+         'A bounded ASCII fixture URL and page are required')
+    started = time.monotonic()
+    end = min(global_deadline, started + 60)
+    prefix = 'seed-input-' + page
+    path = folder / (prefix + '.json')
+    need(not path.exists(), 'URL input observations must be fresh')
+    ledger = {'schema': 'mouse-home60-fixture-url-input/v1', 'package': PACKAGE, 'page': page,
+              'expectedUrl': url, 'chunkSize': 4, 'budgetSeconds': min(60.0, end - started),
+              'actions': [], 'observations': [], 'goAttempted': False, 'submitted': False}
+
+    def save():
+        write(path, ledger)
+
+    def remaining(cap):
+        seconds = end - time.monotonic()
+        need(seconds > 0, 'Production fixture URL input deadline exceeded')
+        return min(cap, seconds)
+
+    def act(kind, *args):
+        remaining(45)
+        row = {'kind': kind, 'command': list(args)}
+        ledger['actions'].append(row)
+        save()
+        timeout = remaining(45)
+        row.update(timeoutSeconds=timeout, startedSeconds=time.monotonic() - started)
+        if kind == 'go':
+            ledger['goAttempted'] = True
+        try:
+            result = command(*args, timeout=timeout, allow_failure=True)
+        except Exception as error:
+            row.update(error=type(error).__name__, message=str(error)[:2048])
+            save()
+            raise
+        row.update(returnCode=result.returncode, completedSeconds=time.monotonic() - started,
+                   combinedOutput=output_text(result.stdout)[:2048])
+        save()
+        need(result.returncode == 0, 'Production fixture URL input action failed: ' + kind)
+        remaining(45)
+
+    def node(tree, tag):
+        rows = [item for item in tree.iter('node') if item.get('resource-id', '').split('/')[-1] == tag]
+        need(len(rows) <= 1, 'Ambiguous production URL input control: ' + tag)
+        need(not rows or rows[0].get('package') == PACKAGE, 'Foreign production URL input control: ' + tag)
+        return rows[0] if rows else None
+
+    def observe(phase, expected=None):
+        remaining(60)
+        name = prefix + '-' + str(len(ledger['observations']) + 1)
+        tree = hierarchy(name, end=end)
+        remaining(60)
+        row = {'phase': phase, 'xml': name + '.xml', 'xmlSha256': sha(folder / (name + '.xml')),
+               'observedSeconds': time.monotonic() - started,
+               'expectedPrefixLength': None if expected is None else len(expected)}
+        ledger['observations'].append(row)
+        save()
+        editor, bar, go = (node(tree, tag) for tag in ('home_address', 'home_address_bar', 'home_reload'))
+        row.update(editorText=None if editor is None else editor.get('text', ''),
+                   editorFocused=editor is not None and editor.get('focused') == 'true',
+                   editorBounds=None if editor is None else rect(editor),
+                   barBounds=None if bar is None else rect(bar), goBounds=None if go is None else rect(go))
+        save()
+        return editor, bar, go, row
+
+    def editable(editor, focused):
+        return (editor is not None and editor.get('class') == 'android.widget.EditText'
+                and rect(editor) is not None and editor.get('clickable') == 'true'
+                and (not focused or editor.get('focused') == 'true'))
+
+    def pause():
+        time.sleep(remaining(.1))
+
+    def wait_editor(phase, expected=None, focused=True):
+        while True:
+            editor, _, _, row = observe(phase, expected)
+            if editable(editor, focused) and (expected is None or editor.get('text', '') == expected):
+                return editor, row
+            pause()  # Read-only polling; an input chunk is never sent again.
+
+    try:
+        save()
+        editor, _ = wait_editor('address', focused=False)
+        left, top, right, bottom = rect(editor)
+        act('focus', 'shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
+        wait_editor('focused-before-select')
+        act('select-all', 'shell', 'input', 'keycombination', '113', '29')
+        wait_editor('focused-before-input')
+        for offset in range(0, len(url), 4):
+            chunk = url[offset:offset + 4]
+            act('chunk', 'shell', 'input', 'text', chunk)
+            wait_editor('prefix', url[:offset + len(chunk)])
+        previous = None
+        while True:
+            editor, bar, go, row = observe('go-ready', url)
+            bar_bounds = rect(bar) if bar is not None else None
+            go_bounds = rect(go) if go is not None else None
+            contained = (bar_bounds is not None and go_bounds is not None
+                         and bar_bounds[0] <= go_bounds[0] < go_bounds[2] <= bar_bounds[2]
+                         and bar_bounds[1] <= go_bounds[1] < go_bounds[3] <= bar_bounds[3])
+            ready = (editable(editor, True) and editor.get('text', '') == url and contained
+                     and go.get('clickable') == 'true')
+            measured = (rect(editor), bar_bounds, go_bounds) if ready else None
+            stable = ready and previous == measured
+            row['consecutiveStableSamples'] = 2 if stable else 1 if ready else 0
+            save()
+            if stable:
+                left, top, right, bottom = go_bounds
+                act('go', 'shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
+                ledger.update(submitted=True, completedSeconds=time.monotonic() - started)
+                save()
+                return
+            previous = measured
+            pause()
+    except Exception as error:
+        ledger.update(error=type(error).__name__, message=str(error)[:2048])
+        save()
+        raise
+
+
 def avatar_offer_skip_control(tree):
     """Require the actual unselected first-avatar offer on the fresh Home60 guest."""
     controls = {}
@@ -620,10 +741,7 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         address(hierarchy(capture, image=True), fixture.urls[page])
 
     def open_url(page):
-        click('home_address')
-        text('shell', 'input', 'keycombination', '113', '29')
-        text('shell', 'input', 'text', fixture.urls[page])
-        click('home_reload')
+        submit_fixture_url(hierarchy, command, folder, deadline, fixture.urls[page], page)
         check_page(page, 'seed', 'seed-' + page)
 
     def installed_bytes(name, expected):
