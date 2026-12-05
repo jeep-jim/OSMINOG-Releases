@@ -1,0 +1,57 @@
+{
+  "schema": "mouse-home-android-pin/v1",
+  "template": true,
+  "enabled": false,
+  "readiness": false,
+  "version": "6.0.60",
+  "source": "NOT_READY",
+  "run": 0,
+  "attempt": 0,
+  "workflowSha256": "NOT_READY",
+  "debugApkSha256": "NOT_READY",
+  "artifacts": {
+    "unsigned": {
+      "job": 0,
+      "id": 0,
+      "size": 0,
+      "sha256": "NOT_READY",
+      "files": {}
+    },
+    "native": {
+      "job": 0,
+      "id": 0,
+      "size": 0,
+      "sha256": "NOT_READY",
+      "files": {}
+    }
+  },
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "a2f84fea22e3a69db73db880744252b6ceff1ed0",
+    "size": 3050,
+    "sha256": "a3022bd7f39a0d58e6e566d7e0b6b8e08799f0b28fc941dbed89f9c2a685cfca",
+    "version": "6.0.59",
+    "versionCode": 659,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.59",
+    "versionCode": 659,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.59/Mouse-Home-6.0.59-Android.apk",
+    "size": 272303425,
+    "sha256": "e150fc6ea3d6b983444237f0c328f8224dd70db6f6aa8eb878f033ce19b4ad2c",
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "macosPublished": null,
+  "signedPreflight": null,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Порт и показ экрана удалены; ТВ открывается непосредственно из Дома.",
+    "Открытая страница занимает экран целиком; строка адреса и элементы управления используют стекло с блюром.",
+    "Окна текущей комнаты открываются нижней панелью; управление Домом появляется внутри неё.",
+    "Сохранены Флэш, данные профиля, выбранный Маус, региональные поисковики и показ пароля по кнопке.",
+    "Публикуется проверенный подписанный APK с сохранённым идентификатором приложения и действующим сертификатом."
+  ]
+}

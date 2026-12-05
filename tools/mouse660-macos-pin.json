@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "version": "6.0.60",
+  "scope": "macos",
+  "template": true,
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-ui60.yml",
+  "branch": "mouse/ui60-port-retirement",
+  "run": null,
+  "attempt": null,
+  "jobs": {
+    "public-readiness": {
+      "id": null,
+      "name": "Mouse60 public identity and file rendezvous readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "tv-contracts": {
+      "id": null,
+      "name": "Mouse60 glass chrome and retained profile contracts",
+      "runner": "ubuntu-24.04"
+    },
+    "mouse-arm64": {
+      "id": null,
+      "name": "Mouse60 installed macOS arm64 glass and retirement",
+      "runner": "macos-26"
+    }
+  },
+  "artifacts": {
+    "macos-candidate": {
+      "id": null,
+      "name": "mouse60-macos-arm64-candidate",
+      "size": null,
+      "sha256": null,
+      "job": "mouse-arm64"
+    },
+    "macos": {
+      "id": null,
+      "name": "mouse60-macos-arm64-verification-NOT_READY",
+      "size": null,
+      "sha256": null,
+      "job": "mouse-arm64"
+    }
+  },
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.60-mac-arm64.dmg": {
+        "size": null,
+        "sha256": null
+      },
+      "Mouse-Browser-6.0.60-mac-arm64.zip": {
+        "size": null,
+        "sha256": null
+      },
+      "SHA256SUMS": {
+        "size": null,
+        "sha256": null
+      },
+      "mouse-build.json": {
+        "size": null,
+        "sha256": null
+      }
+    }
+  },
+  "changes": [
+    "С десктопа удалены Порт и показ Дома: их окна, меню, IPC и runtime. Флэш продолжает передавать файлы по явному запросу и согласию.",
+    "В режиме сетки промежуток под верхней панелью показывает фон; неактивные вкладки используют основной цвет с прозрачностью 50%. В режиме скруглённых окон восстановлены отступ сверху и скругления вкладок.",
+    "У нижних инструментов убраны постоянные подложки; у норки нет квадрата при наведении. Восстановлены T+, компактная подложка новой вкладки и приглушённые цветные кнопки управления окном.",
+    "Сохранены стеклянное оформление, выбор цвета, комнаты, окна и коллекция Маусов. Настройки и данные профиля сохраняются после перезапуска.",
+    "Добавлен выбор региональных поисковиков; в поле пароля Mouse ID доступен показ введённых символов.",
+    "Сохранены Mouse ID, локальные пароли, прямой Флэш, проверка целостности файлов, общие Скачивания и продолжение прерванной передачи.",
+    "Обновление и настоящая кнопка обновления проверяются поверх опубликованной macOS 6.0.59. Подготовленный Android выпускается после проверки Mac и загрузки с сайта; канал Mouse TV 1.0.1 сохраняется."
+  ],
+  "workflowSha256": null,
+  "readiness": "NOT_READY",
+  "androidPrepared": null
+}
