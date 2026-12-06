@@ -352,6 +352,61 @@ class Mac61Refusals(unittest.TestCase):
             with patch.object(module.subprocess,'run',side_effect=AssertionError('No DELETE may reach gh')):
                 with self.assertRaises(ValueError):module.api('repos/'+M.RELEASE_REPO+'/releases/1','DELETE')
 
+    def test_transient_github_get_recovers_with_at_most_three_attempts_and_one_two_second_backoff(self):
+        endpoint = 'repos/' + M.RELEASE_REPO + '/releases/tags/quadro-macos-v6.0.55-arm64'
+        for status in (502, 503, 504):
+            failed = M.subprocess.CompletedProcess([], 1, '', 'gh: Server Error (HTTP ' + str(status) + ')')
+            success = M.subprocess.CompletedProcess([], 0, '{"id":465338565}', '')
+            with self.subTest(status=status), patch.object(M.subprocess, 'run', side_effect=[failed, failed, success]) as command, \
+                 patch.object(M.time, 'sleep') as sleep:
+                self.assertEqual(M.api(endpoint), {'id': 465338565})
+                self.assertEqual(command.call_count, 3)
+                self.assertEqual([call.args for call in sleep.call_args_list], [(1,), (2,)])
+                for call in command.call_args_list:
+                    self.assertEqual(call.args, (['gh', 'api', endpoint, '--method', 'GET'],))
+                    self.assertEqual(call.kwargs, {'input': None, 'text': True, 'capture_output': True, 'timeout': 90})
+
+    def test_transient_github_get_exhaustion_still_refuses_publication(self):
+        failed = M.subprocess.CompletedProcess([], 1, '', 'gh: Server Error (HTTP 502)')
+        with patch.object(M.subprocess, 'run', return_value=failed) as command, patch.object(M.time, 'sleep') as sleep:
+            with self.assertRaisesRegex(ValueError, r'GitHub API request failed: owned-read: .*HTTP 502'):
+                M.api('owned-read')
+            self.assertEqual(command.call_count, 3)
+            self.assertEqual([call.args for call in sleep.call_args_list], [(1,), (2,)])
+
+    def test_mutations_are_never_retried_even_after_transient_http_failure(self):
+        for method in ('POST', 'PATCH'):
+            for status in (502, 503, 504):
+                failed = M.subprocess.CompletedProcess([], 1, '', 'gh: Server Error (HTTP ' + str(status) + ')')
+                with self.subTest(method=method, status=status), patch.object(M.subprocess, 'run', return_value=failed) as command, \
+                     patch.object(M.time, 'sleep') as sleep:
+                    with self.assertRaises(ValueError):
+                        M.api('owned-mutation', method, {'force': False})
+                    self.assertEqual(command.call_count, 1)
+                    self.assertEqual(command.call_args.args, (['gh', 'api', 'owned-mutation', '--method', method, '--input', '-'],))
+                    self.assertEqual(command.call_args.kwargs['input'], '{"force": false}')
+                    sleep.assert_not_called()
+        for method in ('PUT', 'DELETE'):
+            with self.subTest(method=method), patch.object(M.subprocess, 'run') as command:
+                with self.assertRaisesRegex(ValueError, 'deletion is forbidden'):
+                    M.api('owned-mutation', method)
+                command.assert_not_called()
+
+    def test_auth_missing_and_other_get_failures_are_not_retried(self):
+        for status in (401, 403, 404, 429, 500):
+            failed = M.subprocess.CompletedProcess([], 1, '', 'gh: refusal (HTTP ' + str(status) + ')')
+            with self.subTest(status=status), patch.object(M.subprocess, 'run', return_value=failed) as command, \
+                 patch.object(M.time, 'sleep') as sleep:
+                with self.assertRaises(ValueError):
+                    M.api('owned-read')
+                self.assertEqual(command.call_count, 1)
+                sleep.assert_not_called()
+        missing = M.subprocess.CompletedProcess([], 1, '', 'gh: Not Found (HTTP 404)')
+        with patch.object(M.subprocess, 'run', return_value=missing) as command, patch.object(M.time, 'sleep') as sleep:
+            self.assertIsNone(M.api('unused-release', missing=True))
+            self.assertEqual(command.call_count, 1)
+            sleep.assert_not_called()
+
     def upgrade_reader_fixture(self):
         tree = self.root / 'source'; (tree / 'tools').mkdir(parents=True)
         reader = tree / 'tools/mouse661-upgrade-evidence.py'

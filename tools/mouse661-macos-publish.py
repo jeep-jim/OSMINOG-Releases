@@ -286,8 +286,14 @@ def api(endpoint, method='GET', data=None, missing=False):
     command = ['gh', 'api', endpoint, '--method', method]
     if data is not None:
         command += ['--input', '-']
-    result = subprocess.run(command, input=json.dumps(data) if data is not None else None,
-                            text=True, capture_output=True, timeout=90)
+    attempts = 3 if method == 'GET' else 1
+    for attempt in range(attempts):
+        result = subprocess.run(command, input=json.dumps(data) if data is not None else None,
+                                text=True, capture_output=True, timeout=90)
+        transient = result.returncode != 0 and re.search(r'\bHTTP (502|503|504)\b', result.stderr)
+        if not transient or attempt == attempts - 1:
+            break
+        time.sleep(attempt + 1)
     if missing and result.returncode and 'HTTP 404' in result.stderr:
         return None
     require(result.returncode == 0, 'GitHub API request failed: ' + endpoint + ': ' + result.stderr[-1200:])

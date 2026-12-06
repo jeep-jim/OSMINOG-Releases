@@ -1,4 +1,5 @@
 name: Publish verified Mouse61 macOS UI update
+# Retry transient read-only GitHub responses; every publication write remains single-attempt.
 permissions:
   contents: read
 concurrency:
