@@ -95,7 +95,7 @@ class ReleasePlaybackBindings(unittest.TestCase):
                         'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000,
                         'mediaInAppPlayerVerified': True, 'mediaSourceReturnVerified': True,
                         'mediaNotificationSourceReturnVerified': True, 'mediaStaleSourceIntentRefused': True,
-                        'mediaPlayerFooterClearanceVerified': True}
+                        'mediaPlayerFooterClearanceVerified': True, 'mediaInAppSeekVerified': True}
         self.media = fixtures.media_proof()
         self.shorts, self.images = fixtures.shorts_proof()
         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
@@ -131,12 +131,12 @@ class ReleasePlaybackBindings(unittest.TestCase):
                                         'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000,
                                         'mediaInAppPlayerVerified': True, 'mediaSourceReturnVerified': True,
                                         'mediaNotificationSourceReturnVerified': True, 'mediaStaleSourceIntentRefused': True,
-                                        'mediaPlayerFooterClearanceVerified': True,
+                                        'mediaPlayerFooterClearanceVerified': True, 'mediaInAppSeekVerified': True,
                                         'mediaPlayerCaptures': self.receipt['mediaPlayerCaptures']})
 
     def test_new_player_gates_cannot_be_missing_or_receipt_only(self):
         for key in ('mediaInAppPlayerVerified', 'mediaSourceReturnVerified', 'mediaNotificationSourceReturnVerified',
-                    'mediaStaleSourceIntentRefused', 'mediaPlayerFooterClearanceVerified'):
+                    'mediaStaleSourceIntentRefused', 'mediaPlayerFooterClearanceVerified', 'mediaInAppSeekVerified'):
             self.receipt[key] = False
             with self.subTest(key=key), self.assertRaises(ValueError): self.review()
             self.receipt[key] = True

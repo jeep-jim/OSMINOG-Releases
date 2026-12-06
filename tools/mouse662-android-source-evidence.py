@@ -299,7 +299,8 @@ def verify_playback(directory, read, receipt, glass):
     player_flags = {'mediaInAppPlayerVerified': 'inAppPlayerVerified', 'mediaSourceReturnVerified': 'sourceReturnVerified',
                     'mediaNotificationSourceReturnVerified': 'notificationSourceReturnVerified',
                     'mediaStaleSourceIntentRefused': 'staleSourceIntentRefused',
-                    'mediaPlayerFooterClearanceVerified': 'playerFooterClearanceVerified'}
+                    'mediaPlayerFooterClearanceVerified': 'playerFooterClearanceVerified',
+                    'mediaInAppSeekVerified': 'inAppSeekVerified'}
     need(all(receipt.get(key) is True and media_review.get(review_key) is True for key, review_key in player_flags.items())
          and len(media_captures) == len({record['file'] for record in media_captures}) == 10
          and receipt.get('mediaPlayerCaptures') == media_review.get('playerCaptures') == media_captures,
