@@ -74,6 +74,8 @@ NATIVE_GROUPS = {
     'webFileTests': ('web-file-instrumentation.txt', 2, False),
     'glassTests': ('glass-instrumentation.txt', 1, False),
     'chromeTests': ('chrome-instrumentation.txt', 1, False),
+    'shortsViewportTests': ('shorts-viewport-instrumentation.txt', 1, False),
+    'mediaPlaybackTests': ('media-playback-instrumentation.txt', 1, False),
     'pageBoundaryTests': ('boundaries-instrumentation.txt', 1, False),
     'searchTests': ('search-instrumentation.txt', 1, False),
     'updatePolicyTests': ('update-policy-instrumentation.txt', 3, False),
@@ -118,6 +120,14 @@ KEYBOARD_FILES = {'keyboard/' + name for name in ('runtime-properties.txt', 'avd
                  'after.json', 'input-method-before.txt', 'input-method-after.txt', 'keyboard-precondition.json')}
 NATIVE_REQUIRED_FILES |= KEYBOARD_FILES
 NATIVE_REQUIRED_FILES |= {'home62-chrome.json', 'screens/home54-evidence/home62-chrome.json'}
+NATIVE_REQUIRED_FILES |= {prefix + name
+    for prefix in ('', 'screens/home54-evidence/')
+    for name in ('home62-media-playback.json', 'home62-shorts-viewport.json')} | {
+    prefix + 'home62-shorts-viewport-' + theme + '-' + frame + '.png'
+    for prefix in ('', 'screens/home54-evidence/')
+    for theme in ('light', 'dark') for frame in ('dvh', 'first', 'advanced', 'next')} | {
+    'screens/home54-evidence/home62-media-' + frame + '.' + extension
+    for frame in ('overview', 'finished') for extension in ('png', 'xml')}
 NATIVE_REQUIRED_FILES |= {'home62-owner-design.json', 'screens/home54-evidence/home62-owner-design.json',
     'home62-owner-theme-frames.json', 'screens/home54-evidence/home62-owner-theme-frames.json',
     'home62-boundaries.json', 'screens/home54-evidence/home62-boundaries.json',
@@ -234,6 +244,13 @@ def preflight_helper():
 
 def source62_helper():
     spec = importlib.util.spec_from_file_location('home61_new_evidence', Path(__file__).with_name('mouse662-android-source-evidence.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def media_helper():
+    spec = importlib.util.spec_from_file_location('home62_media_evidence', Path(__file__).with_name('home62-media-evidence.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -658,6 +675,7 @@ def validate_tv_manifest(report):
     for node in nodes:
         for _, value in attributes(node, 'targetActivity'):
             require(string_attribute(value) not in required, 'An Activity alias must not expose a private feature entry')
+    media_helper().verify_manifest(report)
 
 
 def run(args, timeout=120, allow_failure=False):

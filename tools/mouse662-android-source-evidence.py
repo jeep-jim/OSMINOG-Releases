@@ -261,7 +261,50 @@ def verify_chrome(directory, read, receipt, glass):
          'The exact installed62 press/artwork/focus method must execute')
 
 
+def verify_playback(directory, read, receipt, glass):
+    for name in ('home62-media-playback.json', 'home62-shorts-viewport.json'):
+        for prefix in ('', 'screens/home54-evidence/'):
+            path = directory / (prefix + name)
+            need(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 512 * 1024,
+                 'Bounded original media/vertical-video proof required: ' + name)
+    media_proof = exact_copy(directory, 'home62-media-playback.json', read, receipt, 'mediaPlaybackEvidenceSha256')
+    spec = importlib.util.spec_from_file_location('home62_media', Path(__file__).with_name('home62-media-evidence.py'))
+    media = importlib.util.module_from_spec(spec); spec.loader.exec_module(media)
+    media_review = media.verify_media(media_proof)
+    need(media_review['passed'] is True and receipt.get('backgroundMediaFixtureVerified') is True,
+         'Every actual background-media clock and control must pass the original reader')
+
+    shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
+    spec = importlib.util.spec_from_file_location('home62_shorts', Path(__file__).with_name('home62-shorts-evidence.py'))
+    shorts = importlib.util.module_from_spec(spec); spec.loader.exec_module(shorts)
+    names = {'home62-shorts-viewport-' + theme + '-' + frame + '.png'
+             for theme in ('light', 'dark') for frame in ('dvh', 'first', 'advanced', 'next')}
+    captured = []
+    def read_image(name):
+        need(type(name) is str and name in names, 'Only the exact eight vertical-video captures are allowed')
+        path, native = directory / name, directory / 'screens/home54-evidence' / name
+        need(all(value.is_file() and not value.is_symlink() and 8 < value.stat().st_size <= 16 * 1024**2
+                 for value in (path, native)), 'Bounded original vertical-video PNG bytes are required')
+        raw = path.read_bytes()
+        need(raw == native.read_bytes(), 'Host/native vertical-video capture bytes differ')
+        captured.append({'file': name, 'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+        return raw
+    shorts_review = shorts.verify_shorts(shorts_proof, read_image, glass.decode_compositor_png)
+    need(shorts_review['passed'] is True and len(shorts_review['screenshots']) == len(captured) == 8
+         and receipt.get('shortsViewportFixtureVerified') is True and receipt.get('shortsViewportScreenshots') == captured,
+         'All eight advancing video captures must remain bound to the source receipt')
+    for name, class_name, method in (
+            ('media-playback-instrumentation.txt', 'HomeMediaPlaybackNativeTest', 'actualGeckoAudioSurvivesBackgroundTransitions'),
+            ('shorts-viewport-instrumentation.txt', 'HomeShortsViewportNativeTest', 'dynamicFullHeightVideoAndNativeSnapControls')):
+        log = (directory / name).read_text()
+        need(set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {'black.mouse.home.' + class_name}
+             and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {method},
+             'The exact installed media/vertical-video class and method must execute: ' + name)
+    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
+
+
 def verify_native(directory, read, receipt, glass, layout):
+    verify_playback(directory, read, receipt, glass)
     verify_chrome(directory, read, receipt, glass)
     verify_mode_clear(read(directory / 'home62-glass.json'))
     verify_avatar_boundary(directory, read)
@@ -270,6 +313,7 @@ def verify_native(directory, read, receipt, glass, layout):
     verify_tv_contrast(directory, read, receipt, glass)
     verify_search(directory, read, receipt, glass)
     return {'ownerDesignVerified': True, 'chromeNativeVerified': True, 'pageSafeAreasVerified': True,
+            'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
             'passwordModeClearVerified': True, 'pendingAvatarChoicePreserved': True, 'tvThemeContrastVerified': True,
             'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
             'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,
