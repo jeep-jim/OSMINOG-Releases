@@ -1,0 +1,237 @@
+name: Publish verified Mouse61 macOS UI update
+permissions:
+  contents: read
+concurrency:
+  group: mouse61-macos-publication
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+      scope: ${{ steps.pin.outputs.scope }}
+      source: ${{ steps.pin.outputs.source }}
+      source_run: ${{ steps.pin.outputs.source_run }}
+      source_attempt: ${{ steps.pin.outputs.source_attempt }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify refusal cases before any publication mutation
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse661_macos_*.py' -v
+    - name: Require exact reviewed source and artifact pins
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse661-macos-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('desktop61', 'tools/mouse661-macos-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # Missing reviewed pins fail explicitly; a green template-only run
+        # must never resemble a successful publication.
+        pin = module.configure(path)
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('reviewed=true\n')
+            for key, value in {'scope': pin['scope'], 'source': pin['source'], 'source_run': pin['run'], 'source_attempt': pin['attempt']}.items():
+                output.write(key + '=' + str(value) + '\n')
+        print('Reviewed source accepted for ' + pin['scope'] + '; publication still requires native and public gates.')
+        PY
+  prepare:
+    needs: preflight
+    if: needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Revalidate successful native jobs, exact packages and every raw proof
+      run: python3 -B tools/mouse661-macos-publish.py prepare --output "$RUNNER_TEMP/mouse61-prepared" --source-tree "$GITHUB_WORKSPACE/source"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      with:
+        name: mouse61-publisher-prepared-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse61-prepared/
+        if-no-files-found: error
+        retention-days: 14
+  fresh-macos:
+    needs:
+    - preflight
+    - prepare
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      CI: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.prepare.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse61-prepared
+        merge-multiple: true
+    - name: Prepare immutable verifier dependencies
+      working-directory: source/desktop
+      run: npm ci --ignore-scripts
+    - name: Install pinned Electron for the retained source RTC preparation
+      working-directory: source/desktop
+      run: node node_modules/electron/install.js
+    - name: Repeat the source Mac file RTC preparation before native prompt preflight
+      working-directory: source/desktop
+      timeout-minutes: 6
+      env:
+        MOUSE_FLASH_SMOKE_ROOT: ${{ runner.temp }}/mouse61-publisher-file-rtc-profile
+        MOUSE_FLASH_EVIDENCE: ${{ runner.temp }}/mouse61-publisher-macos/preflight-file-rtc
+      run: |
+        mkdir -p "$MOUSE_FLASH_EVIDENCE"
+        node node_modules/electron/cli.js ../tools/mouse-flash-rtc-smoke.cjs > "$MOUSE_FLASH_EVIDENCE/file-rtc.log" 2>&1
+    - name: Verify avatar choice and restart in the exact installed DMG
+      run: |
+        python3 -B source/tools/mouse660-avatar-native.py \
+          --package "$RUNNER_TEMP/mouse61-prepared/candidates/macos/Mouse-Browser-6.0.61-mac-arm64.dmg" \
+          --output "$RUNNER_TEMP/mouse61-publisher-macos/mouse61-avatars" \
+          --source-tree "$GITHUB_WORKSPACE/source" \
+          --source '${{ needs.preflight.outputs.source }}' \
+          --run '${{ needs.preflight.outputs.source_run }}' \
+          --attempt '${{ needs.preflight.outputs.source_attempt }}'
+    - name: Install exact DMG and verify glass, retired Port, retained profile and 60 to 61 upgrade
+      run: |
+        python3 -B tools/mouse661-macos-observe-native.py \
+          --observation-output "$RUNNER_TEMP/mouse61-publisher-macos/macos-observation" -- \
+          python3 -B source/tools/mouse660-macos-native.py \
+          --package "$RUNNER_TEMP/mouse61-prepared/candidates/macos/Mouse-Browser-6.0.61-mac-arm64.dmg" \
+          --output "$RUNNER_TEMP/mouse61-publisher-macos/mouse61-native" \
+          --source-tree "$GITHUB_WORKSPACE/source" \
+          --source '${{ needs.preflight.outputs.source }}' \
+          --run '${{ needs.preflight.outputs.source_run }}' \
+          --attempt '${{ needs.preflight.outputs.source_attempt }}'
+        mkdir -p "$RUNNER_TEMP/mouse61-publisher-macos/upgrades/mac60"
+        cd "$RUNNER_TEMP/mouse61-publisher-macos/upgrades/mac60"
+        python3 -B "$GITHUB_WORKSPACE/source/tools/mouse661-upgrade.py" "$RUNNER_TEMP/mouse61-prepared/candidates/macos/Mouse-Browser-6.0.61-mac-arm64.dmg" --from-version 6.0.60
+        python3 -B "$GITHUB_WORKSPACE/source/tools/mouse661-update-button.py" "$RUNNER_TEMP/mouse61-prepared/candidates/macos/Mouse-Browser-6.0.61-mac-arm64.dmg" --from-version 6.0.60
+        python3 -B "$GITHUB_WORKSPACE/source/tools/mouse661-upgrade-evidence.py" --directory "$PWD" --platform darwin --previous 6.0.60 --package "$RUNNER_TEMP/mouse61-prepared/candidates/macos/Mouse-Browser-6.0.61-mac-arm64.dmg" --output "$PWD/upgrade-acceptance.json"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse61-publisher-macos-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse61-publisher-macos/
+        if-no-files-found: warn
+        retention-days: 14
+  publish:
+    needs:
+    - preflight
+    - prepare
+    - fresh-macos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Publish exact verified assets and advance only the selected platform
+      run: |
+        python3 -B tools/mouse661-macos-publish.py publish --output "$RUNNER_TEMP/mouse61-publication" --source-tree "$GITHUB_WORKSPACE/source" --prepared-artifact '${{ needs.prepare.outputs.artifact }}' --macos-artifact '${{ needs.fresh-macos.outputs.artifact }}'
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse61-publication-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse61-publication/receipt.json
+          ${{ runner.temp }}/mouse61-publication/public-services.json
+        if-no-files-found: warn
+        retention-days: 14
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.publish.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse61-publication
+        merge-multiple: true
+    - name: Independently verify selected public feed and installer, preserving all other platforms
+      run: |
+        python3 -B tools/mouse661-macos-site.py \
+          --receipt "$RUNNER_TEMP/mouse61-publication/receipt.json" \
+          --output "$RUNNER_TEMP/mouse61-website" \
+          --publisher "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: mouse61-website-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse61-website/
+        if-no-files-found: warn
+        retention-days: 14
+'on':
+  push:
+    branches:
+    - mouse/publish61-macos-ui
+    paths:
+    - .github/workflows/publish-mouse661-macos.yml
+    - tools/mouse661-macos-pin.json
+  workflow_dispatch: {}
+
