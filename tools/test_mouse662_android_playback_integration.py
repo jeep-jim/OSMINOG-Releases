@@ -91,7 +91,8 @@ class ReleasePlaybackBindings(unittest.TestCase):
         self.native = self.root / 'screens/home54-evidence'
         self.native.mkdir(parents=True)
         self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
-                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True}
+                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
+                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000}
         self.media = fixtures.media_proof()
         self.shorts, self.images = fixtures.shorts_proof()
         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
@@ -116,7 +117,17 @@ class ReleasePlaybackBindings(unittest.TestCase):
         return E.verify_playback(self.root, P.read_json, self.receipt, P.glass_helper())
 
     def test_complete_bound_source_observations_replay_original_readers(self):
-        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True})
+        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+                                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000})
+
+    def test_six_minute_lock_span_cannot_be_a_receipt_only_or_five_minute_claim(self):
+        for value in (300000, 360001, True, None):
+            self.receipt['mediaLockedPlaybackObservationMs'] = value
+            with self.subTest(value=value), self.assertRaises(ValueError): self.review()
+        self.receipt['mediaLockedPlaybackObservationMs'] = 360000
+        self.media['longLockedPlayback']['samples'].pop()
+        self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
+        with self.assertRaises(ValueError): self.review()
 
     def test_changed_host_native_proofs_or_receipt_digests_are_refused(self):
         for name, digest_key in ((MEDIA_PROOF, 'mediaPlaybackEvidenceSha256'),
@@ -154,7 +165,7 @@ class ReleasePlaybackBindings(unittest.TestCase):
 
     def test_unverified_stage_flags_and_unrelated_native_methods_are_refused(self):
         for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified',
-                    'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified'):
+                    'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified', 'mediaLongLockedPlaybackVerified'):
             self.receipt[key] = False
             with self.subTest(flag=key), self.assertRaises(ValueError): self.review()
             self.receipt[key] = True

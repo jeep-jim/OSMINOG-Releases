@@ -273,9 +273,13 @@ def verify_playback(directory, read, receipt, glass):
     media_review = media.verify_media(media_proof)
     need(media_review['passed'] is True and media_review['pageVisibilityPolicyVerified'] is True
          and media_review['transientFocusInterruptionVerified'] is True
+         and media_review['longLockedPlaybackVerified'] is True
          and receipt.get('backgroundMediaFixtureVerified') is True
          and receipt.get('mediaVisibilityRetentionVerified') is True
-         and receipt.get('mediaAudioFocusVerified') is True,
+         and receipt.get('mediaAudioFocusVerified') is True
+         and receipt.get('mediaLongLockedPlaybackVerified') is True
+         and type(receipt.get('mediaLockedPlaybackObservationMs')) is int
+         and receipt['mediaLockedPlaybackObservationMs'] == media_review['lockedPlaybackObservationMs'] >= 360000,
          'Every actual background-media clock and control must pass the original reader')
 
     shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
@@ -304,7 +308,9 @@ def verify_playback(directory, read, receipt, glass):
         need(set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {'black.mouse.home.' + class_name}
              and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {method},
              'The exact installed media/vertical-video class and method must execute: ' + name)
-    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
+    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+            'mediaLongLockedPlaybackVerified': True,
+            'mediaLockedPlaybackObservationMs': media_review['lockedPlaybackObservationMs']}
 
 
 def verify_prompt_presentation(directory):
@@ -317,7 +323,7 @@ def verify_prompt_presentation(directory):
 
 
 def verify_native(directory, read, receipt, glass, layout):
-    verify_playback(directory, read, receipt, glass)
+    playback = verify_playback(directory, read, receipt, glass)
     verify_prompt_presentation(directory)
     verify_chrome(directory, read, receipt, glass)
     verify_mode_clear(read(directory / 'home62-glass.json'))
@@ -329,6 +335,8 @@ def verify_native(directory, read, receipt, glass, layout):
     return {'ownerDesignVerified': True, 'chromeNativeVerified': True, 'pageSafeAreasVerified': True,
             'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
             'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
+            'mediaLongLockedPlaybackVerified': True,
+            'mediaLockedPlaybackObservationMs': playback['mediaLockedPlaybackObservationMs'],
             'promptPresentationVerified': True,
             'passwordModeClearVerified': True, 'pendingAvatarChoicePreserved': True, 'tvThemeContrastVerified': True,
             'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
