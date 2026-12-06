@@ -271,7 +271,11 @@ def verify_playback(directory, read, receipt, glass):
     spec = importlib.util.spec_from_file_location('home62_media', Path(__file__).with_name('home62-media-evidence.py'))
     media = importlib.util.module_from_spec(spec); spec.loader.exec_module(media)
     media_review = media.verify_media(media_proof)
-    need(media_review['passed'] is True and receipt.get('backgroundMediaFixtureVerified') is True,
+    need(media_review['passed'] is True and media_review['pageVisibilityPolicyVerified'] is True
+         and media_review['transientFocusInterruptionVerified'] is True
+         and receipt.get('backgroundMediaFixtureVerified') is True
+         and receipt.get('mediaVisibilityRetentionVerified') is True
+         and receipt.get('mediaAudioFocusVerified') is True,
          'Every actual background-media clock and control must pass the original reader')
 
     shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
@@ -303,8 +307,18 @@ def verify_playback(directory, read, receipt, glass):
     return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
 
 
+def verify_prompt_presentation(directory):
+    log = (directory / 'prompt-presentation-instrumentation.txt').read_text()
+    need(set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {
+        'backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause'}
+         and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {
+             'black.mouse.home.HomePromptPresentationNativeTest'},
+         'Actual foreground prompt admission and paused completion scope assertions must execute')
+
+
 def verify_native(directory, read, receipt, glass, layout):
     verify_playback(directory, read, receipt, glass)
+    verify_prompt_presentation(directory)
     verify_chrome(directory, read, receipt, glass)
     verify_mode_clear(read(directory / 'home62-glass.json'))
     verify_avatar_boundary(directory, read)
@@ -314,6 +328,8 @@ def verify_native(directory, read, receipt, glass, layout):
     verify_search(directory, read, receipt, glass)
     return {'ownerDesignVerified': True, 'chromeNativeVerified': True, 'pageSafeAreasVerified': True,
             'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+            'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
+            'promptPresentationVerified': True,
             'passwordModeClearVerified': True, 'pendingAvatarChoicePreserved': True, 'tvThemeContrastVerified': True,
             'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
             'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,

@@ -76,6 +76,7 @@ NATIVE_GROUPS = {
     'chromeTests': ('chrome-instrumentation.txt', 1, False),
     'shortsViewportTests': ('shorts-viewport-instrumentation.txt', 1, False),
     'mediaPlaybackTests': ('media-playback-instrumentation.txt', 1, False),
+    'promptPresentationTests': ('prompt-presentation-instrumentation.txt', 1, False),
     'pageBoundaryTests': ('boundaries-instrumentation.txt', 1, False),
     'searchTests': ('search-instrumentation.txt', 1, False),
     'updatePolicyTests': ('update-policy-instrumentation.txt', 3, False),

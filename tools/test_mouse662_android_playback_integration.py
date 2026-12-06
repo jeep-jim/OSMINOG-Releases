@@ -90,7 +90,8 @@ class ReleasePlaybackBindings(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.native = self.root / 'screens/home54-evidence'
         self.native.mkdir(parents=True)
-        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
+        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True}
         self.media = fixtures.media_proof()
         self.shorts, self.images = fixtures.shorts_proof()
         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
@@ -152,7 +153,8 @@ class ReleasePlaybackBindings(unittest.TestCase):
         with self.assertRaises(ValueError): self.review()
 
     def test_unverified_stage_flags_and_unrelated_native_methods_are_refused(self):
-        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified'):
+        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified',
+                    'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified'):
             self.receipt[key] = False
             with self.subTest(flag=key), self.assertRaises(ValueError): self.review()
             self.receipt[key] = True
