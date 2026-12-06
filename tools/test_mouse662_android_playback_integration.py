@@ -92,11 +92,21 @@ class ReleasePlaybackBindings(unittest.TestCase):
         self.native.mkdir(parents=True)
         self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
                         'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
-                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000}
+                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000,
+                        'mediaInAppPlayerVerified': True, 'mediaSourceReturnVerified': True,
+                        'mediaNotificationSourceReturnVerified': True, 'mediaStaleSourceIntentRefused': True,
+                        'mediaPlayerFooterClearanceVerified': True}
         self.media = fixtures.media_proof()
         self.shorts, self.images = fixtures.shorts_proof()
         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
         self.write_proof(SHORTS_PROOF, self.shorts, 'shortsViewportEvidenceSha256')
+        self.player_files = fixtures.media_capture_files()
+        player_captures = []
+        for name, raw in self.player_files.items():
+            (self.root / name).write_bytes(raw)
+            (self.native / name).write_bytes(raw)
+            player_captures.append({'file': name, 'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+        self.receipt['mediaPlayerCaptures'] = player_captures
         captures = []
         for name, raw in self.images.items():
             (self.root / name).write_bytes(raw)
@@ -118,7 +128,29 @@ class ReleasePlaybackBindings(unittest.TestCase):
 
     def test_complete_bound_source_observations_replay_original_readers(self):
         self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
-                                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000})
+                                        'mediaLongLockedPlaybackVerified': True, 'mediaLockedPlaybackObservationMs': 360000,
+                                        'mediaInAppPlayerVerified': True, 'mediaSourceReturnVerified': True,
+                                        'mediaNotificationSourceReturnVerified': True, 'mediaStaleSourceIntentRefused': True,
+                                        'mediaPlayerFooterClearanceVerified': True,
+                                        'mediaPlayerCaptures': self.receipt['mediaPlayerCaptures']})
+
+    def test_new_player_gates_cannot_be_missing_or_receipt_only(self):
+        for key in ('mediaInAppPlayerVerified', 'mediaSourceReturnVerified', 'mediaNotificationSourceReturnVerified',
+                    'mediaStaleSourceIntentRefused', 'mediaPlayerFooterClearanceVerified'):
+            self.receipt[key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError): self.review()
+            self.receipt[key] = True
+        del self.media['playerUi']
+        self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
+        with self.assertRaises(ValueError): self.review()
+
+    def test_every_original_player_capture_must_match_both_copies_and_receipt(self):
+        for name, raw in self.player_files.items():
+            (self.native / name).write_bytes(raw + b'changed')
+            with self.subTest(name=name), self.assertRaises(ValueError): self.review()
+            (self.native / name).write_bytes(raw)
+        self.receipt['mediaPlayerCaptures'][0]['sha256'] = '0' * 64
+        with self.assertRaises(ValueError): self.review()
 
     def test_six_minute_lock_span_cannot_be_a_receipt_only_or_five_minute_claim(self):
         for value in (300000, 360001, True, None):

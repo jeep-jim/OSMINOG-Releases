@@ -270,7 +270,22 @@ def verify_playback(directory, read, receipt, glass):
     media_proof = exact_copy(directory, 'home62-media-playback.json', read, receipt, 'mediaPlaybackEvidenceSha256')
     spec = importlib.util.spec_from_file_location('home62_media', Path(__file__).with_name('home62-media-evidence.py'))
     media = importlib.util.module_from_spec(spec); spec.loader.exec_module(media)
-    media_review = media.verify_media(media_proof)
+    media_names = {name + '.' + extension
+                   for name in ('home62-media-player-other', 'home62-media-player-home', 'home62-media-player-paused',
+                                'home62-media-player-resumed', 'home62-media-source-notification')
+                   for extension in ('png', 'xml')}
+    media_captures = []
+    def read_media_capture(name):
+        need(type(name) is str and name in media_names, 'Only the exact ten original player captures are allowed')
+        path, native = directory / name, directory / 'screens/home54-evidence' / name
+        limit = 16 * 1024**2 if name.endswith('.png') else 512 * 1024
+        need(all(value.is_file() and not value.is_symlink() and 8 < value.stat().st_size <= limit for value in (path, native)),
+             'Bounded original player PNG and hierarchy bytes are required')
+        raw = path.read_bytes()
+        need(raw == native.read_bytes(), 'Host/native player capture bytes differ')
+        media_captures.append({'file': name, 'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+        return raw
+    media_review = media.verify_media(media_proof, read_media_capture, glass.decode_compositor_png)
     need(media_review['passed'] is True and media_review['pageVisibilityPolicyVerified'] is True
          and media_review['transientFocusInterruptionVerified'] is True
          and media_review['longLockedPlaybackVerified'] is True
@@ -281,6 +296,14 @@ def verify_playback(directory, read, receipt, glass):
          and type(receipt.get('mediaLockedPlaybackObservationMs')) is int
          and receipt['mediaLockedPlaybackObservationMs'] == media_review['lockedPlaybackObservationMs'] >= 360000,
          'Every actual background-media clock and control must pass the original reader')
+    player_flags = {'mediaInAppPlayerVerified': 'inAppPlayerVerified', 'mediaSourceReturnVerified': 'sourceReturnVerified',
+                    'mediaNotificationSourceReturnVerified': 'notificationSourceReturnVerified',
+                    'mediaStaleSourceIntentRefused': 'staleSourceIntentRefused',
+                    'mediaPlayerFooterClearanceVerified': 'playerFooterClearanceVerified'}
+    need(all(receipt.get(key) is True and media_review.get(review_key) is True for key, review_key in player_flags.items())
+         and len(media_captures) == len({record['file'] for record in media_captures}) == 10
+         and receipt.get('mediaPlayerCaptures') == media_review.get('playerCaptures') == media_captures,
+         'Actual source-bound player controls, direct source returns, footer clearance and all ten original captures are required')
 
     shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
     spec = importlib.util.spec_from_file_location('home62_shorts', Path(__file__).with_name('home62-shorts-evidence.py'))
@@ -310,7 +333,8 @@ def verify_playback(directory, read, receipt, glass):
              'The exact installed media/vertical-video class and method must execute: ' + name)
     return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
             'mediaLongLockedPlaybackVerified': True,
-            'mediaLockedPlaybackObservationMs': media_review['lockedPlaybackObservationMs']}
+            'mediaLockedPlaybackObservationMs': media_review['lockedPlaybackObservationMs'],
+            **{key: True for key in player_flags}, 'mediaPlayerCaptures': media_captures}
 
 
 def verify_prompt_presentation(directory):
