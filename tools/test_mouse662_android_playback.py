@@ -220,10 +220,11 @@ def shorts_proof():
                'dvhGapSamples': [dict(x=x, y=358, red=128, green=128, blue=128) for x in (3, 196)],
                'lowerBand': {'rect': [0, 308, 200, 368], 'xSamples': [3, 196],
                              'channelRanges': [200] * 4, 'temporalMeanDifference': 320 / 3}}
-        for tag, time, sequence, index, wall in (('dvh', 1, 2, 0, 1000), ('first', 1, 5, 0, 13000),
-                                                ('advanced', 7, 7, 0, 19000), ('next', 1, 10, 1, 33000)):
+        for tag, time, sequence, index, wall in (('dvh', 1, 3, 0, 13000), ('first', 1, 6, 0, 25000),
+                                                ('advanced', 7, 8, 0, 31000), ('next', 1, 11, 1, 45000)):
             name = f'home62-shorts-viewport-{theme}-{tag}.png'
             height = 350 if tag == 'dvh' else 400
+            cycle = 2 if tag in ('first', 'advanced') else 1
             control = [50, height / 4, 150, height / 4 + 52]
             images[name] = png(tag == 'advanced', cutoff=350 if tag == 'dvh' else None, control=control)
             root_box = {'rect': [0, 0, 200, height + 50], 'height': f'{height}px',
@@ -235,9 +236,9 @@ def shorts_proof():
                                'mode': 'dvh' if tag == 'dvh' else 'lvh',
                                'video': [0, 0, 200, 350 if tag == 'dvh' else 400], 'viewport': [200, 350], 'dpr': 1,
                                'control': control, 'reportedAtMs': wall, 'receivedAtMs': 100000 + wall,
-                               'frame': {'cycle': 0 if tag == 'dvh' else 1,
-                                         'mediaTime': time + (0 if tag == 'dvh' else 12), 'phaseTime': time, 'duration': 12,
-                                         'presentedFrames': int(time * 12) + (0 if tag == 'dvh' else 144),
+                               'frame': {'cycle': cycle,
+                                         'mediaTime': time + cycle * 12, 'phaseTime': time, 'duration': 12,
+                                         'presentedFrames': int(time * 12) + cycle * 144,
                                          'observedAtMs': wall - 40},
                                'root': root_box, 'body': body_box, 'rootScrollY': 0,
                                'clicks': [0, index], 'scrollTop': 400 * index, 'clientHeight': 400},
@@ -253,11 +254,13 @@ def shorts_proof():
             row[tag]['captureTiming'] = dict(startedAtMs=100000 + wall - 300, geometryReadyAtMs=100000 + wall - 250,
                                              screenshotStartedAtMs=100000 + wall - 150, screenshotFinishedAtMs=100000 + wall + 50,
                                              domReadAtMs=100000 + wall + 51, sequenceBefore=before['sequence'], timeBefore=before['time'])
-        for key, tag, time, sequence, wall in (('fullViewportBaseline', 'first', 2, 3, 2000),
-                                              ('nextTapBaseline', 'next', 1.1, 8, 21100)):
+        for key, tag, time, sequence, wall, cycle in (('startPlaybackBaseline', 'dvh', .5, 1, 500, 0),
+                                                     ('fullViewportBaseline', 'first', 2, 4, 14000, 1),
+                                                     ('nextTapBaseline', 'next', 1.1, 9, 33100, 0)):
             baseline = copy.deepcopy(row[tag]['dom'])
             baseline.update(time=time, sequence=sequence, reportedAtMs=wall, receivedAtMs=100000 + wall)
-            baseline['frame'].update(cycle=0, mediaTime=time, phaseTime=time, presentedFrames=int(time * 12), observedAtMs=wall - 40)
+            baseline['frame'].update(cycle=cycle, mediaTime=time + cycle * 12, phaseTime=time,
+                                     presentedFrames=int(time * 12) + cycle * 144, observedAtMs=wall - 40)
             row[key] = baseline
         cases.append(row)
     return {'schema': 'mouse-home62-shorts-viewport/v1', 'fixture': True, 'physicalPhoneVerified': False,
@@ -650,6 +653,50 @@ class VerticalVideoEvidence(unittest.TestCase):
             proof, images = shorts_proof(); mutation(proof)
             with self.assertRaises(ValueError): self.review(proof, images)
 
+    def test_dvh_gray_startup_cannot_pass_with_fresh_clocks_and_correct_controls(self):
+        # Source24 stored a gray pre-play dvh picture with Start video visible.
+        # Keep the old card/gap evidence and otherwise valid clocks: the new
+        # independently sampled video interior must reject those pixels itself.
+        proof, images = shorts_proof()
+        snapshot = proof['cases'][1]['dvh']
+        raw = png(False, flat=True, control=snapshot['dom']['control'])
+        capture = snapshot['screenshot']
+        images[capture['file']] = raw
+        capture.update(screenshot(capture['file'], raw))
+        SHORTS.video_frame(snapshot['dom'])
+        SHORTS.painted_card_control(DECODER(raw), snapshot['dom']['control'], snapshot['dom']['dpr'])
+        with self.assertRaisesRegex(ValueError, 'started dvh video interior'):
+            self.review(proof, images)
+
+    def test_dvh_startup_requires_an_owned_ordered_next_cycle(self):
+        for mutation in (
+            lambda row: row.pop('startPlaybackBaseline'),
+            lambda row: row['startPlaybackBaseline'].update(paused=True),
+            lambda row: row['startPlaybackBaseline'].update(mode='lvh'),
+            lambda row: row['startPlaybackBaseline'].update(index=1),
+            lambda row: row['startPlaybackBaseline'].update(loads=2),
+            lambda row: row['startPlaybackBaseline'].update(loadId='another-document'),
+            lambda row: row['startPlaybackBaseline'].update(theme='dark'),
+            lambda row: row['startPlaybackBaseline'].update(sequence=row['dvh']['domBefore']['sequence']),
+            lambda row: row['startPlaybackBaseline'].update(receivedAtMs=row['dvh']['domBefore']['receivedAtMs']),
+            lambda row: row['startPlaybackBaseline']['frame'].update(presentedFrames=row['dvh']['domBefore']['frame']['presentedFrames']),
+            lambda row: row['startPlaybackBaseline']['frame'].update(cycle=1, mediaTime=12.5),
+        ):
+            proof, images = shorts_proof(); mutation(proof['cases'][0])
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, 'started-video baseline|actual startup observation'):
+                self.review(proof, images)
+
+    def test_dvh_video_samples_must_be_clear_of_controls_and_inside_the_image(self):
+        for mutation, message in (
+            (lambda dom: dom['control'].__setitem__(3, 240), 'below both fixture controls'),
+            (lambda dom: dom['viewport'].__setitem__(1, 500), 'below both fixture controls'),
+            (lambda dom: dom.update(dpr=2), 'within the captured image'),
+        ):
+            proof, images = shorts_proof()
+            snapshot = proof['cases'][0]['dvh']; mutation(snapshot['dom'])
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                SHORTS.painted_dvh_video(DECODER(images[snapshot['screenshot']['file']]), snapshot['dom'])
+
     def test_full_surface_does_not_hide_a_short_css_video(self):
         proof, images = shorts_proof()
         proof['cases'][0]['first']['dom']['video'][3] = 320
@@ -693,15 +740,15 @@ class VerticalVideoEvidence(unittest.TestCase):
             proof, images = shorts_proof()
             proof['cases'][0]['first']['dom']['time'] = first
             proof['cases'][0]['advanced']['dom']['time'] = advanced
-            proof['cases'][0]['first']['dom']['frame'].update(mediaTime=12 + first, phaseTime=first)
-            proof['cases'][0]['advanced']['dom']['frame'].update(mediaTime=12 + advanced, phaseTime=advanced)
+            proof['cases'][0]['first']['dom']['frame'].update(mediaTime=24 + first, phaseTime=first)
+            proof['cases'][0]['advanced']['dom']['frame'].update(mediaTime=24 + advanced, phaseTime=advanced)
             with self.subTest(first=first, advanced=advanced), self.assertRaises(ValueError):
                 self.review(proof, images)
         proof, images = shorts_proof()
         proof['cases'][0]['first']['dom']['time'] = 5.25
         proof['cases'][0]['advanced']['dom']['time'] = 8.25
-        proof['cases'][0]['first']['dom']['frame'].update(mediaTime=17.25, phaseTime=5.25)
-        proof['cases'][0]['advanced']['dom']['frame'].update(mediaTime=20.25, phaseTime=8.25)
+        proof['cases'][0]['first']['dom']['frame'].update(mediaTime=29.25, phaseTime=5.25)
+        proof['cases'][0]['advanced']['dom']['frame'].update(mediaTime=32.25, phaseTime=8.25)
         self.assertTrue(self.review(proof, images)['passed'])
 
     def test_partial_gray_band_is_refused_even_when_old_range_and_temporal_gates_pass(self):
@@ -746,7 +793,7 @@ class VerticalVideoEvidence(unittest.TestCase):
             lambda r: r['first']['dom'].pop('frame'),
             lambda r: r['first']['dom']['frame'].update(observedAtMs=0),
             lambda r: r['first']['dom']['frame'].update(mediaTime=4),
-            lambda r: r['advanced']['dom']['frame'].update(cycle=2),
+            lambda r: r['advanced']['dom']['frame'].update(cycle=3),
             lambda r: r['nextTapBaseline']['frame'].update(cycle=1),
             lambda r: r['fullViewportBaseline'].update(loadId='another-document'),
             lambda r: r['nextTapBaseline'].update(clicks=[0, 0]),
@@ -774,7 +821,7 @@ class VerticalVideoEvidence(unittest.TestCase):
         proof, images = shorts_proof()
         first = proof['cases'][0]['first']
         first['domBefore'].update(time=1.1)
-        first['domBefore']['frame'].update(mediaTime=13.1, phaseTime=1.1)
+        first['domBefore']['frame'].update(mediaTime=25.1, phaseTime=1.1)
         first['captureTiming']['timeBefore'] = 1.1
         with self.assertRaisesRegex(ValueError, 'fresh, ordered observations'):
             self.review(proof, images)

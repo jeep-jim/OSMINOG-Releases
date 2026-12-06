@@ -77,6 +77,23 @@ def painted_video_rows(image, xs, top, bottom):
              for rgb in (pixel(image, x, y),)), 'every lower video row must be painted, without an authored gray gap')
 
 
+def painted_dvh_video(image, dom):
+    """The startup control and gray gap alone cannot prove that video is painted."""
+    video = dom['video']
+    height = video[3] - video[1]
+    top_css, bottom_css = video[1] + height * .65, video[1] + height * .85
+    need(top_css > dom['control'][3] and top_css > dom['viewport'][1] * .45 + 52,
+         'the dvh video sample must be below both fixture controls')
+    top, bottom = math.ceil(top_css * dom['dpr']), math.floor(bottom_css * dom['dpr'])
+    offset = int(image['width'] * .015 + .5)
+    xs = (offset, image['width'] - 1 - offset)
+    need(0 <= top < bottom <= image['height'] and all(0 <= x < image['width'] for x in xs),
+         'the dvh video sample must be nonempty and within the captured image')
+    need(all(max(rgb) - min(rgb) > 24 for x in xs for y in range(top, bottom)
+             for rgb in (pixel(image, x, y),)),
+         'the started dvh video interior must contain actual chromatic pixels')
+
+
 def verify_shorts(proof, read_image, decode_png):
     need(type(proof) is dict and proof.get('schema') == 'mouse-home62-shorts-viewport/v1'
          and proof.get('fixture') is True and proof.get('physicalPhoneVerified') is False
@@ -163,6 +180,8 @@ def verify_shorts(proof, read_image, decode_png):
                  and all(abs(a - b) <= 1.5 for a, b in zip(control, expected_control)),
                  'the measured control must retain the actual authored card geometry')
             painted_card_control(actual, control, dom['dpr'])
+            if tag == 'dvh':
+                painted_dvh_video(actual, dom)
             before, timing = snapshot.get('domBefore'), snapshot.get('captureTiming')
             need(type(before) is dict and type(timing) is dict, 'both raw observations and capture timestamps are required')
             before_frame = video_frame(before)
@@ -187,6 +206,19 @@ def verify_shorts(proof, read_image, decode_png):
             seen.add(name)
             screenshots.append({'name': name, 'width': actual['width'], 'height': actual['height']})
         dvh, first, advanced, next_card = (doms[tag] for tag in ('dvh', 'first', 'advanced', 'next'))
+        startup = row.get('startPlaybackBaseline')
+        need(type(startup) is dict, 'the actual started-video baseline is required')
+        startup_frame = video_frame(startup)
+        dvh_before = row['dvh']['domBefore']
+        need(all(value.get('theme') == theme and value.get('loadId') == dvh['loadId']
+                 and value.get('mode') == 'dvh' and value.get('index') == 0 and value.get('loads') == 1
+                 and value.get('paused') is False for value in (startup, dvh_before, dvh))
+             and type(startup.get('sequence')) is int and 0 < startup['sequence'] < dvh_before['sequence']
+             and startup['receivedAtMs'] < dvh_before['receivedAtMs']
+             and startup_frame['cycle'] + 1 == dvh_before['frame']['cycle']
+             and startup_frame['presentedFrames'] < dvh_before['frame']['presentedFrames']
+             and startup_frame['mediaTime'] < dvh_before['frame']['mediaTime'],
+             'the first dvh capture must follow the actual startup observation in the next natural cycle')
         need(.6 <= first['time'] < 6 and 6.5 <= advanced['time'] < 12,
              'the captured frames must remain in the actual first and second asset color phases without wrapping')
         need(.6 <= first['frame']['phaseTime'] < 6 and 6.5 <= advanced['frame']['phaseTime'] < 12
