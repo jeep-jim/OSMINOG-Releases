@@ -1,0 +1,47 @@
+{
+  "schema": "mouse-home-android62-pin/v1",
+  "scope": "android-only",
+  "template": true,
+  "enabled": false,
+  "readiness": false,
+  "version": "6.0.62",
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "debugApkSha256": null,
+  "artifacts": {
+    "unsigned": null,
+    "native": null,
+    "flashLayout": null
+  },
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "e639b1682e6b080d188139c717d0bb42d8e8a7b5",
+    "size": 1723,
+    "sha256": "30024175b44737d10ceb6c072a6a9df513a5c67929fc3ec9f67fca9b17444dc9",
+    "version": "6.0.61",
+    "versionCode": 661,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.61",
+    "versionCode": 661,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.61/Mouse-Home-6.0.61-Android.apk",
+    "size": 272877814,
+    "sha256": "96095953b6eae27f8b55b9de13e69b1cdf8c9413b05806ff075e930b31f7cd22",
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "signedPreflight": null,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Страница продолжается под поиском и боковыми кнопками; у краёв экрана — переход к цвету фона без размытия.",
+    "Добавлен запас прокрутки, чтобы последние ссылки сайта можно было поднять выше поиска.",
+    "Комнаты перелистываются свайпами; выровнены края сетки и увеличен отступ под панелью комнат.",
+    "У комнат, окон, поиска и боковых кнопок согласован стиль стекла; верхние значки и норка учитывают тему.",
+    "Убраны квадратные подложки поисковых логотипов и круг у стандартной пиксельной мыши.",
+    "Убрано затемнение кнопок интерфейса при нажатии; фокус с клавиатуры сохранён."
+  ]
+}
