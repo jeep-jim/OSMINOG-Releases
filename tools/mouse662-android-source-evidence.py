@@ -271,8 +271,12 @@ def verify_playback(directory, read, receipt, glass):
     spec = importlib.util.spec_from_file_location('home62_media', Path(__file__).with_name('home62-media-evidence.py'))
     media = importlib.util.module_from_spec(spec); spec.loader.exec_module(media)
     media_review = media.verify_media(media_proof)
-    need(media_review['passed'] is True and receipt.get('backgroundMediaFixtureVerified') is True,
-         'Every actual background-media clock and control must pass the original reader')
+    need(media_review['passed'] is True
+         and media_review.get('pageVisibilityPolicyVerified') is True
+         and media_review.get('transientFocusInterruptionVerified') is True
+         and all(receipt.get(key) is True for key in ('backgroundMediaFixtureVerified',
+             'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified')),
+         'Every actual background-media clock, visibility policy and audio-focus control must pass the original reader')
 
     shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
     spec = importlib.util.spec_from_file_location('home62_shorts', Path(__file__).with_name('home62-shorts-evidence.py'))
@@ -300,11 +304,29 @@ def verify_playback(directory, read, receipt, glass):
         need(set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {'black.mouse.home.' + class_name}
              and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {method},
              'The exact installed media/vertical-video class and method must execute: ' + name)
-    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
+    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+            'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True}
+
+
+def verify_prompt_presentation(directory, receipt):
+    name = 'prompt-presentation-instrumentation.txt'
+    path = directory / name
+    need(type(receipt.get('promptPresentationTests')) is int and receipt['promptPresentationTests'] == 1
+         and path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 8 * 1024 * 1024,
+         'One complete actual prompt-presentation test and its bounded raw log are required')
+    log = path.read_text()
+    need(re.findall(r'(?m)^OK \((\d+) tests?\)\s*$', log) == ['1']
+         and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', log)
+         and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {
+             'black.mouse.home.HomePromptPresentationNativeTest'}
+         and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {
+             'backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause'},
+         'The exact installed prompt-presentation class and method must complete successfully')
 
 
 def verify_native(directory, read, receipt, glass, layout):
     verify_playback(directory, read, receipt, glass)
+    verify_prompt_presentation(directory, receipt)
     verify_chrome(directory, read, receipt, glass)
     verify_mode_clear(read(directory / 'home62-glass.json'))
     verify_avatar_boundary(directory, read)
@@ -314,6 +336,7 @@ def verify_native(directory, read, receipt, glass, layout):
     verify_search(directory, read, receipt, glass)
     return {'ownerDesignVerified': True, 'chromeNativeVerified': True, 'pageSafeAreasVerified': True,
             'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+            'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
             'passwordModeClearVerified': True, 'pendingAvatarChoicePreserved': True, 'tvThemeContrastVerified': True,
             'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
             'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,

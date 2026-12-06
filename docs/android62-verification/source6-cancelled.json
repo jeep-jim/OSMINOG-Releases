@@ -1,0 +1,100 @@
+{
+  "schema": "mouse62-source-cancellation-evidence/v1",
+  "source": "09e7b7793861cbfbf2c8fe28af90b740603fdc70",
+  "tree": "1fa347ac005f3a2b35f8937ba42eadc877063e4e",
+  "run": 47608972853,
+  "attempt": 1,
+  "conclusion": "cancelled",
+  "runUrl": "https://github.com/jeep-jim/OSMINOG/actions/runs/47608972853",
+  "event": "push",
+  "runActor": "jeep-jim",
+  "runTriggeringActor": "jeep-jim",
+  "runActorFieldsIdentifyCancellationInitiator": false,
+  "cancellationInitiatorEstablished": false,
+  "cancellationCauseEstablished": false,
+  "rawApis": {
+    "terminal-run.json": {
+      "file": "terminal-run.json",
+      "size": 11837,
+      "sha256": "2693c3afef5c515aaf0cb796943899324eb5eaef4accd63f751bba64861ab3c5"
+    },
+    "terminal-jobs.json": {
+      "file": "terminal-jobs.json",
+      "size": 11015,
+      "sha256": "519417f15850edddfd0550b3f27a5bd4b11b6c2620db80b03b4b9edc2811c196"
+    },
+    "terminal-artifacts.json": {
+      "file": "terminal-artifacts.json",
+      "size": 2862,
+      "sha256": "527bf52a7176614418503fe8fa8df64a4ac112f4fe430c4f5972dfb696698296"
+    }
+  },
+  "jobs": [
+    {
+      "id": 145954007951,
+      "name": "Android Mouse source, filters, vault and APK",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T04:35:38Z",
+      "completed_at": "2026-12-06T04:40:17Z"
+    },
+    {
+      "id": 145955185640,
+      "name": "Actual Android TV controller and retained Home",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-06T04:40:20Z",
+      "completed_at": "2026-12-06T04:40:35Z"
+    }
+  ],
+  "nativeCancelledStep": {
+    "name": "Install the pinned desktop Flash peer",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "number": 5,
+    "started_at": "2026-12-06T04:40:27Z",
+    "completed_at": "2026-12-06T04:40:33Z"
+  },
+  "nativeEmulatorStepExecuted": false,
+  "nativeArtifactAvailable": false,
+  "nativeLogMessage": "The operation was canceled.",
+  "nativeUploadMessage": "No files were found with the provided path. No artifacts will be uploaded.",
+  "nativeLog": {
+    "file": "native-job.log",
+    "size": 18775,
+    "sha256": "00e4ddc70de3b65e53a213037945ff0037fbe9615a866ecf8e91b46ec252b0ba"
+  },
+  "buildLog": {
+    "file": "build-job.log",
+    "size": 221108,
+    "sha256": "df2d0baf14c2bb7c51f6292ebf623a3c1955f08599bb67e9d3396ed99db62a10"
+  },
+  "buildReview": {
+    "file": "build-review.json",
+    "size": 5472,
+    "sha256": "98784bc6750808e9b46aa0a1b1f8713924ab14ddf0838ed6999c50805b17bb27"
+  },
+  "unsignedApk": {
+    "size": 272877986,
+    "sha256": "ab6b0768b37d3bf035e3664bece2ec0782bd7b2cc70dbdcc0f6af961691075fd"
+  },
+  "unsignedSameBytesAsSource5": true,
+  "artifacts": {
+    "unsigned": {
+      "job": 145954007951,
+      "id": 15970492838,
+      "size": 271521453,
+      "sha256": "0cf863cdb75b792161a70f80e03157e56ceaf547ed0a277b5fe19e0f9d49a485",
+      "memberCount": 5
+    },
+    "flashLayout": {
+      "job": 145954007951,
+      "id": 15970108875,
+      "size": 1658,
+      "sha256": "916210503565ec96e03b9f467dc7e02b06f3485173fa9ab30a3320f86f8efc6f",
+      "memberCount": 2
+    }
+  },
+  "wholeSourceAccepted": false,
+  "executablePinsChanged": false
+}

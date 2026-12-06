@@ -1,0 +1,190 @@
+{
+  "schema": "mouse62-cancelled-source-evidence/v1",
+  "source": "91adb82074415b3d21e9ae887be21614e9099809",
+  "tree": "e978d0f5cc4c9825dff5e38ea666caad0cc26b3d",
+  "run": 47609359412,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "cancelled",
+  "updatedAt": "2026-12-06T04:56:24Z",
+  "actor": "jeep-jim",
+  "triggeringActor": "jeep-jim",
+  "cancellationInitiatorEstablished": false,
+  "cancellationCauseEstablished": false,
+  "build": {
+    "job": 145955269774,
+    "conclusion": "success",
+    "startedAt": "2026-12-06T04:40:39Z",
+    "completedAt": "2026-12-06T04:47:48Z",
+    "partialIndependentReview": {
+      "path": "build-review.json",
+      "size": 6249,
+      "sha256": "f40994cdb321a2e3b974446d77a2a0f6b6e286e0b83848572eef134874f9a155"
+    }
+  },
+  "native": {
+    "job": 145957080271,
+    "conclusion": "cancelled",
+    "startedAt": "2026-12-06T04:47:51Z",
+    "completedAt": "2026-12-06T04:56:24Z",
+    "cancelledStep": {
+      "name": "Run reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "number": 8,
+      "started_at": "2026-12-06T04:48:36Z",
+      "completed_at": "2026-12-06T04:56:19Z"
+    },
+    "knownFailedStagesBeforeCancellation": [
+      "shorts-viewport"
+    ],
+    "failedStagesExhaustive": false,
+    "primaryFailure": {
+      "stage": "shorts-viewport",
+      "method": "dynamicFullHeightVideoAndNativeSnapControls",
+      "assertion": "Video rows must continue beside the capsules, without a stretched last row or blank band",
+      "location": "HomeShortsViewportNativeTest.kt:171",
+      "testCount": 1,
+      "failureCount": 1,
+      "timeSeconds": 33.142,
+      "log": {
+        "path": "native/shorts-viewport-instrumentation.txt",
+        "size": 2071,
+        "sha256": "f8b446fa69232342805bc3887bfa80016589d2daa22cdb0e14e1896fb001240b"
+      },
+      "failure": {
+        "path": "native/shorts-viewport-failure.txt",
+        "size": 2088,
+        "sha256": "65e8bc19c49d10ac65f30dca2d57cb64da6a37d661a70a17d6fb66fb637dad03"
+      },
+      "themeOrCaseNotArchived": true
+    },
+    "otherActualInstrumentation": [
+      {
+        "stage": "chrome",
+        "method": "test01_heldPressBareArtworkAndKeyboardFocus",
+        "rawInstrumentationPassed": true,
+        "testCount": 1,
+        "timeSeconds": 10.546,
+        "log": {
+          "path": "native/chrome-instrumentation.txt",
+          "size": 764,
+          "sha256": "f4992e29d5cbcbad50a01fd1c424f8963d15c4dd8d6ae4e066fafc98c192361b"
+        },
+        "completeStageArtifactAcceptance": false
+      },
+      {
+        "stage": "media-playback",
+        "method": "actualGeckoAudioSurvivesBackgroundTransitions",
+        "rawInstrumentationPassed": true,
+        "testCount": 1,
+        "timeSeconds": 53.747,
+        "log": {
+          "path": "native/media-playback-instrumentation.txt",
+          "size": 789,
+          "sha256": "a2dcd05433f9efa466a68abbccbde932d9d31b9b12722e89db893c7630f4937e"
+        },
+        "completeStageArtifactAcceptance": false
+      },
+      {
+        "stage": "glass",
+        "method": "pageGlassBothThemesAndPreservedControls",
+        "rawInstrumentationPassed": true,
+        "testCount": 1,
+        "timeSeconds": 151.987,
+        "log": {
+          "path": "native/glass-instrumentation.txt",
+          "size": 754,
+          "sha256": "62244d3a703d341487b44e4aa7440b1e1875b865d036753183ab710671a98e7a"
+        },
+        "completeStageArtifactAcceptance": false
+      }
+    ],
+    "receiptPresent": false,
+    "fullDeviceEvidenceTreePresent": false,
+    "shortsProofOrScreenshotPresent": false,
+    "diagnosticsCompletenessNotProven": true,
+    "artifact": {
+      "id": 15971136817,
+      "size": 2268082,
+      "sha256": "820e05bef85116e62ecbfcde476eccdea515ebe63bb47d833db77222a85a132e",
+      "memberCount": 85,
+      "apiSizeDigestAndEveryMemberCrcSha256Verified": true,
+      "memberMap": {
+        "path": "native-artifact.json",
+        "size": 12602,
+        "sha256": "7f5404deb88ea16b04de70068c7f7084f6e57cf82b8b4b79042570f3d695a3f6"
+      }
+    }
+  },
+  "actualUnsigned": {
+    "schema": "mouse-home-android-build/v1",
+    "source": "91adb82074415b3d21e9ae887be21614e9099809",
+    "run": 47609359412,
+    "attempt": 1,
+    "applicationId": "black.mouse.home",
+    "displayName": "Mouse",
+    "version": "6.0.62",
+    "versionCode": 662,
+    "minSdk": 26,
+    "targetSdk": 35,
+    "unsigned": true,
+    "filename": "Mouse-Home-6.0.62-Android-unsigned.apk",
+    "size": 272896090,
+    "sha256": "9b49ce72533f3b983905adb0b22e3e03ee452e568a397f5a5f1999494b31128e",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "filterAssetSha256": {
+      "assets/filter/manifest.json": "4ef1e17e8802b5a4bb9d8dfcb14ecb6131a8c02edc9de68d1b00b1ffd1fa2e51",
+      "assets/filter/matcher.js": "4b85b72d02d6395a004d6dc9ec978a6ce673422bc9f15f8c416da3b7f019e232",
+      "assets/filter/background.js": "5c7ccf71237268d75a8713c7581f8c1bd9e1ea2f919074d6dedbd217cda298d5",
+      "assets/filter/page-insets.js": "275d2a12c02c233e78ca5c3cb37878405bc084a1d3e78ff69d9e702e7b2518f3",
+      "assets/filter/easylist.txt": "bca770b29edb08af4f6680431cc20823bdf13446e8f43b4c24b2c9bb381e6c25",
+      "assets/filter/ruadlist.txt": "7e23435e9380b15159e4a165ce5b4c472090919187f7a8b1b307979c10c9bddb"
+    },
+    "physicalPhoneVerified": false
+  },
+  "readerAnchor": {
+    "path": "release-reader-anchor.json",
+    "size": 4293,
+    "sha256": "11e568a0f67c13f0ca0268711b0a5efe216824a3b7e57c4d5545ffbb89307946"
+  },
+  "rawInputs": [
+    {
+      "path": "terminal-run.json",
+      "size": 11824,
+      "sha256": "9d79b1e0e5693b056d6a7150f57fc8859df51f787e87f855dac1276115f94cd2"
+    },
+    {
+      "path": "terminal-jobs.json",
+      "size": 11015,
+      "sha256": "5ec8e4ceb29f1b88517c1bd4938e0ecfcebf737bd0065a96b20483a54625ea8e"
+    },
+    {
+      "path": "terminal-artifacts.json",
+      "size": 3566,
+      "sha256": "164e84036b67c26384ef43e7eb7d3f8d561610c2b7ad0f1534f3f1b38e15dd68"
+    },
+    {
+      "path": "native-job.log",
+      "size": 46889,
+      "sha256": "16cf4da8a35fc78daf53781128c5178a18f3f94f85ae1c53971c898cf9fb6fa3"
+    },
+    {
+      "path": "build-job.log",
+      "size": 240418,
+      "sha256": "31b2d75e1b60be4d7dc6f4233738eb318df58e2e193b7db78f8eb2f04ea0dedc"
+    },
+    {
+      "path": "source-workflow.yml",
+      "size": 9113,
+      "sha256": "7a12e3ea7ff2e4d12a39392cb5a0ad8e109a6c2e38ff19153d5715bcebb53727"
+    }
+  ],
+  "wholeSourceAccepted": false,
+  "executablePinsChanged": false,
+  "signedOrPublished": false
+}

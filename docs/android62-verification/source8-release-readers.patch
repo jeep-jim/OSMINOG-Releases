@@ -1,0 +1,361 @@
+diff --git a/tools/home62-media-evidence.py b/tools/home62-media-evidence.py
+index 4dabd1f..5a2c5f3 100644
+--- a/tools/home62-media-evidence.py
++++ b/tools/home62-media-evidence.py
+@@ -18,6 +18,10 @@ def verify_media(proof):
+          and proof.get('physicalPhoneVerified') is False
+          and all(proof.get(key) is True for key in ('passed', 'actualGecko', 'actualHtmlAudioElement', 'localHttpFixture')),
+          'Actual Gecko local-audio fixture and explicit physical-phone limit are required')
++    baseline = proof.get('hiddenPauseBaseline')
++    need(proof.get('visibilityPolicy') == 'pause-on-hidden/v1'
++         and type(baseline) is int and baseline >= 0,
++         'The actual fixture must pause on real hidden visibility events and report its initial counter')
+ 
+     def probe(value, paused):
+         need(type(value) is dict and type(value.get('sequence')) is int and value['sequence'] > 0
+@@ -25,15 +29,23 @@ def verify_media(proof):
+              and value.get('paused') is paused
+              and type(value.get('track')) is int and value['track'] in (0, 1)
+              and type(value.get('endedEvents')) is int and value['endedEvents'] >= 0
++             and type(value.get('hidden')) is bool
++             and value.get('visibilityState') == ('hidden' if value['hidden'] else 'visible')
++             and type(value.get('hiddenPauseEvents')) is int and value['hiddenPauseEvents'] >= baseline
+              and type(value.get('receivedAtMs')) is int and value['receivedAtMs'] > 0,
+              'A complete actually received media-clock probe is required')
+         return value
+ 
+     def ordered(before, after, minimum_ms):
+         need(after['sequence'] > before['sequence']
+-             and after['receivedAtMs'] - before['receivedAtMs'] >= minimum_ms,
++             and after['receivedAtMs'] - before['receivedAtMs'] >= minimum_ms
++             and after['hiddenPauseEvents'] >= before['hiddenPauseEvents'],
+              'Fresh media probes must cover the complete observation interval')
+ 
++    def visible(value):
++        need(value['hidden'] is False and value['visibilityState'] == 'visible',
++             'Actual playing media must retain page visibility without JS property overrides')
++
+     checkpoints = proof.get('checkpoints')
+     need(type(checkpoints) is list and len(checkpoints) == 5
+          and all(type(row) is dict for row in checkpoints)
+@@ -42,9 +54,34 @@ def verify_media(proof):
+     for row in checkpoints:
+         before, after = probe(row.get('before'), False), probe(row.get('after'), False)
+         ordered(before, after, 1200)
++        visible(before); visible(after)
++        need(before['hiddenPauseEvents'] == after['hiddenPauseEvents'] == baseline,
++             'Playing transitions must never trigger the fixture hidden-page pause policy')
+         need(after['timeSeconds'] - before['timeSeconds'] >= 1.2
+              and row.get('sameSession') is True and row.get('foregroundService') is True,
+              'The same foreground-protected Gecko media must actually advance: ' + row['name'])
++    focus = proof.get('audioFocus')
++    focus_values = {'requestedGain': 2, 'requestResult': 1, 'abandonResult': 1,
++                    'androidPausedState': 2, 'androidPlayingState': 3}
++    need(type(focus) is dict and focus.get('screenOff') is True
++         and all(type(focus.get(key)) is int and focus[key] == value for key, value in focus_values.items())
++         and type(focus.get('pauseObservationMs')) is int and focus['pauseObservationMs'] >= 2000,
++         'A real granted then abandoned transient AudioManager request and native playback states are required')
++    focus_before = probe(focus.get('before'), False)
++    focus_pause_before, focus_pause_after = (probe(focus.get(key), True) for key in ('pauseBefore', 'pauseAfter'))
++    focus_resumed = probe(focus.get('resumeAfter'), False)
++    for value in (focus_before, focus_pause_before, focus_pause_after, focus_resumed):
++        visible(value)
++        need(value['hiddenPauseEvents'] == baseline,
++             'Transient Android focus loss must not trigger the page hidden-pause policy')
++    ordered(focus_before, focus_pause_before, 1)
++    ordered(focus_pause_before, focus_pause_after, focus['pauseObservationMs'])
++    need(focus_pause_after['receivedAtMs'] - focus_pause_before['receivedAtMs'] == focus['pauseObservationMs']
++         and 0 <= focus_pause_after['timeSeconds'] - focus_pause_before['timeSeconds'] <= .2,
++         'Transient focus pause must actually stop the media clock for the complete observed interval')
++    ordered(focus_pause_after, focus_resumed, 1200)
++    need(focus_resumed['timeSeconds'] - focus_pause_after['timeSeconds'] >= 1.2,
++         'Restored Android audio focus must resume the actual retained media clock')
+     transport = proof.get('nativeTransport')
+     need(type(transport) is dict and transport.get('androidPaused') is True and transport.get('androidPlaying') is True
+          and type(transport.get('pauseObservationMs')) is int and transport['pauseObservationMs'] >= 2000,
+@@ -53,8 +90,16 @@ def verify_media(proof):
+     ordered(paused_before, paused_after, transport['pauseObservationMs'])
+     need(0 <= paused_after['timeSeconds'] - paused_before['timeSeconds'] <= .2,
+          'User pause must keep the actual media clock paused')
++    need(all(value['hidden'] is True and value['visibilityState'] == 'hidden'
++             and value['hiddenPauseEvents'] > baseline for value in (paused_before, paused_after)),
++         'Native user pause must restore real hidden state and exercise the fixture hidden-event policy')
+     resume_before, resume_after = probe(transport.get('resumeBefore'), True), probe(transport.get('resumeAfter'), False)
+     ordered(resume_before, resume_after, 1200)
++    need(resume_before['hidden'] is True and resume_before['hiddenPauseEvents'] >= paused_after['hiddenPauseEvents'],
++         'Native resume must begin from a genuinely hidden paused page')
++    visible(resume_after)
++    need(resume_after['hiddenPauseEvents'] == paused_after['hiddenPauseEvents'],
++         'Explicit native resume must retain visibility without another hidden-page pause')
+     need(resume_after['timeSeconds'] - resume_before['timeSeconds'] >= 1.2,
+          'Native resume must advance the actual same media')
+     need(all(proof.get(key) is True for key in ('privateMetadataRedacted', 'privateClosedCleanup', 'closedSessionReleased')),
+@@ -64,12 +109,16 @@ def verify_media(proof):
+          'The same playing session must survive a natural locked-screen playlist handoff')
+     before, after = probe(handoff.get('before'), False), probe(handoff.get('after'), False)
+     ordered(before, after, 1)
++    visible(before); visible(after)
++    need(before['hiddenPauseEvents'] >= resume_after['hiddenPauseEvents'],
++         'The natural playlist handoff must retain the observed real visibility event history')
+     need(before['track'] == before['endedEvents'] == 0 and before['timeSeconds'] >= 176
+          and after['track'] == 1 and after['endedEvents'] >= 1 and after['timeSeconds'] >= 1.5,
+          'Actual ended-event and next-track clock progression must be observed without subtracting different tracks')
+     return {'schema': 'mouse-home62-media-playback-review/v1', 'passed': True,
+             'localHttpFixture': True, 'physicalPhoneVerified': False, 'checkpoints': 5,
+-            'nativePauseResumeVerified': True, 'playlistHandoffVerified': True}
++            'nativePauseResumeVerified': True, 'playlistHandoffVerified': True,
++            'pageVisibilityPolicyVerified': True, 'transientFocusInterruptionVerified': True}
+ 
+ 
+ def verify_manifest(report):
+diff --git a/tools/mouse662-android-publish.py b/tools/mouse662-android-publish.py
+index 49e95cc..5a16938 100644
+--- a/tools/mouse662-android-publish.py
++++ b/tools/mouse662-android-publish.py
+@@ -76,6 +76,7 @@ NATIVE_GROUPS = {
+     'chromeTests': ('chrome-instrumentation.txt', 1, False),
+     'shortsViewportTests': ('shorts-viewport-instrumentation.txt', 1, False),
+     'mediaPlaybackTests': ('media-playback-instrumentation.txt', 1, False),
++    'promptPresentationTests': ('prompt-presentation-instrumentation.txt', 1, False),
+     'pageBoundaryTests': ('boundaries-instrumentation.txt', 1, False),
+     'searchTests': ('search-instrumentation.txt', 1, False),
+     'updatePolicyTests': ('update-policy-instrumentation.txt', 3, False),
+diff --git a/tools/mouse662-android-source-evidence.py b/tools/mouse662-android-source-evidence.py
+index e1f7f63..5096d29 100644
+--- a/tools/mouse662-android-source-evidence.py
++++ b/tools/mouse662-android-source-evidence.py
+@@ -271,8 +271,12 @@ def verify_playback(directory, read, receipt, glass):
+     spec = importlib.util.spec_from_file_location('home62_media', Path(__file__).with_name('home62-media-evidence.py'))
+     media = importlib.util.module_from_spec(spec); spec.loader.exec_module(media)
+     media_review = media.verify_media(media_proof)
+-    need(media_review['passed'] is True and receipt.get('backgroundMediaFixtureVerified') is True,
+-         'Every actual background-media clock and control must pass the original reader')
++    need(media_review['passed'] is True
++         and media_review.get('pageVisibilityPolicyVerified') is True
++         and media_review.get('transientFocusInterruptionVerified') is True
++         and all(receipt.get(key) is True for key in ('backgroundMediaFixtureVerified',
++             'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified')),
++         'Every actual background-media clock, visibility policy and audio-focus control must pass the original reader')
+ 
+     shorts_proof = exact_copy(directory, 'home62-shorts-viewport.json', read, receipt, 'shortsViewportEvidenceSha256')
+     spec = importlib.util.spec_from_file_location('home62_shorts', Path(__file__).with_name('home62-shorts-evidence.py'))
+@@ -300,11 +304,29 @@ def verify_playback(directory, read, receipt, glass):
+         need(set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {'black.mouse.home.' + class_name}
+              and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {method},
+              'The exact installed media/vertical-video class and method must execute: ' + name)
+-    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
++    return {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
++            'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True}
++
++
++def verify_prompt_presentation(directory, receipt):
++    name = 'prompt-presentation-instrumentation.txt'
++    path = directory / name
++    need(type(receipt.get('promptPresentationTests')) is int and receipt['promptPresentationTests'] == 1
++         and path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 8 * 1024 * 1024,
++         'One complete actual prompt-presentation test and its bounded raw log are required')
++    log = path.read_text()
++    need(re.findall(r'(?m)^OK \((\d+) tests?\)\s*$', log) == ['1']
++         and not re.search(r'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|INSTRUMENTATION_ABORTED', log)
++         and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: class=(\S+)\s*$', log)) == {
++             'black.mouse.home.HomePromptPresentationNativeTest'}
++         and set(re.findall(r'(?m)^INSTRUMENTATION_STATUS: test=(\S+)\s*$', log)) == {
++             'backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause'},
++         'The exact installed prompt-presentation class and method must complete successfully')
+ 
+ 
+ def verify_native(directory, read, receipt, glass, layout):
+     verify_playback(directory, read, receipt, glass)
++    verify_prompt_presentation(directory, receipt)
+     verify_chrome(directory, read, receipt, glass)
+     verify_mode_clear(read(directory / 'home62-glass.json'))
+     verify_avatar_boundary(directory, read)
+@@ -314,6 +336,7 @@ def verify_native(directory, read, receipt, glass, layout):
+     verify_search(directory, read, receipt, glass)
+     return {'ownerDesignVerified': True, 'chromeNativeVerified': True, 'pageSafeAreasVerified': True,
+             'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
++            'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
+             'passwordModeClearVerified': True, 'pendingAvatarChoicePreserved': True, 'tvThemeContrastVerified': True,
+             'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
+             'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,
+diff --git a/tools/test_mouse662_android_playback.py b/tools/test_mouse662_android_playback.py
+index 88f6604..11a7d46 100644
+--- a/tools/test_mouse662_android_playback.py
++++ b/tools/test_mouse662_android_playback.py
+@@ -23,21 +23,30 @@ DECODER = module('home62_png_test', 'mouse662-android-native.py' if (ROOT / 'mou
+                  else 'mouse662-android-glass.py').decode_compositor_png
+ 
+ 
+-def probe(seq, time, paused=False):
++def probe(seq, time, paused=False, hidden_events=2, hidden=None):
++    hidden = paused if hidden is None else hidden
+     return {'sequence': seq, 'timeSeconds': time, 'paused': paused, 'receivedAtMs': seq * 1000,
+-            'track': 0, 'endedEvents': 0}
++            'track': 0, 'endedEvents': 0, 'hidden': hidden,
++            'visibilityState': 'hidden' if hidden else 'visible', 'hiddenPauseEvents': hidden_events}
+ 
+ 
+ def media_proof():
+     return {'schema': 'mouse-home62-media-playback/v1', 'passed': True, 'actualGecko': True,
+             'actualHtmlAudioElement': True, 'localHttpFixture': True, 'physicalPhoneVerified': False,
++            'visibilityPolicy': 'pause-on-hidden/v1', 'hiddenPauseBaseline': 2,
+             'checkpoints': [{'name': name, 'before': probe(10 + i * 3, 10 + i * 3),
+                              'after': probe(12 + i * 3, 12 + i * 3), 'sameSession': True, 'foregroundService': True}
+                             for i, name in enumerate(('window', 'room', 'overview', 'background', 'locked'))],
+-            'nativeTransport': {'pauseBefore': probe(30, 25, True), 'pauseAfter': probe(33, 25, True),
+-                                'resumeBefore': probe(33, 25, True), 'resumeAfter': probe(35, 27),
++            'audioFocus': {'requestedGain': 2, 'requestResult': 1, 'abandonResult': 1,
++                           'before': probe(30, 25), 'pauseBefore': probe(31, 26, True, hidden=False),
++                           'pauseAfter': probe(34, 26, True, hidden=False), 'resumeAfter': probe(36, 28),
++                           'pauseObservationMs': 3000, 'androidPausedState': 2, 'androidPlayingState': 3,
++                           'screenOff': True},
++            'nativeTransport': {'pauseBefore': probe(40, 29, True, 3), 'pauseAfter': probe(43, 29, True, 3),
++                                'resumeBefore': probe(43, 29, True, 3), 'resumeAfter': probe(45, 31, hidden_events=3),
+                                 'pauseObservationMs': 3000, 'androidPaused': True, 'androidPlaying': True},
+-            'playlistHandoff': {'before': probe(40, 178), 'after': dict(probe(45, 2), track=1, endedEvents=1),
++            'playlistHandoff': {'before': probe(50, 178, hidden_events=3),
++                                'after': dict(probe(55, 2, hidden_events=4), track=1, endedEvents=1),
+                                 'sameSession': True, 'foregroundService': True, 'screenOff': True},
+             'privateMetadataRedacted': True, 'privateClosedCleanup': True, 'closedSessionReleased': True}
+ 
+@@ -86,7 +95,52 @@ def shorts_proof():
+ 
+ class MediaClockEvidence(unittest.TestCase):
+     def test_all_fresh_real_clock_observation_shapes_are_accepted(self):
+-        self.assertEqual(MEDIA.verify_media(media_proof())['checkpoints'], 5)
++        review = MEDIA.verify_media(media_proof())
++        self.assertEqual(review['checkpoints'], 5)
++        self.assertIs(review['pageVisibilityPolicyVerified'], True)
++        self.assertIs(review['transientFocusInterruptionVerified'], True)
++
++    def test_transient_focus_requires_the_actual_granted_and_abandoned_android_request(self):
++        for mutation in (lambda p: p.pop('audioFocus'), lambda p: p['audioFocus'].update(requestedGain=1),
++                         lambda p: p['audioFocus'].update(requestResult=0),
++                         lambda p: p['audioFocus'].update(abandonResult=0),
++                         lambda p: p['audioFocus'].update(androidPausedState=3),
++                         lambda p: p['audioFocus'].update(screenOff=False)):
++            record = media_proof(); mutation(record)
++            with self.assertRaises(ValueError): MEDIA.verify_media(record)
++
++    def test_transient_focus_requires_paused_clock_visible_page_and_actual_resume(self):
++        for mutation in (lambda p: p['audioFocus']['pauseAfter'].update(hidden=True, visibilityState='hidden'),
++                         lambda p: p['audioFocus']['pauseAfter'].update(hiddenPauseEvents=3),
++                         lambda p: p['audioFocus']['pauseAfter'].update(timeSeconds=28),
++                         lambda p: p['audioFocus']['pauseAfter'].update(sequence=31),
++                         lambda p: p['audioFocus']['resumeAfter'].update(paused=True),
++                         lambda p: p['audioFocus']['resumeAfter'].update(timeSeconds=26)):
++            record = media_proof(); mutation(record)
++            with self.assertRaises(ValueError): MEDIA.verify_media(record)
++
++    def test_old_fixture_without_observed_visibility_policy_is_refused(self):
++        for mutation in (lambda p: p.pop('visibilityPolicy'), lambda p: p.pop('hiddenPauseBaseline'),
++                         lambda p: p['checkpoints'][0]['before'].pop('hidden'),
++                         lambda p: p['checkpoints'][0]['after'].pop('hiddenPauseEvents')):
++            record = media_proof(); mutation(record)
++            with self.assertRaises(ValueError): MEDIA.verify_media(record)
++
++    def test_playing_page_cannot_hide_or_trigger_its_hidden_pause_policy(self):
++        for mutation in (lambda p: p['checkpoints'][-1]['after'].update(hidden=True, visibilityState='hidden'),
++                         lambda p: p['checkpoints'][0]['after'].update(hiddenPauseEvents=3),
++                         lambda p: p['checkpoints'][0]['before'].update(visibilityState='hidden')):
++            record = media_proof(); mutation(record)
++            with self.assertRaises(ValueError): MEDIA.verify_media(record)
++
++    def test_user_pause_must_restore_hidden_state_and_native_resume_retain_visibility(self):
++        for mutation in (lambda p: p['nativeTransport']['pauseAfter'].update(hidden=False, visibilityState='visible'),
++                         lambda p: p['nativeTransport']['pauseBefore'].update(hiddenPauseEvents=2),
++                         lambda p: p['nativeTransport']['resumeAfter'].update(hidden=True, visibilityState='hidden'),
++                         lambda p: p['nativeTransport']['resumeAfter'].update(hiddenPauseEvents=4),
++                         lambda p: p['playlistHandoff']['after'].update(hidden=True, visibilityState='hidden')):
++            record = media_proof(); mutation(record)
++            with self.assertRaises(ValueError): MEDIA.verify_media(record)
+ 
+     def test_stale_frozen_or_paused_screen_off_probe_is_refused(self):
+         for field, value in (('sequence', 19), ('timeSeconds', 19), ('paused', True), ('receivedAtMs', 19000)):
+diff --git a/tools/test_mouse662_android_playback_integration.py b/tools/test_mouse662_android_playback_integration.py
+index 70e52dd..726723b 100644
+--- a/tools/test_mouse662_android_playback_integration.py
++++ b/tools/test_mouse662_android_playback_integration.py
+@@ -17,6 +17,8 @@ SHORTS_PROOF = 'home62-shorts-viewport.json'
+ LOGS = {
+     'media-playback-instrumentation.txt': ('HomeMediaPlaybackNativeTest', 'actualGeckoAudioSurvivesBackgroundTransitions'),
+     'shorts-viewport-instrumentation.txt': ('HomeShortsViewportNativeTest', 'dynamicFullHeightVideoAndNativeSnapControls'),
++    'prompt-presentation-instrumentation.txt': ('HomePromptPresentationNativeTest',
++        'backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause'),
+ }
+ 
+ 
+@@ -90,7 +92,9 @@ class ReleasePlaybackBindings(unittest.TestCase):
+         self.root = Path(self.temporary.name)
+         self.native = self.root / 'screens/home54-evidence'
+         self.native.mkdir(parents=True)
+-        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
++        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
++                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
++                        'promptPresentationTests': 1}
+         self.media = fixtures.media_proof()
+         self.shorts, self.images = fixtures.shorts_proof()
+         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
+@@ -112,10 +116,12 @@ class ReleasePlaybackBindings(unittest.TestCase):
+         self.receipt[digest_key] = hashlib.sha256(raw).hexdigest()
+ 
+     def review(self):
++        E.verify_prompt_presentation(self.root, self.receipt)
+         return E.verify_playback(self.root, P.read_json, self.receipt, P.glass_helper())
+ 
+     def test_complete_bound_source_observations_replay_original_readers(self):
+-        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True})
++        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
++                                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True})
+ 
+     def test_changed_host_native_proofs_or_receipt_digests_are_refused(self):
+         for name, digest_key in ((MEDIA_PROOF, 'mediaPlaybackEvidenceSha256'),
+@@ -152,7 +158,8 @@ class ReleasePlaybackBindings(unittest.TestCase):
+         with self.assertRaises(ValueError): self.review()
+ 
+     def test_unverified_stage_flags_and_unrelated_native_methods_are_refused(self):
+-        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified'):
++        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified',
++                    'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified'):
+             self.receipt[key] = False
+             with self.subTest(flag=key), self.assertRaises(ValueError): self.review()
+             self.receipt[key] = True
+@@ -166,6 +173,38 @@ class ReleasePlaybackBindings(unittest.TestCase):
+                 with self.subTest(log=name, changed=changed), self.assertRaises(ValueError): self.review()
+             path.write_text(original)
+ 
++    def test_visibility_and_audio_focus_flags_cannot_replace_raw_observations(self):
++        for mutation in (lambda proof: proof.pop('visibilityPolicy'),
++                         lambda proof: proof['checkpoints'][-1]['after'].update(hidden=True, visibilityState='hidden'),
++                         lambda proof: proof['audioFocus'].update(requestResult=0),
++                         lambda proof: proof['audioFocus']['resumeAfter'].update(timeSeconds=26)):
++            proof = copy.deepcopy(self.media)
++            mutation(proof)
++            self.write_proof(MEDIA_PROOF, proof, 'mediaPlaybackEvidenceSha256')
++            with self.assertRaises(ValueError): self.review()
++
++    def test_prompt_counts_and_failed_or_incomplete_raw_results_are_refused(self):
++        for count in (False, 0, 2, None):
++            self.receipt['promptPresentationTests'] = count
++            with self.subTest(count=count), self.assertRaises(ValueError): self.review()
++        self.receipt['promptPresentationTests'] = 1
++        path = self.root / 'prompt-presentation-instrumentation.txt'
++        original = path.read_text()
++        for changed in (original + 'FAILURES!!!\n', original + 'OK (1 test)\n',
++                        original.replace('OK (1 test)', ''), original.replace('OK (1 test)', 'OK (0 tests)')):
++            path.write_text(changed)
++            with self.subTest(changed=changed), self.assertRaises(ValueError): self.review()
++
++    def test_prompt_raw_log_is_required_and_cannot_be_a_symlink(self):
++        path = self.root / 'prompt-presentation-instrumentation.txt'
++        original = path.read_bytes()
++        path.unlink()
++        with self.assertRaises(ValueError): self.review()
++        alternate = self.root / 'alternate-prompt-log.txt'
++        alternate.write_bytes(original)
++        path.symlink_to(alternate)
++        with self.assertRaises(ValueError): self.review()
++
+     def test_missing_playback_transport_members_cannot_configure_an_executable_pin(self):
+         members = set(LOGS) | {prefix + name for prefix in ('', 'screens/home54-evidence/')
+                               for name in (MEDIA_PROOF, SHORTS_PROOF)} | {

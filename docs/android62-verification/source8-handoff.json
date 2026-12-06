@@ -1,0 +1,139 @@
+{
+  "schema": "mouse62-verification-handoff/v1",
+  "observedAtUtc": "2026-12-06 05:05:10 UTC",
+  "source": "b288891ee86ed1f017bdf076fb927ce49fc9a0ef",
+  "tree": "4834efe10e7c5ca8e6aabf301123e55b07688e40",
+  "branch": "mouse/android62-interface",
+  "latestBranchHead": "b288891ee86ed1f017bdf076fb927ce49fc9a0ef",
+  "branchStillMatchesSource8": true,
+  "run": 47610612370,
+  "attempt": 1,
+  "runStatus": "in_progress",
+  "runConclusion": null,
+  "runUpdatedAt": "2026-12-06T05:02:04Z",
+  "build": {
+    "job": 145959214885,
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-06T04:56:27Z",
+    "completedAt": "2026-12-06T05:02:00Z",
+    "log": {
+      "path": "build-job.log",
+      "size": 239696,
+      "sha256": "5c21a5fefee7d42ff7338030943aa6cffcd4ee583a94abb8034719bdeb6140f1"
+    }
+  },
+  "native": {
+    "job": 145960604157,
+    "status": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-06T05:02:03Z",
+    "completedAt": null,
+    "activeSteps": [
+      {
+        "name": "Run reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 8,
+        "started_at": "2026-12-06T05:02:48Z",
+        "completed_at": null
+      }
+    ],
+    "nativeArtifactPresent": false,
+    "terminalNativeObserved": false
+  },
+  "actualUnsignedApk": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.62",
+    "versionCode": 662,
+    "filename": "Mouse-Home-6.0.62-Android-unsigned.apk",
+    "size": 272897886,
+    "sha256": "213e08498cb4f50514044387092d630323bb3af5b73b3c86fd84f274511e38a7",
+    "unsigned": true,
+    "physicalPhoneVerified": false
+  },
+  "artifacts": {
+    "unsigned": {
+      "id": 15971207247,
+      "name": "mouse-home62-unsigned",
+      "job": 145959214885,
+      "size": 271540191,
+      "sha256": "c28688af32149d60abc0d9ee17f7cb733be2b9dc36c6abd069c39980502cfc1d",
+      "memberCount": 5,
+      "fullZipDownloadedAndEveryMemberVerified": true,
+      "memberMap": {
+        "path": "unsigned-artifact.json",
+        "size": 855,
+        "sha256": "e248a963a4ddbde92eddf02e78fe56ae9de04012a57f740aba3637637e21af37"
+      },
+      "transportReview": {
+        "path": "unsigned-transport-review.json",
+        "size": 523,
+        "sha256": "84f25d28aad93cbc5f274bc3e4908168a7bdaf7c66581a86bf0bd71f24137adf"
+      }
+    },
+    "flashLayout": {
+      "id": 15970908123,
+      "name": "mouse-home62-flash-layout-1",
+      "job": 145959214885,
+      "size": 1652,
+      "sha256": "3f34cf193dd42437223de7b88061df6e61d41e4ba20c19ae783612191b42bdc9",
+      "memberCount": 2,
+      "fullZipDownloadedAndEveryMemberVerified": true,
+      "memberMap": {
+        "path": "flash-layout-artifact.json",
+        "size": 449,
+        "sha256": "cbf404eecc9e9a468be3ad58cf91f7cfa0abbf750de42f1f594251440331492e"
+      },
+      "transportReview": {
+        "path": "flash-layout-transport-review.json",
+        "size": 517,
+        "sha256": "2689c31ca1250e58493b0c020dc84032fdd5f8fd65f9ea59f3837aace49de76a"
+      }
+    }
+  },
+  "workflow": {
+    "path": "source-workflow.yml",
+    "size": 9113,
+    "sha256": "7a12e3ea7ff2e4d12a39392cb5a0ad8e109a6c2e38ff19153d5715bcebb53727"
+  },
+  "observedReleaseReaderAnchor": {
+    "commit": "1490d41cc74caf0f37b186e238588f7709a221da",
+    "tree": "758500b0aefa0ab34f2efa6540ef0763e4d92942",
+    "record": {
+      "path": "release-reader-anchor-observed.json",
+      "size": 4293,
+      "sha256": "11e568a0f67c13f0ca0268711b0a5efe216824a3b7e57c4d5545ffbb89307946"
+    },
+    "matchingSource8IntegrationPending": true,
+    "fullAcceptanceAuthorizedByThisAnchor": false
+  },
+  "rawSnapshot": [
+    {
+      "path": "handoff-run.json",
+      "size": 11839,
+      "sha256": "bb1464a849100d6f4d073a54fc885e17655e3815156fbddc26b142c42a6de618"
+    },
+    {
+      "path": "handoff-jobs.json",
+      "size": 10643,
+      "sha256": "e85befd0a146772217d61d90653c4da7f1d1dec193e0f9c2e9c554091428e1a0"
+    },
+    {
+      "path": "handoff-artifacts.json",
+      "size": 2862,
+      "sha256": "22484ea85e06748af3b62b0f295d0b3875d80c8433058a1b9f7af8211bf56afd"
+    },
+    {
+      "path": "handoff-branch-ref.json",
+      "size": 404,
+      "sha256": "e3a2e076bcca44cdfe2fa69085ca734de56cf53614ce6710c37419f5d5c5af2c"
+    }
+  ],
+  "wholeSourceAccepted": false,
+  "signedOrPublishedByThisAgent": false,
+  "executablePinsChanged": false,
+  "workflowCancelledByThisAgent": false,
+  "monitoringStoppedOnParentRequest": true,
+  "nextStep": "The restored release-coordinator chat continues the actual Source8 run, terminal artifact review and matching reader integration."
+}

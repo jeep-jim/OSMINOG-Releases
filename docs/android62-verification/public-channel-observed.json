@@ -1,0 +1,38 @@
+{
+  "schema": "mouse62-public-state-observation/v1",
+  "recordedAtUtc": "2026-12-06 05:06:28 UTC",
+  "feedEndpoint": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/contents/channels/mouse/home-android.json?ref=main",
+  "feed": {
+    "schema": 1,
+    "platform": "android",
+    "arch": "universal",
+    "applicationId": "black.mouse.home",
+    "versionCode": 661,
+    "version": "6.0.61",
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.61/Mouse-Home-6.0.61-Android.apk",
+    "size": 272877814,
+    "digest": "sha256:96095953b6eae27f8b55b9de13e69b1cdf8c9413b05806ff075e930b31f7cd22",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf",
+    "source": "d63693a888a6fbbf08028ba05af4a2cd4cda4cfb",
+    "sourceRun": 47533931518,
+    "sourceAttempt": 1,
+    "publishedAt": "2026-12-05T17:43:08Z",
+    "prerelease": true,
+    "physicalPhoneVerified": false,
+    "fullAcceptance": false,
+    "actualSignedApkEmulatorVerified": true,
+    "notes": "Android: обновлён Дом по макету владельца и размещение дополнительных окон.\nAndroid: исправлены переносы и доступность действий в истории Флэш.\nAndroid: содержимое страниц и крайние элементы учитывают системные области и нижнюю строку адреса; края используют измеряемое размытие.\nAndroid: исправлена читаемость текста Пульта в светлой и тёмной теме.\nAndroid: добавлены оригинальные значки 12 поисковых провайдеров и поддержка подсказок 11 провайдеров; Yahoo! JAPAN сохраняет ручной поиск без недоступного адаптера подсказок."
+  },
+  "release62Endpoint": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/releases/tags/mouse-home-android-v6.0.62",
+  "release62Result": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name",
+      "status": "404"
+    }
+  }
+}

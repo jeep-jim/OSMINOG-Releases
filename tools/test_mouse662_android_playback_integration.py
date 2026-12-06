@@ -17,6 +17,8 @@ SHORTS_PROOF = 'home62-shorts-viewport.json'
 LOGS = {
     'media-playback-instrumentation.txt': ('HomeMediaPlaybackNativeTest', 'actualGeckoAudioSurvivesBackgroundTransitions'),
     'shorts-viewport-instrumentation.txt': ('HomeShortsViewportNativeTest', 'dynamicFullHeightVideoAndNativeSnapControls'),
+    'prompt-presentation-instrumentation.txt': ('HomePromptPresentationNativeTest',
+        'backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause'),
 }
 
 
@@ -90,7 +92,9 @@ class ReleasePlaybackBindings(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.native = self.root / 'screens/home54-evidence'
         self.native.mkdir(parents=True)
-        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True}
+        self.receipt = {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True,
+                        'promptPresentationTests': 1}
         self.media = fixtures.media_proof()
         self.shorts, self.images = fixtures.shorts_proof()
         self.write_proof(MEDIA_PROOF, self.media, 'mediaPlaybackEvidenceSha256')
@@ -112,10 +116,12 @@ class ReleasePlaybackBindings(unittest.TestCase):
         self.receipt[digest_key] = hashlib.sha256(raw).hexdigest()
 
     def review(self):
+        E.verify_prompt_presentation(self.root, self.receipt)
         return E.verify_playback(self.root, P.read_json, self.receipt, P.glass_helper())
 
     def test_complete_bound_source_observations_replay_original_readers(self):
-        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True})
+        self.assertEqual(self.review(), {'backgroundMediaFixtureVerified': True, 'shortsViewportFixtureVerified': True,
+                                        'mediaVisibilityRetentionVerified': True, 'mediaAudioFocusVerified': True})
 
     def test_changed_host_native_proofs_or_receipt_digests_are_refused(self):
         for name, digest_key in ((MEDIA_PROOF, 'mediaPlaybackEvidenceSha256'),
@@ -152,7 +158,8 @@ class ReleasePlaybackBindings(unittest.TestCase):
         with self.assertRaises(ValueError): self.review()
 
     def test_unverified_stage_flags_and_unrelated_native_methods_are_refused(self):
-        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified'):
+        for key in ('backgroundMediaFixtureVerified', 'shortsViewportFixtureVerified',
+                    'mediaVisibilityRetentionVerified', 'mediaAudioFocusVerified'):
             self.receipt[key] = False
             with self.subTest(flag=key), self.assertRaises(ValueError): self.review()
             self.receipt[key] = True
@@ -165,6 +172,38 @@ class ReleasePlaybackBindings(unittest.TestCase):
                 path.write_text(changed)
                 with self.subTest(log=name, changed=changed), self.assertRaises(ValueError): self.review()
             path.write_text(original)
+
+    def test_visibility_and_audio_focus_flags_cannot_replace_raw_observations(self):
+        for mutation in (lambda proof: proof.pop('visibilityPolicy'),
+                         lambda proof: proof['checkpoints'][-1]['after'].update(hidden=True, visibilityState='hidden'),
+                         lambda proof: proof['audioFocus'].update(requestResult=0),
+                         lambda proof: proof['audioFocus']['resumeAfter'].update(timeSeconds=26)):
+            proof = copy.deepcopy(self.media)
+            mutation(proof)
+            self.write_proof(MEDIA_PROOF, proof, 'mediaPlaybackEvidenceSha256')
+            with self.assertRaises(ValueError): self.review()
+
+    def test_prompt_counts_and_failed_or_incomplete_raw_results_are_refused(self):
+        for count in (False, 0, 2, None):
+            self.receipt['promptPresentationTests'] = count
+            with self.subTest(count=count), self.assertRaises(ValueError): self.review()
+        self.receipt['promptPresentationTests'] = 1
+        path = self.root / 'prompt-presentation-instrumentation.txt'
+        original = path.read_text()
+        for changed in (original + 'FAILURES!!!\n', original + 'OK (1 test)\n',
+                        original.replace('OK (1 test)', ''), original.replace('OK (1 test)', 'OK (0 tests)')):
+            path.write_text(changed)
+            with self.subTest(changed=changed), self.assertRaises(ValueError): self.review()
+
+    def test_prompt_raw_log_is_required_and_cannot_be_a_symlink(self):
+        path = self.root / 'prompt-presentation-instrumentation.txt'
+        original = path.read_bytes()
+        path.unlink()
+        with self.assertRaises(ValueError): self.review()
+        alternate = self.root / 'alternate-prompt-log.txt'
+        alternate.write_bytes(original)
+        path.symlink_to(alternate)
+        with self.assertRaises(ValueError): self.review()
 
     def test_missing_playback_transport_members_cannot_configure_an_executable_pin(self):
         members = set(LOGS) | {prefix + name for prefix in ('', 'screens/home54-evidence/')

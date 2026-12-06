@@ -1,0 +1,89 @@
+{
+  "schema": "mouse62-source8-release-integration-review/v1",
+  "scope": "isolated-local-verification-deliverable",
+  "worktree": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration",
+  "baseCommit": "1490d41cc74caf0f37b186e238588f7709a221da",
+  "sourceReaderCommit": "b288891ee86ed1f017bdf076fb927ce49fc9a0ef",
+  "files": {
+    "tools/home62-media-evidence.py": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration/tools/home62-media-evidence.py",
+      "size": 11859,
+      "sha256": "e146e8f385ee5c6f24f6b09458a69c8832929734698727e210abdd309becb803"
+    },
+    "tools/mouse662-android-publish.py": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration/tools/mouse662-android-publish.py",
+      "size": 95092,
+      "sha256": "018aad06ba0507c1a71aa5169d109b3de60a1bbcfdfd1bb22be5d5d381492ae7"
+    },
+    "tools/mouse662-android-source-evidence.py": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration/tools/mouse662-android-source-evidence.py",
+      "size": 23339,
+      "sha256": "8d5ca7d5a92754d4d358c28e075f9462e240c445e875db7dbbb624b2952e0f57"
+    },
+    "tools/test_mouse662_android_playback.py": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration/tools/test_mouse662_android_playback.py",
+      "size": 14242,
+      "sha256": "ef4cec1b519f5d4cb57469c04bd211d93e4b5ba60e34153b7e8dd84745273538"
+    },
+    "tools/test_mouse662_android_playback_integration.py": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration/tools/test_mouse662_android_playback_integration.py",
+      "size": 12630,
+      "sha256": "6501399a07a516a596a6cb21989c1f285dab2d652b3cf878b4dcd38f341153cb"
+    }
+  },
+  "patch": {
+    "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration.patch",
+    "size": 25055,
+    "sha256": "b684655ddfe9d2047334172f5e30cc0e764b85b4d3b3632916ecf1cfb47b625c"
+  },
+  "pins": {
+    "mouse662-android-prepare-pin.json": {
+      "size": 2332,
+      "sha256": "fbc9e9d246b96412dc96735136ed9bfef526263de62723285b1cdd524504bcaf",
+      "unchangedDisabled": true
+    },
+    "mouse662-android-pin.json": {
+      "size": 2332,
+      "sha256": "fbc9e9d246b96412dc96735136ed9bfef526263de62723285b1cdd524504bcaf",
+      "unchangedDisabled": true
+    }
+  },
+  "tests": {
+    "command": "python3 -B -m unittest discover -s tools -p 'test_mouse662_android_*.py' -v",
+    "count": 169,
+    "seconds": 51.647,
+    "exitCode": 0,
+    "passed": true,
+    "retainedCount": 161,
+    "addedSourceReaderCases": 5,
+    "addedIntegrationCases": 3,
+    "log": {
+      "path": "/workspace/scratch/87c5f2f2ab2d/mouse62-review/release-source8-integration-tests.log",
+      "size": 33135,
+      "sha256": "dfbee476d0e926a3a9696cf81f1d919ca83a579d3834de77d8b65493535cfcd7"
+    }
+  },
+  "staticVerification": {
+    "otherPublisherAndSourceReaderAstUnchanged": true,
+    "mediaReaderAndReaderTestsMatchSourceCommit": true,
+    "shortsReaderFixturesAndTestsUnchanged": true,
+    "allPreviousTestMethodsRetained": true,
+    "mediaManifestReaderUnchanged": true,
+    "notesAndWorkflowsUnchanged": true,
+    "patchReverseCheck": true
+  },
+  "promptEvidence": {
+    "files": [
+      "prompt-presentation-instrumentation.txt"
+    ],
+    "testCount": 1,
+    "class": "black.mouse.home.HomePromptPresentationNativeTest",
+    "method": "backgroundPagesCannotPresentInteractivePromptsAndCompletionScopeSurvivesPause",
+    "sourceDeclaresOtherRawProof": false
+  },
+  "nativeAcceptancePerformed": false,
+  "signingPerformed": false,
+  "publicationPerformed": false,
+  "commitCreated": false,
+  "pushed": false
+}
