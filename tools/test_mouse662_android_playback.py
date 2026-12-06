@@ -206,7 +206,7 @@ def review_media(record, files=None):
 def shorts_proof():
     cases, images = [], {}
     for theme in ('light', 'dark'):
-        row = {'theme': theme, 'swipe': {'from': [100, 300], 'to': [100, 100], 'steps': 30},
+        row = {'theme': theme, 'swipe': {'from': [100, 300], 'to': [100, 50], 'steps': 30},
                'dvhGapSamples': [dict(x=x, y=358, red=128, green=128, blue=128) for x in (3, 196)],
                'lowerBand': {'rect': [0, 308, 200, 368], 'xSamples': [3, 196],
                              'channelRanges': [200] * 4, 'temporalMeanDifference': 320 / 3}}
@@ -586,6 +586,14 @@ class VerticalVideoEvidence(unittest.TestCase):
         for value in (40, -40, float('nan'), True):
             proof, images = shorts_proof(); proof['cases'][0]['next']['dom']['rootScrollY'] = value
             with self.subTest(rootScrollY=value), self.assertRaises(ValueError): self.review(proof, images)
+
+    def test_single_swipe_needs_margin_over_the_measured_card_midpoint(self):
+        for mutation in (lambda p: p['cases'][0]['swipe'].update(to=[100, 100]),
+                         lambda p: p['cases'][0]['swipe'].update(steps=60),
+                         lambda p: p['cases'][0]['first']['dom'].update(clientHeight=420),
+                         lambda p: p['cases'][0]['first']['dom'].update(clientHeight=200)):
+            proof, images = shorts_proof(); mutation(proof)
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.review(proof, images)
 
     def test_stretched_or_static_lower_pixels_are_refused_even_with_claimed_pass(self):
         for flat in (True, False):
