@@ -31,3 +31,25 @@ This stage preserves Android62 feed `f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c`, 
 ## Limits
 
 macOS arm64 remains an ad-hoc preview without Developer ID or notarization. Native CI is not physical acceptance on the owner's Mac. No safety setting, sandbox, original profile, account partition, package/AppID, update path or old installer changes. The next Windows publisher must separately require completed Mac64 publication and website evidence, a fully successful Windows source run, fresh installed Windows verification, and the actual published56-to64 upgrade.
+
+## Reviewed Source11 anchor
+
+The reviewed pin is now READY for source `e5c7d8a927fc320db8ff89d9599f438f136f3d23`, [source run 47779692131](https://github.com/jeep-jim/OSMINOG/actions/runs/47779692131), attempt 1. The whole run and all three exact jobs completed successfully on 2026-12-07. Workflow SHA-256: `6d782290eaf302fccf6b303f59050ce37fc8ffae40c15540097367184754904a`.
+
+| Archive | Artifact ID | ZIP bytes | Ordinary members | Complete ZIP SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `mouse64-public-readiness-1` | 16041133187 | 469 | 1 | `05531221f1bf26bc8dadb8f5cda428e1ed4e4dc6e1a50d592097f8246af00054` |
+| `mouse64-tv-contracts-1` | 16042147217 | 27098110 | 243 | `3e5b516ac8415b2fc29ebe746bba14b3d427f8a7e47f5b6218f28622b2075766` |
+| `mouse64-macos-arm64-verification-1` | 16042863712 | 28502507 | 279 | `7939b41990e35dcd5cb8108e789797a569059ba8ec90237f25a1e24a62ba2432` |
+| `mouse64-macos-arm64-candidate` | 16043905670 | 268495353 | 4 | `a671968945e6a7e8128c2e51318d0157c7387e14dcc8e02f235dbf5ed0c91768` |
+
+All 527 ordinary archive members were independently read, CRC-checked and hashed. Exact source/workflow/run/attempt/job/runner identities and artifact timestamps were checked against GitHub metadata. The complete publisher `verify_prepared` path re-read native UI, avatar, notebook/capture/controls, documents, actual published63 replacement/native Update button, retained renderers, all 48 chrome-edge cases and 96 PNGs, candidate checksums and manifest proof bindings. A second independent reviewer also accepted the complete native chain and unchanged evidence inventories.
+
+The candidate app ZIP executable and ASAR match all four DMG-installed scenario witnesses. Its native addon matches the avatar and notebook witnesses. Both Mach-O binaries are arm64; the bundle retains `com.osminog.desktop.preview`, executable `Mouse Browser`, and version `6.0.64`.
+
+| Candidate | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `Mouse-Browser-6.0.64-mac-arm64.dmg` | 134499671 | `a6e4d55b554d78198421c3a6d5d17cd2c9574cdae2ee45bc927e10a6378dba3c` |
+| `Mouse-Browser-6.0.64-mac-arm64.zip` | 134541986 | `8fe1fdcb8889f5610c7b473c4314c7083cb61743df0cfaabf17024f367ed8978` |
+
+READY authorizes the five existing publication gates to start. It does not claim that the fresh publisher installation, public64 channel, website delivery or physical owner-device acceptance has already completed. The source candidate remains ad-hoc and not notarized. Failed earlier runs are not part of this anchor.
