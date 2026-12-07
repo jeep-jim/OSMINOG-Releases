@@ -65,7 +65,7 @@ Both helpers emit the same `MOUSE64_REVIEW_BEGIN/PART/END/MANIFEST` protocol. Th
 
 ## Fail-closed framing
 
-The decoder permits ordinary job output before and after the result block. It strips only an exact optional GitHub ISO UTC timestamp prefix and the CR in CRLF line endings. It does not remove ANSI escapes, arbitrary prefixes, masking text or extra bytes. Within the result block, BEGIN/PART/END/MANIFEST lines must be contiguous.
+The decoder permits ordinary job output before and after the result block. It strips only an exact optional GitHub ISO UTC timestamp prefix and the CR in CRLF line endings. Exactly one U+FEFF may occur immediately before that complete timestamp prefix, matching the byte pattern observed in the Source22 diagnostic job log. A BOM without a timestamp, two BOMs, or a BOM between the timestamp and marker is refused. No BOM is removed from PART data or reconstructed raw files; the original log identity includes every original BOM byte. It does not remove ANSI escapes, arbitrary prefixes, masking text or extra bytes. Within the result block, BEGIN/PART/END/MANIFEST lines must be contiguous.
 
 It requires exactly one BEGIN and END per expected file, one active file at a time, contiguous zero-based part indices and the writer's exact 4096-character split. Canonical file text is ASCII, so characters equal bytes. BEGIN, END and the final single MANIFEST must agree on every identity. Every reconstructed SHA256 is recomputed; every supplied artifact identity is checked, including the manifest file. Missing parts, duplicate frames, unexpected files, unknown markers, unfinished protocol lines and any refusal marker fail. Source/publication telemetry is permitted only before result framing begins.
 
@@ -83,6 +83,12 @@ The source and publication bundle schemas and source/publisher bindings are chec
 
 ## Controlled verification
 
-The committed synthetic report records **82/82** controlled cases executed in functions.exec V8. They cover source9 and publication16 sets, LF/CRLF timestamped logs, two-part files, exact Unicode raw bytes and Python float lexemes; all framing/manifest substitutions; duplicate JSON keys; nonfinite/invalid numeric data; unsafe integral preservation; SHA vectors; base64 canonical pad bits; malformed UTF-8; path/schema refusals; and external artifact member/manifest substitution. Test artifacts include exact implementation and driver identities.
+The committed synthetic report records **86/86** controlled cases executed in functions.exec V8. They cover source9 and publication16 sets, LF/CRLF timestamped logs, two-part files, exact Unicode raw bytes and Python float lexemes; all framing/manifest substitutions; duplicate JSON keys; nonfinite/invalid numeric data; unsafe integral preservation; SHA vectors; base64 canonical pad bits; malformed UTF-8; path/schema refusals; and external artifact member/manifest substitution. Test artifacts include exact implementation and driver identities. The four added cases verify byte-preserving single-BOM timestamp handling and refusal of the three unsupported BOM positions.
 
 The driver is also dependency-free and exports `runMouse64ReviewDecoderTests(createFactory)`. No Node, Python, native Windows installation, real review job or public-package download was executed by these tests. No synthetic identity is a source or publication acceptance.
+
+## Narrow timestamp-prefix revision
+
+The current implementation is 23,552 bytes, SHA-256 `e156ddb5016a308a2385506c1fd0134c80d61540978728ab5674e6f76063545d`. Its only code change from the 23,541-byte implementation `83a748234dabbd63641dc77ef3ba83c38a24b6272e021bdf6a1e10ec238153f2` is the optional single U+FEFF before the exact timestamp regex. The earlier implementation and its original 82-case report remain unchanged in immutable preparation commit `d3220820bcb4a6c240a88a9e9410cb6bfba8ad4c`.
+
+The same 86-case driver against those original bytes passes 85 cases and refuses only the newly supported timestamp-prefix positive case with `Unknown or malformed review marker`. All original 82 cases and all three new malformed-prefix refusals still pass there. This is a controlled transport counterexample; it does not claim that a source or publication review has run.

@@ -4,8 +4,8 @@
   "runtime": "functions.exec V8; no Node/filesystem/native execution",
   "syntheticOnly": true,
   "acceptanceVerified": false,
-  "tests": 82,
-  "passed": 82,
+  "tests": 86,
+  "passed": 86,
   "failed": 0,
   "cases": [
     {
@@ -335,19 +335,51 @@
     {
       "name": "Unknown decoder option refuses a misspelled identity binding",
       "pass": true
+    },
+    {
+      "name": "One BOM before exact GitHub timestamps preserves original log and PART bytes",
+      "pass": true
+    },
+    {
+      "name": "BOM before marker without GitHub timestamp",
+      "pass": true
+    },
+    {
+      "name": "Two BOMs before exact GitHub timestamp",
+      "pass": true
+    },
+    {
+      "name": "BOM after GitHub timestamp before marker",
+      "pass": true
     }
   ],
   "implementation": {
     "path": "tools/mouse664-review-transport.cjs",
-    "size": 23541,
-    "sha256": "83a748234dabbd63641dc77ef3ba83c38a24b6272e021bdf6a1e10ec238153f2"
+    "size": 23552,
+    "sha256": "e156ddb5016a308a2385506c1fd0134c80d61540978728ab5674e6f76063545d"
   },
   "testDriver": {
     "path": "tools/mouse664-review-transport.test.cjs",
-    "size": 16480,
-    "sha256": "a2951d2d521ddef0c9054e595b4d3d594a68bf2f3cca10f428b0a6adb43799ae"
+    "size": 17461,
+    "sha256": "e53a4253aace70cb7e45eb25c1e8c19f06baea7246d300c8281d14b4efcdb0cb"
   },
   "nodeExecuted": false,
   "filesystemUsed": false,
-  "sourceOrPublicationAcceptanceClaimed": false
+  "sourceOrPublicationAcceptanceClaimed": false,
+  "previousImplementation": {
+    "commit": "d3220820bcb4a6c240a88a9e9410cb6bfba8ad4c",
+    "path": "tools/mouse664-review-transport.cjs",
+    "size": 23541,
+    "sha256": "83a748234dabbd63641dc77ef3ba83c38a24b6272e021bdf6a1e10ec238153f2",
+    "sameDriverTests": 86,
+    "passed": 85,
+    "failed": 1,
+    "refusal": {
+      "name": "One BOM before exact GitHub timestamps preserves original log and PART bytes",
+      "pass": false,
+      "error": "Mouse64 transport: Unknown or malformed review marker"
+    },
+    "historical82CasesStillPass": true
+  },
+  "changeScope": "Permit exactly one U+FEFF immediately before a complete GitHub UTC timestamp prefix; original log identity and all reconstructed payload bytes remain unchanged."
 }

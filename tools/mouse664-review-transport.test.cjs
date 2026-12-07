@@ -117,6 +117,10 @@ function runMouse64ReviewDecoderTests(create) {
   refuses("Raw binding wrong SHA type",()=>{const b=sourceBundle();b.source={...bind,sha:[bind.sha]};decode(bundlePacket(b));},/source binding/);
   refuses("JSON depth bound",()=>d.parseStrictJson("[".repeat(130)+"0"+"]".repeat(130)),/structural bound/);
   refuses("Unknown decoder option refuses a misspelled identity binding",()=>decode(p,{expectedFileIdentity:{}}),/Unknown decoder option/);
+  test("One BOM before exact GitHub timestamps preserves original log and PART bytes",()=>{const raw=p.log.split("\n").filter(Boolean).map((line,index)=>(index===1||index===2?"\ufeff":"")+"2026-12-07T18:01:02.1234567Z "+line).join("\r\n")+"\r\n";const r=decode({...p,log:raw});check(r.log.sha256===identity(raw).sha256&&r.log.size===identity(raw).size,"original BOM log bytes");check(r.files["sample.json"].text===decode(p).files["sample.json"].text,"PART bytes unchanged");check(r.externalArtifactMembersVerified&&!r.acceptanceVerified,"unchanged evidence scope");});
+  refuses("BOM before marker without GitHub timestamp",()=>decode({...p,log:"\ufeff"+p.log}),/Unknown or malformed/);
+  refuses("Two BOMs before exact GitHub timestamp",()=>decode({...p,log:"\ufeff\ufeff2026-12-07T18:01:02.1234567Z "+p.log}),/Unknown or malformed/);
+  refuses("BOM after GitHub timestamp before marker",()=>decode({...p,log:"2026-12-07T18:01:02.1234567Z \ufeff"+p.log}),/Unknown or malformed/);
   const failed=results.filter(x=>!x.pass);
   return {schema:1,kind:"mouse64-review-decoder-controlled-tests",runtime:"functions.exec V8; no Node/filesystem/native execution",syntheticOnly:true,
     acceptanceVerified:false,tests:results.length,passed:results.length-failed.length,failed:failed.length,cases:results};

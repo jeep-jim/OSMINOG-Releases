@@ -296,7 +296,7 @@ function createMouse64ReviewDecoder() {
     for(let lineNumber=0;lineNumber<lines.length;lineNumber++){
       const terminated=lineNumber<lines.length-1;let line=lines[lineNumber];
       if(terminated&&line.endsWith("\r"))line=line.slice(0,-1);
-      line=line.replace(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z /,"");
+      line=line.replace(/^(?:\ufeff)?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z /,"");
       const prefix=/^(MOUSE64_REVIEW_(BEGIN|PART|END|MANIFEST)) (.*)$/.exec(line);
       if(!prefix){
         need(!/MOUSE64_(?:PUBLICATION_)?REVIEW_REFUSED(?: |$)/.test(line),"Review refused marker present");
