@@ -213,6 +213,7 @@ def inventory(p, archive):
                 'Duplicate or case-colliding ZIP member')
         total = 0
         for member in members:
+            require(member.orig_filename == member.filename, 'Noncanonical ZIP member name')
             p.safe_name(member.filename.rstrip('/') if member.is_dir() else member.filename)
             require(not member.flag_bits & 1 and not stat.S_ISLNK(member.external_attr >> 16)
                     and stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFREG, stat.S_IFDIR),
