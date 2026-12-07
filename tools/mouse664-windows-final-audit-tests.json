@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "kind": "mouse64-final-audit-controlled-tests",
+  "runtime": "functions.exec V8",
+  "synthetic": true,
+  "pass": true,
+  "total": 55,
+  "passed": 55,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Pinned decoder and contract initialize without Node or network",
+      "pass": true
+    },
+    {
+      "name": "Modified decoder refused before it can execute",
+      "pass": true
+    },
+    {
+      "name": "Modified contract refused",
+      "pass": true
+    },
+    {
+      "name": "Original Python float lexemes and unsafe integer survive transport/report serialization",
+      "pass": true
+    },
+    {
+      "name": "Mutable parsed caches cannot replace original text",
+      "pass": true
+    },
+    {
+      "name": "Original text substitution refused",
+      "pass": true
+    },
+    {
+      "name": "Missing output refused",
+      "pass": true
+    },
+    {
+      "name": "Extra output refused",
+      "pass": true
+    },
+    {
+      "name": "Incomplete framing refused",
+      "pass": true
+    },
+    {
+      "name": "Changed manifest original refused",
+      "pass": true
+    },
+    {
+      "name": "Transport acceptance claim cannot replace reader verdict",
+      "pass": true
+    },
+    {
+      "name": "Result ZIP inventory is not needed for complete terminal transport",
+      "pass": true
+    },
+    {
+      "name": "One timestamp BOM keeps original log identity",
+      "pass": true
+    },
+    {
+      "name": "Byte-preserving raw JSON retains Unicode whitespace and identity",
+      "pass": true
+    },
+    {
+      "name": "Raw ZIP pin substitution refused",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 re-encoding with whitespace refused",
+      "pass": true
+    },
+    {
+      "name": "Missing dynamic raw file refused",
+      "pass": true
+    },
+    {
+      "name": "Extra raw data refused",
+      "pass": true
+    },
+    {
+      "name": "Path traversal refused even if a matching expected pin is supplied",
+      "pass": true
+    },
+    {
+      "name": "Duplicate JSON keys refused in correctly hashed raw input",
+      "pass": true
+    },
+    {
+      "name": "Source review binds actual frozen source/workflow bytes and synthetic complete API",
+      "pass": true
+    },
+    {
+      "name": "Exact source helper identity survives API extraction",
+      "pass": true
+    },
+    {
+      "name": "Last publication-review result artifact remains metadata-only",
+      "pass": true
+    },
+    {
+      "name": "Failed external review cannot bind a successful-looking transport",
+      "pass": true
+    },
+    {
+      "name": "Boolean API run id refused",
+      "pass": true
+    },
+    {
+      "name": "Different run attempt refused",
+      "pass": true
+    },
+    {
+      "name": "Different review commit refused",
+      "pass": true
+    },
+    {
+      "name": "Different repository refused",
+      "pass": true
+    },
+    {
+      "name": "Partial jobs page refused",
+      "pass": true
+    },
+    {
+      "name": "Wrong runner refused",
+      "pass": true
+    },
+    {
+      "name": "Artifact belonging to another source refused",
+      "pass": true
+    },
+    {
+      "name": "Expired artifact refused",
+      "pass": true
+    },
+    {
+      "name": "Artifact created after job completion refused",
+      "pass": true
+    },
+    {
+      "name": "Missing or extra result artifact refused",
+      "pass": true
+    },
+    {
+      "name": "Wrong immutable workflow bytes refused",
+      "pass": true
+    },
+    {
+      "name": "Wrong immutable helper bytes refused",
+      "pass": true
+    },
+    {
+      "name": "Another terminal job refused",
+      "pass": true
+    },
+    {
+      "name": "Another terminal byte hash refused",
+      "pass": true
+    },
+    {
+      "name": "Installed byte comparison intentionally ignores process-local paths",
+      "pass": true
+    },
+    {
+      "name": "Different installed package refused",
+      "pass": true
+    },
+    {
+      "name": "Different installed executable refused",
+      "pass": true
+    },
+    {
+      "name": "Different installed ASAR refused",
+      "pass": true
+    },
+    {
+      "name": "Different installed addon refused",
+      "pass": true
+    },
+    {
+      "name": "Existing upgrade verdict is retained while raw JSON and envelopes are bound",
+      "pass": true
+    },
+    {
+      "name": "Rebuilt profile JSON cannot substitute for original bytes",
+      "pass": true
+    },
+    {
+      "name": "Mixed process envelope refused",
+      "pass": true
+    },
+    {
+      "name": "Different native update envelope refused",
+      "pass": true
+    },
+    {
+      "name": "Missing referenced startup original refused",
+      "pass": true
+    },
+    {
+      "name": "Different startup PID refused",
+      "pass": true
+    },
+    {
+      "name": "Original native receipt cannot claim a public-channel download",
+      "pass": true
+    },
+    {
+      "name": "Source archive names equal the actual frozen publisher PROOF_NAMES",
+      "pass": true
+    },
+    {
+      "name": "Unknown source archive purpose and boolean attempt refused",
+      "pass": true
+    },
+    {
+      "name": "Equal second-granularity review/preflight times preserve frozen <= gate",
+      "pass": true
+    },
+    {
+      "name": "Missing whole evidence fails closed with explicit issue and device limits",
+      "pass": true
+    },
+    {
+      "name": "Partial source/post outputs never become a final audit",
+      "pass": true
+    }
+  ],
+  "actualSourceAccepted": false,
+  "actualPublicationAccepted": false,
+  "finalAuditGeneratedFromRealEvidence": false,
+  "scope": "New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.",
+  "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending.",
+  "elapsedMs": 2112,
+  "implementation": {
+    "path": "tools/mouse664-windows-final-audit.cjs",
+    "size": 54158,
+    "sha256": "50a43528c68f2ea9d5c5b12310abe07c3d8108985fe894399a3e9784229433eb"
+  },
+  "testsSource": {
+    "path": "tools/mouse664-windows-final-audit.test.cjs",
+    "size": 19819,
+    "sha256": "1ebc12b812e9a80611649b921b762fe2a496de2377b39e37867eea4b498f3d52"
+  },
+  "dependencies": {
+    "decoder": {
+      "size": 23552,
+      "sha256": "e156ddb5016a308a2385506c1fd0134c80d61540978728ab5674e6f76063545d"
+    },
+    "contract": {
+      "size": 19049,
+      "sha256": "c8383da1e197f58c36f7dd5aa4c89ee81ab4325e9cbbb212726eb954b2fc8b89"
+    },
+    "sourceArtifactNamingAuthority": {
+      "path": "tools/mouse664-windows-publish.py",
+      "size": 64833,
+      "sha256": "c8e317b66b80ab3f32d0403512804099a1772d10a827101d31462926daee4795"
+    }
+  },
+  "readme": {
+    "path": "tools/mouse664-windows-final-audit.md",
+    "size": 11872,
+    "sha256": "99a9bf5fff323137b715eaeb88c9c22e6dccc29aaa67cb2b7800cfe33a2931a0"
+  },
+  "peerFindingsAddressed": [
+    "Source readiness archive prefix equals exact frozen PROOF_NAMES.",
+    "Review completion permits equality with publisher preflight start, preserving the original <= gate."
+  ],
+  "sourceAndPublicationRemainPending": true
+}
