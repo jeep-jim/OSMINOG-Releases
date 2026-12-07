@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export bounded raw Source23 failure evidence; never accept or publish a source."""
+"""Export bounded raw Source27 failure evidence; never accept or publish a source."""
 import argparse
 import base64
 import importlib.util
@@ -17,9 +17,9 @@ WORKFLOW = '.github/workflows/inspect-mouse664-windows-native.yml'
 SPEC = 'tools/mouse664-windows-native-diagnostics.json'
 PREFIX = 'mouse64-native/retained/'
 FILES = (
-    'mouse-637-features.json',
-    'mouse-632-footer-failure.json',
-    'mouse-windows-smoke-write.json',
+    'mouse-643-polish.json',
+    'mouse-645-windows.json',
+    'mouse-645-acceptance.json',
 )
 
 
@@ -100,7 +100,7 @@ def run(args, helper):
     work = args.work.resolve()
     need(not work.exists() and work not in (root, readers, args.results), 'Fresh separate diagnostic work required')
     work.mkdir(parents=True)
-    archive = work / 'source23-native.zip'
+    archive = work / 'source27-native.zip'
     p.download_artifact(SOURCE_REPO, item, archive)
     need(archive.stat().st_nlink == 1, 'Diagnostic ZIP must be an ordinary single-link file')
     with zipfile.ZipFile(archive) as bundle:
