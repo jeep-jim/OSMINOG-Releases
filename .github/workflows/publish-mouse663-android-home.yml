@@ -1,0 +1,147 @@
+name: Publish exact prepared Mouse63 Android and preserve other channels
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: [mouse/publish63-android]
+    paths:
+    - .github/workflows/publish-mouse663-android-home.yml
+    - tools/mouse663-android-pin.json
+permissions:
+  contents: read
+concurrency:
+  group: mouse-home-android-v6.0.63
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify immutable-artifact and feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse663_android_*.py' -v
+    - name: Require the exact completed signed-preparation anchor
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse663-android-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('home61', 'tools/mouse663-android-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        approved = False
+        if pin.get('template') is True or pin.get('enabled') is not True or pin.get('readiness') is not True:
+            print('Unreviewed template: signing and publication remain disabled.')
+        elif pin.get('signedPreflight') is None:
+            module.configure(path, publication=False)
+            print('Source preparation only: publication awaits the completed signed candidate.')
+        else:
+            module.configure(path)
+            approved = True
+            print('Exact signed Android preparation accepted for publication.')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write('reviewed=' + str(approved).lower() + '\n')
+        PY
+  published-release:
+    needs: preflight
+    outputs:
+      publisher_artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      publisher_attempt: ${{ steps.publisher_identity.outputs.attempt }}
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish63-android' &&
+      needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Allocate the private publisher stage
+      id: publisher_identity
+      run: |
+        echo "HOME63_STAGE=$RUNNER_TEMP/mouse-home63-publisher" >> "$GITHUB_ENV"
+        echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install exact Android36 package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Restore and reverify the exact signed preparation without rebuilding
+      run: python3 -B tools/mouse663-android-publish.py --phase publication-prepare --output "$HOME63_STAGE"
+    - name: Publish prepared bytes and advance only the reviewed Android62 feed
+      run: python3 -B tools/mouse663-android-publish.py --phase publish --output "$HOME63_STAGE"
+    - name: Preserve signed candidate and publication evidence even on failure
+      id: publisher_evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home63-publisher-${{ github.run_attempt }}
+        path: |
+          ${{ env.HOME63_STAGE }}/release/
+          ${{ env.HOME63_STAGE }}/signed/
+          ${{ env.HOME63_STAGE }}/prepared.json
+          ${{ env.HOME63_STAGE }}/reviewed-pin.json
+          ${{ env.HOME63_STAGE }}/publication-pin.json
+          ${{ env.HOME63_STAGE }}/signed-preflight.json
+          ${{ env.HOME63_STAGE }}/preflight-origin.json
+          ${{ env.HOME63_STAGE }}/source-provenance*.json
+          ${{ env.HOME63_STAGE }}/public-services.json
+          ${{ env.HOME63_STAGE }}/feed-intent.json
+          ${{ env.HOME63_STAGE }}/receipt.json
+        if-no-files-found: warn
+        retention-days: 14
+    name: Publish exact prepared Mouse63 Android
+  website:
+    name: Verify public Mouse Android website delivery
+    needs: published-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Read only the successful publication job's exact evidence artifact
+      uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.published-release.outputs.publisher_artifact }}
+        merge-multiple: true
+        path: ${{ runner.temp }}/mouse-home63-website-input
+    - name: Wait for the exact catalog and verify one anonymous website APK stream
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -B tools/mouse663-android-site.py \
+          --input "$RUNNER_TEMP/mouse-home63-website-input" \
+          --output "$RUNNER_TEMP/mouse-home63-website-evidence" \
+          --publisher-source "$GITHUB_SHA" \
+          --publisher-run "$GITHUB_RUN_ID" \
+          --publisher-attempt "${{ needs.published-release.outputs.publisher_attempt }}" \
+          --publisher-artifact "${{ needs.published-release.outputs.publisher_artifact }}" \
+          2>&1 | tee "$RUNNER_TEMP/mouse-home63-website.log"
+    - name: Preserve independent website receipt and raw public evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home63-website-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse-home63-website-evidence/
+          ${{ runner.temp }}/mouse-home63-website.log
+        if-no-files-found: warn
+        retention-days: 14
