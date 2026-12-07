@@ -42,7 +42,7 @@ The normalized api-final.json has exactly the four transport keys run, jobs, art
 
 ### Hosted versus local review
 
-The hosted route has an additional real review execution in OSMINOG-Releases: branch mouse/review64-windows-source, workflow .github/workflows/review-mouse664-windows-source.yml, job review-source on ubuntu-24.04. Its whole attempt must succeed. Bind the result artifact mouse64-windows-source-review-{attempt} to the actual review run/job and independently verify its full ZIP/member identities.
+The hosted route has an additional real review execution in OSMINOG-Releases: branch mouse/review64-windows-source, workflow .github/workflows/review-mouse664-windows-source.yml, job review-source on ubuntu-24.04. Its whole attempt must succeed. Initially bind the result artifact mouse64-windows-source-review-{attempt} through exact API metadata to the actual review run/job/head/helper and independently verify the complete terminal chunk bytes and manifest. This permits review of a READY candidate without claiming that root downloaded the review-result ZIP. The later postpublication adapter actually downloads and inventories that exact pinned source-review ZIP and provides its full member map.
 
 Hosted accepted-source.json records reviewExecution as repository, workflow, branch, sha, runId and attempt, with reviewHelper recorded separately. It does **not** create the local review's api-capsule.json or local-independent-read-only execution shape.
 
@@ -192,3 +192,11 @@ Record actual Authenticode status and signer fields from the original receipts. 
 The original raw native verdict is `publication-readback-files.json.files["review/independent-native-acceptance.json"]`. The corresponding top-level `independent-native-acceptance.json` transport file is a canonical parsed copy. The other generated raw originals use `review/independent-github-readback.json`, `review/publisher-api.json`, and `independent-public-readback/public-downloads.json`; every raw record preserves its exact original bytes through base64, size and SHA256.
 
 The independent postpublication review runs in `jeep-jim/OSMINOG-Releases` on `mouse/review64-windows-publication`, workflow `.github/workflows/review-mouse664-windows-publication.yml`, job `review-publication`, runner `ubuntu-24.04`, with a 180-minute job limit and read-only permissions. Its actual completed run, attempt, head, job and result-artifact identities remain required final inputs. It emits the same reviewed `MOUSE64_REVIEW_*` transport once per job. None of those execution identities is supplied by this design document.
+
+## Transport and proof archive verification are separate
+
+The immutable source-review helper actually verifies all five original source ZIPs. The immutable publication-review wrapper actually verifies the three consumed publisher proof ZIPs; the prepared publisher artifact has the explicitly retained metadata-only treatment. Those original proof checks remain required.
+
+Root can recover a complete source-review payload from the actual successful bound terminal job, recompute every chunk/file/manifest byte identity and record the review-result artifact API metadata while the decoder still returns `externalArtifactMembersVerified:false`. That flag describes the last transport archive, not the already executed original source-proof ZIP verification. The postpublication adapter subsequently inventories the exact source-review ZIP once and supplies its actual member map.
+
+The final postpublication review-result ZIP may remain API-metadata-only. A complete, strictly verified terminal payload tied to the actual whole successful immutable review execution and underlying proof maps does not require another recursive verifier or another ZIP download. The final report must state separately which original proof ZIPs were actually read, which terminal bytes were independently reconstructed and hashed, and which review-result archive inventories were or were not observed. It must never label a metadata-only result ZIP as downloaded, CRC-checked or independently inventoried.

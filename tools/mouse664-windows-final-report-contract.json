@@ -349,7 +349,15 @@
   "transport": {
     "chunkProtocol": "Original MOUSE64_REVIEW BEGIN/PART/END/MANIFEST with canonical ASCII outer JSON",
     "requirement": "Exactly one BEGIN and END per manifest file, contiguous unique indices0..parts-1, same declared full size/SHA256, no missing/extra/duplicate/truncated chunks. Verify complete bytes independently before parsing strict duplicate-free finite JSON.",
-    "artifactBinding": "A recovered log payload is also tied to the exact successful review job and complete artifact member hashes. Logs alone never invent a source/publisher success.",
-    "rawEncoding": "Strict canonical base64 -> original bytes -> exact size/SHA256 -> strict JSON where applicable; preserve original whitespace/Unicode bytes."
+    "artifactBinding": "Bind complete terminal output to the actual whole successful review run/head/immutable helper/workflow/job and exact result-artifact API metadata. Recompute every reconstructed byte identity and manifest. This is complete terminal transport verification, not proof that the result ZIP itself was downloaded.",
+    "rawEncoding": "Strict canonical base64 -> original bytes -> exact size/SHA256 -> strict JSON where applicable; preserve original whitespace/Unicode bytes.",
+    "verificationLevels": {
+      "originalSourceProofArchives": "All five original source ZIPs, CRCs and members are actually verified by the immutable hosted source-review execution before its accepted output.",
+      "sourceReviewResultAtInitialReady": "Root may use the complete byte-verified terminal payload with exact successful review/job/helper and artifact API binding. externalArtifactMembersVerified remains false until actual result-ZIP inventory is supplied; never invent a ZIP CRC/download claim.",
+      "sourceReviewResultAtFinal": "The postpublication adapter downloads and inventories the exact pinned source-review ZIP once, supplies the full member map, and reuses its raw source exports.",
+      "originalPublisherProofArchives": "The immutable postpublication wrapper actually verifies fresh-windows, publication and website ZIPs and all members; prepared artifact remains explicit metadata-only as designed.",
+      "lastPostReviewResult": "The last review result ZIP may remain API-metadata-only. Complete terminal chunk/manifest verification plus actual whole successful immutable review execution and underlying verified proof maps is sufficient; no recursive review-of-review ZIP gate.",
+      "reporting": "Record separate booleans and execution provenance for originalProofZipVerification, terminalTransportVerification and resultArchiveInventoryVerification; never collapse them into an unsupported full ZIP claim."
+    }
   }
 }
