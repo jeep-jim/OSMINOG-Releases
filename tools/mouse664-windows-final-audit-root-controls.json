@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "kind": "mouse64-final-audit-root-controls",
+  "observedAtUTC": "2026-12-07 20:25:54 UTC",
+  "builderProposal": "b1f103586d799aa9191dd9574e36dda4d8cb030d",
+  "builder": {
+    "size": 54158,
+    "sha256": "50a43528c68f2ea9d5c5b12310abe07c3d8108985fe894399a3e9784229433eb"
+  },
+  "testDriver": {
+    "size": 19819,
+    "sha256": "1ebc12b812e9a80611649b921b762fe2a496de2377b39e37867eea4b498f3d52"
+  },
+  "result": {
+    "schema": 1,
+    "kind": "mouse64-final-audit-controlled-tests",
+    "runtime": "functions.exec V8",
+    "synthetic": true,
+    "pass": true,
+    "total": 55,
+    "passed": 55,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "Pinned decoder and contract initialize without Node or network",
+        "pass": true
+      },
+      {
+        "name": "Modified decoder refused before it can execute",
+        "pass": true
+      },
+      {
+        "name": "Modified contract refused",
+        "pass": true
+      },
+      {
+        "name": "Original Python float lexemes and unsafe integer survive transport/report serialization",
+        "pass": true
+      },
+      {
+        "name": "Mutable parsed caches cannot replace original text",
+        "pass": true
+      },
+      {
+        "name": "Original text substitution refused",
+        "pass": true
+      },
+      {
+        "name": "Missing output refused",
+        "pass": true
+      },
+      {
+        "name": "Extra output refused",
+        "pass": true
+      },
+      {
+        "name": "Incomplete framing refused",
+        "pass": true
+      },
+      {
+        "name": "Changed manifest original refused",
+        "pass": true
+      },
+      {
+        "name": "Transport acceptance claim cannot replace reader verdict",
+        "pass": true
+      },
+      {
+        "name": "Result ZIP inventory is not needed for complete terminal transport",
+        "pass": true
+      },
+      {
+        "name": "One timestamp BOM keeps original log identity",
+        "pass": true
+      },
+      {
+        "name": "Byte-preserving raw JSON retains Unicode whitespace and identity",
+        "pass": true
+      },
+      {
+        "name": "Raw ZIP pin substitution refused",
+        "pass": true
+      },
+      {
+        "name": "Raw base64 re-encoding with whitespace refused",
+        "pass": true
+      },
+      {
+        "name": "Missing dynamic raw file refused",
+        "pass": true
+      },
+      {
+        "name": "Extra raw data refused",
+        "pass": true
+      },
+      {
+        "name": "Path traversal refused even if a matching expected pin is supplied",
+        "pass": true
+      },
+      {
+        "name": "Duplicate JSON keys refused in correctly hashed raw input",
+        "pass": true
+      },
+      {
+        "name": "Source review binds actual frozen source/workflow bytes and synthetic complete API",
+        "pass": true
+      },
+      {
+        "name": "Exact source helper identity survives API extraction",
+        "pass": true
+      },
+      {
+        "name": "Last publication-review result artifact remains metadata-only",
+        "pass": true
+      },
+      {
+        "name": "Failed external review cannot bind a successful-looking transport",
+        "pass": true
+      },
+      {
+        "name": "Boolean API run id refused",
+        "pass": true
+      },
+      {
+        "name": "Different run attempt refused",
+        "pass": true
+      },
+      {
+        "name": "Different review commit refused",
+        "pass": true
+      },
+      {
+        "name": "Different repository refused",
+        "pass": true
+      },
+      {
+        "name": "Partial jobs page refused",
+        "pass": true
+      },
+      {
+        "name": "Wrong runner refused",
+        "pass": true
+      },
+      {
+        "name": "Artifact belonging to another source refused",
+        "pass": true
+      },
+      {
+        "name": "Expired artifact refused",
+        "pass": true
+      },
+      {
+        "name": "Artifact created after job completion refused",
+        "pass": true
+      },
+      {
+        "name": "Missing or extra result artifact refused",
+        "pass": true
+      },
+      {
+        "name": "Wrong immutable workflow bytes refused",
+        "pass": true
+      },
+      {
+        "name": "Wrong immutable helper bytes refused",
+        "pass": true
+      },
+      {
+        "name": "Another terminal job refused",
+        "pass": true
+      },
+      {
+        "name": "Another terminal byte hash refused",
+        "pass": true
+      },
+      {
+        "name": "Installed byte comparison intentionally ignores process-local paths",
+        "pass": true
+      },
+      {
+        "name": "Different installed package refused",
+        "pass": true
+      },
+      {
+        "name": "Different installed executable refused",
+        "pass": true
+      },
+      {
+        "name": "Different installed ASAR refused",
+        "pass": true
+      },
+      {
+        "name": "Different installed addon refused",
+        "pass": true
+      },
+      {
+        "name": "Existing upgrade verdict is retained while raw JSON and envelopes are bound",
+        "pass": true
+      },
+      {
+        "name": "Rebuilt profile JSON cannot substitute for original bytes",
+        "pass": true
+      },
+      {
+        "name": "Mixed process envelope refused",
+        "pass": true
+      },
+      {
+        "name": "Different native update envelope refused",
+        "pass": true
+      },
+      {
+        "name": "Missing referenced startup original refused",
+        "pass": true
+      },
+      {
+        "name": "Different startup PID refused",
+        "pass": true
+      },
+      {
+        "name": "Original native receipt cannot claim a public-channel download",
+        "pass": true
+      },
+      {
+        "name": "Source archive names equal the actual frozen publisher PROOF_NAMES",
+        "pass": true
+      },
+      {
+        "name": "Unknown source archive purpose and boolean attempt refused",
+        "pass": true
+      },
+      {
+        "name": "Equal second-granularity review/preflight times preserve frozen <= gate",
+        "pass": true
+      },
+      {
+        "name": "Missing whole evidence fails closed with explicit issue and device limits",
+        "pass": true
+      },
+      {
+        "name": "Partial source/post outputs never become a final audit",
+        "pass": true
+      }
+    ],
+    "actualSourceAccepted": false,
+    "actualPublicationAccepted": false,
+    "finalAuditGeneratedFromRealEvidence": false,
+    "scope": "New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.",
+    "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending."
+  },
+  "elapsedMs": 1969,
+  "priorInvocation": {
+    "reason": "Root supplied only the publisher file to the test harness; the four already available immutable source/post helper/workflow dependencies were absent. No implementation was changed. After supplying their actual original bytes, all 55 controls passed.",
+    "result": {
+      "schema": 1,
+      "kind": "mouse64-final-audit-controlled-tests",
+      "runtime": "functions.exec V8",
+      "synthetic": true,
+      "pass": false,
+      "total": 55,
+      "passed": 37,
+      "failed": 18,
+      "tests": [
+        {
+          "name": "Pinned decoder and contract initialize without Node or network",
+          "pass": true
+        },
+        {
+          "name": "Modified decoder refused before it can execute",
+          "pass": true
+        },
+        {
+          "name": "Modified contract refused",
+          "pass": true
+        },
+        {
+          "name": "Original Python float lexemes and unsafe integer survive transport/report serialization",
+          "pass": true
+        },
+        {
+          "name": "Mutable parsed caches cannot replace original text",
+          "pass": true
+        },
+        {
+          "name": "Original text substitution refused",
+          "pass": true
+        },
+        {
+          "name": "Missing output refused",
+          "pass": true
+        },
+        {
+          "name": "Extra output refused",
+          "pass": true
+        },
+        {
+          "name": "Incomplete framing refused",
+          "pass": true
+        },
+        {
+          "name": "Changed manifest original refused",
+          "pass": true
+        },
+        {
+          "name": "Transport acceptance claim cannot replace reader verdict",
+          "pass": true
+        },
+        {
+          "name": "Result ZIP inventory is not needed for complete terminal transport",
+          "pass": true
+        },
+        {
+          "name": "One timestamp BOM keeps original log identity",
+          "pass": true
+        },
+        {
+          "name": "Byte-preserving raw JSON retains Unicode whitespace and identity",
+          "pass": true
+        },
+        {
+          "name": "Raw ZIP pin substitution refused",
+          "pass": true
+        },
+        {
+          "name": "Raw base64 re-encoding with whitespace refused",
+          "pass": true
+        },
+        {
+          "name": "Missing dynamic raw file refused",
+          "pass": true
+        },
+        {
+          "name": "Extra raw data refused",
+          "pass": true
+        },
+        {
+          "name": "Path traversal refused even if a matching expected pin is supplied",
+          "pass": true
+        },
+        {
+          "name": "Duplicate JSON keys refused in correctly hashed raw input",
+          "pass": true
+        },
+        {
+          "name": "Source review binds actual frozen source/workflow bytes and synthetic complete API",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:97:106)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:97:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Exact source helper identity survives API extraction",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:98:88)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:98:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Last publication-review result artifact remains metadata-only",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:99:97)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:99:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Failed external review cannot bind a successful-looking transport",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:100:96)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:100:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Boolean API run id refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:101:57)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:101:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Different run attempt refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:102:60)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:102:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Different review commit refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:103:62)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:103:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Different repository refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:104:59)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:104:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Partial jobs page refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:105:56)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:105:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Wrong runner refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:106:51)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:106:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Artifact belonging to another source refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:107:75)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:107:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Expired artifact refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:108:55)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:108:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Artifact created after job completion refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:109:76)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:109:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Missing or extra result artifact refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:110:71)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:110:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Wrong immutable workflow bytes refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:111:69)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:111:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Wrong immutable helper bytes refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:112:67)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:112:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Another terminal job refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:113:52)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:113:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Another terminal byte hash refused",
+          "pass": false,
+          "error": "Error: actual committed test dependency absent\n    at check (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:9:43)\n    at content (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:87:61)\n    at runFixture (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:89:114)\n    at eval (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:114:58)\n    at test (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:12:30)\n    at runMouse64WindowsFinalAuditTests (eval at <anonymous> (exec_main.mjs:2:85), <anonymous>:114:3)\n    at exec_main.mjs:3:33"
+        },
+        {
+          "name": "Installed byte comparison intentionally ignores process-local paths",
+          "pass": true
+        },
+        {
+          "name": "Different installed package refused",
+          "pass": true
+        },
+        {
+          "name": "Different installed executable refused",
+          "pass": true
+        },
+        {
+          "name": "Different installed ASAR refused",
+          "pass": true
+        },
+        {
+          "name": "Different installed addon refused",
+          "pass": true
+        },
+        {
+          "name": "Existing upgrade verdict is retained while raw JSON and envelopes are bound",
+          "pass": true
+        },
+        {
+          "name": "Rebuilt profile JSON cannot substitute for original bytes",
+          "pass": true
+        },
+        {
+          "name": "Mixed process envelope refused",
+          "pass": true
+        },
+        {
+          "name": "Different native update envelope refused",
+          "pass": true
+        },
+        {
+          "name": "Missing referenced startup original refused",
+          "pass": true
+        },
+        {
+          "name": "Different startup PID refused",
+          "pass": true
+        },
+        {
+          "name": "Original native receipt cannot claim a public-channel download",
+          "pass": true
+        },
+        {
+          "name": "Source archive names equal the actual frozen publisher PROOF_NAMES",
+          "pass": true
+        },
+        {
+          "name": "Unknown source archive purpose and boolean attempt refused",
+          "pass": true
+        },
+        {
+          "name": "Equal second-granularity review/preflight times preserve frozen <= gate",
+          "pass": true
+        },
+        {
+          "name": "Missing whole evidence fails closed with explicit issue and device limits",
+          "pass": true
+        },
+        {
+          "name": "Partial source/post outputs never become a final audit",
+          "pass": true
+        }
+      ],
+      "actualSourceAccepted": false,
+      "actualPublicationAccepted": false,
+      "finalAuditGeneratedFromRealEvidence": false,
+      "scope": "New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.",
+      "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending."
+    }
+  },
+  "inputFiles": {
+    "tools/mouse664-windows-source-review.py": {
+      "blob": "9c429f9aad1c31745a3d21bf50ed0d513ab6bd99",
+      "size": 27442,
+      "sha256": "f539b7d6d5602ff0138b17375263bada94bc33713e99475c97116c93f35ba51b"
+    },
+    "tools/mouse664-windows-publication-review.py": {
+      "blob": "4593555ca4cf783d8b43df3f3e5e0406bbf52cfd",
+      "size": 33074,
+      "sha256": "0111c636bbfa813fdb31bd1df6ecd800dc72d9a7ea3b440ebf5c4da58bace24f"
+    },
+    ".github/workflows/review-mouse664-windows-source.yml": {
+      "blob": "b1f2711ba3f290370e2219501b55c8397112c457",
+      "size": 2705,
+      "sha256": "f9f42c69e71e875ae92f168e02a5d2dbbafa01e19b44f493bc27178d18a9f21a"
+    },
+    ".github/workflows/review-mouse664-windows-publication.yml": {
+      "blob": "a7004d85f78c302293cbea1769ab240b69146d1f",
+      "size": 3529,
+      "sha256": "40dd93186c3dc1e384d3bb333ad03c806516d13083a3cf626dc7d9c5fde53468"
+    },
+    "tools/mouse664-windows-publish.py": {
+      "blob": "ce76b2c8b1d555699db703d08ed787ba4c7b46ed",
+      "size": 64833,
+      "sha256": "c8e317b66b80ab3f32d0403512804099a1772d10a827101d31462926daee4795"
+    }
+  },
+  "actualSourceAccepted": false,
+  "actualPublicationAccepted": false,
+  "fullRealAssemblyExecuted": false
+}
