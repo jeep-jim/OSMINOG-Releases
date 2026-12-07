@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: Inspect the exact failed Source22 ZIP and three raw JSON reports
+      - name: Inspect the exact failed Source23 ZIP and three raw JSON reports
         run: |
           python -B tools/mouse664-windows-native-diagnostics.py \
             --root "$GITHUB_WORKSPACE" \
