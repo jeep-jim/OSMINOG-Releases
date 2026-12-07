@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "source": "d8af59902fe99ffc626a6376c66bf3fd8c277e5c",
-  "run": 47930768232,
+  "source": "9c0db198a34bf4f8b83329ec5a624608e7c5e07b",
+  "run": 47942323457,
   "attempt": 1,
-  "job": 147022343302,
+  "job": 147062700889,
   "artifact": {
-    "id": 16111541368,
+    "id": 16116277727,
     "name": "mouse64-windows-x64-verification-1",
-    "size": 136435602,
-    "sha256": "1f401d00406edf30a553a1a344be7eb42d0b60501ab5b1be36f56f7f57f011a2"
+    "size": 135691550,
+    "sha256": "4713888e9155aa7989681c683dc78479ef08a0974ffc09f0fc9bef50d23b30f0"
   },
   "files": [
     "mouse64-native/retained/mouse-643-polish.json",

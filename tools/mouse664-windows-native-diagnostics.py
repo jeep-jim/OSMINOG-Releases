@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export bounded raw Source27 failure evidence; never accept or publish a source."""
+"""Export bounded raw Source28 failure evidence; never accept or publish a source."""
 import argparse
 import base64
 import importlib.util
@@ -100,7 +100,7 @@ def run(args, helper):
     work = args.work.resolve()
     need(not work.exists() and work not in (root, readers, args.results), 'Fresh separate diagnostic work required')
     work.mkdir(parents=True)
-    archive = work / 'source27-native.zip'
+    archive = work / 'source28-native.zip'
     p.download_artifact(SOURCE_REPO, item, archive)
     need(archive.stat().st_nlink == 1, 'Diagnostic ZIP must be an ordinary single-link file')
     with zipfile.ZipFile(archive) as bundle:
