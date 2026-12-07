@@ -1,0 +1,49 @@
+name: Read-only Mouse64 Windows native failure inspection
+'on':
+  push:
+    branches: [mouse/inspect64-windows-native]
+    paths:
+      - .github/workflows/inspect-mouse664-windows-native.yml
+      - tools/mouse664-windows-native-diagnostics.*
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse64-windows-native-diagnostics
+  cancel-in-progress: false
+jobs:
+  inspect-native:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/inspect64-windows-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 762624b93db92a63140707c9b45e4ae121a760ce
+          path: frozen-publisher
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Inspect the exact failed Source8 ZIP and seven raw members
+        run: |
+          python -B tools/mouse664-windows-native-diagnostics.py \
+            --root "$GITHUB_WORKSPACE" \
+            --readers "$GITHUB_WORKSPACE/frozen-publisher" \
+            --work "$RUNNER_TEMP/mouse64-windows-diagnostic-work" \
+            --results "$RUNNER_TEMP/mouse64-windows-diagnostic-results"
+      - name: Preserve diagnostic output without accepting the source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse64-windows-native-diagnostics-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse64-windows-diagnostic-results/
+          if-no-files-found: warn
+          retention-days: 14
