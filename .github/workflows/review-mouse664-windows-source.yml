@@ -1,0 +1,67 @@
+name: Read-only Mouse64 Windows source acceptance
+'on':
+  push:
+    branches: [mouse/review64-windows-source]
+    paths:
+      - .github/workflows/review-mouse664-windows-source.yml
+      - tools/mouse664-windows-source-review.*
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse64-windows-source-review
+  cancel-in-progress: false
+jobs:
+  review-source:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/review64-windows-source'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Read the exact helper commit
+        uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Require an exact review source specification
+        id: spec
+        run: python3 -B tools/mouse664-windows-source-review.py --root "$GITHUB_WORKSPACE" --check-spec
+      - name: Read the frozen unchanged Windows publisher
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 762624b93db92a63140707c9b45e4ae121a760ce
+          path: frozen-publisher
+          persist-credentials: false
+      - name: Read the exact complete Windows source
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ steps.spec.outputs.source }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22.23.5'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install exact portable reader dependencies without rebuilding the candidate
+        run: npm ci --prefix source/desktop --ignore-scripts --no-audit --no-fund
+      - name: Independently verify every source ZIP, both native installations and the published Mac64
+        run: |
+          python -B tools/mouse664-windows-source-review.py \
+            --root "$GITHUB_WORKSPACE" \
+            --readers "$GITHUB_WORKSPACE/frozen-publisher" \
+            --source-tree "$GITHUB_WORKSPACE/source" \
+            --work "$RUNNER_TEMP/mouse64-windows-source-review-work" \
+            --results "$RUNNER_TEMP/mouse64-windows-source-review-results"
+      - name: Preserve only review results or bounded refusal details
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse64-windows-source-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse64-windows-source-review-results/
+          if-no-files-found: warn
+          retention-days: 14
