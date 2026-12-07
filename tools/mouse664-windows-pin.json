@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "version": "6.0.64",
+  "scope": "windows",
+  "template": true,
+  "readiness": "NOT_READY",
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": null,
+  "workflow": ".github/workflows/mouse-windows-ui64.yml",
+  "workflowSha256": null,
+  "branch": "mouse/windows-parity64",
+  "run": null,
+  "attempt": null,
+  "jobs": {},
+  "artifacts": {},
+  "files": {},
+  "macosPublished": null,
+  "protectedFeeds": {},
+  "changes": [
+    "Функции финальной Mac 6.0.64 перенесены в Windows: комнаты и окна, блокнот, документы, редактор снимков и оформление.",
+    "Выбор Мауса открывается с равномерным фоном; загрузки показывают название файла и один размер рядом с отметкой выбора.",
+    "Сохранены Windows-профиль, локальные пароли и Флэш; Порт и показ экрана удалены.",
+    "Проверяются установка одного EXE на двух Windows runners и отдельном runner издателя, а также оба пути обновления с опубликованной Windows 6.0.56."
+  ]
+}
