@@ -1,0 +1,83 @@
+name: Read-only Mouse64 Windows publication acceptance
+'on':
+  push:
+    branches: [mouse/review64-windows-publication]
+    paths:
+      - .github/workflows/review-mouse664-windows-publication.yml
+      - tools/mouse664-windows-publication-review.*
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse64-windows-publication-review
+  cancel-in-progress: false
+jobs:
+  review-publication:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/review64-windows-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Read the exact read-only review commit
+        uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Require exact completed source-review and publisher specifications
+        id: spec
+        run: python3 -B tools/mouse664-windows-publication-review.py --root "$GITHUB_WORKSPACE" --check-spec
+      - name: Read the frozen original inventory and native wrapper
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 66f20d316ed8c66c1ca418823a45af25b7f2eda3
+          path: frozen-reviewer
+          persist-credentials: false
+      - name: Read the frozen original publisher and public-site readers
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 762624b93db92a63140707c9b45e4ae121a760ce
+          path: frozen-publisher
+          persist-credentials: false
+      - name: Read the exact already completed publisher checkout
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: ${{ steps.spec.outputs.publisher }}
+          path: published-publisher
+          persist-credentials: false
+      - name: Read the exact accepted source and Mac ancestry
+        uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: ${{ steps.spec.outputs.source }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22.23.5'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install exact reader dependencies without building or installing the candidate
+        run: npm ci --prefix source/desktop --ignore-scripts --no-audit --no-fund
+      - name: Read fresh proof and independently stream GitHub and same-origin public bytes
+        run: |
+          python -B tools/mouse664-windows-publication-review.py \
+            --root "$GITHUB_WORKSPACE" \
+            --readers "$GITHUB_WORKSPACE/frozen-publisher" \
+            --reviewer "$GITHUB_WORKSPACE/frozen-reviewer" \
+            --publisher-tree "$GITHUB_WORKSPACE/published-publisher" \
+            --source-tree "$GITHUB_WORKSPACE/source" \
+            --work "$RUNNER_TEMP/mouse64-windows-publication-review-work" \
+            --results "$RUNNER_TEMP/mouse64-windows-publication-review-results"
+      - name: Preserve complete review results or bounded refusal details
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mouse64-windows-publication-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse64-windows-publication-review-results/
+          if-no-files-found: warn
+          retention-days: 14
