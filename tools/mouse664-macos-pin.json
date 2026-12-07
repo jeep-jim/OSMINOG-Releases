@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "version": "6.0.64",
+  "scope": "macos",
+  "template": true,
+  "publicationMode": "desktop-channels-and-website",
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "source": null,
+  "workflow": ".github/workflows/mouse-macos-ui64.yml",
+  "branch": "mouse/macos-tools64",
+  "run": null,
+  "attempt": null,
+  "jobs": {},
+  "artifacts": {},
+  "files": {},
+  "changes": [
+    "Равномерный фон окна выбора Мауса без дёргания открытых страниц при наведении на персонажей.",
+    "В загрузках показаны название файла и один размер над карточкой слева от отметки выбора.",
+    "Системная пипетка и редактируемый HEX для оформления; улучшены редактор снимков, расширения и переходы фона панелей."
+  ],
+  "workflowSha256": null,
+  "readiness": "NOT_READY"
+}
