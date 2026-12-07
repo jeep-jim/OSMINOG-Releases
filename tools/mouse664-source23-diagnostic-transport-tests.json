@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "mouse64-diagnostic-adapter-controlled-tests",
+  "runtime": "functions.exec V8",
+  "syntheticOnly": true,
+  "nodeExecuted": false,
+  "sourceAccepted": false,
+  "acceptanceVerified": false,
+  "tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "Exact full diagnostic profile with original bytes and no acceptance",
+      "pass": true
+    },
+    {
+      "name": "Missing original END",
+      "pass": true
+    },
+    {
+      "name": "Duplicate original END",
+      "pass": true
+    },
+    {
+      "name": "Mismatched original MANIFEST",
+      "pass": true
+    },
+    {
+      "name": "Missing original MANIFEST",
+      "pass": true
+    },
+    {
+      "name": "Diagnostic refused after complete result",
+      "pass": true
+    },
+    {
+      "name": "Original END full fields are mandatory",
+      "pass": true
+    },
+    {
+      "name": "Wrong immutable failed source binding",
+      "pass": true
+    },
+    {
+      "name": "Success cannot replace failed source API",
+      "pass": true
+    },
+    {
+      "name": "Raw text is not substituted for byte-identical base64",
+      "pass": true
+    },
+    {
+      "name": "Raw selected SHA must equal original ZIP member",
+      "pass": true
+    },
+    {
+      "name": "One BOM immediately before exact timestamp preserves original log and payload",
+      "pass": true
+    },
+    {
+      "name": "BOM directly before marker without timestamp",
+      "pass": true
+    },
+    {
+      "name": "Two BOMs before timestamp",
+      "pass": true
+    },
+    {
+      "name": "BOM after timestamp before marker",
+      "pass": true
+    }
+  ],
+  "profile": "Source23",
+  "testedInputs": {
+    "tools/mouse664-review-transport.cjs": {
+      "size": 23552,
+      "sha256": "e156ddb5016a308a2385506c1fd0134c80d61540978728ab5674e6f76063545d"
+    },
+    "tools/mouse664-source23-diagnostic-transport.cjs": {
+      "size": 10064,
+      "sha256": "cacef8a162464567b9e464f3e74757712ea4adac16c5ef4b70cac33cc9682e06"
+    },
+    "tools/mouse664-source23-diagnostic-transport.test.cjs": {
+      "size": 7048,
+      "sha256": "805229fec58ce725fdb2249e4dca53a8c4b3bcf610f3ed1b4f26d88d9d68ce86"
+    }
+  },
+  "source22AdapterUnchanged": {
+    "size": 10059,
+    "sha256": "ad8473488c61d970d7fcd459e7dfcbe543ad5378b718f73909bd43297fbd6d5a"
+  },
+  "immutableDiagnosticHelper": {
+    "sha": "10753ee84ac5f21b1cc8ac89c4cd91678ae23cab",
+    "size": 9795,
+    "sha256": "337b8bdda5cebb5cb62ef197c454f6c99d573b16bc1b1dca05381fe96f06a27a"
+  }
+}
