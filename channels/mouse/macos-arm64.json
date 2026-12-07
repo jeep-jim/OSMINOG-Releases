@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.63",
+  "version": "6.0.64",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.63-arm64/Mouse-Browser-6.0.63-mac-arm64.dmg",
-  "size": 134447052,
-  "digest": "sha256:bdb6874186b7dbcc91dc204e40b9dc21c76085610ffbe3a8d8d7add3c8792e3d",
-  "publishedAt": "2026-12-07T02:26:14Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.64-arm64/Mouse-Browser-6.0.64-mac-arm64.dmg",
+  "size": 134499671,
+  "digest": "sha256:a6e4d55b554d78198421c3a6d5d17cd2c9574cdae2ee45bc927e10a6378dba3c",
+  "publishedAt": "2026-12-07T09:14:59Z",
   "prerelease": true,
-  "source": "3ef8811ba06ec02fcce5d761addba7ac2169e76f",
-  "sourceRun": 47729990625,
+  "source": "e5c7d8a927fc320db8ff89d9599f438f136f3d23",
+  "sourceRun": 47779692131,
   "sourceAttempt": 1,
-  "publisher": "0fecb8bee2aaa06a6715673b5f5d9e71efa898c1",
+  "publisher": "e7189de4f62763215ad0aa8458922505db39636a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлено мигание плашки исправления раскладки при продолжении набора на macOS: предложение остаётся над тем же полем и обновляется вместе с текстом.\nСохранены явные действия «Применить» и «Отменить», защита от применения устаревшего текста и скрытие при переходе в другое поле."
+  "notes": "Равномерный фон окна выбора Мауса без дёргания открытых страниц при наведении на персонажей.\nВ загрузках показаны название файла и один размер над карточкой слева от отметки выбора.\nСистемная пипетка и редактируемый HEX для оформления; улучшены редактор снимков, расширения и переходы фона панелей."
 }
