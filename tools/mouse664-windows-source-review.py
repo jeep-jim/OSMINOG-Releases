@@ -255,6 +255,61 @@ def emit_chunks(files):
     return encoded, manifest
 
 
+
+def export_readbacks(p, prepared, pin):
+    """Export exact already-verified JSON bytes, not new acceptance verdicts."""
+    native_json = (
+        'summary.json', 'authenticode.json', 'package-inspection.json',
+        'avatar/avatar-summary.json', 'notebook/notebook-summary.json',
+        'documents/summary.json', 'connections/summary.json',
+        'tools/tools-summary.json', 'tools/tools64-controls.json',
+    )
+    upgrade_json = {
+        'upgrade-acceptance.json', 'mouse-637-update-button.json',
+        'mouse-637-update-button-native.json',
+        'mouse-637-update-button-profile-write.json',
+        'mouse-637-update-button-profile-read.json', 'mouse-637-upgrade.json',
+        'mouse-637-upgrade-write.json', 'mouse-637-upgrade-read.json',
+    }
+    expected = {
+        'prepared.json': None, 'public-services.json': None,
+        'macos-anchor/verified-macos.json': None,
+    }
+    for purpose in ('windows', 'windows-modern'):
+        members = pin['artifacts'][purpose]['members']
+        prefix = 'mouse64-native/upgrades/windows56/'
+        upgrades = {name for name in members if name.startswith(prefix) and name.endswith('.json')}
+        require({prefix + name for name in upgrade_json} <= upgrades,
+                'Both exact published56 process chains are required for raw export')
+        names = {'mouse64-native/' + name for name in native_json} | upgrades
+        require(names <= set(members), 'Already accepted native JSON export member missing')
+        for name in names:
+            expected['proofs/' + purpose + '/' + name] = members[name]
+    for purpose, name in (
+        ('ui-contracts', 'windows-renderer.json'),
+        ('public-readiness', 'mouse64-public-readiness.json'),
+    ):
+        expected['proofs/' + purpose + '/' + name] = pin['artifacts'][purpose]['members'][name]
+    files = {}
+    for relative, identity in sorted(expected.items()):
+        p.safe_name(relative)
+        path = prepared / relative
+        for parent in (path.parent, *path.parent.parents):
+            if parent == prepared.parent:
+                break
+            require(stat.S_ISDIR(parent.lstat().st_mode) and not parent.is_symlink(),
+                    'Raw readback export directory must remain ordinary')
+        info = path.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                and 0 < info.st_size <= MAX_RESULT_BYTES, 'Bounded ordinary raw JSON export required: ' + relative)
+        raw = path.read_bytes()
+        actual = digest(raw)
+        require(actual['size'] == info.st_size and (identity is None or actual == identity)
+                and p.identity(path) == actual, 'Accepted raw JSON changed before export: ' + relative)
+        files[relative] = {**actual, 'encoding': 'base64', 'data': base64.b64encode(raw).decode('ascii')}
+    return {'schema': 1, 'kind': 'source-readback-files', 'source': p.binding(pin), 'files': files}
+
+
 def accept(args):
     started = time.monotonic()
     root, readers, source_tree = (value.resolve() for value in (args.root, args.readers, args.source_tree))
@@ -382,6 +437,7 @@ def accept(args):
         'source-provenance.json': provenance, 'api-final.json': api_after,
         'macosPublished.json': anchor, 'protected-feeds.json': PROTECTED,
         'contract-fields.json': contract, 'review-status.json': state,
+        'source-readback-files.json': export_readbacks(p, prepared, pin),
     }
     # Validate all payload sizes before writing any accepted result.
     require(sum(len(canonical(value)) for value in files.values()) <= MAX_RESULT_BYTES,
