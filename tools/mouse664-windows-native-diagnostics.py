@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export bounded raw Source8 failure evidence; never accept or publish a source."""
+"""Export bounded raw Source22 failure evidence; never accept or publish a source."""
 import argparse
 import base64
 import importlib.util
@@ -17,10 +17,9 @@ WORKFLOW = '.github/workflows/inspect-mouse664-windows-native.yml'
 SPEC = 'tools/mouse664-windows-native-diagnostics.json'
 PREFIX = 'mouse64-native/retained/'
 FILES = (
-    'mouse-642-controls.json', 'mouse-642-controls-write.log',
-    'mouse-631-controls642-write-geometry.json',
-    'mouse-642-correction-offer.png', 'mouse-642-correction-offer-display.png',
-    'mouse-642-correction-offer-shell-reference.png', 'mouse-642-failure-shell.png',
+    'mouse-637-features.json',
+    'mouse-637-performance.json',
+    'mouse-636-owner-feedback.json',
 )
 
 
@@ -101,7 +100,7 @@ def run(args, helper):
     work = args.work.resolve()
     need(not work.exists() and work not in (root, readers, args.results), 'Fresh separate diagnostic work required')
     work.mkdir(parents=True)
-    archive = work / 'source8-native.zip'
+    archive = work / 'source22-native.zip'
     p.download_artifact(SOURCE_REPO, item, archive)
     need(archive.stat().st_nlink == 1, 'Diagnostic ZIP must be an ordinary single-link file')
     with zipfile.ZipFile(archive) as bundle:
@@ -113,7 +112,8 @@ def run(args, helper):
     with zipfile.ZipFile(archive) as bundle:
         for name in spec['files']:
             bound = 4 * 1024**2 if name.endswith('.png') else 2 * 1024**2
-            need(0 < members[name]['size'] <= bound, 'Selected diagnostic member exceeds bound: ' + name)
+            need(0 < members[name]['size'] <= bound, 'Selected diagnostic member exceeds bound: '
+                 + helper.canonical({'name': name, 'bound': bound, 'identity': members[name]}).decode('ascii').strip())
             raw = bundle.read(name)
             total += len(raw)
             need(total <= 8 * 1024**2 and helper.digest(raw) == members[name],
@@ -151,6 +151,7 @@ def run(args, helper):
     raw, manifest = emit(helper, result)
     (args.results / 'diagnostic.json').write_bytes(raw)
     (args.results / 'diagnostic-manifest.json').write_bytes(helper.canonical(manifest))
+    print('MOUSE64_DIAGNOSTIC_MANIFEST ' + helper.canonical(manifest).decode('ascii').rstrip('\n'), flush=True)
 
 
 def main():
