@@ -19,7 +19,7 @@ import sys
 import time
 import zipfile
 
-READER_COMMIT = '5f418418f90970effa8ad5b4288d21598de321c2'
+READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 REVIEW_BRANCH = 'mouse/review65-windows-source'
@@ -287,16 +287,23 @@ def export_readbacks(p, prepared, pin):
     }
     for purpose in ('windows', 'windows-modern'):
         members = pin['artifacts'][purpose]['members']
+        owner_prefix = 'mouse65-native/owner/'
+        require({owner_prefix + name for name in p.WORKSPACE_MEMBERS} <= set(members),
+                'All original workspace continuation files are required for raw export')
+        require({'mouse65-native/' + name for name in p.NATIVE_MENU_MEMBERS} <= set(members),
+                'All original native menu capture files are required for raw export')
         prefix = 'mouse65-native/upgrades/windows56/'
         upgrades = {name for name in members if name.startswith(prefix) and name.endswith('.json')}
         require({prefix + name for name in upgrade_json} <= upgrades,
                 'Both exact published56 process chains are required for raw export')
         names = {'mouse65-native/' + name for name in native_json} | upgrades
-        owner_prefix = 'mouse65-native/owner/'
+        names |= {'mouse65-native/' + name for name in p.NATIVE_MENU_JSON}
         owners = {name for name in members if name.startswith(owner_prefix) and name.endswith('.json')}
         require({owner_prefix + name for name in ('owner-summary.json', 'owner-write.json', 'owner-read.json', 'owner-guest-read.json',
                 'account665-write.json', 'account665-read.json', 'account665-guest-read.json', 'password65-write.json', 'password65-read.json',
                 'mouse665-fullscreen.json', 'mouse665-gestures.json')} <= owners, 'All original installed owner scenarios must be exported')
+        require({owner_prefix + name for name in p.WORKSPACE_JSON} <= owners,
+                'All original workspace continuation JSON must be exported')
         names |= owners
         account_prefix = 'mouse65-native/upgrades/account56/'
         accounts = {name for name in members if name.startswith(account_prefix) and name.endswith('.json')}
