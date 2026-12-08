@@ -92,8 +92,8 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   }
   function review(f){return api.preflight.reviewApi(f.input,f.execution,f.kind,f.t,'external',{});}
   const change=(f,key,fn)=>{const v=JSON.parse(f.input[key]);fn(v);f.input[key]=JSON.stringify(v);return f;};
-  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===30828,'actual helper identity');});
-  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='897c9b60acd9aa8ece0312da5d155ef56f32f2e16130fbbedddced047c6f25e8','wrong helper');});
+  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===31114,'actual helper identity');});
+  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff','wrong helper');});
   test('Last publication-review result artifact remains metadata-only',()=>{const result=review(runFixture('publication'));check(!('members'in result.artifact),'invented full result ZIP inventory');});
   test('Failed external review cannot bind a successful-looking transport',()=>{const f=change(runFixture(),'run',r=>r.conclusion='failure');refuse(()=>review(f),/successful exact/);});
   test('Boolean API run id refused',()=>{const f=change(runFixture(),'run',r=>r.id=true);refuse(()=>review(f),/successful exact/);});
@@ -154,6 +154,27 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     members['mouse65-native/owner/new-observed-kernel.json']={size:1,sha256:'b'.repeat(64)};
     check(api.preflight.nativePaths(members).includes('mouse65-native/owner/new-observed-kernel.json'),'dynamic owner raw omitted');
     delete members['mouse65-native/owner/mouse665-gestures.json'];refuse(()=>api.preflight.nativePaths(members),/required native JSON absent/);
+  });
+  test('Original native capture preservation JSON is mandatory for source and fresh inventories',()=>{
+    const contract=JSON.parse(contractText),members={};
+    for(const name of contract.sourceExport.requiredNativeRelativeJson)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
+    for(const name of contract.sourceExport.requiredUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.upgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
+    for(const name of contract.sourceExport.requiredAccountUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.accountUpgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
+    const capture='mouse65-native/notebook/capture-preservation65.json';
+    check(api.preflight.nativePaths(members).includes(capture),'original capture receipt omitted');
+    check(contract.publisherExport.requiredRaw.includes('fresh-windows/'+capture),'fresh original capture receipt absent from contract');
+    delete members[capture];refuse(()=>api.preflight.nativePaths(members),/required native JSON absent/);
+  });
+  test('Renderer capture preservation and start-page originals cannot disappear from source exports',()=>{
+    const contract=JSON.parse(contractText),artifacts={};
+    for(const relative of contract.sourceExport.auxiliaryFiles){const parts=relative.split('/'),purpose=parts[1],member=parts.slice(2).join('/');
+      (artifacts[purpose]??={members:{}}).members[member]={size:17,sha256:'a'.repeat(64)};}
+    const expected=api.preflight.sourceAuxiliaryPaths(artifacts);
+    for(const name of ['capture-preservation65/summary.json','start-page/start-ui.json']){
+      same(expected['proofs/ui-contracts/'+name],artifacts['ui-contracts'].members[name],'exact original renderer identity');
+      const missing=clone(artifacts);delete missing['ui-contracts'].members[name];
+      refuse(()=>api.preflight.sourceAuxiliaryPaths(missing),/required source auxiliary JSON absent/);
+    }
   });
   function signed56Fixture(){
     const root='proof/mouse65-native',prefix=root+'/upgrades/account56/',memberPrefix='mouse65-native/upgrades/account56/',raw={},members={},
@@ -246,7 +267,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   test('Original native receipt cannot claim a public-channel download',()=>{const f=upgradeFixture();f.aggregate.publicChannelDownloadVerified=true;refuse(()=>upgrade(f),/unchanged upgrade verdict/);});
   test('Source archive names equal the actual frozen publisher PROOF_NAMES',()=>{
     const producer=actualFiles['tools/mouse665-windows-publish.py']?.content;check(typeof producer==='string','actual frozen publisher required');
-    check(id(producer).sha256==='c9a1f5c96ef645208b1865767f57e02fcfd042cccc0ba4b5134d78d3d1f18399','publisher byte identity');
+    check(id(producer).sha256==='ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9','publisher byte identity');
     const block=/PROOF_NAMES = \{([^}]+)\}/.exec(producer);check(block,'actual PROOF_NAMES');
     const prefixes=Object.fromEntries([...block[1].matchAll(/'([^']+)':\s*'([^']+)'/g)].map(m=>[m[1],m[2]]));
     check(Object.keys(prefixes).length===4,'full original prefix set');

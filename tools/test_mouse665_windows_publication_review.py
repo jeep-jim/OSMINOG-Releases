@@ -20,8 +20,11 @@ P,H=T.P,T.H
 class PublicationReviewRefusals(unittest.TestCase):
     def test_exact_frozen65_readers_are_bound_not_historical64(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertEqual(R.READER_COMMIT,'24dee34c706b2c5da03e185ea2493617ded58e84')
-        self.assertEqual(R.REVIEWER_COMMIT,'159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb')
+        self.assertEqual(R.READER_COMMIT,'5f418418f90970effa8ad5b4288d21598de321c2')
+        self.assertEqual(R.REVIEWER_COMMIT,'0edd90cfb1e352d18681e041f9414cd7e5330006')
+        workflow=(root/'.github/workflows/review-mouse665-windows-publication.yml').read_text()
+        self.assertIn('ref: '+R.READER_COMMIT,workflow)
+        self.assertIn('ref: '+R.REVIEWER_COMMIT,workflow)
         for name,expected in (('tools/mouse665-windows-publish.py',R.PUBLISHER_SHA),('tools/mouse665-windows-site.py',R.SITE_SHA),
             ('.github/workflows/publish-mouse665-windows.yml',R.PUBLISHER_WORKFLOW_SHA),
             ('tools/mouse665-windows-source-review.py',R.SOURCE_REVIEW_HELPER_SHA),
@@ -37,6 +40,9 @@ class PublicationReviewRefusals(unittest.TestCase):
             owner={name for name in members if name.startswith('mouse65-native/owner/')}
             self.assertLessEqual(owner,result)
             self.assertIn('mouse65-native/owner/owner-write-observed.json',result)
+            self.assertIn('mouse65-native/notebook/capture-preservation65.json',result)
+            missing=copy.deepcopy(members);missing.pop('mouse65-native/notebook/capture-preservation65.json')
+            with self.assertRaisesRegex(ValueError,'Mandatory native raw'):R.native_exports(missing)
             for name in ('owner-summary.json','account665-read.json','password65-read.json','mouse665-gestures.json'):
                 altered=copy.deepcopy(members);altered.pop('mouse65-native/owner/'+name)
                 with self.subTest(name=name),self.assertRaises(ValueError):R.native_exports(altered)
@@ -58,6 +64,13 @@ class PublicationReviewRefusals(unittest.TestCase):
             name='proofs/public-readiness/mouse65-public-readiness.json';P.write(root/name,policy)
             pin['artifacts']['public-readiness']['members']['mouse65-public-readiness.json']=P.identity(root/name)
             bundle=H.export_readbacks(P,root,pin);R.verify_source_bundle(P,bundle,pin,accepted)
+            for name in ('proofs/windows/mouse65-native/notebook/capture-preservation65.json',
+                         'proofs/windows-modern/mouse65-native/notebook/capture-preservation65.json',
+                         'proofs/ui-contracts/capture-preservation65/summary.json',
+                         'proofs/ui-contracts/start-page/start-ui.json'):
+                altered=copy.deepcopy(bundle);altered['files'].pop(name)
+                with self.subTest(missing=name),self.assertRaisesRegex(ValueError,'complete source raw'):
+                    R.verify_source_bundle(P,altered,pin,accepted)
             altered=copy.deepcopy(bundle);altered['files'].pop('proofs/windows-modern/mouse65-native/owner/owner-write-observed.json')
             with self.assertRaisesRegex(ValueError,'complete source raw'):R.verify_source_bundle(P,altered,pin,accepted)
             altered=copy.deepcopy(bundle);altered['files'].pop('proofs/windows/mouse65-native/upgrades/account56/account-upgrade56-signed-write-observed.json')

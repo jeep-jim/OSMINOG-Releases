@@ -10,12 +10,12 @@
   "authorities": {
     "sourceRepository": "jeep-jim/OSMINOG",
     "releaseRepository": "jeep-jim/OSMINOG-Releases",
-    "frozenPublisherCommit": "24dee34c706b2c5da03e185ea2493617ded58e84",
-    "frozenReviewerCommit": "159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb",
+    "frozenPublisherCommit": "5f418418f90970effa8ad5b4288d21598de321c2",
+    "frozenReviewerCommit": "0edd90cfb1e352d18681e041f9414cd7e5330006",
     "publisher": {
       "path": "tools/mouse665-windows-publish.py",
-      "size": 69917,
-      "sha256": "c9a1f5c96ef645208b1865767f57e02fcfd042cccc0ba4b5134d78d3d1f18399"
+      "size": 70570,
+      "sha256": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9"
     },
     "site": {
       "path": "tools/mouse665-windows-site.py",
@@ -25,21 +25,21 @@
     "publisherRawReviewer": {
       "path": "verify-mouse665-windows-publisher-proofs.py",
       "size": 12810,
-      "sha256": "ef75b2babbf09f90e828a70f08a66b4344a17d9b2ae92338079674c9969392b9"
+      "sha256": "235f6efc13b6bd65bb13de382244eac78343166aea14263a3523f4587e1fcbf2"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "d7a9da02bf50123c5758394bb737e34cdf5644dd",
+    "frozenPublicationReviewerCommit": "e28fe3ceb732e67d5cb0abf322b01862e22f6a54",
     "sourceReviewer": {
-      "commit": "159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb",
+      "commit": "0edd90cfb1e352d18681e041f9414cd7e5330006",
       "path": "tools/mouse665-windows-source-review.py",
-      "size": 30828,
-      "sha256": "897c9b60acd9aa8ece0312da5d155ef56f32f2e16130fbbedddced047c6f25e8"
+      "size": 31114,
+      "sha256": "03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff"
     },
     "publicationReviewer": {
-      "commit": "d7a9da02bf50123c5758394bb737e34cdf5644dd",
+      "commit": "e28fe3ceb732e67d5cb0abf322b01862e22f6a54",
       "path": "tools/mouse665-windows-publication-review.py",
-      "size": 35132,
-      "sha256": "87aa3479b9ec38ae1772555b0195acbf5b8738d31a8c8d8d0bb8bd0a7d7f8fe9"
+      "size": 35448,
+      "sha256": "5ee6841c350f51adf81671108965a6e007ab97483d36fd0c981d8994420cefef"
     }
   },
   "sourceExecution": {
@@ -129,7 +129,9 @@
     ],
     "auxiliaryFiles": [
       "proofs/ui-contracts/windows-renderer.json",
-      "proofs/public-readiness/mouse65-public-readiness.json"
+      "proofs/public-readiness/mouse65-public-readiness.json",
+      "proofs/ui-contracts/capture-preservation65/summary.json",
+      "proofs/ui-contracts/start-page/start-ui.json"
     ],
     "nativeRoots": [
       "proofs/windows/mouse65-native",
@@ -141,6 +143,7 @@
       "package-inspection.json",
       "avatar/avatar-summary.json",
       "notebook/notebook-summary.json",
+      "notebook/capture-preservation65.json",
       "documents/summary.json",
       "connections/summary.json",
       "tools/tools-summary.json",
@@ -278,7 +281,8 @@
       "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65-signed-read-termination.json",
       "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65.json",
       "fresh-windows/mouse65-native/upgrades/account56/owner-fixture.json",
-      "fresh-windows/mouse65-native/upgrades/account56/package-inspection.json"
+      "fresh-windows/mouse65-native/upgrades/account56/package-inspection.json",
+      "fresh-windows/mouse65-native/notebook/capture-preservation65.json"
     ],
     "freshUpgradeRoot": "fresh-windows/mouse65-native/upgrades/windows56",
     "requiredFreshUpgradeRelativeJson": [

@@ -29,6 +29,7 @@ def prerequisite():
 def raw_fixture(root):
     pin=T.ready_pin()
     native=('summary.json','authenticode.json','package-inspection.json','avatar/avatar-summary.json','notebook/notebook-summary.json',
+            'notebook/capture-preservation65.json',
             'documents/summary.json','connections/summary.json','tools/tools-summary.json','tools/tools64-controls.json')
     upgrades=('upgrade-acceptance.json','mouse-637-update-button.json','mouse-637-update-button-native.json',
               'mouse-637-update-button-profile-write.json','mouse-637-update-button-profile-read.json',
@@ -41,7 +42,8 @@ def raw_fixture(root):
         for name in names:
             file=root/'proofs'/purpose/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_bytes(raw)
             pin['artifacts'][purpose]['members'][name]=P.identity(file)
-    for purpose,name in (('ui-contracts','windows-renderer.json'),('public-readiness','mouse65-public-readiness.json')):
+    for purpose,name in (('ui-contracts','windows-renderer.json'),('ui-contracts','capture-preservation65/summary.json'),
+                         ('ui-contracts','start-page/start-ui.json'),('public-readiness','mouse65-public-readiness.json')):
         file=root/'proofs'/purpose/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_bytes(raw)
         pin['artifacts'][purpose]['members'][name]=P.identity(file)
     for name in ('prepared.json','public-services.json','macos-anchor/verified-macos.json'):
@@ -91,6 +93,22 @@ class SourceReviewRefusals(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'owner scenarios'):H.export_readbacks(P,root,missing)
             (root/'proofs/windows/mouse65-native/owner/owner-write-observed.json').write_bytes(b'{"changed":true}\n')
             with self.assertRaisesRegex(ValueError,'changed before export'):H.export_readbacks(P,root,pin)
+
+    def test_capture_and_start_raw_exports_cannot_be_omitted_or_changed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);pin,raw=raw_fixture(root);value=H.export_readbacks(P,root,pin)
+            required=(('windows','mouse65-native/notebook/capture-preservation65.json'),
+                      ('windows-modern','mouse65-native/notebook/capture-preservation65.json'),
+                      ('ui-contracts','capture-preservation65/summary.json'),('ui-contracts','start-page/start-ui.json'))
+            for purpose,name in required:
+                relative='proofs/'+purpose+'/'+name
+                self.assertEqual(base64.b64decode(value['files'][relative]['data'],validate=True),raw)
+                missing=copy.deepcopy(pin);missing['artifacts'][purpose]['members'].pop(name)
+                with self.subTest(purpose=purpose,name=name),self.assertRaisesRegex(ValueError,'export member missing'):
+                    H.export_readbacks(P,root,missing)
+                (root/relative).write_bytes(b'{"changed":true}\n')
+                with self.assertRaisesRegex(ValueError,'changed before export'):H.export_readbacks(P,root,pin)
+                (root/relative).write_bytes(raw)
 
     def test_signed56_raw_process_member_cannot_be_missing_or_modified_after_acceptance(self):
         with tempfile.TemporaryDirectory() as tmp:

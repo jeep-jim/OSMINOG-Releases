@@ -19,7 +19,7 @@ import sys
 import time
 import zipfile
 
-READER_COMMIT = '24dee34c706b2c5da03e185ea2493617ded58e84'
+READER_COMMIT = '5f418418f90970effa8ad5b4288d21598de321c2'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 REVIEW_BRANCH = 'mouse/review65-windows-source'
@@ -270,6 +270,7 @@ def export_readbacks(p, prepared, pin):
     native_json = (
         'summary.json', 'authenticode.json', 'package-inspection.json',
         'avatar/avatar-summary.json', 'notebook/notebook-summary.json',
+        'notebook/capture-preservation65.json',
         'documents/summary.json', 'connections/summary.json',
         'tools/tools-summary.json', 'tools/tools64-controls.json',
     )
@@ -307,8 +308,11 @@ def export_readbacks(p, prepared, pin):
             expected['proofs/' + purpose + '/' + name] = members[name]
     for purpose, name in (
         ('ui-contracts', 'windows-renderer.json'),
+        ('ui-contracts', 'capture-preservation65/summary.json'),
+        ('ui-contracts', 'start-page/start-ui.json'),
         ('public-readiness', 'mouse65-public-readiness.json'),
     ):
+        require(name in pin['artifacts'][purpose]['members'], 'Already accepted auxiliary JSON export member missing')
         expected['proofs/' + purpose + '/' + name] = pin['artifacts'][purpose]['members'][name]
     files = {}
     for relative, identity in sorted(expected.items()):

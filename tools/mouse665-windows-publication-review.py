@@ -21,20 +21,20 @@ import sys
 import types
 
 REPO = 'jeep-jim/OSMINOG-Releases'
-READER_COMMIT = '24dee34c706b2c5da03e185ea2493617ded58e84'
-REVIEWER_COMMIT = '159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb'
+READER_COMMIT = '5f418418f90970effa8ad5b4288d21598de321c2'
+REVIEWER_COMMIT = '0edd90cfb1e352d18681e041f9414cd7e5330006'
 BRANCH = 'mouse/review65-windows-publication'
 WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
 SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
 SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
 SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
-SOURCE_REVIEW_HELPER_SHA = '897c9b60acd9aa8ece0312da5d155ef56f32f2e16130fbbedddced047c6f25e8'
-SOURCE_REVIEW_WORKFLOW_SHA = '1e77b2525bff80646fba253b2ea679c9b3ce49a431d881b74129cf2edefac763'
-PUBLISHER_SHA = 'c9a1f5c96ef645208b1865767f57e02fcfd042cccc0ba4b5134d78d3d1f18399'
+SOURCE_REVIEW_HELPER_SHA = '03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff'
+SOURCE_REVIEW_WORKFLOW_SHA = '2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e'
+PUBLISHER_SHA = 'ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9'
 SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
 PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
-INVENTORY_SHA = '897c9b60acd9aa8ece0312da5d155ef56f32f2e16130fbbedddced047c6f25e8'
-WRAPPER_SHA = 'ef75b2babbf09f90e828a70f08a66b4344a17d9b2ae92338079674c9969392b9'
+INVENTORY_SHA = '03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff'
+WRAPPER_SHA = '235f6efc13b6bd65bb13de382244eac78343166aea14263a3523f4587e1fcbf2'
 SOURCE_RESULTS = {
     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
@@ -43,6 +43,7 @@ SOURCE_RESULTS = {
 NATIVE_JSON = (
     'summary.json', 'authenticode.json', 'package-inspection.json',
     'avatar/avatar-summary.json', 'notebook/notebook-summary.json',
+    'notebook/capture-preservation65.json',
     'documents/summary.json', 'connections/summary.json',
     'tools/tools-summary.json', 'tools/tools64-controls.json',
 )
@@ -243,7 +244,10 @@ def verify_source_bundle(p, bundle, pin, accepted):
         for name in native_exports(members):
             expected['proofs/' + purpose + '/' + name] = members[name]
     for purpose, name in (('ui-contracts', 'windows-renderer.json'),
+                          ('ui-contracts', 'capture-preservation65/summary.json'),
+                          ('ui-contracts', 'start-page/start-ui.json'),
                           ('public-readiness', 'mouse65-public-readiness.json')):
+        need(name in pin['artifacts'][purpose]['members'], 'Mandatory source auxiliary raw readback member missing')
         expected['proofs/' + purpose + '/' + name] = pin['artifacts'][purpose]['members'][name]
     need(isinstance(bundle['files'], dict) and set(bundle['files']) == set(expected),
          'Closed complete source raw readback file list required')

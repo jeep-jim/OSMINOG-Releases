@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:26857,sha256:'ad8078610a6c69d7fb4fb90a2910f656e21c04c4d4c0829b921e24d849ea99cd'};
+  const CONTRACT = {size:27097,sha256:'e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -61,10 +61,10 @@ function createMouse65WindowsFinalAudit(options) {
     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
   const HASHES={
-    "sourceReviewWorkflow": "1e77b2525bff80646fba253b2ea679c9b3ce49a431d881b74129cf2edefac763",
+    "sourceReviewWorkflow": "2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e",
     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
-    "postWorkflow": "ae5b72af35604511ee097f9c090da73f46fd0b0dbd8b0e85810f70e60c8f9e10",
-    "postHelper": "87aa3479b9ec38ae1772555b0195acbf5b8738d31a8c8d8d0bb8bd0a7d7f8fe9"
+    "postWorkflow": "dec294f3299ebb3861b2c011a45da4e9ebd4bb54bc406dac44e5d7e519f21d54",
+    "postHelper": "5ee6841c350f51adf81671108965a6e007ab97483d36fd0c981d8994420cefef"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
@@ -162,6 +162,16 @@ function createMouse65WindowsFinalAudit(options) {
     for(const n of Object.keys(members))if((n.startsWith(up)||n.startsWith(owner)||n.startsWith(signed))&&n.endsWith('.json'))names.add(n);
     for(const n of names)need(own(members,n),'required native JSON absent: '+n);
     return [...names].sort();
+  }
+  function sourceAuxiliaryPaths(artifacts) {
+    const expected={};
+    for(const relative of c.sourceExport.auxiliaryFiles){
+      safePath(relative);const parts=relative.split('/'),purpose=parts[1],member=parts.slice(2).join('/');
+      need(parts[0]==='proofs'&&obj(artifacts)&&obj(artifacts[purpose])&&obj(artifacts[purpose].members)&&
+        own(artifacts[purpose].members,member),'required source auxiliary JSON absent: '+relative);
+      expected[relative]=identity(artifacts[purpose].members[member],relative);
+    }
+    return expected;
   }
   function contentApi(record,path,sha,label) {
     need(obj(record)&&record.type==='file'&&record.encoding==='base64'&&record.path===path&&hex(record.sha,40)&&
@@ -503,8 +513,7 @@ function createMouse65WindowsFinalAudit(options) {
     const sourceExpected=Object.fromEntries(c.sourceExport.preparedFiles.map(n=>[n,null]));
     for(const purpose of ['windows','windows-modern'])for(const name of nativePaths(pin.artifacts[purpose].members))
       sourceExpected['proofs/'+purpose+'/'+name]=pin.artifacts[purpose].members[name];
-    sourceExpected['proofs/ui-contracts/windows-renderer.json']=pin.artifacts['ui-contracts'].members['windows-renderer.json'];
-    sourceExpected['proofs/public-readiness/mouse65-public-readiness.json']=pin.artifacts['public-readiness'].members['mouse65-public-readiness.json'];
+    Object.assign(sourceExpected,sourceAuxiliaryPaths(pin.artifacts));
     const sourceRaw=rawBundle(sv['source-readback-files.json'],sourceExpected,'source-readback-files',source,'source-raw',ledger);
     persistentPolicy(sourceRaw['public-services.json'].value,'source services');
     persistentPolicy(sourceRaw['proofs/public-readiness/mouse65-public-readiness.json'].value,'source readiness');
@@ -673,6 +682,8 @@ function createMouse65WindowsFinalAudit(options) {
       candidate:{name:PACKAGE,...identity(packageValue),files:pin.files.windows,identicalSourceAndFreshInstalledBytes:true},
       nativeInstances:instances,ownerContinuityVerified:true,actualSignedIn56UpgradeVerified:true,
       sourceAuxiliary:{renderer:{identity:sourceRaw['proofs/ui-contracts/windows-renderer.json'].identity,report:sourceRaw['proofs/ui-contracts/windows-renderer.json'].value},
+        capturePreservation65:{identity:sourceRaw['proofs/ui-contracts/capture-preservation65/summary.json'].identity,report:sourceRaw['proofs/ui-contracts/capture-preservation65/summary.json'].value},
+        startPage65:{identity:sourceRaw['proofs/ui-contracts/start-page/start-ui.json'].identity,report:sourceRaw['proofs/ui-contracts/start-page/start-ui.json'].value},
         publicReadiness:{identity:sourceRaw['proofs/public-readiness/mouse65-public-readiness.json'].identity,report:sourceRaw['proofs/public-readiness/mouse65-public-readiness.json'].value},
         publicServices:{identity:sourceRaw['public-services.json'].identity,report:sourceRaw['public-services.json'].value}},
       unchangedVerdicts:{source:accepted,independentNative:native,postReview:status},
@@ -704,7 +715,7 @@ function createMouse65WindowsFinalAudit(options) {
     return report;
   }
   return Object.freeze({assemble,serialize,
-    preflight:Object.freeze({verifyTransport,rawBundle,installedEqual,contentApi,verifyRun,artifact,reviewApi,bindUpgrade,bindOwner,bindSigned56,persistentPolicy,nativePaths,sourceArtifactName,completedBefore}),
+    preflight:Object.freeze({verifyTransport,rawBundle,installedEqual,contentApi,verifyRun,artifact,reviewApi,bindUpgrade,bindOwner,bindSigned56,persistentPolicy,nativePaths,sourceAuxiliaryPaths,sourceArtifactName,completedBefore}),
     expectedFiles:Object.freeze({source:Object.freeze(SOURCE_NAMES.slice()),publication:Object.freeze(POST_NAMES.slice())}),
     dependencies:Object.freeze({decoder:DECODER,contract:CONTRACT})});
 }

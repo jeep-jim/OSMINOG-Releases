@@ -11,13 +11,13 @@ Load these exact files before using the factory:
 | Input | Bytes | SHA256 |
 | --- | ---: | --- |
 | tools/mouse665-review-transport.cjs | 23552 | 365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92 |
-| tools/mouse665-windows-final-report-contract.json | 26857 | ad8078610a6c69d7fb4fb90a2910f656e21c04c4d4c0829b921e24d849ea99cd |
+| tools/mouse665-windows-final-report-contract.json | 27097 | e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d |
 
 The factory independently checks these byte identities before compiling the decoder. The decoder and contract are ASCII. The builder itself is ordinary JavaScript and works in functions.exec V8 without Node, filesystem or network.
 
 The review execution commits are **not** the preparation commit. Source and publication spec children receive their actual later SHA/run/attempt, taken from accepted review status and bound to actual API observations. No candidate or review run ID is compiled into this module.
 
-This Windows65 preparation is local and has not accepted or published a source. Its fixed implementation authorities are publisher `24dee34c706b2c5da03e185ea2493617ded58e84`, source/native reviewer `159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb`, and publication reviewer `d7a9da02bf50123c5758394bb737e34cdf5644dd`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
+This Windows65 preparation is local and has not accepted or published a source. Its fixed implementation authorities are publisher `5f418418f90970effa8ad5b4288d21598de321c2`, source/native reviewer `0edd90cfb1e352d18681e041f9414cd7e5330006`, and publication reviewer `e28fe3ceb732e67d5cb0abf322b01862e22f6a54`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
 
 ## Actual inputs
 
@@ -142,3 +142,7 @@ Load the test source and call runMouse65WindowsFinalAuditTests(factory, decoderS
 - tools/mouse665-windows-publish.py
 
 These test-only file objects differ from the raw REST JSON texts required for real external review observations. The readiness prefix regression reads PROOF_NAMES from the exact frozen publisher bytes; the ordering regression accepts equal second-resolution timestamps, preserving the unchanged publisher adapter's <= check.
+
+## Additional65 raw receipts
+
+The source and fresh native inventories must retain `mouse65-native/notebook/capture-preservation65.json`. Both source native archives and the fresh publisher archive are replayed through their exact pinned source readers. The source export additionally retains `capture-preservation65/summary.json` and `start-page/start-ui.json` under `proofs/ui-contracts/`. The assembler binds their original bytes to the full ZIP inventories and includes their unmodified reports. Scenario counts, original images, input provenance and pixel assertions remain the responsibility of those pinned independent source readers; no synthetic acceptance is added.

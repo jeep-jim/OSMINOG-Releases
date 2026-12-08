@@ -54,6 +54,22 @@ NATIVE_PROOF_MEMBERS |= {'mouse65-native/owner/' + name for name in (
     'owner-summary.json', 'owner-write.json', 'owner-read.json', 'owner-guest-read.json',
     'account665-write.json', 'account665-read.json', 'account665-guest-read.json',
     'password65-write.json', 'password65-read.json', 'mouse665-fullscreen.json', 'mouse665-gestures.json')}
+WORKSPACE_PHASES = ('b', 'return-a', 'restored-a')
+WORKSPACE_JSON = {'workspace65-' + phase + suffix + '.json' for phase in WORKSPACE_PHASES
+                  for suffix in ('', '-entry', '-observed', '-exit', '-termination')}
+WORKSPACE_JSON |= {'workspace65-a-vault-before.json', 'workspace65-b-closed-files.json',
+                   'workspace65-return-a-closed-files.json', 'workspace65-native-cancel-input.json',
+                   'workspace65-native-restore-input.json'}
+WORKSPACE_MEMBERS = WORKSPACE_JSON | {'workspace65-native.log'} | {'workspace65-' + label + '.png' for label in (
+    'b-before-logout', 'a-offer', 'a-cancel-dialog', 'a-restore-dialog', 'a-restored',
+    'a-cancel-dialog-display', 'a-restore-dialog-display')}
+NATIVE_PROOF_MEMBERS |= {'mouse65-native/owner/' + name for name in WORKSPACE_MEMBERS}
+NATIVE_MENU_JSON = {'notebook/native-menu-capture65.json'} | {
+    'notebook/capture65-native-menu-' + trigger + '-input.json' for trigger in ('button', 'shortcut')}
+NATIVE_MENU_MEMBERS = NATIVE_MENU_JSON | {
+    'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
+    for trigger in ('button', 'shortcut') for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
+NATIVE_PROOF_MEMBERS |= {'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS}
 ACCOUNT_UPGRADE_JSON = {'account-upgrade-acceptance.json', 'account-upgrade56.json', 'account-upgrade65.json',
     'owner-fixture.json', 'package-inspection.json'}
 ACCOUNT_UPGRADE_JSON |= {'account-upgrade' + version + '-' + phase + '-' + kind + '.json'
@@ -599,9 +615,9 @@ def verify_candidate(kind, directory, pin, source_tree):
         directory, Path(source_tree), pin['source'], str(pin['run']), str(pin['attempt']))
 
 
-def required_raw_receipt(directory, relative):
+def required_raw_receipt(directory, relative, maximum=16 * 1024 * 1024):
     file = Path(directory) / relative
-    require(file.is_file() and not file.is_symlink() and 0 < file.stat().st_size <= 16 * 1024 * 1024,
+    require(file.is_file() and not file.is_symlink() and 0 < file.stat().st_size <= maximum,
             'Mandatory Windows65 raw receipt missing, nonregular or unbounded: ' + relative)
     return file
 
@@ -609,6 +625,8 @@ def required_raw_receipt(directory, relative):
 def native_verify(source_tree, directory, package, pin, execution=None):
     expected = binding(pin) if execution is None else execution
     required_raw_receipt(directory, 'notebook/capture-preservation65.json')
+    for name in sorted(NATIVE_MENU_MEMBERS):
+        required_raw_receipt(directory, name, 32 * 1024**2 if name.endswith('.png') else 16 * 1024**2)
     result = source_reader(source_tree, 'mouse665-windows-native.py').verify(
         Path(directory), Path(package), Path(source_tree), pin['source'], str(pin['run']), str(pin['attempt']), execution=expected)
     require(result.get('source') == binding(pin) and result.get('execution') == expected
@@ -632,9 +650,24 @@ def upgrade_verify(source_tree, directory, package):
 def owner_verify(source_tree, directory, package, pin, execution=None):
     """Replay raw installed Windows owner/vault/fullscreen/gesture evidence."""
     expected = binding(pin) if execution is None else execution
+    for name in sorted(WORKSPACE_MEMBERS):
+        required_raw_receipt(directory, name, 64 * 1024**2 if name.endswith('-display.png') else 16 * 1024**2)
+    original = read(required_raw_receipt(directory, 'owner-summary.json'))
+    require(isinstance(original, dict), 'Original Windows65 owner summary object required')
+    chain = original.get('workspaceRestore', {})
+    require(isinstance(chain, dict), 'Original Windows65 workspace continuation object required')
+    observed = chain.get('observedPids', {})
+    require(chain.get('phases') == list(WORKSPACE_PHASES) and isinstance(observed, dict)
+            and set(observed) == set(WORKSPACE_PHASES) and all(type(pid) is int and pid > 0 for pid in observed.values())
+            and len(set(observed.values())) == 3 and type(chain.get('pid')) is int and chain['pid'] == observed['b']
+            and type(chain.get('exitCode')) is int and chain['exitCode'] == 0
+            and chain.get('flag') == '--mouse-665-owner-read' and type(chain.get('elapsedMs')) is int
+            and 0 < chain['elapsedMs'] <= 370000 and chain.get('log') == 'workspace65-native.log'
+            and chain.get('logSha256') == identity(Path(directory) / 'workspace65-native.log')['sha256'],
+            'Complete observed Windows65 workspace continuation is required')
     result = source_reader(source_tree, 'mouse665-windows-owner-native.py').verify(
         Path(directory), Path(package), Path(source_tree), binding(pin), expected)
-    require(result.get('source') == binding(pin) and result.get('execution') == expected
+    require(result == original and result.get('source') == binding(pin) and result.get('execution') == expected
             and result.get('version') == VERSION and result.get('passed') is True and result.get('actualInstalled') is True
             and result.get('fixtureOnly') is True and result.get('physicalUserDeviceVerified') is False,
             'Complete source/execution-bound installed Windows65 owner evidence required')

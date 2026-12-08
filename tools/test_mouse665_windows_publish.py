@@ -25,6 +25,14 @@ def archive_pin(identity, name, job, members):
     return {'id': identity, 'name': name, 'job': job, **file_pin(), 'members': members}
 
 
+def workspace_files(root):
+    # Original-byte fixtures exercise publisher refusal, not native acceptance.
+    for name in P.WORKSPACE_MEMBERS: (root/name).write_bytes(b'original controlled workspace fixture\n')
+    return {'phases': list(P.WORKSPACE_PHASES), 'pid': 21, 'observedPids': {'b': 21, 'return-a': 22, 'restored-a': 23},
+            'exitCode': 0, 'flag': '--mouse-665-owner-read', 'elapsedMs': 1234,
+            'log': 'workspace65-native.log', 'logSha256': P.identity(root/'workspace65-native.log')['sha256']}
+
+
 def ready_pin():
     workflow = b'exact synthetic Windows workflow\n'
     anchor = {'publisher': 'd'*40, 'source': 'c'*40, 'sourceRun': 42, 'sourceAttempt': 1,
@@ -217,6 +225,22 @@ class PublisherRefusals(unittest.TestCase):
                         P.native_verify(root,root,root/'candidate.exe',pin,execution)
                 loader.assert_not_called()
 
+    def test_both_native_pins_and_fresh_reader_require_all_original_menu_receipts(self):
+        pin=ready_pin();self.assertEqual(len(P.NATIVE_MENU_JSON),3);self.assertEqual(len(P.NATIVE_MENU_MEMBERS),13)
+        for purpose in ('windows','windows-modern'):
+            for name in P.NATIVE_MENU_MEMBERS:
+                bad=copy.deepcopy(pin);bad['artifacts'][purpose]['members'].pop('mouse65-native/'+name)
+                with self.subTest(purpose=purpose,name=name),self.assertRaises(ValueError):configure(bad)
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);P.write(root/'notebook/capture-preservation65.json',{})
+            for name in P.NATIVE_MENU_MEMBERS:(root/name).write_bytes(b'original controlled menu fixture\n')
+            for execution in (None,{'sha':'d'*40,'runId':'99','attempt':'2'}):
+                for name in P.NATIVE_MENU_MEMBERS:
+                    file=root/name;raw=file.read_bytes();file.unlink()
+                    with patch.object(P,'source_reader') as reader,self.subTest(name=name,execution=execution),self.assertRaisesRegex(ValueError,'Mandatory Windows65 raw receipt'):
+                        P.native_verify(root,root,root/'candidate.exe',pin,execution)
+                    reader.assert_not_called();file.write_bytes(raw)
+
     def test_renderer_cannot_skip_original_capture_or_start_receipt(self):
         pin=ready_pin()
         with tempfile.TemporaryDirectory() as temp:
@@ -233,9 +257,11 @@ class PublisherRefusals(unittest.TestCase):
     def test_owner_reader_requires_exact_source_and_separate_publisher_execution(self):
         pin=ready_pin();execution={'sha':'d'*40,'runId':'99','attempt':'2'}
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);P.write(root/'owner-summary.json',{'fixture':True})
+            root=Path(temp)
             result={'source':P.binding(pin),'execution':execution,'version':'6.0.65','passed':True,
-                    'actualInstalled':True,'fixtureOnly':True,'physicalUserDeviceVerified':False}
+                    'actualInstalled':True,'fixtureOnly':True,'physicalUserDeviceVerified':False,
+                    'workspaceRestore':workspace_files(root)}
+            P.write(root/'owner-summary.json',result)
             module=Mock();module.verify.return_value=result
             with patch.object(P,'source_reader',return_value=module):
                 self.assertEqual(P.owner_verify(root,root,root/'candidate.exe',pin,execution),P.identity(root/'owner-summary.json'))
@@ -243,6 +269,39 @@ class PublisherRefusals(unittest.TestCase):
                 for field,value in (('source',execution),('execution',P.binding(pin)),('passed',False),('actualInstalled',False),('fixtureOnly',False),('physicalUserDeviceVerified',True)):
                     module.verify.return_value={**result,field:value}
                     with self.subTest(field=field),self.assertRaises(ValueError):P.owner_verify(root,root,root/'candidate.exe',pin,execution)
+
+    def test_both_native_pins_and_source_or_fresh_replay_require_all_original_workspace_files(self):
+        pin=ready_pin();self.assertEqual(len(P.WORKSPACE_JSON),20);self.assertEqual(len(P.WORKSPACE_MEMBERS),28)
+        for purpose in ('windows','windows-modern'):
+            for name in P.WORKSPACE_MEMBERS:
+                bad=copy.deepcopy(pin);bad['artifacts'][purpose]['members'].pop('mouse65-native/owner/'+name)
+                with self.subTest(purpose=purpose,name=name),self.assertRaises(ValueError):configure(bad)
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);workspace_files(root);P.write(root/'owner-summary.json',{})
+            for execution in (None,{'sha':'d'*40,'runId':'99','attempt':'2'}):
+                for name in P.WORKSPACE_MEMBERS:
+                    file=root/name;raw=file.read_bytes();file.unlink()
+                    with patch.object(P,'source_reader') as reader,self.subTest(name=name,execution=execution),self.assertRaises(ValueError):
+                        P.owner_verify(root,root,root/'candidate.exe',pin,execution)
+                    reader.assert_not_called();file.write_bytes(raw)
+
+    def test_owner_cannot_substitute_a_boolean_verdict_or_an_unobserved_restore_chain(self):
+        pin=ready_pin()
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);chain=workspace_files(root)
+            original={'source':P.binding(pin),'execution':P.binding(pin),'version':'6.0.65','passed':True,
+                      'actualInstalled':True,'fixtureOnly':True,'physicalUserDeviceVerified':False,'workspaceRestore':chain}
+            P.write(root/'owner-summary.json',original);module=Mock();module.verify.return_value=original
+            with patch.object(P,'source_reader',return_value=module):
+                P.owner_verify(root,root,root/'candidate.exe',pin)
+                for value in ({**original,'workspaceRestore':True},{**original,'unrelatedClaim':True},True):
+                    module.verify.return_value=value
+                    with self.subTest(value=value),self.assertRaises((ValueError,AttributeError)):P.owner_verify(root,root,root/'candidate.exe',pin)
+                for mutate in (lambda c:c.update(pid=True),lambda c:c.update(exitCode=False),lambda c:c.update(elapsedMs=True),
+                               lambda c:c['observedPids'].update(b=True),lambda c:c['observedPids'].update(**{'return-a':21}),
+                               lambda c:c.update(logSha256='0'*64),lambda c:c['phases'].pop()):
+                    bad=copy.deepcopy(original);mutate(bad['workspaceRestore']);P.write(root/'owner-summary.json',bad);module.verify.return_value=bad
+                    with self.assertRaises(ValueError):P.owner_verify(root,root,root/'candidate.exe',pin)
 
     def test_signed56_reader_binds_actual_original_summary_source_execution_and_candidate_bytes(self):
         pin=ready_pin();execution={'sha':'d'*40,'runId':'99','attempt':'2'}
@@ -330,6 +389,7 @@ class PublisherRefusals(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);P.write(root/'summary.json',{'fixture':True})
             P.write(root/'notebook/capture-preservation65.json',{'syntheticInput':True})
+            for name in P.NATIVE_MENU_MEMBERS:(root/name).write_bytes(b'original controlled menu fixture\n')
             result={'source':P.binding(pin),'execution':execution,'status':'PASS','physicalUserDeviceVerified':False,
                     'actualSignedIn56UpgradeVerified':True,
                     'package':{'fixture':True},'installed':{'fixture':True},'authenticode':{'fixture':True}}
