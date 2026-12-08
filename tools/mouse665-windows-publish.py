@@ -73,6 +73,12 @@ NATIVE_MENU_MEMBERS = NATIVE_MENU_JSON | {
     'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
     for trigger in NATIVE_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
 NATIVE_PROOF_MEMBERS |= {'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS}
+SYSTEM_MENU_POSITIVE = ('button', 'ctrl-alt-s', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
+SYSTEM_MENU_JSON = {'windows-system-menu-capture65.json'}
+SYSTEM_MENU_MEMBERS = SYSTEM_MENU_JSON | {
+    'capture65-windows-system-menu-' + trigger + '-' + image + '.png'
+    for trigger in SYSTEM_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
+NATIVE_PROOF_MEMBERS |= {'mouse65-native/owner/' + name for name in SYSTEM_MENU_MEMBERS}
 ACCOUNT_UPGRADE_JSON = {'account-upgrade-acceptance.json', 'account-upgrade56.json', 'account-upgrade65.json',
     'owner-fixture.json', 'package-inspection.json'}
 ACCOUNT_UPGRADE_JSON |= {'account-upgrade' + version + '-' + phase + '-' + kind + '.json'
@@ -655,6 +661,8 @@ def owner_verify(source_tree, directory, package, pin, execution=None):
     expected = binding(pin) if execution is None else execution
     for name in sorted(WORKSPACE_MEMBERS):
         required_raw_receipt(directory, name, 64 * 1024**2 if name.endswith('-display.png') else 16 * 1024**2)
+    for name in sorted(SYSTEM_MENU_MEMBERS):
+        required_raw_receipt(directory, name, 32 * 1024**2 if name.endswith('.png') else 16 * 1024**2)
     original = read(required_raw_receipt(directory, 'owner-summary.json'))
     require(isinstance(original, dict), 'Original Windows65 owner summary object required')
     chain = original.get('workspaceRestore', {})
@@ -926,8 +934,8 @@ def prepare(output, source_tree, pin):
         archive.unlink()
     result = verify_prepared(output, source_tree, pin)
     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions'],
-                   check=True, timeout=90)
+                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions', '--attempts', '3'],
+                   check=True, timeout=300)
     persistent_public_policy(read(output / 'public-services.json'))
     write(output / 'prepared.json', {'pass': True, 'scope': 'windows', 'source': binding(pin), 'verified': result})
 
@@ -978,8 +986,8 @@ def publish(output, source_tree, pin, prepared_artifact, windows_artifact):
         receipt['fresh'] = {'windows': {'provenance': provenance, 'native': native, 'actual56Upgrade': upgrade, 'owner': owner,
                                       'signedIn56Upgrade': account_upgrade}}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
-                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions'],
-                       check=True, timeout=90)
+                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions', '--attempts', '3'],
+                       check=True, timeout=300)
         persistent_public_policy(read(output / 'public-services.json'))
         before = registry_state()
         validate_previous_registry(before, pin)
