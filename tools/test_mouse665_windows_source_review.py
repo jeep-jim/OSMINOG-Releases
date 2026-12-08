@@ -36,6 +36,11 @@ MENU_JSON = {'notebook/native-menu-capture65.json',
              'notebook/capture65-native-menu-alt-only-input.json',
              'notebook/capture65-native-menu-ctrl-alt-no-s-input.json',
              'notebook/capture65-native-menu-disabled-ctrl-alt-s-input.json'}
+SYSTEM_MENU_JSON = {'windows-system-menu-capture65.json'}
+SYSTEM_MENU_MEMBERS = SYSTEM_MENU_JSON | {
+    'capture65-windows-system-menu-' + trigger + '-' + image + '.png'
+    for trigger in ('button', 'ctrl-alt-s', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
+    for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
 EXTRA_JSON = {'mouse65-native/owner/owner-controlled-extra.json',
               'mouse65-native/upgrades/windows56/upgrade-controlled-extra.json'}
 
@@ -76,33 +81,38 @@ def fixture(root):
 
 class SourceReadbackOriginals(unittest.TestCase):
     def test_frozen_publisher_and_exact_new_schema(self):
-        self.assertEqual(R.READER_COMMIT, '5dd107e92bf09232636bacbd52551a2d6967c988')
+        self.assertEqual(R.READER_COMMIT, '44010e1b141cb13995d8aab24eac197b552ba495')
         self.assertEqual(P.WORKSPACE_JSON, WORKSPACE_JSON)
         self.assertEqual(P.NATIVE_MENU_JSON, MENU_JSON)
+        self.assertEqual(P.SYSTEM_MENU_JSON, SYSTEM_MENU_JSON)
+        self.assertEqual(P.SYSTEM_MENU_MEMBERS, SYSTEM_MENU_MEMBERS)
         self.assertEqual(len(P.WORKSPACE_MEMBERS), 28)
         self.assertEqual(len(P.NATIVE_MENU_MEMBERS), 28)
+        self.assertEqual(len(P.SYSTEM_MENU_MEMBERS), 21)
         self.assertEqual(sum(name.endswith('.png') for name in P.WORKSPACE_MEMBERS), 7)
         self.assertEqual(sum(name.endswith('.png') for name in P.NATIVE_MENU_MEMBERS), 20)
 
-    def test_every_workspace_and_native_menu_member_is_required_in_both_native_roots(self):
+    def test_every_workspace_layout_and_system_menu_member_is_required_in_both_native_roots(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); pin = fixture(root)
             members = {'mouse65-native/owner/' + name for name in P.WORKSPACE_MEMBERS}
             members |= {'mouse65-native/' + name for name in P.NATIVE_MENU_MEMBERS}
+            members |= {'mouse65-native/owner/' + name for name in SYSTEM_MENU_MEMBERS}
             for purpose in PURPOSES:
                 for name in sorted(members):
                     broken = copy.deepcopy(pin); del broken['artifacts'][purpose]['members'][name]
-                    with self.subTest(purpose=purpose, name=name), self.assertRaisesRegex(ValueError, 'All original (workspace continuation|native menu capture) files'):
+                    with self.subTest(purpose=purpose, name=name), self.assertRaisesRegex(ValueError, 'All original (workspace continuation|native menu capture|system menu capture) files'):
                         R.export_readbacks(P, root, broken)
 
-    def test_all_twenty_plus_eight_original_json_export_exact_bytes_and_hashes(self):
+    def test_all_twenty_plus_eight_plus_one_original_json_export_exact_bytes_and_hashes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); pin = fixture(root)
             exported = R.export_readbacks(P, root, pin)
             self.assertEqual(exported['source'], P.binding(pin))
             wanted = {'mouse65-native/owner/' + name for name in WORKSPACE_JSON}
             wanted |= {'mouse65-native/' + name for name in MENU_JSON}
-            self.assertEqual(len(wanted), 28)
+            wanted |= {'mouse65-native/owner/' + name for name in SYSTEM_MENU_JSON}
+            self.assertEqual(len(wanted), 29)
             for purpose in PURPOSES:
                 for name in sorted(wanted | EXTRA_JSON | {
                     'mouse65-native/summary.json', 'mouse65-native/owner/owner-write.json',
@@ -126,6 +136,7 @@ class SourceReadbackOriginals(unittest.TestCase):
             root = Path(temporary); pin = fixture(root)
             wanted = {'mouse65-native/owner/' + name for name in WORKSPACE_JSON}
             wanted |= {'mouse65-native/' + name for name in MENU_JSON}
+            wanted |= {'mouse65-native/owner/' + name for name in SYSTEM_MENU_JSON}
             for purpose in PURPOSES:
                 for name in sorted(wanted):
                     path = root / 'proofs' / purpose / name; raw = path.read_bytes()

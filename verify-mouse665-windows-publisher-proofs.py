@@ -12,8 +12,8 @@ import stat
 import types
 from pathlib import Path
 
-PUBLISHER = ('tools/mouse665-windows-publish.py', 'fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c')
-HELPER_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
+PUBLISHER = ('tools/mouse665-windows-publish.py', '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5')
+HELPER_SHA = '578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343'
 JOBS = {key: ('windows-latest' if key == 'fresh-windows' else 'ubuntu-24.04')
         for key in ('preflight', 'prepare', 'fresh-windows', 'publish', 'website')}
 ARTIFACTS = {'prepared': ('publisher-prepared', 'prepare'),

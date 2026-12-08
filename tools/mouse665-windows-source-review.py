@@ -19,7 +19,7 @@ import sys
 import time
 import zipfile
 
-READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
+READER_COMMIT = '44010e1b141cb13995d8aab24eac197b552ba495'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 REVIEW_BRANCH = 'mouse/review65-windows-source'
@@ -292,6 +292,8 @@ def export_readbacks(p, prepared, pin):
                 'All original workspace continuation files are required for raw export')
         require({'mouse65-native/' + name for name in p.NATIVE_MENU_MEMBERS} <= set(members),
                 'All original native menu capture files are required for raw export')
+        require({owner_prefix + name for name in p.SYSTEM_MENU_MEMBERS} <= set(members),
+                'All original system menu capture files are required for raw export')
         prefix = 'mouse65-native/upgrades/windows56/'
         upgrades = {name for name in members if name.startswith(prefix) and name.endswith('.json')}
         require({prefix + name for name in upgrade_json} <= upgrades,
@@ -304,6 +306,8 @@ def export_readbacks(p, prepared, pin):
                 'mouse665-fullscreen.json', 'mouse665-gestures.json')} <= owners, 'All original installed owner scenarios must be exported')
         require({owner_prefix + name for name in p.WORKSPACE_JSON} <= owners,
                 'All original workspace continuation JSON must be exported')
+        require({owner_prefix + name for name in p.SYSTEM_MENU_JSON} <= owners,
+                'All original system menu capture JSON must be exported')
         names |= owners
         account_prefix = 'mouse65-native/upgrades/account56/'
         accounts = {name for name in members if name.startswith(account_prefix) and name.endswith('.json')}
