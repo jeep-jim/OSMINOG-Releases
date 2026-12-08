@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "mouse65-preserved56-contract-superseded-by-final77",
+  "recordedAtUTC": "2026-12-08T07:10:38.447395+00:00",
+  "preservedRemoteT": "e53ef08474ce65bd0898355e8c4abb0efa59b119",
+  "preservedRemoteTree": "8b8c99f318b242c2653024f023e85f4103ff4529",
+  "preservedSelectedOriginalMembers": 56,
+  "preservedChainEligibleForCurrentFinalContract": false,
+  "preservedChainMayActivateReviewOrPublication": false,
+  "reason": "Task65 now requires original SystemMenu owner evidence in addition to workspace continuation and layout-menu evidence.",
+  "currentRequiredSelectedGroups": {
+    "workspace": {
+      "contractField": "sourceExport.requiredWorkspaceRelativeMembers",
+      "members": 28,
+      "json": 20,
+      "png": 7,
+      "log": 1
+    },
+    "layoutMenu": {
+      "contractField": "sourceExport.requiredNativeMenuRelativeMembers",
+      "members": 28,
+      "json": 8,
+      "png": 20,
+      "log": 0
+    },
+    "systemMenu": {
+      "contractField": "sourceExport.requiredSystemMenuRelativeMembers",
+      "members": 21,
+      "json": 1,
+      "png": 20,
+      "log": 0
+    }
+  },
+  "currentRequiredSelectedTotals": {
+    "members": 77,
+    "json": 29,
+    "png": 47,
+    "log": 1
+  },
+  "rootReportedMainShortSHA": "217fd864",
+  "firstCommitted77CheckpointSet": {
+    "P": "a0519e794ab8a4f237ed50056a665c464135d605",
+    "R": "4759a4750cf3f40857fe4f011f0a89ec8af45b3c",
+    "Q": "4a67a4f16ebd2b938ff7fcdef2735a34961c042e",
+    "T": "ccf249543c5d9fc6b3f96df0013f572498302a9d"
+  },
+  "immutableLocalCommitMetadata": [
+    {
+      "stage": "P",
+      "commit": "a0519e794ab8a4f237ed50056a665c464135d605",
+      "tree": "e9b2a468ce1d579e223eef52f7fdd4f75b25d0db",
+      "parents": [
+        "8ddd093f172a501840a254af209bda3a6ac90562"
+      ],
+      "objectBytes": 259,
+      "objectSha256": "5334b85e356d51a11b293304427ba4d03e434a7fec4447580ede39f08ad8c00c",
+      "originalCommitObjectUtf8": "tree e9b2a468ce1d579e223eef52f7fdd4f75b25d0db\nparent 8ddd093f172a501840a254af209bda3a6ac90562\nauthor Codex <codex@openai.com> 1796712154 +0200\ncommitter Codex <codex@openai.com> 1796712154 +0200\n\nRequire original Windows65 system-menu source and fresh proofs\n"
+    },
+    {
+      "stage": "R",
+      "commit": "4759a4750cf3f40857fe4f011f0a89ec8af45b3c",
+      "tree": "ad6c51f6bbe3fafa5b88953059cafd47e9a35d78",
+      "parents": [
+        "a0519e794ab8a4f237ed50056a665c464135d605"
+      ],
+      "objectBytes": 255,
+      "objectSha256": "fb1533c59c31e144dfb19439b8d799eab9619809fb86c87a978c8fddcdb70b02",
+      "originalCommitObjectUtf8": "tree ad6c51f6bbe3fafa5b88953059cafd47e9a35d78\nparent a0519e794ab8a4f237ed50056a665c464135d605\nauthor Codex <codex@openai.com> 1796712195 +0200\ncommitter Codex <codex@openai.com> 1796712195 +0200\n\nBind source review to every Windows65 system-menu original\n"
+    },
+    {
+      "stage": "Q",
+      "commit": "4a67a4f16ebd2b938ff7fcdef2735a34961c042e",
+      "tree": "64a8266356db3b963c50f8d577610443146b7f44",
+      "parents": [
+        "4759a4750cf3f40857fe4f011f0a89ec8af45b3c"
+      ],
+      "objectBytes": 257,
+      "objectSha256": "98366a903f02832427d18ec3965974910744d9410f240673950c757853463f64",
+      "originalCommitObjectUtf8": "tree 64a8266356db3b963c50f8d577610443146b7f44\nparent 4759a4750cf3f40857fe4f011f0a89ec8af45b3c\nauthor Codex <codex@openai.com> 1796712263 +0200\ncommitter Codex <codex@openai.com> 1796712263 +0200\n\nBind final Windows65 review to original system-menu captures\n"
+    },
+    {
+      "stage": "T",
+      "commit": "ccf249543c5d9fc6b3f96df0013f572498302a9d",
+      "tree": "ea94e86213f9300c61ef827ffca4c16942060881",
+      "parents": [
+        "4a67a4f16ebd2b938ff7fcdef2735a34961c042e"
+      ],
+      "objectBytes": 283,
+      "objectSha256": "b45e0c84e48fbce426e110939eec56222302bd0fc19159112500aabad6b5264c",
+      "originalCommitObjectUtf8": "tree ea94e86213f9300c61ef827ffca4c16942060881\nparent 4a67a4f16ebd2b938ff7fcdef2735a34961c042e\nauthor Codex <codex@openai.com> 1796712600 +0200\ncommitter Codex <codex@openai.com> 1796712600 +0200\n\nRequire original SystemMenu evidence in the final Windows source and publication audit\n"
+    }
+  ],
+  "contractSource": {
+    "commit": "ccf249543c5d9fc6b3f96df0013f572498302a9d",
+    "path": "tools/mouse665-windows-final-report-contract.json",
+    "bytes": 36409,
+    "sha256": "e890968f953af9e5e83e067b6387f4f707b6120ed5e17c8b35cdddc6c28be42b",
+    "blob": "e0c6b7882b69b4c0c8ced1d80afaa3c81a6cb20b"
+  },
+  "checkpointScope": "These are the first immutable77 semantic checkpoints specified for this supersession. Later owner changes require fresh root selection and peer review; these identities are not an activation authorization.",
+  "nextRequiredWork": [
+    "Select the latest reviewed immutable77 publisher and reviewer boundaries",
+    "Preserve and repin new P4/R4/Q4/T4 authorities using actual returned remote IDs",
+    "Run only necessary affected binding suites and one root actual coupled V8 audit test execution",
+    "Complete whole current source, public Mac65 prerequisite and subsequent review/publication gates"
+  ],
+  "historicalOriginalBytesChanged": false,
+  "historicalReportsReinterpretedAsCurrent": false,
+  "new77RuntimeTestsExecutedHere": false,
+  "nativeAcceptanceClaimed": false,
+  "publicationAllowed": false
+}

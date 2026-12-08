@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "VERIFIED_LOCAL_R_PAYLOAD_ONLY",
+  "base": "5dd107e92bf09232636bacbd52551a2d6967c988",
+  "computedTree": "25b3bb1562c768d20d085ad54eca93c5907b0d61",
+  "originalReviewer": "e6264f9f71a0299a67ca4751b069c9b4a2b7009f",
+  "modifiedPaths": 3,
+  "addedPaths": 1,
+  "deletedPaths": 0,
+  "unchangedBasePaths": 5180,
+  "contentBytes": 55559,
+  "reversibleIdentityOnlyChanges": 4,
+  "utf8RoundTripExact": true,
+  "inactiveSpecsPreserved": true,
+  "affectedTestsPassed": 4,
+  "nativeAcceptanceClaimed": false,
+  "publicationAllowed": false,
+  "manifestSha256": "ef1363fa07922c68d211dddfa9ef67eb39d79ab68bf6f303f8965fdb466d2e66",
+  "outputs": [
+    {
+      "path": "create-tree-request.json",
+      "bytes": 57296,
+      "sha256": "6d40b00122e0084db3c76cbb646ed7bb3553a56902640eb0266d9b91d6c75314"
+    },
+    {
+      "path": "create-commit-request.json",
+      "bytes": 510,
+      "sha256": "e453d86f703fe66b000924fa4aef5944071e00893e977ac2584606f7d8562dd1"
+    },
+    {
+      "path": "remote-readback-plan.json",
+      "bytes": 1471,
+      "sha256": "8a66a359e568d5906db98ab2c69a0a5eb151c4dff4349521d9e57ebf9f14b159"
+    }
+  ],
+  "hashes": {
+    "publisher": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+    "publisherSize": 73545,
+    "H": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+    "HSize": 31700,
+    "SW": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+    "SWSize": 2760,
+    "W": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977",
+    "WSize": 12810,
+    "test": "f9ed914302a3fb5425b53aa0cea40f589371671b441d09d3e913c6115e222442",
+    "testSize": 8289
+  },
+  "remoteMutations": 0,
+  "refChanges": 0
+}

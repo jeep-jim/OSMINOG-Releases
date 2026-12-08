@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "kind": "mouse665-publisher-workspace-wip-independent-semantic-review",
+  "recordedAtUtc": "2026-12-08T06:11:09.283019+00:00",
+  "reviewer": "/root/release_audit",
+  "status": "SCOPED_STATIC_PASS_WITH_LATER_OWNER_DRIFT",
+  "publicationStatus": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAllowed": false,
+  "physicalUserDeviceVerified": false,
+  "scope": {
+    "requested": "Read-only semantic review of two publisher workspace-continuation WIP changes; actual source capture, room and workspace reader linkage.",
+    "publisherRepository": "/tmp/mouse65-windows-publisher",
+    "baseCommit": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+    "reviewedImplementation": {
+      "path": "/tmp/mouse65-peer-publisher-wip/snapshot/tools/mouse665-windows-publish.py",
+      "size": 72548,
+      "sha256": "24a167633b67516b6dbb4d9a37c6327f34eb3ef706b17f544617ce65909d56b1"
+    },
+    "initialTestSnapshot": {
+      "path": "/tmp/mouse65-peer-publisher-wip/snapshot/tools/test_mouse665_windows_publish.py",
+      "size": 32540,
+      "sha256": "c4b0087f06d30d71f1ed7ff9e05a6204e5b5a02561b4ec074c655d0a73d3ca18"
+    },
+    "correctedTestSnapshot": {
+      "path": "/tmp/mouse65-peer-publisher-wip/snapshot-configure-correction/tools/test_mouse665_windows_publish.py",
+      "size": 32535,
+      "sha256": "b486b2df69bce59880478ac42d8ffb63a1b525c0c1816feac139cf90bb550b49"
+    },
+    "baseImplementation": {
+      "path": "/tmp/mouse65-peer-publisher-wip/base/tools/mouse665-windows-publish.py",
+      "size": 70570,
+      "sha256": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9"
+    },
+    "baseTest": {
+      "path": "/tmp/mouse65-peer-publisher-wip/base/tools/test_mouse665_windows_publish.py",
+      "size": 29163,
+      "sha256": "12a327dfdd69cca6d762ef41de2d4c01281618c0bb8e0d1db1d03ded31f3e48e"
+    },
+    "initialDiff": {
+      "path": "/tmp/mouse65-peer-publisher-wip/snapshot.diff",
+      "size": 9398,
+      "sha256": "6e60112c71a5c941dbf45c54afe5005a9938615cca6d8f0d60f8edd5a1650f34"
+    },
+    "sourceRepository": "/tmp/mouse65-windows-release",
+    "sourceHead": "b77cf2678326fd4e5e69d8c11eb9cc9d1675f6da",
+    "sourceWorkingFilesNotClaimedCommitted": true,
+    "initialCapture": {
+      "path": "/tmp/mouse65-peer-publisher-wip/snapshot.json",
+      "size": 1468,
+      "sha256": "23e88f404b049d16c3ecc859611b5b4a781aea8aae29f71b8ba5a343b356f6d6"
+    },
+    "sourceInitialCapture": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot.json",
+      "size": 2945,
+      "sha256": "5f10111608509ea514bc30730c9f5cceb9fabb29f563a4462a58a5f07b8b427d"
+    },
+    "sourceAdditionalCapture": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-additional-snapshot.json",
+      "size": 1344,
+      "sha256": "1e89e20a9ae731c0ff7fafd08567dfa1a5e17ccd51221339166ff93e1089428e"
+    }
+  },
+  "findings": [
+    {
+      "id": "workspace-original-members",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:58-66,563-564,645-647",
+        "source-snapshot/tools/mouse665-windows-workspace-restore-native.py:106-157",
+        "source-snapshot/tools/mouse665-windows-workspace-restore-evidence.py:248-302,387-409"
+      ],
+      "conclusion": "The 28-member set matches the actual current workspace continuation: 3 phases times 5 JSON forms plus 5 additional JSONs = 20 JSONs, 1 original process log, and 7 original PNGs. Both source native member maps require these names; owner_verify checks each original file before invoking the independent source reader. Display PNGs alone receive a 64 MiB per-file bound; other added files retain 16 MiB.",
+      "limits": "Presence/bounds are an outer gate. Full content, file inventory, process, screenshot and binding semantics remain delegated to the exact source reader."
+    },
+    {
+      "id": "workspace-chain-and-process-lifetimes",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:648-657",
+        "source-snapshot/tools/mouse665-windows-workspace-restore-native.py:117-169",
+        "source-snapshot/tools/mouse665-windows-workspace-restore-evidence.py:248-302"
+      ],
+      "conclusion": "The added chain checks preserve exact ordered phases b/return-a/restored-a, integer positive distinct PIDs, direct child PID binding, integer zero exit, actual owner-read flag, existing 370000 ms reader ceiling and original log SHA256. Booleans cannot substitute for PID, exit code or elapsed time. The producer retains every observed process object in seen and closes them only in the final cleanup after the whole chain; the independent reader additionally checks exact kernel observations, creation times, zero exits and chronology. No PID-only replacement for that existing reader was introduced.",
+      "limits": "This is a source comparison. No Windows kernel execution or original native report replay was performed in this review."
+    },
+    {
+      "id": "summary-equality-compatible",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:658-664",
+        "source-snapshot/tools/mouse665-windows-owner-native.py:273-289",
+        "source-snapshot/tools/mouse665-windows-owner-evidence.py:559-576"
+      ],
+      "conclusion": "Current owner-native.verify reads owner-summary.json, validates its source/execution/package/inventory, replays owner-evidence and returns that same summary without normalization. Therefore result == original accepts its actual return schema while rejecting substitution by a compact boolean or augmented verdict. Existing actualInstalled, fixtureOnly, version, physical-device false and source/execution checks remain."
+    },
+    {
+      "id": "source-and-fresh-replay",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:859-874,954-966",
+        "source-snapshot/tools/mouse665-windows-native.py:231-253"
+      ],
+      "conclusion": "The same owner gate is called for both source Windows proof roots and for the separate fresh publisher run with explicit execution binding. Full native verification still precedes the additional owner replay and binds the installed package to the same source and execution. No source-only exemption or fresh-run fallback was added."
+    },
+    {
+      "id": "capture-and-room-linkage",
+      "status": "PASS_FOR_BOUND_SOURCE_SNAPSHOT",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:48-50,619-630",
+        "source-snapshot/tools/mouse665-windows-native.py:233-247",
+        "source-snapshot/tools/mouse665-windows-notebook-evidence.py:688-698,741-748",
+        "source-snapshot/tools/mouse665-windows-retained-641-workspace-acceptance.py:15-17,122-124"
+      ],
+      "conclusion": "The workspace delta leaves the existing explicit capture-preservation receipt gate intact. The bound native reader replays the actual notebook reader, which invokes capture-preservation and room-capacity verifiers and binds both original JSON identities to the summary and writer. The retained workspace reader also invokes the room-capacity transition contract. Room-capacity is covered transitively by the exact source reader rather than by a newly added publisher top-level boolean.",
+      "limits": "Several linked source files are currently modified or untracked in the owner source worktree. These hashes establish the reviewed working snapshot, not membership in a future accepted source commit."
+    },
+    {
+      "id": "publisher-unit-test-boundary",
+      "status": "STATIC_PASS_CORRECTED_REVISION",
+      "evidence": [
+        "snapshot-configure-correction/tools/test_mouse665_windows_publish.py:28-33,59-63,241-296"
+      ],
+      "conclusion": "The corrected test revision covers removal of every workspace member from each source map and from source/fresh reader inputs, early refusal before the mocked reader, original-summary equality, strict integer fields, phase/PID/log mismatches and original binding/flag negatives. It intentionally uses controlled original-byte fixtures and a mocked source reader; it does not assert native acceptance.",
+      "history": "The first captured c4b0087f test called nonexistent P.validate_pin. The owner-corrected b486b2df snapshot changes exactly that call to its existing configure(bad) wrapper. This review verified the whole-file single substitution and the actual function names statically, without executing either revision.",
+      "limits": "No author test result or native PASS is claimed by this report. Additional menu tests added later are outside this completed scope."
+    },
+    {
+      "id": "unchanged-publication-boundaries",
+      "status": "PASS_WITHIN_REVIEWED_DIFF",
+      "evidence": [
+        "snapshot.diff"
+      ],
+      "conclusion": "The reviewed publisher diff changes workspace member requirements, the per-file raw bound parameter and owner replay checks only. It does not change Mac-first validation, READY/spec gates, protected public feeds, workflow identities, publication transport or site writes. This statement does not assert that any current public anchor or source run is accepted."
+    }
+  ],
+  "blockersWithinReviewedImplementation": [],
+  "historicalTestDefects": [
+    {
+      "snapshot": {
+        "path": "/tmp/mouse65-peer-publisher-wip/snapshot/tools/test_mouse665_windows_publish.py",
+        "size": 32540,
+        "sha256": "c4b0087f06d30d71f1ed7ff9e05a6204e5b5a02561b4ec074c655d0a73d3ca18"
+      },
+      "defect": "P.validate_pin is not exported by the actual publisher module; the initial new test would reach a nonexistent API.",
+      "resolution": "Exact owner correction to existing configure(bad) present in b486b2df snapshot; no runtime result inferred."
+    }
+  ],
+  "ownerDrift": {
+    "observed": true,
+    "closing": {
+      "path": "/tmp/mouse65-peer-publisher-wip/closing.json",
+      "size": 4073,
+      "sha256": "7c502082ed64b597fc938a05d8c8a0ef2e48f99d69c10d3eec5b32fb6581ab4e"
+    },
+    "currentHeadAtClosing": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+    "currentHeadAfterClosing": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+    "statusAtClosing": "",
+    "currentFilesAtClosing": {
+      "tools/mouse665-windows-publish.py": {
+        "size": 73365,
+        "sha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90",
+        "unchangedFromReviewedSnapshot": false,
+        "unchangedAfterCopy": true
+      },
+      "tools/test_mouse665_windows_publish.py": {
+        "size": 33942,
+        "sha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643",
+        "unchangedFromReviewedSnapshot": false,
+        "unchangedAfterCopy": true
+      }
+    },
+    "additionalTestObservation": {
+      "path": "/tmp/mouse65-peer-publisher-wip/test-revision2.json",
+      "size": 437,
+      "sha256": "3a064c1496265ef3a0049d464230de93aacbe6b815843c07dcd79c22ddb2cda1"
+    },
+    "scopeOfNewDelta": "Additional NATIVE_MENU members/tests appeared after the reviewed workspace-only revision. The new menu implementation and test group were copied for provenance but were not semantically reviewed.",
+    "noBlanketSignoff": true,
+    "readOnlyClosingCopies": [
+      {
+        "path": "/tmp/mouse65-peer-publisher-wip/closing-unreviewed/tools/mouse665-windows-publish.py",
+        "size": 73365,
+        "sha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90"
+      },
+      {
+        "path": "/tmp/mouse65-peer-publisher-wip/closing-unreviewed/tools/test_mouse665_windows_publish.py",
+        "size": 33942,
+        "sha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643"
+      }
+    ],
+    "diffs": [
+      {
+        "path": "/tmp/mouse65-peer-publisher-wip/mouse665-windows-publish.py.late-drift.diff",
+        "size": 2537,
+        "sha256": "fd2c6ece559c9492b9e69e036923762b7d67423361a518eeb66585e21a12ddc2"
+      },
+      {
+        "path": "/tmp/mouse65-peer-publisher-wip/test_mouse665_windows_publish.py.late-drift.diff",
+        "size": 3040,
+        "sha256": "e014783475d034f70c837bffd0bf65fc158207b1853154c6c46352055f378bd6"
+      }
+    ]
+  },
+  "sourcePins": {
+    "desktop/mouse-665-windows-workspace-restore-smoke.cjs": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/desktop/mouse-665-windows-workspace-restore-smoke.cjs",
+      "size": 42501,
+      "sha256": "9156f9f5f99c0fc42f5154904023af3023d15be88b3e41a43199aa097e2e264f"
+    },
+    "tools/mouse665-windows-capture-preservation-evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-capture-preservation-evidence.py",
+      "size": 24964,
+      "sha256": "c7765524939544663c0cfab8f455b75e132a5fbaec7803e96653eb1e78404aaa"
+    },
+    "tools/mouse665-windows-common.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-common.py",
+      "size": 20188,
+      "sha256": "c924a404ec97b17c9552f8239e4c9c0e25828f7c3428bc1936bbc902ba905744"
+    },
+    "tools/mouse665-windows-native.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-native.py",
+      "size": 28454,
+      "sha256": "d4544d1c3bc363c8896f2f4a02a232f96cbda6fb51fd973e814c024e7e87f753"
+    },
+    "tools/mouse665-windows-notebook-evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-notebook-evidence.py",
+      "size": 62841,
+      "sha256": "1f66fc29c20a9744bdd43c5dd949f9458e7fcaf048dcfdc748730be9cc58d0ae"
+    },
+    "tools/mouse665-windows-owner-evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-owner-evidence.py",
+      "size": 47058,
+      "sha256": "769267356b8ed14d46e67b7c0e161166b9e383e97cfac598f6d6ea7e703520f5"
+    },
+    "tools/mouse665-windows-owner-native.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-owner-native.py",
+      "size": 23213,
+      "sha256": "abbcdc367499c313887b487cc5767e8766cde11be30a0129428f1c2e860bff5f"
+    },
+    "tools/mouse665-windows-retained-641-workspace-acceptance.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-retained-641-workspace-acceptance.py",
+      "size": 71293,
+      "sha256": "505d5b76a6587e6586b64bbc166fa58d8e3b7068bd26c0b2ee93b7d2b6fdf1d2"
+    },
+    "tools/mouse665-windows-room-capacity-evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-room-capacity-evidence.py",
+      "size": 22186,
+      "sha256": "4a68951d523c0d233b2f027a408113ccd5c89e37ad7136987c8b99f1bf7b044a"
+    },
+    "tools/mouse665-windows-verify.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-verify.py",
+      "size": 7233,
+      "sha256": "f140a6556296fb0b6f128ae7e91031de8a8e0b1217f62de66042cceb2e7b8460"
+    },
+    "tools/mouse665-windows-workspace-restore-evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-workspace-restore-evidence.py",
+      "size": 36733,
+      "sha256": "e43eb45c9c6a76e4649164b35d4c57456552e753ae12879779c82559b41edca2"
+    },
+    "tools/mouse665-windows-workspace-restore-native.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-workspace-restore-native.py",
+      "size": 11509,
+      "sha256": "dc3dc1bd7ad920c2857ef1f13d54611c5f59b0feaffeef481f5d6175c391a3b1"
+    },
+    "tools/test_mouse665_windows_owner_evidence.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/test_mouse665_windows_owner_evidence.py",
+      "size": 23853,
+      "sha256": "c75ea8c1c0f18c094c5fa385c16420e26a4d87e52abb03e7c5953a49141c95ce"
+    },
+    "tools/test_mouse665_windows_workspace_native.py": {
+      "path": "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/test_mouse665_windows_workspace_native.py",
+      "size": 12584,
+      "sha256": "47ffe68f060bda284a2afcd7468668d4fa5e16a6716f74dadbf685c3c0c4a943"
+    }
+  },
+  "closingSource": {
+    "headBefore": "b77cf2678326fd4e5e69d8c11eb9cc9d1675f6da",
+    "headAfter": "b77cf2678326fd4e5e69d8c11eb9cc9d1675f6da",
+    "fileCount": 14,
+    "allUnchanged": true,
+    "status": " M tools/mouse665-windows-native.py\n M tools/mouse665-windows-notebook-evidence.py\n M tools/mouse665-windows-owner-evidence.py\n M tools/mouse665-windows-owner-native.py\n M tools/mouse665-windows-retained-641-workspace-acceptance.py\n?? tools/mouse665-windows-capture-preservation-evidence.py\n?? tools/mouse665-windows-room-capacity-evidence.py\n"
+  },
+  "nextBoundary": [
+    "Keep historical exact P1 bb192c2b57904c30d5e4e74bdd86c01fa48c1ca5 and its original tree unchanged; it does not contain these later publisher changes.",
+    "Use the owner immutable checkpoint and separately review the late menu delta before treating a new exact publisher tree as P2.",
+    "Bind the reviewed source reader and producer files to the actual future source commit, including currently untracked required reader modules, before any source acceptance.",
+    "Only after the new publisher bytes are frozen and independently reviewed can the separate downstream P2/R2/Q2/T2 pin plan be applied.",
+    "Mac65 public anchor, complete accepted source evidence and fresh publisher evidence remain required. This static report provides none of those acceptance facts."
+  ],
+  "actions": {
+    "testsExecuted": false,
+    "authorTestsRepeated": false,
+    "nativeRunExecuted": false,
+    "jobLogsFetched": false,
+    "archivesFetched": false,
+    "networkUsed": false,
+    "ownerFilesWritten": false,
+    "refsChanged": false,
+    "ciTriggered": false,
+    "publishingPerformed": false
+  },
+  "limitations": [
+    "Static code/schema/linkage review only; controlled test source read, not rerun.",
+    "The owner changed code during review and later committed a new head; scoped PASS is restricted to the exact workspace implementation and corrected test hashes above.",
+    "No accepted source, native user-device, public publication or final P2 equivalence claim."
+  ]
+}

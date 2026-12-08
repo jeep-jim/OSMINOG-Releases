@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "mouse65-Q-after-actual-R-independent-peer",
+  "recordedAtUtc": "2026-12-08T06:36:50.017593+00:00",
+  "status": "SCOPED_PASS",
+  "base": {
+    "commit": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+    "tree": "25b3bb1562c768d20d085ad54eca93c5907b0d61"
+  },
+  "candidateTree": "b56ef6789f1cd043aec6fdfaa4ce7195a4a3182d",
+  "files": {
+    ".github/workflows/review-mouse665-windows-publication.yml": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/candidate/.github/workflows/review-mouse665-windows-publication.yml",
+      "size": 3529,
+      "sha256": "98c10eba286d253088513a0ab7f12e91a15ebf29237811dd9534d5f13014ff52",
+      "originalSha256": "03a939ed275879ecc29d1e6b957050f183ffbc72a99e7f9b3622295e683bf2cc",
+      "identitySubstitutionCount": 2
+    },
+    "tools/mouse665-windows-publication-review.py": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/candidate/tools/mouse665-windows-publication-review.py",
+      "size": 37203,
+      "sha256": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164",
+      "originalSha256": "9064cc818d81c1b8ad7ab095c5fc5fdbd61290fb46ec712485ba88dd1abc931e",
+      "identitySubstitutionCount": 6
+    },
+    "tools/test_mouse665_windows_publication_review.py": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/candidate/tools/test_mouse665_windows_publication_review.py",
+      "size": 10903,
+      "sha256": "66fb32e8ef69a70fe780bdedc73999243adb993ebf1408d0378971e42b6ae544",
+      "originalSha256": "dbba68646d652da7e1cfc1206650b5f16e2f0d93b14e69390872df647d83d49e",
+      "identitySubstitutionCount": 2
+    }
+  },
+  "changedPaths": 3,
+  "addedPaths": 0,
+  "unchangedBasePaths": 5181,
+  "originalQ": "7e62b7af3de236c61178705434238cb14d283498",
+  "fullTenIdentitySubstitutionsReversed": true,
+  "fields": {
+    "READER_COMMIT": "5dd107e92bf09232636bacbd52551a2d6967c988",
+    "REVIEWER_COMMIT": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+    "SOURCE_REVIEW_HELPER_SHA": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+    "SOURCE_REVIEW_WORKFLOW_SHA": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+    "PUBLISHER_SHA": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+    "INVENTORY_SHA": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+    "WRAPPER_SHA": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977"
+  },
+  "manifest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/manifest.json",
+    "size": 18700,
+    "sha256": "94a1803173574ffcba590d8374628f62f0d5f71191bbba3e5f21af280dc48ab9"
+  },
+  "request": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/assembled/create-tree-request.json",
+    "size": 53093,
+    "sha256": "94cf17de7f3a08cdad972f13d10667ac33f8079ac00fe4c38d944817151dcd6b"
+  },
+  "candidateState": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/candidate-state.json",
+    "size": 17223,
+    "sha256": "2040be9c22995c45cae015cb63a4a828567c312d3b4fb4c7661d20413a2c8e77"
+  },
+  "semantics": {
+    "workspaceMembers": 28,
+    "workspaceJson": 20,
+    "menuMembers": 28,
+    "menuJson": 8,
+    "menuPositive": 4,
+    "menuNegative": 3,
+    "schemaAgreesWithPinnedPublisher": true,
+    "sourceRawExportCompleteClosedList": true,
+    "sourceRawBytesBase64AndMemberPinCompared": true,
+    "freshRawBytesComparedToFullVerifiedArchiveMemberPins": true,
+    "onlyJsonExportedRaw_PngAndLogRemainFullArchivePinned": true,
+    "independentNativeWrapperUnchangedApartFromPriorIdentityPins": true,
+    "original16MiBAggregateBoundBeforeAcceptedWrite": true,
+    "sourceAndFreshExecutionSeparationPreserved": true,
+    "sourceReviewArchiveFullInventoryRequired": true,
+    "noRecursiveFinalResultArchiveGateIntroduced": true,
+    "noSelfCommitIdentity": true
+  },
+  "trigger": {
+    "workflowHeaderByteIdenticalOriginalQ": true,
+    "reviewBranch": "mouse/review65-windows-publication",
+    "inactivePrepareBranchDoesNotMatch": true,
+    "prior98WorkflowTriggerClosure": {
+      "path": "/tmp/mouse65-peer-publisher-new-dag/r2-peer/peer-report.json",
+      "size": 7385,
+      "sha256": "0353f066303ff97884be48d3060b2790ecf888d1d58b9d2cf234843dbb396f87"
+    }
+  },
+  "authorExecutionRead": {
+    "record": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/publication-review-tests-execution.json",
+      "size": 5153,
+      "sha256": "71d6f698a9d5676ec45a9fb2650a6a64542206310777e5423438ebecc0d9058e"
+    },
+    "log": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q/publication-review-tests.log",
+      "size": 1400,
+      "sha256": "6638c7107b22e4cca57a867cb53ddaf72d63e01b7d928120e95f56d03e6ef3e3"
+    },
+    "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_mouse665_windows_publication_review.py",
+      "-v"
+    ],
+    "testCount": 6,
+    "reportedSeconds": "0.244",
+    "allInputPinsVerified": 11,
+    "rerunByReviewer": false
+  },
+  "limitations": [
+    "Six tests are synthetic original-byte/refusal controls, not native/public acceptance.",
+    "New frozen post helper intentionally duplicates the closed publisher raw-file sets; its actual tests require exact set equality with the hash-pinned publisher. It does not dynamically import those constants.",
+    "Q does not activate publisher/source-review branches; its specification remains pending.",
+    "After root writes Q, final T must use that actual returned commit plus exact new Q helper/workflow hashes."
+  ],
+  "nativeAcceptance": false,
+  "publicationAllowed": false,
+  "ownerWritten": false,
+  "refsWritten": false,
+  "nativeOrArchiveRuns": false
+}

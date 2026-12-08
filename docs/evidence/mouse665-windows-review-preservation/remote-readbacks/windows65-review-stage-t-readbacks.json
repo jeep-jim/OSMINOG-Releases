@@ -1,0 +1,64 @@
+{
+  "kind": "windows65-review-T-full-remote-readback",
+  "commit": "e53ef08474ce65bd0898355e8c4abb0efa59b119",
+  "tree": "8b8c99f318b242c2653024f023e85f4103ff4529",
+  "parent": "f2ce6282869e40ce75994b3d63974637768ce167",
+  "branch": "mouse/prepare65-windows-review",
+  "originalLocalFinalAudit": "8ddd093f172a501840a254af209bda3a6ac90562",
+  "files": [
+    {
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "bytes": 63192,
+      "sha256": "a3b980ebdd64297f3859efefd4f1dd603c8a9ffb3b312e2d87f81566b46097bd",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "bytes": 36263,
+      "sha256": "cab9d6cb03b8b74155aa037002502fbbcdde92482697044fc5c4cc1c075d2405",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.md",
+      "bytes": 15659,
+      "sha256": "318ab33c5fb463a4bc6466aa6f8810f2fe8d021417a17fcd6813d673be245866",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "bytes": 34472,
+      "sha256": "5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.md",
+      "bytes": 6312,
+      "sha256": "a992d75263f860f43841ebc3907fbf434d4e0e787406033c0444357f268cc595",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11649,
+      "sha256": "138705f4d06e1e39d0fabf7758fd1b4c48994542a084077fc28e246118841a20",
+      "fullReadbackVerified": true
+    }
+  ],
+  "fileCount": 6,
+  "totalBytes": 167547,
+  "unchangedBasePathCount": 5178,
+  "allFullReadbacksAndIdentityVerified": true,
+  "pipelineState": "NOT_READY_REAL_SOURCE_AND_MAC_PUBLIC_GATES_PENDING",
+  "actualControlledTests": {
+    "runtime": "functions.exec V8",
+    "total": 91,
+    "passed": 91,
+    "failed": 0,
+    "actualInvocationCount": 1
+  },
+  "P": "5dd107e92bf09232636bacbd52551a2d6967c988",
+  "R": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+  "Q": "f2ce6282869e40ce75994b3d63974637768ce167",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false
+}

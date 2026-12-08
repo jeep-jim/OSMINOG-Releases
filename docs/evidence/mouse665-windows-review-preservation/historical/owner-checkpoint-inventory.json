@@ -1,0 +1,141 @@
+{
+  "observedAtUtc": "2026-12-08T06:23:02.726961+00:00",
+  "headBefore": "e83344956f71d3173503ae153720335e69728e73",
+  "commits": {
+    "2a1d809093834b435ff53002dca2250368544bc7": {
+      "metadata": "2a1d809093834b435ff53002dca2250368544bc7\n75c75fd3c64a170d779de7f812a221059e3c87ba\n36fc1e9c50bc437f38834c2f3cce2c834d826666\n2026-12-08T08:11:04+02:00\nExport complete Windows65 workspace and native-menu originals from both source runners\n",
+      "changedPaths": [
+        "tools/mouse665-windows-source-review.py",
+        "tools/test_mouse665_windows_source_review.py"
+      ],
+      "files": {
+        "tools/mouse665-windows-source-review.py": {
+          "size": 31700,
+          "sha256": "6b88bc2b14702474fce876a7278ec090f600e47bf412140c6ef11fad84cb20bf",
+          "blob": "d88af8b946cbadc5aa83bc098d60675c5d4d6683"
+        },
+        "tools/test_mouse665_windows_source_review.py": {
+          "size": 7927,
+          "sha256": "3ea46ca8c66cb26a8bf9cc63a560addd919a6ce071a14c721bd83bc87f409084",
+          "blob": "0f74737c993da74ec81944440a6aee0bd56219e1"
+        }
+      },
+      "patch": {
+        "size": 10803,
+        "sha256": "b88e9575d97d8652b689c665ac78c6f06c93c919afcbba55015d588ac95779a5"
+      }
+    },
+    "5cfd45f2c20bf64229ba22b82af1823576809500": {
+      "metadata": "5cfd45f2c20bf64229ba22b82af1823576809500\n2a1d809093834b435ff53002dca2250368544bc7\n18732b8e491a82eb3594588aac218da43172a6f1\n2026-12-08T08:11:52+02:00\nBind Windows source review workflow to the complete original-evidence publisher\n",
+      "changedPaths": [
+        ".github/workflows/review-mouse665-windows-source.yml"
+      ],
+      "files": {
+        ".github/workflows/review-mouse665-windows-source.yml": {
+          "size": 2760,
+          "sha256": "76972e2c9d49a2a1553f79a39997c452c589c3d31788465398edc078465620a4",
+          "blob": "0de1f45a46c5e0d51291faeb2c80e29b2ac9cd67"
+        }
+      },
+      "patch": {
+        "size": 632,
+        "sha256": "4f820174430ebe94c3b835f4f9f1c8184df7b36b721d888fdebaf0cb9f80a442"
+      }
+    },
+    "441939eec3b3b399610739d2a43b049372d8a48b": {
+      "metadata": "441939eec3b3b399610739d2a43b049372d8a48b\n5cfd45f2c20bf64229ba22b82af1823576809500\n88ca4b4300d29daf0d5e13f84807ac874e6ca37a\n2026-12-08T08:13:19+02:00\nBind independent Windows native wrapper to the complete workspace and menu readers\n",
+      "changedPaths": [
+        "verify-mouse665-windows-publisher-proofs.py"
+      ],
+      "files": {
+        "verify-mouse665-windows-publisher-proofs.py": {
+          "size": 12810,
+          "sha256": "d9b4bcb49770eaf8b5f481c432400719dd502b5c9f046800f9beed157ba0e821",
+          "blob": "ec9aa1980b66ff50b7f71348fa8f647edf03f200"
+        }
+      },
+      "patch": {
+        "size": 930,
+        "sha256": "b7b33346c983ae8fd6839d2597733b26e591cbea6c6e8694f832bf940a9205aa"
+      }
+    },
+    "fce1066ca3c8d1f04e47c40e9fc6c3fd83683519": {
+      "metadata": "fce1066ca3c8d1f04e47c40e9fc6c3fd83683519\n441939eec3b3b399610739d2a43b049372d8a48b\n82fb86e1937e01462f2e6c7b82a6deb5e7fc4454\n2026-12-08T08:15:10+02:00\nPreserve complete workspace and native-menu originals in final Windows publication review\n",
+      "changedPaths": [
+        ".github/workflows/review-mouse665-windows-publication.yml",
+        "tools/mouse665-windows-publication-review.py",
+        "tools/test_mouse665_windows_publication_review.py"
+      ],
+      "files": {
+        ".github/workflows/review-mouse665-windows-publication.yml": {
+          "size": 3529,
+          "sha256": "2c8dad4feb1f7600ffbeea77a5dabcbdce2e1c03ee00dd9651afd89eb300ac52",
+          "blob": "d1aab2a22f5d8d767c29e1923f95f3ebde54f3dc"
+        },
+        "tools/mouse665-windows-publication-review.py": {
+          "size": 37023,
+          "sha256": "f27bce2cee96913866702a6b3b36b82ef82f1a115f6a38211bf2b08a2e9393f5",
+          "blob": "b95eec3491ecff5d341189ea6726927f26ee7186"
+        },
+        "tools/test_mouse665_windows_publication_review.py": {
+          "size": 10903,
+          "sha256": "3258d963781ee0251d1b01f6787cff752a8761c3a47f08310788035b763ad23b",
+          "blob": "fb18bc8bee88481d74913876011b026d9bc9e61f"
+        }
+      },
+      "patch": {
+        "size": 14098,
+        "sha256": "144c443af568b58ac3674eac99b32ead8d70426a1238ced381e7c0ed1499e532"
+      }
+    },
+    "7beff35006e6c5c8b2637e70820ed976a9effca4": {
+      "metadata": "7beff35006e6c5c8b2637e70820ed976a9effca4\nfce1066ca3c8d1f04e47c40e9fc6c3fd83683519\n2f91c34e7b1fbc026770af3e1baf2442f89d236a\n2026-12-08T08:20:39+02:00\nBind final Windows audit to original workspace and native-menu receipts\n",
+      "changedPaths": [
+        "tools/mouse665-windows-final-audit-tests.json",
+        "tools/mouse665-windows-final-audit.cjs",
+        "tools/mouse665-windows-final-audit.md",
+        "tools/mouse665-windows-final-audit.test.cjs",
+        "tools/mouse665-windows-final-report-contract.json",
+        "tools/mouse665-windows-final-report-contract.md"
+      ],
+      "files": {
+        "tools/mouse665-windows-final-audit-tests.json": {
+          "size": 11649,
+          "sha256": "e39ba02b71e18b601e36b0cd82c22d46383545bfbeb907d8511fcf2d5b84513b",
+          "blob": "f9d806ec81999df5df9a6fdb417816647aea165a"
+        },
+        "tools/mouse665-windows-final-audit.cjs": {
+          "size": 63192,
+          "sha256": "69a8f804dcfd62ddf48f5d563134450b4c23848c06d4e079b0bbdda81dc7fa57",
+          "blob": "e57f0766b6a969d4d6c7d52618671aefbddbcf7f"
+        },
+        "tools/mouse665-windows-final-audit.md": {
+          "size": 15385,
+          "sha256": "ad67e3216519669a29c6824f9d7f31cf72927047ca45c93b4aa39fd3a777faa6",
+          "blob": "766daed808128c762f9e6f811795f939c897ca38"
+        },
+        "tools/mouse665-windows-final-audit.test.cjs": {
+          "size": 36263,
+          "sha256": "b06b06f8c76209022612e920f80fd92df497201d0c8272f4c9d16b96199a65c9",
+          "blob": "ce71d38d5278a14c8ebd36d96632e21426ba678a"
+        },
+        "tools/mouse665-windows-final-report-contract.json": {
+          "size": 32673,
+          "sha256": "000c7af297219eea8bc12b942200bd04d17b114fff353969a1db2685f052df2a",
+          "blob": "7ce42e482b29e07e882fdaeb611541b5415e0aee"
+        },
+        "tools/mouse665-windows-final-report-contract.md": {
+          "size": 6312,
+          "sha256": "f8f6d01cc6bf6660eb05530a03a478b2fe71deac407def72f6838e921bdcc1a3",
+          "blob": "e9f8e1ad687684a4e7a1a101b6797d0fbd62abec"
+        }
+      },
+      "patch": {
+        "size": 40016,
+        "sha256": "46c789f78baff4bf66f19b9e36213d9e7dd4127e5848544b745cd48960e446dd"
+      }
+    }
+  },
+  "headAfter": "e83344956f71d3173503ae153720335e69728e73",
+  "status": "?? tools/__pycache__/\n"
+}

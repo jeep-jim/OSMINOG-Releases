@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "independent-p3-static-payload-review",
+  "recordedAtUtc": "2026-12-08T06:27:12.381485+00:00",
+  "status": "PASS",
+  "parentCommit": "46b17fe07e63d5edf69a5bccd14fb75b6c3dcea9",
+  "baseTree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+  "expectedTree": "aca3c0df3c0a2dcdbac1971fc7af5e5eace1fc07",
+  "files": [
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "size": 73545,
+      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+      "blob": "1143f3f6259e8144cae56ac3f468c7a9682d423a",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edcfc636bbc248a6d297953fd8e51d801a24fbf6"
+      }
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "size": 34560,
+      "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451",
+      "blob": "f5563b186e51844bf4ed8574da4c9e85fcfd9269",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d6ec43e289f3c50faa7695134d214ecda70b3db"
+      }
+    }
+  ],
+  "unchangedPaths": 5181,
+  "request": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-publisher-stage-p3/create-tree-request.json",
+    "size": 110201,
+    "sha256": "a86c1bf03ed81d59784396a797b6945c37b0c7755d4b4d37dc1370e876b081b1"
+  },
+  "priorInspectorFailure": "/tmp/mouse65-peer-publisher-p3/payload-inspection-attempt1.json",
+  "testsRun": false,
+  "ownerWritten": false,
+  "remoteWritten": false,
+  "sourceAccepted": false,
+  "publicationAllowed": false
+}

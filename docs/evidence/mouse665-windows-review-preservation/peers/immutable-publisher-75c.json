@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "kind": "mouse665-publisher-75c-independent-semantic-review",
+  "reviewer": "/root/release_audit",
+  "recordedAtUtc": "2026-12-08T06:16:40.580369+00:00",
+  "publisherReview": "SCOPED_STATIC_PASS",
+  "inactiveExactP2Checkpoint": "NO_CODE_BLOCKER_FOUND",
+  "sourceCompatibility": "IMMUTABLE_B77_NOT_COMPATIBLE_NEWER_SOURCE_NOT_REVIEWED",
+  "publicationStatus": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAllowed": false,
+  "physicalUserDeviceVerified": false,
+  "commit": {
+    "sha": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+    "parent": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+    "tree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+    "closedChangedPaths": [
+      "tools/mouse665-windows-publish.py",
+      "tools/test_mouse665_windows_publish.py"
+    ],
+    "files": {
+      "tools/mouse665-windows-publish.py": {
+        "size": 73365,
+        "sha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90",
+        "blob": "edcfc636bbc248a6d297953fd8e51d801a24fbf6"
+      },
+      "tools/test_mouse665_windows_publish.py": {
+        "size": 33942,
+        "sha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643",
+        "blob": "7d6ec43e289f3c50faa7695134d214ecda70b3db"
+      }
+    },
+    "snapshot": {
+      "path": "/tmp/mouse65-peer-publisher-75c/snapshot.json",
+      "size": 929,
+      "sha256": "62b599f75ff074dea4c4c1404a4da5a6ccb12dfb4b57434d3e72b281882b73d7"
+    }
+  },
+  "scope": {
+    "reviewed": "The immutable complete publisher and test files, with focus on the added native-menu gates and final owner-object guards beyond the previously reviewed workspace WIP. Read-only actual producer filename linkage and source-reader delegation; no source or publisher runtime execution.",
+    "previousWorkspaceReview": {
+      "path": "/tmp/mouse65-peer-publisher-wip/peer-report.json",
+      "size": 18071,
+      "sha256": "f074c1674c276878909b74abfe187d4cdc286737ab332fa2fe47aeeb8f96c6ae"
+    },
+    "committedCodeDiff": {
+      "path": "/tmp/mouse65-peer-publisher-75c/committed-code.diff",
+      "size": 13652,
+      "sha256": "7eca90715bfabcd309bd380cfae1aed5865449c36221069cd262fa237c26922b"
+    },
+    "additionalDiff": {
+      "path": "/tmp/mouse65-peer-publisher-75c/additional-code.diff",
+      "size": 2484,
+      "sha256": "4a3399cfeeb1c6eb5704aa9ff7a86def73b1f2dc87f5d30657615c99cf61ffca"
+    },
+    "functionDelta": {
+      "path": "/tmp/mouse65-peer-publisher-75c/function-delta.json",
+      "size": 7395,
+      "sha256": "b617d4a2caa0f10086b04cf75f5c6ba942f78021bf5e73dd331206b76119f75b"
+    },
+    "unchangedPublisherFunctionsFromParent": 52,
+    "changedPublisherFunctions": [
+      "required_raw_receipt",
+      "native_verify",
+      "owner_verify"
+    ],
+    "unchangedTestOrHelperBodiesFromParent": 27,
+    "testSourceNotExecutionResult": true
+  },
+  "findings": [
+    {
+      "id": "exact-native-menu-originals",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:67-79",
+        "live-reference/desktop/mouse-665-windows-native-menu-capture-smoke.cjs:44,78-99"
+      ],
+      "conclusion": "Publisher requires exactly three new native-menu JSON names (one report plus button and shortcut input receipts) and ten PNG names (closed/menu-first/menu-second/screen/frozen for each of two triggers). The names match the separately hash-bound live producer output calls. The producer writes the raw input sidecar bytes and actual PNG byte identities; the publisher adds them to each source Windows proof member map.",
+      "calculation": "3 JSON + (2 triggers × 5 PNG names) = 13 required native-menu artifacts.",
+      "limit": "The producer used for filename comparison is an explicitly recorded live reference, not an accepted immutable source or actual native output."
+    },
+    {
+      "id": "source-and-fresh-menu-gates",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:79,569-570,618-638,869-884,964-974"
+      ],
+      "conclusion": "Both source native archives must include all 13 original member names. native_verify checks every file is present, nonempty, not a symlink and within its per-file bound before loading the source native reader. The same function is used for both source proof roots and for the fresh publisher execution. PNG bound is 32 MiB; menu JSON bound is 16 MiB. Missing originals cannot be bypassed by a passing source-reader mock or summary alone."
+    },
+    {
+      "id": "independent-semantics-remain-source-responsibility",
+      "status": "CONDITIONAL_LINKAGE_REQUIRED",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:625-638",
+        "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-native.py:233-247",
+        "/tmp/mouse65-peer-publisher-wip/source-snapshot/tools/mouse665-windows-notebook-evidence.py:688-698"
+      ],
+      "conclusion": "The publisher delta is an original-file-presence and full-reader-invocation gate. It does not independently decode menu pixels, interpret native menu reports or prove their inputs. Those semantics must be implemented and invoked by the exact accepted source reader before READY. No passing menu semantic verdict can be inferred from this static publisher review or from the thirteen filenames."
+    },
+    {
+      "id": "owner-object-final-guards",
+      "status": "PASS",
+      "evidence": [
+        "snapshot/tools/mouse665-windows-publish.py:650-674",
+        "/tmp/mouse65-peer-publisher-wip/peer-report.json"
+      ],
+      "conclusion": "Two final isinstance(dict) checks reject a non-object original owner summary or workspace chain before field access. They do not loosen the workspace chronology, scalar-type, original-byte hash, source/execution, native-exit or result-equality checks reviewed in the earlier report. The real source owner reader returns the original validated summary, so full equality is compatible with its observed schema."
+    },
+    {
+      "id": "unchanged-release-boundaries",
+      "status": "PASS_WITHIN_CLOSED_DIFF",
+      "evidence": [
+        "committed-code.diff",
+        "function-delta.json"
+      ],
+      "conclusion": "Only required_raw_receipt, native_verify and owner_verify function bodies differ from parent753. The other 52 publisher function bodies are byte-identical, and the closed commit changes only the two named code/test paths. No workflow, pin specification, Mac-first verification, protected-feed logic, source/execution identity or publication/site action body changed in this commit."
+    },
+    {
+      "id": "meaningful-refusal-tests-static",
+      "status": "STATIC_PASS_NO_RUNTIME_CLAIM",
+      "evidence": [
+        "snapshot/tools/test_mouse665_windows_publish.py:28-63,228-242,257-312,387-403"
+      ],
+      "conclusion": "The added menu test removes each of the 13 artifacts from both source member maps and from source/fresh reader inputs, verifies fail-closed refusal and verifies that the mocked reader is not reached. The existing exact-native-reader test now creates those mandatory originals before testing the independent execution-binding and signed-in upgrade refusals. Workspace tests cover all 28 originals and strict summary/chain refusals. The initial WIP nonexistent P.validate_pin call is corrected to the actual existing configure wrapper in immutable75c.",
+      "limit": "These tests use controlled files and a mocked source reader by design. They are publisher gate tests, not native-menu production execution or independent image verification. They were read but not rerun."
+    }
+  ],
+  "blockingReadinessFacts": [
+    {
+      "id": "immutable-source-b77-incompatible",
+      "source": "b77cf2678326fd4e5e69d8c11eb9cc9d1675f6da",
+      "kind": "source-integration-precondition",
+      "reportedBy": "/root/macos_audit independent exact-commit review",
+      "evidence": [
+        "tools/mouse665-windows-owner-native.py@b77:319-324",
+        "tools/mouse665-windows-owner-native.py@b77:286",
+        "tools/mouse665-windows-owner-evidence.py@b77",
+        "closed exact b77 desktop/tools native-menu path inventory"
+      ],
+      "facts": [
+        "The committed owner run executes its original write/read lifecycle but does not call workspace-restore-native.run and does not add summary.workspaceRestore.",
+        "The committed owner verification does not call the workspace restoration reader.",
+        "Native-menu producer/reader filenames and raw native-menu report names are absent from exact b77."
+      ],
+      "impact": "The added workspace/menu publisher requirements are future-source prerequisites; immutable b77 does not close them. Do not claim source compatibility or fill an accepted pin from this report."
+    },
+    {
+      "id": "no-new-75c-execution-record",
+      "kind": "validation-provenance-limit",
+      "facts": [
+        "The exact75c parent-to-child inventory contains only publish.py and its test file. It adds no author execution log or validation record for the new bytes.",
+        "No test result was produced by this reviewer; no prior log is relabelled as a75c PASS."
+      ],
+      "impact": "A code-review PASS is distinct from an executed publisher test result and from source/publication acceptance."
+    }
+  ],
+  "newerOwnerObservations": {
+    "publisher": {
+      "observedAtUtc": "2026-12-08T06:13:52.262937+00:00",
+      "publisherHead": "441939eec3b3b399610739d2a43b049372d8a48b",
+      "reviewedCommit": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+      "reviewedTree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+      "unchangedImmutableSnapshots": {
+        "tools/mouse665-windows-publish.py": true,
+        "tools/test_mouse665_windows_publish.py": true
+      },
+      "ownerStatus": ""
+    },
+    "closingPin": {
+      "path": "/tmp/mouse65-peer-publisher-75c/closing.json",
+      "size": 406,
+      "sha256": "f699ffe65b0824cabc25017a4176cb8ac734f755e683789bee7295504fac32ba"
+    },
+    "sourceLiveReference": {
+      "path": "/tmp/mouse65-peer-publisher-75c/live-reference.json",
+      "size": 1654,
+      "sha256": "d2e07fecccbf8dc1e488b7e3802242ce1ba8a2bf9b3a6f735e76b63a41c9a085"
+    },
+    "sourceHeadAtLateRead": "86cb86226db2c2105cd8df980bed4e0731fa227b",
+    "sourceHeadAfterLateRead": "86cb86226db2c2105cd8df980bed4e0731fa227b",
+    "sourceStatusAtLateRead": " M tools/mouse665-windows-notebook-evidence.py\n?? desktop/mouse-665-windows-capture-preservation-smoke.cjs\n?? desktop/mouse-665-windows-native-menu-capture-smoke.cjs\n?? tools/mouse665-windows-capture-preservation-evidence.py\n",
+    "lateSourceFiles": {
+      "desktop/mouse-665-windows-native-menu-capture-smoke.cjs": {
+        "size": 15686,
+        "sha256": "a6441d6b2c38e7196f81857475828368581f1a1835db3182b826d8efc7718cb0",
+        "exists": true,
+        "unchangedAfterRead": true
+      },
+      "desktop/mouse-665-windows-capture-preservation-smoke.cjs": {
+        "size": 25480,
+        "sha256": "fb59436d0812ecff0f424ec8c959411380a5034ea44c7018a0355e7fb7869113",
+        "exists": true,
+        "unchangedAfterRead": true
+      },
+      "tools/mouse665-windows-notebook-evidence.py": {
+        "size": 63333,
+        "sha256": "84f2c395a5d1b777f61c6ce26bdee1c48b3bab682eb86896f54af17e41f331c9",
+        "exists": true,
+        "unchangedAfterRead": true
+      },
+      "tools/mouse665-windows-capture-preservation-evidence.py": {
+        "size": 25315,
+        "sha256": "5fe6c2f23152acc8c11c2568e52d3ec3eafd472a2af5b8d1b3cc6b2f2ddd660d",
+        "exists": true,
+        "unchangedAfterRead": true
+      },
+      "tools/mouse665-windows-native-menu-capture-evidence.py": {
+        "size": 28808,
+        "sha256": "61ec47817226cfa72fc2f997ed10db5130ffa663911d85877ecd47c304f8ee61",
+        "exists": true,
+        "unchangedAfterRead": true
+      }
+    },
+    "note": "Later owner heads and files are recorded only as drift. The native-menu reader appeared by the late read; its earlier absence is not claimed as a current fact. Neither newer source86cb nor publisher441939 is covered by this immutable75c signoff."
+  },
+  "decision": {
+    "codeFixRequestedFor75c": false,
+    "safeNextAction": "Root may preserve the exact immutable75c tree as an inactive P2 preparation after its independent peer, while preserving NULL/NOT_READY. This is not activation or native acceptance.",
+    "beforeReady": [
+      "Freeze and review the actual source producer/reader integration for workspace continuation and menu pixels/input, including their exact file identities.",
+      "Require the actual complete source proof set and frozen independent readers to accept it; original-file presence alone is insufficient.",
+      "Use the separately reviewed downstream P2/R2/Q2/T2 repin plan for exact new helper/workflow identities.",
+      "Keep Mac65 public-anchor and fresh publisher/native/site conditions unchanged."
+    ]
+  },
+  "actions": {
+    "testsExecuted": false,
+    "authorTestsRepeated": false,
+    "nativeRunExecuted": false,
+    "originalJobLogsFetched": false,
+    "archivesFetched": false,
+    "networkUsed": false,
+    "ownerFilesWritten": false,
+    "refsChanged": false,
+    "ciTriggered": false,
+    "publishingPerformed": false
+  },
+  "limitations": [
+    "Static review of exact75c; production/native output not generated or replayed.",
+    "Actual source b77 linkage findings are independently supplied by the assigned source peer; live source references are explicitly separate and not accepted source evidence.",
+    "No permanent acceptance of newer moving source or publisher heads.",
+    "Historical P1 and previous WIP reports remain unchanged."
+  ]
+}

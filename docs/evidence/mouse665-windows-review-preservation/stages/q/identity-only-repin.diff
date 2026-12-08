@@ -1,0 +1,61 @@
+--- original-q/.github/workflows/review-mouse665-windows-publication.yml
++++ candidate/.github/workflows/review-mouse665-windows-publication.yml
+@@ -32,14 +32,14 @@
+         uses: actions/checkout@v4
+         with:
+           repository: jeep-jim/OSMINOG-Releases
+-          ref: e6264f9f71a0299a67ca4751b069c9b4a2b7009f
++          ref: 0af3998ee01c2d7ebeff51a5fd94657ba8e18d79
+           path: frozen-reviewer
+           persist-credentials: false
+       - name: Read the frozen original publisher and public-site readers
+         uses: actions/checkout@v4
+         with:
+           repository: jeep-jim/OSMINOG-Releases
+-          ref: e83344956f71d3173503ae153720335e69728e73
++          ref: 5dd107e92bf09232636bacbd52551a2d6967c988
+           path: frozen-publisher
+           persist-credentials: false
+       - name: Read the exact already completed publisher checkout
+--- original-q/tools/mouse665-windows-publication-review.py
++++ candidate/tools/mouse665-windows-publication-review.py
+@@ -21,20 +21,20 @@
+ import types
+ 
+ REPO = 'jeep-jim/OSMINOG-Releases'
+-READER_COMMIT = 'e83344956f71d3173503ae153720335e69728e73'
+-REVIEWER_COMMIT = 'e6264f9f71a0299a67ca4751b069c9b4a2b7009f'
++READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
++REVIEWER_COMMIT = '0af3998ee01c2d7ebeff51a5fd94657ba8e18d79'
+ BRANCH = 'mouse/review65-windows-publication'
+ WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
+ SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
+ SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
+ SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
+-SOURCE_REVIEW_HELPER_SHA = 'd7d36b5f4eac2f43a88d0b408d0b5eda1f5825a0c5eee5c324eaae86951ac233'
+-SOURCE_REVIEW_WORKFLOW_SHA = '6696f1762cf7038ce3f372631fcc6ca613518d9b21d5f7c8470609573cf6b394'
++SOURCE_REVIEW_HELPER_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
++SOURCE_REVIEW_WORKFLOW_SHA = 'c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42'
+ PUBLISHER_SHA = 'fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c'
+ SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
+ PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
+-INVENTORY_SHA = 'd7d36b5f4eac2f43a88d0b408d0b5eda1f5825a0c5eee5c324eaae86951ac233'
+-WRAPPER_SHA = '93f84dbcc67f0750c56673e98c1ab08c618d8c531ddc71b1136d10d61a4c687e'
++INVENTORY_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
++WRAPPER_SHA = '7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977'
+ SOURCE_RESULTS = {
+     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
+     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
+--- original-q/tools/test_mouse665_windows_publication_review.py
++++ candidate/tools/test_mouse665_windows_publication_review.py
+@@ -21,8 +21,8 @@
+ class PublicationReviewRefusals(unittest.TestCase):
+     def test_exact_frozen65_readers_are_bound_not_historical64(self):
+         root=Path(__file__).resolve().parents[1]
+-        self.assertEqual(R.READER_COMMIT,'e83344956f71d3173503ae153720335e69728e73')
+-        self.assertEqual(R.REVIEWER_COMMIT,'e6264f9f71a0299a67ca4751b069c9b4a2b7009f')
++        self.assertEqual(R.READER_COMMIT,'5dd107e92bf09232636bacbd52551a2d6967c988')
++        self.assertEqual(R.REVIEWER_COMMIT,'0af3998ee01c2d7ebeff51a5fd94657ba8e18d79')
+         workflow=(root/'.github/workflows/review-mouse665-windows-publication.yml').read_text()
+         self.assertIn('ref: '+R.READER_COMMIT,workflow)
+         self.assertIn('ref: '+R.REVIEWER_COMMIT,workflow)

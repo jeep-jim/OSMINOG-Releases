@@ -1,0 +1,99 @@
+{
+  "kind": "windows65-publisher-P2-full-remote-readback",
+  "commit": "46b17fe07e63d5edf69a5bccd14fb75b6c3dcea9",
+  "tree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+  "parent": "bb192c2b57904c30d5e4e74bdd86c01fa48c1ca5",
+  "branch": "mouse/prepare65-windows-review",
+  "files": [
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "bytes": 3529,
+      "sha256": "dec294f3299ebb3861b2c011a45da4e9ebd4bb54bc406dac44e5d7e519f21d54",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "bytes": 2760,
+      "sha256": "2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11006,
+      "sha256": "323166f74e5814670d54ba290244ac3e2734963da3a48d0eda88bfd0150eef80",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "bytes": 62015,
+      "sha256": "6e566e42bcefee4b7b39d03ea7b9925234a71a42bb4b003972b4cc781090e4a7",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.md",
+      "bytes": 14745,
+      "sha256": "c7bab94c1e83204c82eac4e249d2d9ddf6d8c1ebf9698f39af325dbacef66fb4",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "bytes": 31802,
+      "sha256": "78f512c797d281fdf8544a9ce6d2045a5f537055fb196ef5e9eff0448ad300a8",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "bytes": 27097,
+      "sha256": "e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "bytes": 35448,
+      "sha256": "5ee6841c350f51adf81671108965a6e007ab97483d36fd0c981d8994420cefef",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "bytes": 73365,
+      "sha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "bytes": 31114,
+      "sha256": "03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_publication_review.py",
+      "bytes": 6125,
+      "sha256": "06148c71e9f2480bc827a25ea570ecbfda36621b5a0b6f0b2041a8cad321b0c8",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "bytes": 33942,
+      "sha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_review.py",
+      "bytes": 11145,
+      "sha256": "c9c7b00fae18ce6ea8f85c46fd2fc6929581a4bc9bb997d6ad05a452fc48a51e",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "bytes": 12810,
+      "sha256": "235f6efc13b6bd65bb13de382244eac78343166aea14263a3523f4587e1fcbf2",
+      "fullReadbackVerified": true
+    }
+  ],
+  "fileCount": 14,
+  "totalBytes": 356903,
+  "allFullReadbacksAndIdentityVerified": true,
+  "observedReleaseMain": "13ed6dddd0122a6454903eec72fc7d15dc5dc27a",
+  "pipelineState": "NOT_READY_DOWNSTREAM_R2_Q2_T2_AND_REAL_SOURCE_GATES_PENDING",
+  "originalLocalEquivalent": "75c75fd3c64a170d779de7f812a221059e3c87ba"
+}

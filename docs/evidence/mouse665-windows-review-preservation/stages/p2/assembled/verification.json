@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "mouse65-stage-p2-local-assembly",
+  "status": "VERIFIED_LOCAL_PAYLOAD_ONLY",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "originalPublisher": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+  "base": "bb192c2b57904c30d5e4e74bdd86c01fa48c1ca5",
+  "computedBaseTree": "d0fbd52cc7f0efa7483214498cd6ea2b474e3bc9",
+  "computedFinalTree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+  "expectedSoleParent": "bb192c2b57904c30d5e4e74bdd86c01fa48c1ca5",
+  "basePaths": 5183,
+  "unchangedBasePaths": 5169,
+  "modifiedPaths": 14,
+  "addedPaths": 0,
+  "deletedPaths": 0,
+  "changedContentBytes": 356903,
+  "utf8RoundTripExact": true,
+  "inactiveSpecsPreserved": true,
+  "downstreamRepinsRequired": true,
+  "manifestSha256": "e8a4990bef730b75a4c1d21b53f0b518db09e32307a387f2ef81302d9bd16acd",
+  "outputs": [
+    {
+      "path": "create-tree-request.json",
+      "bytes": 366326,
+      "sha256": "ff021481c8fe30a8650570c39fbea57b3b47db8e203add4b5ba4226b6361945a"
+    },
+    {
+      "path": "create-commit-request.json",
+      "bytes": 502,
+      "sha256": "b40b7e2a82189f0829241c43d684476eca465f52099f11960738e1b459336e37"
+    },
+    {
+      "path": "remote-readback-plan.json",
+      "bytes": 4228,
+      "sha256": "6f9d54f13273303b21412ab1d167ce85e88d8ec158d728fc0432228611c31f1b"
+    }
+  ],
+  "remoteMutations": 0,
+  "refChanges": 0,
+  "runtimeTestsExecuted": false,
+  "publicationAllowed": false
+}

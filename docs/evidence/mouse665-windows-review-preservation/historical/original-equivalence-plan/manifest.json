@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+  "status": "NOT_READY",
+  "artifacts": [
+    {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/api-observations.json",
+      "size": 32048,
+      "sha256": "a0acd7e3c093f2937c17ca6b4cbc1e2e59635e998d47c3d97417ac4b1e201b60"
+    },
+    {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/local-stage-pins.json",
+      "size": 39716,
+      "sha256": "8d3cc84f44e6f0668f6a64f97fdbd7bc46ea2bd362ceb3c2c0b729f44226aae5"
+    },
+    {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/workflow-triggers.json",
+      "size": 45350,
+      "sha256": "aea04f2152f344131e87983443f6788e37eb95ebb38b3331b7d8c4131ee6abdc"
+    },
+    {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/report.json",
+      "size": 17963,
+      "sha256": "de3c5a15c7752be90feb18d73194828c3fbf4afae0f5461191ea65dd90e73825"
+    },
+    {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/README.md",
+      "size": 2913,
+      "sha256": "20480a201ee6c406f7bc9fb8549ab257014d0e20ed5e5f18ebbf5cf5cbd1601f"
+    }
+  ],
+  "noCodeOrRemoteMutations": true
+}

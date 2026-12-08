@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "mouse65-stage-p-local-assembly",
+  "status": "VERIFIED_LOCAL_PAYLOAD_ONLY",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "originalPublisher": "5f418418f90970effa8ad5b4288d21598de321c2",
+  "base": "416639e4db0058fed2fbe42416db5c2051b6bc54",
+  "expectedSoleParent": "416639e4db0058fed2fbe42416db5c2051b6bc54",
+  "computedBaseTree": "1ca88f7cf8d430c83e2f244d06a70b49679258d8",
+  "computedFinalTree": "d0fbd52cc7f0efa7483214498cd6ea2b474e3bc9",
+  "basePathsPreserved": 5156,
+  "addedPaths": 27,
+  "modifiedPaths": 0,
+  "deletedPaths": 0,
+  "contentBytes": 451635,
+  "utf8RoundTripExact": true,
+  "inactiveSpecsPreserved": true,
+  "manifestSha256": "e41fb9559b970adbad5de9cc9f159bdd7101348a68c442bf6a4a294ea8065679",
+  "outputs": [
+    {
+      "path": "create-tree-request.json",
+      "bytes": 466687,
+      "sha256": "afe25ecc158ad47b45c71c831c7ed974bcdcb2d43105d8a906f4a385ef32d3d5"
+    },
+    {
+      "path": "create-commit-request.json",
+      "bytes": 495,
+      "sha256": "816dbde6bec34fdfe87929c2a6047fbd3eb8955b06065e9c3c5394ec537adf70"
+    },
+    {
+      "path": "remote-readback-plan.json",
+      "bytes": 7562,
+      "sha256": "da1c25bc93b8a7ccde190d48c8ddaf3acf6dc007de8ac56ee5402fdb9c4200b0"
+    }
+  ],
+  "remoteMutations": 0,
+  "refChanges": 0,
+  "runtimeTestsExecuted": false,
+  "publicationAllowed": false,
+  "note": "A future API-created commit has new metadata/parent and a new SHA; only its full tree is required to equal original P."
+}

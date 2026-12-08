@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "explicit-original-reviewer-trigger-equivalence",
+  "observedAtUtc": "2026-12-08T06:02:04.213246+00:00",
+  "publisher": "5f418418f90970effa8ad5b4288d21598de321c2",
+  "reviewer": "0edd90cfb1e352d18681e041f9414cd7e5330006",
+  "latest": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+  "onlyWorkflowChangedPtoR": [
+    ".github/workflows/review-mouse665-windows-source.yml"
+  ],
+  "changedOnDeclarations": [],
+  "directChecks": [
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "allThreeExactOnDeclarationsEqual": true,
+      "on": {
+        "push": {
+          "branches": [
+            "mouse/review65-windows-source"
+          ],
+          "paths": [
+            ".github/workflows/review-mouse665-windows-source.yml",
+            "tools/mouse665-windows-source-review.*",
+            "tools/mouse665-windows-macos-prerequisite.json"
+          ]
+        },
+        "workflow_dispatch": {}
+      }
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "allThreeExactOnDeclarationsEqual": true,
+      "on": {
+        "push": {
+          "branches": [
+            "mouse/review65-windows-publication"
+          ],
+          "paths": [
+            ".github/workflows/review-mouse665-windows-publication.yml",
+            "tools/mouse665-windows-publication-review.*"
+          ]
+        },
+        "workflow_dispatch": {}
+      }
+    }
+  ],
+  "conclusion": "All98 workflow on-declarations are equal at P/R/latest: P/latest full inventory was already checked; P/R changes only source workflow and its on declaration matches. prepare65-windows-review has no push match."
+}

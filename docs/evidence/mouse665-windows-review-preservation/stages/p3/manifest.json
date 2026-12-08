@@ -1,0 +1,48 @@
+{
+  "kind": "windows65-inactive-publisher-P3",
+  "baseCommit": "46b17fe07e63d5edf69a5bccd14fb75b6c3dcea9",
+  "baseTree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+  "sourceLocalCommit": "e83344956f71d3173503ae153720335e69728e73",
+  "candidateTree": "aca3c0df3c0a2dcdbac1971fc7af5e5eace1fc07",
+  "wholeSourceTreeRecreated": false,
+  "sourceScope": "Only the two exact publisher files; all downstream P2 helper bytes are preserved until separately repinned.",
+  "changed": [
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "bytes": 73545,
+      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+      "blob": "1143f3f6259e8144cae56ac3f468c7a9682d423a",
+      "beforeBytes": 73365,
+      "beforeSha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90",
+      "contentPath": "content/tools/mouse665-windows-publish.py"
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "bytes": 34560,
+      "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451",
+      "blob": "f5563b186e51844bf4ed8574da4c9e85fcfd9269",
+      "beforeBytes": 33942,
+      "beforeSha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643",
+      "contentPath": "content/tools/test_mouse665_windows_publish.py"
+    }
+  ],
+  "unchangedPathCount": 5181,
+  "entryCount": 5183,
+  "adds": 0,
+  "deletes": 0,
+  "readiness": "NOT_READY",
+  "nativeAcceptanceClaimed": false,
+  "runtimeTestsExecutedByAssembler": false,
+  "create-tree-request.json": {
+    "bytes": 110201,
+    "sha256": "a86c1bf03ed81d59784396a797b6945c37b0c7755d4b4d37dc1370e876b081b1"
+  },
+  "create-commit-request.json": {
+    "bytes": 276,
+    "sha256": "7a16a6f2ac14b05156c8359d6f59432fed810b507dac8ac5b1721f689f4eddac"
+  },
+  "source-delta.diff": {
+    "bytes": 3066,
+    "sha256": "0d691ce2e751ed4096fb1983f368a23c58c4f14bb9c09201250a7e61c808b0f9"
+  }
+}

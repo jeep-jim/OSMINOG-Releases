@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "independent-P3-publisher-menu-scope-review",
+  "recordedAtUtc": "2026-12-08T06:32:26.636515+00:00",
+  "status": "SCOPED_STATIC_PASS",
+  "localSourceCommit": "e83344956f71d3173503ae153720335e69728e73",
+  "remoteCheckpoint": {
+    "kind": "windows65-publisher-P3-full-remote-readback",
+    "commit": "5dd107e92bf09232636bacbd52551a2d6967c988",
+    "tree": "aca3c0df3c0a2dcdbac1971fc7af5e5eace1fc07",
+    "parent": "46b17fe07e63d5edf69a5bccd14fb75b6c3dcea9",
+    "branch": "mouse/prepare65-windows-review",
+    "originalLocalPublisherFiles": "e83344956f71d3173503ae153720335e69728e73",
+    "wholeLocalSourceTreeRecreated": false,
+    "files": [
+      {
+        "path": "tools/mouse665-windows-publish.py",
+        "bytes": 73545,
+        "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+        "fullReadbackVerified": true
+      },
+      {
+        "path": "tools/test_mouse665_windows_publish.py",
+        "bytes": 34560,
+        "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451",
+        "fullReadbackVerified": true
+      }
+    ],
+    "fileCount": 2,
+    "totalBytes": 108105,
+    "unchangedPathCount": 5181,
+    "allFullReadbacksAndIdentityVerified": true,
+    "pipelineState": "NOT_READY_DOWNSTREAM_R2_Q2_T2_AND_REAL_SOURCE_GATES_PENDING"
+  },
+  "rootReadbackEvidence": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse64-root/windows65-publisher-stage-p3-readbacks.json",
+    "size": 1024,
+    "sha256": "9189967679158fb87f916dd213d9d26cde1945c5bf0c7c7634f42123acd527c2"
+  },
+  "independentPayloadProof": {
+    "path": "/tmp/mouse65-peer-publisher-p3/payload-peer.json",
+    "size": 1539,
+    "sha256": "81a6023247d47017128467351b6f1546d0ea6fb1d167b6ab4cb153ace9a94353"
+  },
+  "files": {
+    "tools/mouse665-windows-publish.py": {
+      "size": 73545,
+      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+      "blob": "1143f3f6259e8144cae56ac3f468c7a9682d423a"
+    },
+    "tools/test_mouse665_windows_publish.py": {
+      "size": 34560,
+      "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451",
+      "blob": "f5563b186e51844bf4ed8574da4c9e85fcfd9269"
+    }
+  },
+  "scope": "Exactly two publisher/test files over P2, all5181 remaining paths unchanged; not the whole latest owner tree.",
+  "semanticDelta": [
+    "Positive input cases are exactly button/shortcut/alt-ctrl-s/alt-repeat-ctrl-s; negative input cases exactly alt-only/ctrl-alt-no-s/disabled-ctrl-alt-s.",
+    "Mandatory menuJSON is the original summary plus seven exact input receipts (8total); five PNG names per positive case give20PNG, for28 totalmenu originals.",
+    "Existing native_verify raw file gates and original source/execution/native-reader invocation are unchanged; source and fresh use the same checks.",
+    "The updated publisher unit-test source names the full independent input/image expected sets, then reuses all original deletion/refusal loops. No gate or threshold was relaxed."
+  ],
+  "readiness": "NOT_READY",
+  "testsRunByReviewer": false,
+  "sourceAccepted": false,
+  "publicationAllowed": false,
+  "pipelineNotes": [
+    "Latest R e626 source exporter dynamically reads publisher sets and tests8JSON/28members/20PNG.",
+    "Q7e62 has the matching new closed sets; old fce and T7beff are historical and must not be activated againstP3.",
+    "Final report T must be updated and reviewed after actualR/Q identities exist."
+  ],
+  "limitations": [
+    "Static code and payload review only.",
+    "RemoteP3 identity comes from independently read root full-readback receipt; this agent performed no API mutation or separate remote readback.",
+    "First local payload inspector used incorrect REST-style request keys; it stopped before output and was corrected to actual declared tool schema. No production test or source code ran."
+  ]
+}

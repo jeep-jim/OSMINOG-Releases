@@ -1,0 +1,42 @@
+{
+  "kind": "windows65-review-R-after-P3-full-remote-readback",
+  "commit": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+  "tree": "25b3bb1562c768d20d085ad54eca93c5907b0d61",
+  "parent": "5dd107e92bf09232636bacbd52551a2d6967c988",
+  "branch": "mouse/prepare65-windows-review",
+  "originalLocalReviewer": "e6264f9f71a0299a67ca4751b069c9b4a2b7009f",
+  "files": [
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "bytes": 2760,
+      "sha256": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "bytes": 31700,
+      "sha256": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_source_review.py",
+      "bytes": 8289,
+      "sha256": "f9ed914302a3fb5425b53aa0cea40f589371671b441d09d3e913c6115e222442",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "bytes": 12810,
+      "sha256": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977",
+      "fullReadbackVerified": true
+    }
+  ],
+  "fileCount": 4,
+  "totalBytes": 55559,
+  "unchangedBasePathCount": 5180,
+  "allFullReadbacksAndIdentityVerified": true,
+  "pipelineState": "NOT_READY_Q_T_AND_REAL_SOURCE_GATES_PENDING",
+  "H": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+  "SW": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+  "W": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977"
+}

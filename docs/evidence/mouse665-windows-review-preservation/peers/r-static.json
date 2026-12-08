@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "mouse65-R-after-P3-independent-payload-and-semantic-review",
+  "recordedAtUtc": "2026-12-08T06:31:52.741048+00:00",
+  "status": "STATIC_PASS",
+  "baseCommit": "5dd107e92bf09232636bacbd52551a2d6967c988",
+  "baseTree": "aca3c0df3c0a2dcdbac1971fc7af5e5eace1fc07",
+  "candidateTree": "25b3bb1562c768d20d085ad54eca93c5907b0d61",
+  "fileCount": 4,
+  "modified": 3,
+  "added": 1,
+  "unchangedBasePaths": 5180,
+  "files": {
+    ".github/workflows/review-mouse665-windows-source.yml": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/candidate/.github/workflows/review-mouse665-windows-source.yml",
+      "size": 2760,
+      "sha256": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+      "matchesExactOneRepin": true,
+      "originalSha256": "6696f1762cf7038ce3f372631fcc6ca613518d9b21d5f7c8470609573cf6b394"
+    },
+    "tools/mouse665-windows-source-review.py": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/candidate/tools/mouse665-windows-source-review.py",
+      "size": 31700,
+      "sha256": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+      "matchesExactOneRepin": true,
+      "originalSha256": "d7d36b5f4eac2f43a88d0b408d0b5eda1f5825a0c5eee5c324eaae86951ac233"
+    },
+    "tools/test_mouse665_windows_source_review.py": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/candidate/tools/test_mouse665_windows_source_review.py",
+      "size": 8289,
+      "sha256": "f9ed914302a3fb5425b53aa0cea40f589371671b441d09d3e913c6115e222442",
+      "matchesExactOneRepin": true,
+      "originalSha256": "2b32a2dae0fa849c90830c2098b48fdbd31dfb17edcbc17fa3a9711a7b7f3ba5"
+    },
+    "verify-mouse665-windows-publisher-proofs.py": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/candidate/verify-mouse665-windows-publisher-proofs.py",
+      "size": 12810,
+      "sha256": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977",
+      "matchesExactOneRepin": true,
+      "originalSha256": "93f84dbcc67f0750c56673e98c1ab08c618d8c531ddc71b1136d10d61a4c687e"
+    }
+  },
+  "request": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/assembled/create-tree-request.json",
+    "size": 57296,
+    "sha256": "6d40b00122e0084db3c76cbb646ed7bb3553a56902640eb0266d9b91d6c75314"
+  },
+  "manifest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/manifest.json",
+    "size": 13257,
+    "sha256": "ef1363fa07922c68d211dddfa9ef67eb39d79ab68bf6f303f8965fdb466d2e66"
+  },
+  "candidateState": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/candidate-state.json",
+    "size": 11815,
+    "sha256": "e60b90de16bf0849d564518455216dd219c39e9dcbf5e532ae8dd346ab7f408a"
+  },
+  "triggerEquivalence": {
+    "workflowCount": 98,
+    "sameOnDeclarationsAsPreviouslyReviewed753": true,
+    "inactiveBranch": "mouse/prepare65-windows-review",
+    "matchingPushWorkflows": [],
+    "priorTriggerProof": {
+      "path": "/tmp/mouse65-peer-publisher-equivalence-plan/workflow-triggers.json",
+      "size": 45350,
+      "sha256": "aea04f2152f344131e87983443f6788e37eb95ebb38b3331b7d8c4131ee6abdc"
+    }
+  },
+  "preservedJson": [
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/unchanged/tools/mouse665-windows-pin.json",
+      "size": 1931,
+      "sha256": "c253649c2513ac2eedd6d3ae85d077955e4bd87d0c20f9b1551e0552a7ba8789"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/unchanged/tools/mouse665-windows-source-review.json",
+      "size": 70,
+      "sha256": "b6e1c865243b57e8ff3a6ffde3b96ed43012a6edaa10c94cdd2a929382300112"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/unchanged/tools/mouse665-windows-publication-review.json",
+      "size": 304,
+      "sha256": "a665cceff2a6d5b257d9ff126e387502821472cd00df1b5dcbee4eeffb99911c"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/unchanged/tools/mouse665-windows-macos-prerequisite.json",
+      "size": 119,
+      "sha256": "e1c770707e3b49d55bfe2701d87355de7dee8b1b3c8ab0e26749b491f748dcd9"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r-p3/unchanged/tools/mouse665-windows-final-report-contract.json",
+      "size": 27097,
+      "sha256": "e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d"
+    }
+  ],
+  "semantics": {
+    "onlyFourIdentitySubstitutionsFromImmutableR": true,
+    "sourceExportUsesFrozenPublisherSets": true,
+    "requiredWorkspaceMembers": 28,
+    "requiredMenuMembers": 28,
+    "requiredWorkspaceJson": 20,
+    "requiredMenuJson": 8,
+    "sourceRoots": 2,
+    "originalBytesExportedBase64": true,
+    "sourceArchiveMemberHashesRetained": true,
+    "all56OriginalMembersRequiredBeforeExport": true,
+    "all28JsonExportedPerNativeRoot": true,
+    "unchanged16MiBAggregateBound": true,
+    "publisherShaMatchesRemoteP3Bytes": true,
+    "noSelfCommitPin": true
+  },
+  "runtimeTestsExecutedByReviewer": false,
+  "nativeAcceptance": false,
+  "publicationAllowed": false,
+  "noOwnerWrites": true,
+  "remoteMutations": false,
+  "executionRecordReview": "pending-read-of-author-existing-record; code and payload review complete",
+  "inspectionHistory": [
+    {
+      "result": "No report generated",
+      "reason": "First inspector looked for create-tree-request.json at stage root; actual artifact is under assembled/. No payload or source code executed or changed."
+    }
+  ]
+}

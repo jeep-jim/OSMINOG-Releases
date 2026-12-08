@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "mouse65-stage-t-evidence-preservation-inventory",
+  "createdAtUTC": "2026-12-08T06:54:50.851009+00:00",
+  "immutableOriginalT": "8ddd093f172a501840a254af209bda3a6ac90562",
+  "expectedNewTParent": "f2ce6282869e40ce75994b3d63974637768ce167",
+  "expectedNewTTree": "8b8c99f318b242c2653024f023e85f4103ff4529",
+  "files": [
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/historical/tools/mouse665-windows-final-audit-tests.json",
+      "relativePath": "historical/tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11649,
+      "sha256": "7bbeaa270547f22d56e3c34a768861b80832df113705ecd8ddae33c064e17ff7",
+      "meaning": "Original historical report from immutable8ddd; unchanged, not current validation"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/historical/provenance.json",
+      "relativePath": "historical/provenance.json",
+      "bytes": 2808,
+      "sha256": "5e10a5d7a948e298c4ac0d5d454740fa1d5d7fd84b91f75d0d4c62425ba7f4c3",
+      "meaning": "Historical source commit/tree/report + original nine file input identities"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/actual-v8-return.json",
+      "relativePath": "actual-v8-return.json",
+      "bytes": 9463,
+      "sha256": "31216066d4c94cd0c576033202361932f02de095a1bd308e323adb4abd961f4d",
+      "meaning": "Exact object returned by root single actual functions.exec V8 test execution"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/actual-v8-report.json",
+      "relativePath": "actual-v8-report.json",
+      "bytes": 11649,
+      "sha256": "138705f4d06e1e39d0fabf7758fd1b4c48994542a084077fc28e246118841a20",
+      "meaning": "Actual new report with generation time and exact nine current inputs; same bytes as final T sixth file"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/actual-v8-execution.json",
+      "relativePath": "actual-v8-execution.json",
+      "bytes": 6605,
+      "sha256": "884b031e6da0c4f6a5da5233b7fddff0b188088db9601f00f7fe948fa87e1e60",
+      "meaning": "Root runtime, timing, unchanged inputs, original output and report hash binding"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/actual-v8-started.json",
+      "relativePath": "actual-v8-started.json",
+      "bytes": 2396,
+      "sha256": "cee461cedfd21155b28838f4813bcacd519b166e2ce5fb1c4cee22e8190ab087",
+      "meaning": "Exclusive durable start receipt for this single execution"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/v8-execution-runner.js",
+      "relativePath": "v8-execution-runner.js",
+      "bytes": 13621,
+      "sha256": "e3c16cca71df79033355d8a3df2d3c2b7ff605c31c27f62d8a4f83a57f11fe2d",
+      "meaning": "Exact root-only invocation, no Node/Python test execution"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/v8-execution-packet.json",
+      "relativePath": "v8-execution-packet.json",
+      "bytes": 320976,
+      "sha256": "69dee60e773954253e1b32b062af4ea7c248b71d9d6b4f5a1b3c585d3528d598",
+      "meaning": "Exact full-byte nine-input packet executed by root"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/manifest.json",
+      "relativePath": "manifest.json",
+      "bytes": 26289,
+      "sha256": "b53657fc382adc20dc51e32091198e579092211dd0e355ceaad0019192eb6f8e",
+      "meaning": "Frozen five-file pre-execution candidate and historical provenance"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/final-manifest.json",
+      "relativePath": "final-manifest.json",
+      "bytes": 19115,
+      "sha256": "e2d5d11e7b1be670095d0d784328ba5e59f5f893312473d64a4698d93118d3ac",
+      "meaning": "Closed six-file final T preservation manifest"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/candidate-vs-original-t.patch",
+      "relativePath": "candidate-vs-original-t.patch",
+      "bytes": 10649,
+      "sha256": "a453fd3ed11a118f0b3763f396bfa88636f0150c0640ac39f88d959e7302d19e",
+      "meaning": "Reversible pin/doc changes from immutable8ddd, no guard changes"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/finalize_stage_t.py",
+      "relativePath": "finalize_stage_t.py",
+      "bytes": 12853,
+      "sha256": "c9a07a85eee0318bb1cb5be04cb5a74888aede6cae8fb26ca2980e9c175a6d13",
+      "meaning": "Non-executing local finalizer that validates actual result and constructs closed tree"
+    },
+    {
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/plan.json",
+      "relativePath": "plan.json",
+      "bytes": 568,
+      "sha256": "ef5542dada3b9fcb88e3d700f9d46e6085c81eba292a35c6ff91782b6c95e3b0",
+      "meaning": "Exact expected parent/tree and inactive ref plan"
+    }
+  ],
+  "totalBytes": 448641,
+  "durablePreservationOwner": "/root",
+  "durablePreservationCompletedByThisArtifact": false,
+  "historicalResultsRemainHistorical": true,
+  "actualSourceAccepted": false,
+  "actualPublicationAccepted": false,
+  "publicationAllowed": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "expectedCurrentPreparationRef": "f2ce6282869e40ce75994b3d63974637768ce167",
+  "preparationRef": "refs/heads/mouse/prepare65-windows-review",
+  "expectedSoleParent": "f2ce6282869e40ce75994b3d63974637768ce167",
+  "expectedTree": "8b8c99f318b242c2653024f023e85f4103ff4529",
+  "fullFileReadbacksRequired": 6,
+  "expectedChangedContentBytes": 167547,
+  "newCommit": null,
+  "activationRefsMustRemainUnchanged": true,
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false
+}

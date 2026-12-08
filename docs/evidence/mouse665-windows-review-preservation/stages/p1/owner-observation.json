@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "observedAtUTC": "2026-12-08T06:01:49.499997+00:00",
+  "repository": "/tmp/mouse65-windows-publisher",
+  "before": {
+    "head": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+    "status": ""
+  },
+  "after": {
+    "head": "753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+    "status": ""
+  },
+  "stable": true,
+  "optionalGitLocksDisabled": true,
+  "immutableObjectsUsed": true,
+  "ownerFilesOrIndexWritten": false
+}

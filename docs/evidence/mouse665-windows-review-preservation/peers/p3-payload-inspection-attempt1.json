@@ -1,0 +1,8 @@
+{
+  "kind": "static-payload-inspector-harness-failure",
+  "scope": "reviewer script only",
+  "observed": "First inspector assumed GitHub REST keys base_tree/tree. Actual declared tool request uses base_tree_sha/tree_elements; assertion stopped before output generation.",
+  "productionCodeExecuted": false,
+  "remoteWritten": false,
+  "originalToolResult": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\nAssertionError\nREQUEST_KEYS [repository_full_name, base_tree_sha, tree_elements]\nBASE_TREE None"
+}

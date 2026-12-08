@@ -1,0 +1,918 @@
+{
+  "schema": 1,
+  "kind": "actual-read-only-GitHub-metadata-projections",
+  "recordedAtUtc": "2026-12-08T05:58:53.355Z",
+  "records": [
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/5f418418f90970effa8ad5b4288d21598de321c2",
+      "data": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}",
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/0edd90cfb1e352d18681e041f9414cd7e5330006",
+      "data": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}",
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/matching-refs/heads/mouse/prepare65",
+      "data": []
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/matching-refs/heads/mouse/review65",
+      "data": []
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/matching-refs/heads/mouse/publish65",
+      "data": []
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/ref/heads/mouse/prepare64-windows-review",
+      "data": {
+        "ref": "refs/heads/mouse/prepare64-windows-review",
+        "sha": "416639e4db0058fed2fbe42416db5c2051b6bc54",
+        "type": "commit"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/753e8e21b1745f328fdcc6e77560a59f9349bbf3",
+      "data": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}",
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/matching-refs/heads/",
+      "data": [
+        {
+          "ref": "refs/heads/ci/mouse641-retained-branding-20261126",
+          "sha": "d3d84ca94d94f8122d56c452f0f9262015765451",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/ci/mouse641-windows-drag-evidence-20261126",
+          "sha": "9018cb95bc9be0008f063405acb8405576f0e68b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/3.11.52-workspace-app-runtime",
+          "sha": "5ea669d2ab1a03746d58e724b78a04565e8f7616",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/macos-503-fullwidth",
+          "sha": "acb279d891670945ca25b4a86bcf1384c367fec7",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/mouse606-release",
+          "sha": "cb1d513a161ebcc20b66df422ec76157d47f509d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/mouse608-release-mount-lifecycle",
+          "sha": "5ddb34246446480f190826b17a3a0463b1bd8a05",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/mouse629-windows-draft-release",
+          "sha": "60cff32aa92fa1366070222f629543d11258ef85",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/mouse629-windows-modern-release",
+          "sha": "7dfc0ff14f79d1f87f922629df2b62bb7353aab4",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/mouse629-windows-publisher",
+          "sha": "e9d3ced50fc4752431f5de1a039f23cc09c9b37d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/patch-500-update-harness",
+          "sha": "f13c5198753356e38bcacc52215fe7545a1b1ab9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-macos-arm64-20261113",
+          "sha": "bcbc9dd8dd7659fef75522e07dbb27de8383e2a2",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse607-logo",
+          "sha": "da0e5b165fecaaf6486d3dbb2a57e994225aeefa",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse608",
+          "sha": "33701023708c66b10f30913e7c73869b0d8e5c4b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse609",
+          "sha": "4045ee0fe392a66ff6ccc039bd191ce7c19d2fa4",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse610",
+          "sha": "22d9a851ff870a548cd32ec38d3c36044d46a13e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse611",
+          "sha": "1b39247f11373463f854e84f779d50c64fbd403c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse612",
+          "sha": "998e308c5fc23cb24f8f686ab87a841dc8b3956c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse612-ai-safety",
+          "sha": "131afbc8d7f14c49580bbde6a2d87ccc756cd958",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse613-tabs",
+          "sha": "19ae3d07267a96bdd13b358a26e41c455c5979ee",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse613-workspace",
+          "sha": "9ad0ba9981e9eb163412abb6b613185dcfc4da14",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse614-ai-fullscreen",
+          "sha": "6dd4be3f01b8ddf325698027a01b4046044edf04",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse615-burrow-footer",
+          "sha": "8c379ccd8316fa1d407a2fce59c4e35ada2d9259",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-mouse616-controls",
+          "sha": "38ed0ea76d864d1b29990e5b421b940675ee6525",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-trader-501-ancestor",
+          "sha": "0ff164ba3745af4cd55f66311cf30c79030f17bb",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-trader-501-exact-sha",
+          "sha": "c0d6a307299048f40f6c6c9f9abfa44d6032c9ef",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-trader-501-fixed",
+          "sha": "f1cf49ac163da6be032af1d7d627fc00d8b6e15d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/publish-trader-502",
+          "sha": "b658ac6290a8f1037026bc730562496da62f50cd",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-601-compact",
+          "sha": "112df9211cf79c00cd692be1bffdc97a082f36d6",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-602-release",
+          "sha": "87ac2202bbb9e47728f825b7b4767305e480718f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-603-release",
+          "sha": "1bea342028120fa56473fc35e96cd93e2356a60b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-604-release",
+          "sha": "6928bfb5487894ef7f5d9036bc7a77bba1377f9e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-605-release",
+          "sha": "d03269381502e01a9617e996864361fcd9030acd",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/quadro-browser-600",
+          "sha": "dfc7d15be47cc16b0a369dd46e0c240078c4d81a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/retry-trader-501-harness-v2",
+          "sha": "4fa09ae5b0d34770b6cc058ad29b1810d53ecb00",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/codex/trader-os-release-channel",
+          "sha": "cb31ab842b3ef0eb99432cc35867bad93d0c1c2b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/diagnostic/mouse637-mac-performance-trace",
+          "sha": "c3be31ceaeb84e9c9d7824a520e097ef2676e98c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/feat/mouse639-adblock-publisher-20261125",
+          "sha": "3b94e511a4b6d81a3fee5c9b6470b3cbe4c9a362",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/3.11.53-package-integrity",
+          "sha": "3e7408cb3aa4ef62623ce14dbe1b883c5fc22418",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/chrome-437-recovery-publication",
+          "sha": "1a2c475a83ddd233b62da46b713c1933d478840b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse631-dual-publish",
+          "sha": "29cd71396f7adb4269edb5ed070bba96a6ce4e12",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse632-windows-canonical-checkout",
+          "sha": "cdad06b595d6e4cef9ebdca69af284e14849b157",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse633-linux-display-parity",
+          "sha": "300411c76b4dbb14d351b5c9b7737c0d7b20e5ef",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse635-publish-native-proof",
+          "sha": "580af043d55852361c40e69c103527fa95a9e86b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse636-three-platforms",
+          "sha": "bbefb9ead612a28ed1de75a8abc43d9baf1541f3",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse637-linux-xprop-20261122",
+          "sha": "5df1f8828d7efa0c3e0c19c78ce7080a6636e7f8",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse637-mac-feature-readiness",
+          "sha": "129c7a3f3cd2e4c3166e25703015912e20aee7e6",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse637-mac-retained-event-diagnostics",
+          "sha": "e047949560bf49176357bc001a1401bbddefcf4e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse637-macos-performance-observation",
+          "sha": "5aa8132fcff56a21035d41a5ba2ccf1d1c15832e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse638-browser-control-evidence",
+          "sha": "d39b700baaa8fd97e09d1b71a448d7ff30174b75",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse638-integer-nora-contract",
+          "sha": "520526385558a0d24986260c77c86396132fb237",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse641-edge-native-evidence-20261126",
+          "sha": "95c91b1854e7e109c966e94a4332bee732eec7e2",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse641-library-geometry-20261126",
+          "sha": "3a9029003fc686eabc636eb2d3e806d6d712926a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/fix/mouse642-publisher-20261127",
+          "sha": "223b3c4d2351ba3544e1b28b31e9d866b467f266",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/main",
+          "sha": "13ed6dddd0122a6454903eec72fc7d15dc5dc27a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse-626-final-accepted-packages",
+          "sha": "dfb05698aa1a89b3e4f8e8d99cea3cb79efb7d32",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse-626-verified-release",
+          "sha": "a37a6fbcfe5fd31a5589d2714505cc0392908b4e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/6.0.44-mac-publisher",
+          "sha": "5278337f97dd892e7f0587b32ea22df054324eeb",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/645-release",
+          "sha": "3518e5dfd21111c67f28df5a3e92c3ea0f6dceb7",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-clear-library-evidence",
+          "sha": "e67422e70897ad76409edce69bc037652f45a09b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-durable-rtc-and-lineage",
+          "sha": "7b19ac566f090fb589d90670db5f7935d442341e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-mac-harness-activation",
+          "sha": "dc2ed5910dbd673b7d90b888477f6668e9a5e9db",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-mac-harness-derivative",
+          "sha": "eb3978346e722bc05aba7cfc1bb7cd5d3df62bf8",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-native-evidence-fixes",
+          "sha": "369857d337d433efd007547bbabee8fc171ca924",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-published-checkpoint",
+          "sha": "37278878b27f85d9c13ad0f49b23b841063d20b2",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-publisher-preparation",
+          "sha": "0c01a5e2bf0626fb3f8a40a1dd18aea4737a5626",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/646-verified-pair-3b697",
+          "sha": "ecb2784a7e8dfb045f1362e94f4f9a96499986d7",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/647-publisher",
+          "sha": "6973690b0ad8a46276af9eaf55da93d2a6bce04f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/647-source-lifecycle",
+          "sha": "bcb077063a204b98ba37f1ca3d317d920a76b8e5",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/647-structured-import-31d939",
+          "sha": "63fcab836b31400acfc82a21c611fdffe68e2a2e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/647-task-source-copy",
+          "sha": "253d0702880809f1018e0be12d91aa61ad8d898d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/audit60-android-publication",
+          "sha": "dc3c8e1c7f9d90b61c185d791e395f34f5a3af89",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/audit60-macos-publication",
+          "sha": "618958a1bf379eac4032197ee86be67a0d898840",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/audit60-signed-source21",
+          "sha": "b5984518caf1afb654bc6d3bbbc1b62d10b05313",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/inspect64-windows-native",
+          "sha": "6201bcc933d7b71a3f8a3821c1f95fc96d48757e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/macos-port48-online",
+          "sha": "326c43212dc9e00cac76c0a4e56ec58337244753",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/prepare64-macos-publisher",
+          "sha": "7f34854a78f215eef524cd8bdf45b3ec661d4c4f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/prepare64-windows-diagnostics",
+          "sha": "aea7a1b31ab45b4c0062ed7db25d3f8dddb59c4e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/prepare64-windows-publisher",
+          "sha": "762624b93db92a63140707c9b45e4ae121a760ce",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/prepare64-windows-review",
+          "sha": "416639e4db0058fed2fbe42416db5c2051b6bc54",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish-tv-1",
+          "sha": "5acf7bf4cc0ef1cf4b550194b51cba39d3573657",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish49-scrcpy",
+          "sha": "025f6597471b72532e0fec4bd09cd6ad373b6903",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish50-easy-connect",
+          "sha": "e6dd885794b3fdbdc10dd1045b124204eff86302",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish51-control-route",
+          "sha": "e0ae38d147b55bbfd0e30201b2cbb82497e4d037",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish52-stable-setup",
+          "sha": "0b5b79a2ed3b13f65436ff9e4cf237cc9c8f86a9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish53-home-preview",
+          "sha": "42157dd68c3179eb3ad75c6eae30691b333b3a9b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish54-android-home",
+          "sha": "22ca006ed47f192a21092d43af68b5d69247cf6d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish55-android-home",
+          "sha": "598e2d891e911ea960d1b4f8150f48eb10ef3dd6",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish55-macos-preview",
+          "sha": "7476ddc7c9acf39578350b5d309b11db2e7226bc",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish56-desktop",
+          "sha": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish57-android-home",
+          "sha": "6b0fd3f8c773a4bd39579fd2de7438795cd55125",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish58-android-mac",
+          "sha": "864fe5e7f3697d5b63f86b1e90f245e42e8aa77e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish59-tv-only",
+          "sha": "7c61d2a68a54ab7c30ea4f6c7db1bee206085533",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish60-ui",
+          "sha": "3af094d1eb6e6a0fa9ac95f3a0e77f05c0da7f31",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish61-android",
+          "sha": "ff5f30195d96ef5d008f54cc8d6de92d7786f109",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish61-macos-ui",
+          "sha": "4fbdea9fdb61c9da09893c5d7f7400a73f34f728",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish62-android",
+          "sha": "e1f3613c64133f9075d34e835885e8cbea4e4a8b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish62-macos-ui",
+          "sha": "dafae798d9ad8b4021e37cc05deda6b909a0dcad",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish63-android",
+          "sha": "579e3e2326e9fb3dbd5bf305a9a92e699c829ec4",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish63-macos-input",
+          "sha": "0fecb8bee2aaa06a6715673b5f5d9e71efa898c1",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/publish64-macos-tools",
+          "sha": "e7189de4f62763215ad0aa8458922505db39636a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/review59-avatar-collection",
+          "sha": "03358fe88687aba09c3c391a99594c291b3969b5",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/review59-remote-desktop-off",
+          "sha": "9c070ba670c911d4aa76955e5323e2f5c896d925",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/review62-source8-verification",
+          "sha": "e0dc965f34c1e66acaaf5fe3bfd53223c918ea42",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify-tv-1",
+          "sha": "435b9f9567f64386f889a8c4e2d4404f5754886e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify50-public",
+          "sha": "1280d2d3cd09691bdf3400c3bdef9f4f79ae5709",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify54-published-android",
+          "sha": "fcf534b7d60413f7dd1c1be5f5868dbd208cc25a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify56-macos-public",
+          "sha": "bb9f58fbff294f34a6c3aa4baac8784af6a99308",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify56-windows-public",
+          "sha": "bf2b88d6d6d9eeaf487ae45564f53a4aea4ad18e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse/verify57-public-delivery",
+          "sha": "507183adde5fefcacb0274762d3d46fc063c0080",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse627-fixed-panel-publication",
+          "sha": "14fadbc0a2ff7a865c14f12c930f679565486ba9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse627-publication",
+          "sha": "cae26f556c470b438de4908e819d9899c8e61f6d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse628-helper-path",
+          "sha": "494692d369ae326035fee34c28560b3df2108c0f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse628-pin-attempt2",
+          "sha": "245f54ea787b7fc539505a2855d1f9f890b1bc23",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse628-publisher-preflight-fix",
+          "sha": "61cef865f7c34d1dbcbded363b465d5bca5c7df9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse628-verified-release",
+          "sha": "cfbccebf854a7af825a262c7ec81f90d14e729f2",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse630-publish-391221",
+          "sha": "99a75794eeda640fee436a68f82e326453c89649",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse630-publish-verified",
+          "sha": "5ba18e2731924bf10ce92bcbc10c101e87904d2c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse646-keychain-evidence",
+          "sha": "aec5bba0bee85424ba381ba8f2ad0edaa14b13b0",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse646-keychain-helper-import",
+          "sha": "1d59327b764f10d78185a083509a4920993d7736",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse646-macos26-verification",
+          "sha": "1970fb1dc5a07daec18cc008dcd0615f91774c12",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse646-native-keychain-proof",
+          "sha": "14246f158a5266ea6697c9fe49b4b7b858ffa3d2",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/mouse646-release-notes",
+          "sha": "ddb76afc16402010b18c645e6ca01e4da6ae2f15",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/ops/hold619-owner-tab-steer",
+          "sha": "7c509f7c724f0c9aea0b3601928e91c18e5843ea",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/prepare/mouse638-ordered-publisher",
+          "sha": "ba4e0e29589fcb3396e9678115bf58819e45612a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/3.11.51-autonomous-self-build",
+          "sha": "7ff0faf78e4328a526e5edd1306b27e3e9c6bed9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/3.11.53-native-workspace-apps",
+          "sha": "c680e3662eaf74a457ab76bf2c699c14eb157943",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse-6.0.37-combined",
+          "sha": "edf49fdf8e8c70b62d03c8c8a02a6a00997b7985",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse-617-owner-chrome",
+          "sha": "70da73e11b4560b7ae35969edf8ff6cf2b5dbb4a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse-629-verified",
+          "sha": "8712b748c0d2121063f951d1e2647b7145a382cf",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse617-owner-ui",
+          "sha": "9d8e8c371a6e1d7ac3a080081ea9a8fbbf2169dc",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse618-burrow",
+          "sha": "58fd56b1d9c8cb57ab69c74d764f2477274dfe95",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse619-complete-ui",
+          "sha": "56af2d2ad6bb10b2f14e7565d0becfede8a74b18",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse619-native-emoji",
+          "sha": "5276c3fe71260d4e771c2fa4e092306a3137fe04",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse620-local-library",
+          "sha": "6c3ee51122614ef589fae5cdc81af977ba383094",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse621-desktops",
+          "sha": "2c8c48181ea76e81711fb0c3a5f61daafaa8a65f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse622-verified",
+          "sha": "18602acebfe671bc48d04c0b4ae32188bddb6dae",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse623-verified",
+          "sha": "a35596765069f5b672c8c994786037140ab5a488",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse625-verified",
+          "sha": "61c04dea4d4e80b2c09b49a086352600cb908a03",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse632-owner-fixes",
+          "sha": "ea9cab0083e884fb15025c8a95c38fe045e2e68a",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse633-desktop",
+          "sha": "af34de74d0ba96a986b1c2c26650eb6b2d65789e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse634-desktop",
+          "sha": "0ef0ba1bf324701a9f8dfb940457b9f6030f1706",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse635-agent-chat-and-panes",
+          "sha": "27905032e0410237408bc0b0f2b4863019cdb583",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse638-linux-b9d243d",
+          "sha": "232ff645c846800ae131d085b71e38758f370dc1",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse638-macos-b9d243d",
+          "sha": "29f05606b4449a410a3c897cacd03a82c4f8327f",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse638-windows-b9d243d",
+          "sha": "f79cbffdcaf46d5a1036f2c8fcee23843966d94e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse639-linux-20261125",
+          "sha": "3f2d840fe4efe080193dcbf40de36b148c03b2e0",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse639-macos-20261125",
+          "sha": "17da31a93bdfe196a87d46fd5202618ad687a30b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse639-windows-20261125",
+          "sha": "ac948e1e70be44f1d691d8e1aa0871cc6b0d918c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-linux-publish-20261126",
+          "sha": "08be35e0ebdc1ab08cddc45aac81514ff0364976",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-macos-publish-20261126",
+          "sha": "fa43afb43ba07fe58555a6340dd6c119a88b3523",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-native-ledger-20261126",
+          "sha": "7cdc0d353f10abcb222907ca17de9c74ab0f0f6e",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-settings-20261126",
+          "sha": "10237882a2c2b80ad821c325aaf0619e7e5f6d81",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-update-receipt-20261126",
+          "sha": "2a14639bfe5900bf046647f09ec237af9be767a1",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-windows-publish-20261126",
+          "sha": "2bc9cb4297aa723c575a8a8e8fa5cd3c8f578d51",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse640-windows-receipt-20261126",
+          "sha": "8fe985705f0a24e25902411e169339a74cd4d4f8",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse641-linux-activation-20261126",
+          "sha": "0142230fdc79524520191349302042cb73393215",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse641-macos-3a32e02",
+          "sha": "aed0065c5ba5829d770d65e2ba7685b992f9fa6d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse641-native-evidence-refinements-20261126",
+          "sha": "a0e4d000c5cfb33f27b48c995f31c2bba8da77ff",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse641-publisher-preparation-20261126",
+          "sha": "662db25bca45d0a80d5638feddb76fd5ca94209c",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse641-windows-activation-20261126",
+          "sha": "6c665351ac750304b940143ea25a82b7cf472d53",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-controls-gate-20261127",
+          "sha": "b142931d51f24d35a400cb012257eb3f5cdf6ba9",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-empty-field-evidence-20261127",
+          "sha": "c7285fb86e9bf4bf1fb840d4cf2e35115bb0a26d",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-linux-publish-20261127",
+          "sha": "081563b7f9fe6f2b69b7bc632748fd861375dbc0",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-macos-publish-20261127",
+          "sha": "c16e25daa490900d113cfca73bb1ac5c36d22099",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-paragraph-undo-20261127",
+          "sha": "9f9cf483d4b12e4d144be46c18e59219be9d8f12",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse642-windows-publish-20261127",
+          "sha": "4e3d2cf0d0c414dd8637b272703d11aee6bbf073",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse643-mac-only-20261127",
+          "sha": "49e74aa5702235df22ed7f0e926b4caff7dca22b",
+          "type": "commit"
+        },
+        {
+          "ref": "refs/heads/release/mouse643-verified-mac-20261127",
+          "sha": "eb6c07cbc9478646e6bd36aff4c6705962629dbc",
+          "type": "commit"
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/416639e4db0058fed2fbe42416db5c2051b6bc54",
+      "data": {
+        "sha": "416639e4db0058fed2fbe42416db5c2051b6bc54",
+        "tree": "1ca88f7cf8d430c83e2f244d06a70b49679258d8",
+        "parents": [
+          "b1f103586d799aa9191dd9574e36dda4d8cb030d"
+        ]
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/e28fe3ceb732e67d5cb0abf322b01862e22f6a54",
+      "data": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}",
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/contents/tools/mouse665-windows-publish.py?ref=13ed6dddd0122a6454903eec72fc7d15dc5dc27a",
+      "data": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "errorCode": "NOT_FOUND"
+      }
+    }
+  ],
+  "noLogsOrArchives": true
+}

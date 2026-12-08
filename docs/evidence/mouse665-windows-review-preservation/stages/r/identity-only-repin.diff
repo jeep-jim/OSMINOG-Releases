@@ -1,0 +1,44 @@
+--- original-r/.github/workflows/review-mouse665-windows-source.yml
++++ candidate/.github/workflows/review-mouse665-windows-source.yml
+@@ -33,7 +33,7 @@
+         uses: actions/checkout@v4
+         with:
+           repository: jeep-jim/OSMINOG-Releases
+-          ref: e83344956f71d3173503ae153720335e69728e73
++          ref: 5dd107e92bf09232636bacbd52551a2d6967c988
+           path: frozen-publisher
+           persist-credentials: false
+       - name: Read the exact complete Windows source
+--- original-r/tools/mouse665-windows-source-review.py
++++ candidate/tools/mouse665-windows-source-review.py
+@@ -19,7 +19,7 @@
+ import time
+ import zipfile
+ 
+-READER_COMMIT = 'e83344956f71d3173503ae153720335e69728e73'
++READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
+ RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
+ SOURCE_REPO = 'jeep-jim/OSMINOG'
+ REVIEW_BRANCH = 'mouse/review65-windows-source'
+--- original-r/tools/test_mouse665_windows_source_review.py
++++ candidate/tools/test_mouse665_windows_source_review.py
+@@ -76,7 +76,7 @@
+ 
+ class SourceReadbackOriginals(unittest.TestCase):
+     def test_frozen_publisher_and_exact_new_schema(self):
+-        self.assertEqual(R.READER_COMMIT, 'e83344956f71d3173503ae153720335e69728e73')
++        self.assertEqual(R.READER_COMMIT, '5dd107e92bf09232636bacbd52551a2d6967c988')
+         self.assertEqual(P.WORKSPACE_JSON, WORKSPACE_JSON)
+         self.assertEqual(P.NATIVE_MENU_JSON, MENU_JSON)
+         self.assertEqual(len(P.WORKSPACE_MEMBERS), 28)
+--- original-r/verify-mouse665-windows-publisher-proofs.py
++++ candidate/verify-mouse665-windows-publisher-proofs.py
+@@ -13,7 +13,7 @@
+ from pathlib import Path
+ 
+ PUBLISHER = ('tools/mouse665-windows-publish.py', 'fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c')
+-HELPER_SHA = 'd7d36b5f4eac2f43a88d0b408d0b5eda1f5825a0c5eee5c324eaae86951ac233'
++HELPER_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
+ JOBS = {key: ('windows-latest' if key == 'fresh-windows' else 'ubuntu-24.04')
+         for key in ('preflight', 'prepare', 'fresh-windows', 'publish', 'website')}
+ ARTIFACTS = {'prepared': ('publisher-prepared', 'prepare'),

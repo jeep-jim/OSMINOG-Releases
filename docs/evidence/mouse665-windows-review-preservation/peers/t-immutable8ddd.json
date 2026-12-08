@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "immutable-T8ddd-final-audit-semantic-peer",
+  "recordedAtUtc": "2026-12-08T06:37:55.741859+00:00",
+  "status": "SCOPED_STATIC_PASS",
+  "commit": "8ddd093f172a501840a254af209bda3a6ac90562",
+  "parent": "7e62b7af3de236c61178705434238cb14d283498",
+  "tree": "f82c5ab6ba8a95e6584b9ec8fcb4400db4fd83c1",
+  "comparedHistoricalT": "7beff35006e6c5c8b2637e70820ed976a9effca4",
+  "contract": {
+    "path": "tools/mouse665-windows-final-report-contract.json",
+    "size": 34472,
+    "sha256": "c72129a3d3d60bd286e77b34893c209a63464914ee7fc345689726f0814b95ae",
+    "changedJsonPaths": [
+      "/authorities/frozenPublicationReviewerCommit",
+      "/authorities/frozenPublisherCommit",
+      "/authorities/frozenReviewerCommit",
+      "/authorities/publicationReviewer/commit",
+      "/authorities/publicationReviewer/sha256",
+      "/authorities/publicationReviewer/size",
+      "/authorities/publisher/sha256",
+      "/authorities/publisher/size",
+      "/authorities/publisherRawReviewer/sha256",
+      "/authorities/sourceReviewer/commit",
+      "/authorities/sourceReviewer/sha256",
+      "/crossBindings",
+      "/publisherExport/requiredRaw",
+      "/sourceExport/requiredNativeMenuRelativeMembers",
+      "/sourceExport/requiredNativeRelativeJson"
+    ]
+  },
+  "semantics": [
+    "Assembler source diff changes only frozen CONTRACT and HASHES identities from previous7beff; no acceptance, original-byte, owner, deadline or physical-device guard was weakened.",
+    "Contract contains all56 original member names, including all4 positive sequences and3 original negative input receipts;28 required JSON exported for each source/fresh native root.",
+    "Existing test loops now require56 rather than41 total originals and bind the new publisher/source helper hashes; missing-original refusals remain.",
+    "Last publication-review result artifact remains metadata-only as before; no extra recursive archive gate introduced."
+  ],
+  "originalAuthorRecord": {
+    "path": "tools/mouse665-windows-final-audit-tests.json",
+    "size": 11649,
+    "sha256": "7bbeaa270547f22d56e3c34a768861b80832df113705ecd8ddae33c064e17ff7",
+    "runtime": "functions.exec V8",
+    "synthetic": true,
+    "reportedTests": 91,
+    "reportedPassed": 91,
+    "reportedFailed": 0,
+    "recordedGeneratedAtUTC": "2026-12-08T06:29:04.964Z",
+    "all9InputBytesAndGitBlobsMatched": [
+      {
+        "path": "tools/mouse665-review-transport.cjs",
+        "size": 23552,
+        "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92",
+        "blob": "f1c423ba1b75b52870abdbadb652194e62147968"
+      },
+      {
+        "path": "tools/mouse665-windows-final-report-contract.json",
+        "size": 34472,
+        "sha256": "c72129a3d3d60bd286e77b34893c209a63464914ee7fc345689726f0814b95ae",
+        "blob": "0cc7a47fa8cb267066c16a069e65ca1a600e2796"
+      },
+      {
+        "path": "tools/mouse665-windows-final-audit.cjs",
+        "size": 63192,
+        "sha256": "24c90695b98bd91c4bcd89eacc741161c09a1c25b8dead809a4d53d8f06886a9",
+        "blob": "ca8aeaee9b2138c42c0d1ef1e3a1a28eb98b8c56"
+      },
+      {
+        "path": "tools/mouse665-windows-final-audit.test.cjs",
+        "size": 36263,
+        "sha256": "1ea9de1f4330f78372471f244621888beaf404cc44e69d3243acae0b4c161089",
+        "blob": "0766135431c48956de502708b7804a16c0b91c60"
+      },
+      {
+        "path": ".github/workflows/review-mouse665-windows-source.yml",
+        "size": 2760,
+        "sha256": "6696f1762cf7038ce3f372631fcc6ca613518d9b21d5f7c8470609573cf6b394",
+        "blob": "19517aa444c7ae77ff90c0711df8c0b34dc5edc3"
+      },
+      {
+        "path": ".github/workflows/review-mouse665-windows-publication.yml",
+        "size": 3529,
+        "sha256": "03a939ed275879ecc29d1e6b957050f183ffbc72a99e7f9b3622295e683bf2cc",
+        "blob": "86dd8ac58762e492614c9f2444b45c9c0f25d8bc"
+      },
+      {
+        "path": "tools/mouse665-windows-source-review.py",
+        "size": 31700,
+        "sha256": "d7d36b5f4eac2f43a88d0b408d0b5eda1f5825a0c5eee5c324eaae86951ac233",
+        "blob": "5e8a142e85a4d9a679e074b787c84c45ca9c5e0e"
+      },
+      {
+        "path": "tools/mouse665-windows-publication-review.py",
+        "size": 37203,
+        "sha256": "9064cc818d81c1b8ad7ab095c5fc5fdbd61290fb46ec712485ba88dd1abc931e",
+        "blob": "1e3063a2b3a13e9a5cdefbe74534c066d45f1582"
+      },
+      {
+        "path": "tools/mouse665-windows-publish.py",
+        "size": 73545,
+        "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+        "blob": "1143f3f6259e8144cae56ac3f468c7a9682d423a"
+      }
+    ],
+    "rerunByReviewer": false,
+    "actualSourceAccepted": false,
+    "actualPublicationAccepted": false
+  },
+  "historicalRecordPreserved": {
+    "commit": "7beff35006e6c5c8b2637e70820ed976a9effca4",
+    "path": "tools/mouse665-windows-final-audit-tests.json",
+    "size": 11649,
+    "sha256": "e39ba02b71e18b601e36b0cd82c22d46383545bfbeb907d8511fcf2d5b84513b"
+  },
+  "futureT2RepinRequirements": [
+    "Use actual remote P3=5dd107e92bf09232636bacbd52551a2d6967c988, R=0af3998ee01c2d7ebeff51a5fd94657ba8e18d79 and Q=f2ce6282869e40ce75994b3d63974637768ce167; Q closure was reported by root, not fetched again by this reviewer.",
+    "Bind source H54817ad9, SWc10bf39b, wrapper7d7780d0, Qhelper7b302c71 and Qworkflow98c10eba, plus unchanged publisherfcd4b915/site/publisher-workflow/decoder.",
+    "Update contract authority size/hash and assembler CONTRACT/HASHES, actual-helper test literals and documentation together.",
+    "Keep original7beff and8ddd author reports as historical records; generate any new repinned execution report only from actual new execution, not by replacing hashes in old PASS."
+  ],
+  "scopeLimits": [
+    "Existing immutable owner checkpoints only; no new code/ref writes, native run, ZIP or job-log fetch.",
+    "Current91 record was read and its nine inputs verified, not independently rerun.",
+    "No final audit was assembled from actual accepted source/public evidence in this task."
+  ],
+  "publicationStatus": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAllowed": false,
+  "exportSchema": {
+    "workspaceJson": 20,
+    "workspaceMembers": 28,
+    "menuJson": 8,
+    "menuPng": 20,
+    "menuMembers": 28,
+    "menuPositive": [
+      "button",
+      "shortcut",
+      "alt-ctrl-s",
+      "alt-repeat-ctrl-s"
+    ],
+    "menuNegative": [
+      "alt-only",
+      "ctrl-alt-no-s",
+      "disabled-ctrl-alt-s"
+    ],
+    "requiredOriginalMembersPerNativeRoot": 56,
+    "requiredNewJsonPerNativeRoot": 28,
+    "exactPublisherMemberSetsMatched": true,
+    "sourceAndFreshRequiredRawMatched": true
+  }
+}

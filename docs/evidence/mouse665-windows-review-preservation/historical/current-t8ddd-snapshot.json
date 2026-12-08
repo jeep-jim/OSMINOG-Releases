@@ -1,0 +1,36 @@
+{
+  "observedAtUtc": "2026-12-08T06:33:08.374599+00:00",
+  "commit": "8ddd093f172a501840a254af209bda3a6ac90562",
+  "files": {
+    "tools/mouse665-windows-final-audit-tests.json": {
+      "size": 11649,
+      "sha256": "7bbeaa270547f22d56e3c34a768861b80832df113705ecd8ddae33c064e17ff7",
+      "blob": "c18d7eea93b51c7f1d62d397380b524b4d567210"
+    },
+    "tools/mouse665-windows-final-audit.cjs": {
+      "size": 63192,
+      "sha256": "24c90695b98bd91c4bcd89eacc741161c09a1c25b8dead809a4d53d8f06886a9",
+      "blob": "ca8aeaee9b2138c42c0d1ef1e3a1a28eb98b8c56"
+    },
+    "tools/mouse665-windows-final-audit.md": {
+      "size": 15385,
+      "sha256": "e77d9cfeaa74f89fdd265ec62185d5c44a763b75778362c695c973d6de3f61d1",
+      "blob": "e3dc70f4125e1adf60bcb63179bec3a8ad688da6"
+    },
+    "tools/mouse665-windows-final-audit.test.cjs": {
+      "size": 36263,
+      "sha256": "1ea9de1f4330f78372471f244621888beaf404cc44e69d3243acae0b4c161089",
+      "blob": "0766135431c48956de502708b7804a16c0b91c60"
+    },
+    "tools/mouse665-windows-final-report-contract.json": {
+      "size": 34472,
+      "sha256": "c72129a3d3d60bd286e77b34893c209a63464914ee7fc345689726f0814b95ae",
+      "blob": "0cc7a47fa8cb267066c16a069e65ca1a600e2796"
+    },
+    "tools/mouse665-windows-final-report-contract.md": {
+      "size": 6312,
+      "sha256": "a992d75263f860f43841ebc3907fbf434d4e0e787406033c0444357f268cc595",
+      "blob": "f97ccf3495b9a09ca00af764368281db62fd0dbf"
+    }
+  }
+}

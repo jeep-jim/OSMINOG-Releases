@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "observedAtUTC": "2026-12-08T06:13:48.781019+00:00",
+  "before": {
+    "head": "441939eec3b3b399610739d2a43b049372d8a48b",
+    "status": " M tools/mouse665-windows-final-audit.cjs\n M tools/mouse665-windows-final-audit.test.cjs\n M tools/mouse665-windows-final-report-contract.json\n?? tools/__pycache__/mouse665-windows-publish.cpython-312.pyc\n?? tools/__pycache__/test_mouse665_windows_publish.cpython-312.pyc\n"
+  },
+  "after": {
+    "head": "441939eec3b3b399610739d2a43b049372d8a48b",
+    "status": " M tools/mouse665-windows-final-audit.cjs\n M tools/mouse665-windows-final-audit.test.cjs\n M tools/mouse665-windows-final-report-contract.json\n?? tools/__pycache__/mouse665-windows-publish.cpython-312.pyc\n?? tools/__pycache__/test_mouse665_windows_publish.cpython-312.pyc\n"
+  },
+  "immutableSnapshotCommit": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+  "liveHeadWasNotUsedForPayload": true,
+  "ownerFilesOrIndexWritten": false,
+  "optionalGitLocksDisabled": true
+}

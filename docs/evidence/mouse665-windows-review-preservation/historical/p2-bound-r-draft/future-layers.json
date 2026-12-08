@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "observedImmutableOwnerHead": "7beff35006e6c5c8b2637e70820ed976a9effca4",
+  "layers": [
+    {
+      "stage": "Q",
+      "originalCheckpoint": "fce1066ca3c8d1f04e47c40e9fc6c3fd83683519",
+      "originalParentLayer": "441939eec3b3b399610739d2a43b049372d8a48b",
+      "tree": "82fb86e1937e01462f2e6c7b82a6deb5e7fc4454",
+      "inventory": {
+        "path": "future/q/tree-inventory.json",
+        "bytes": 913749,
+        "sha256": "720deed2fff17f269c3c6e122acd7e3da686409a726ec26e05b2bef77eb639dd"
+      },
+      "changedFiles": [
+        {
+          "path": "future/q/content/.github/workflows/review-mouse665-windows-publication.yml",
+          "status": "M",
+          "mode": "100644",
+          "blob": "d1aab2a22f5d8d767c29e1923f95f3ebde54f3dc",
+          "bytes": 3529,
+          "sha256": "2c8dad4feb1f7600ffbeea77a5dabcbdce2e1c03ee00dd9651afd89eb300ac52"
+        },
+        {
+          "path": "future/q/content/tools/mouse665-windows-publication-review.py",
+          "status": "M",
+          "mode": "100644",
+          "blob": "b95eec3491ecff5d341189ea6726927f26ee7186",
+          "bytes": 37023,
+          "sha256": "f27bce2cee96913866702a6b3b36b82ef82f1a115f6a38211bf2b08a2e9393f5"
+        },
+        {
+          "path": "future/q/content/tools/test_mouse665_windows_publication_review.py",
+          "status": "M",
+          "mode": "100644",
+          "blob": "fb18bc8bee88481d74913876011b026d9bc9e61f",
+          "bytes": 10903,
+          "sha256": "3258d963781ee0251d1b01f6787cff752a8761c3a47f08310788035b763ad23b"
+        }
+      ],
+      "applied": false,
+      "newCommit": null,
+      "requiresRealReturnedCommit": "R2_new"
+    },
+    {
+      "stage": "T",
+      "originalCheckpoint": "7beff35006e6c5c8b2637e70820ed976a9effca4",
+      "originalParentLayer": "fce1066ca3c8d1f04e47c40e9fc6c3fd83683519",
+      "tree": "2f91c34e7b1fbc026770af3e1baf2442f89d236a",
+      "inventory": {
+        "path": "future/t/tree-inventory.json",
+        "bytes": 913749,
+        "sha256": "1d652be2ccc3a0eb62c0b76da34f341a9b4f34e3107f5b4f173852eb95ee613f"
+      },
+      "changedFiles": [
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-audit-tests.json",
+          "status": "M",
+          "mode": "100644",
+          "blob": "f9d806ec81999df5df9a6fdb417816647aea165a",
+          "bytes": 11649,
+          "sha256": "e39ba02b71e18b601e36b0cd82c22d46383545bfbeb907d8511fcf2d5b84513b"
+        },
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-audit.cjs",
+          "status": "M",
+          "mode": "100644",
+          "blob": "e57f0766b6a969d4d6c7d52618671aefbddbcf7f",
+          "bytes": 63192,
+          "sha256": "69a8f804dcfd62ddf48f5d563134450b4c23848c06d4e079b0bbdda81dc7fa57"
+        },
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-audit.md",
+          "status": "M",
+          "mode": "100644",
+          "blob": "766daed808128c762f9e6f811795f939c897ca38",
+          "bytes": 15385,
+          "sha256": "ad67e3216519669a29c6824f9d7f31cf72927047ca45c93b4aa39fd3a777faa6"
+        },
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-audit.test.cjs",
+          "status": "M",
+          "mode": "100644",
+          "blob": "ce71d38d5278a14c8ebd36d96632e21426ba678a",
+          "bytes": 36263,
+          "sha256": "b06b06f8c76209022612e920f80fd92df497201d0c8272f4c9d16b96199a65c9"
+        },
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-report-contract.json",
+          "status": "M",
+          "mode": "100644",
+          "blob": "7ce42e482b29e07e882fdaeb611541b5415e0aee",
+          "bytes": 32673,
+          "sha256": "000c7af297219eea8bc12b942200bd04d17b114fff353969a1db2685f052df2a"
+        },
+        {
+          "path": "future/t/content/tools/mouse665-windows-final-report-contract.md",
+          "status": "M",
+          "mode": "100644",
+          "blob": "e9f8e1ad687684a4e7a1a101b6797d0fbd62abec",
+          "bytes": 6312,
+          "sha256": "f8f6d01cc6bf6660eb05530a03a478b2fe71deac407def72f6838e921bdcc1a3"
+        }
+      ],
+      "applied": false,
+      "newCommit": null,
+      "requiresRealReturnedCommit": "Q2_new"
+    }
+  ],
+  "note": "Use these current committed semantics, not old0edd/753 bodies. Do not build final Q/T before actual returned R/Q commit IDs."
+}

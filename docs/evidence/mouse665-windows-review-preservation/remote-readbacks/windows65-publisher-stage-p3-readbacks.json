@@ -1,0 +1,28 @@
+{
+  "kind": "windows65-publisher-P3-full-remote-readback",
+  "commit": "5dd107e92bf09232636bacbd52551a2d6967c988",
+  "tree": "aca3c0df3c0a2dcdbac1971fc7af5e5eace1fc07",
+  "parent": "46b17fe07e63d5edf69a5bccd14fb75b6c3dcea9",
+  "branch": "mouse/prepare65-windows-review",
+  "originalLocalPublisherFiles": "e83344956f71d3173503ae153720335e69728e73",
+  "wholeLocalSourceTreeRecreated": false,
+  "files": [
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "bytes": 73545,
+      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+      "fullReadbackVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "bytes": 34560,
+      "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451",
+      "fullReadbackVerified": true
+    }
+  ],
+  "fileCount": 2,
+  "totalBytes": 108105,
+  "unchangedPathCount": 5181,
+  "allFullReadbacksAndIdentityVerified": true,
+  "pipelineState": "NOT_READY_DOWNSTREAM_R2_Q2_T2_AND_REAL_SOURCE_GATES_PENDING"
+}

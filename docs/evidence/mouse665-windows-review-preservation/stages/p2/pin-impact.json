@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "kind": "mouse65-committed-p2-downstream-pin-impact",
+  "status": "IMMUTABLE_P2_SNAPSHOT_DOWNSTREAM_REPINS_PENDING",
+  "sourceCommit": "75c75fd3c64a170d779de7f812a221059e3c87ba",
+  "sourceTree": "aadc1bdb59e7350a97c50e60cc02a6fed69aa16f",
+  "publisher": {
+    "path": "tools/mouse665-windows-publish.py",
+    "bytes": 73365,
+    "sha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90",
+    "blob": "edcfc636bbc248a6d297953fd8e51d801a24fbf6"
+  },
+  "publisherTest": {
+    "path": "tools/test_mouse665_windows_publish.py",
+    "bytes": 33942,
+    "sha256": "ba71a96b1ab3066410bb3362373c0d9c11efeaa019c3b1029a6fafd01efd1643",
+    "blob": "7d6ec43e289f3c50faa7695134d214ecda70b3db"
+  },
+  "previousFrozenPublisherHash": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9",
+  "previousWipHashSuperseded": "24a167633b67516b6dbb4d9a37c6327f34eb3ef706b17f544617ce65909d56b1",
+  "declaredEvidenceAdditions": {
+    "workspace": {
+      "json": 20,
+      "log": 1,
+      "png": 7,
+      "total": 28,
+      "prefix": "mouse65-native/owner/",
+      "sourceLines": [
+        57,
+        66
+      ]
+    },
+    "nativeMenus": {
+      "json": 3,
+      "png": 10,
+      "total": 13,
+      "prefix": "mouse65-native/notebook/",
+      "triggers": [
+        "button",
+        "shortcut"
+      ],
+      "imagesPerTrigger": [
+        "closed",
+        "menu-first",
+        "menu-second",
+        "screen",
+        "frozen"
+      ],
+      "sourceLines": [
+        67,
+        72
+      ]
+    },
+    "totalNewRequiredMembers": 41,
+    "basis": "Static source declarations/count arithmetic only; no semantic/native claim. release_audit owns reader linkage review."
+  },
+  "retainedOldPins": {
+    "sourceReviewer.READER_COMMIT": "5f418418f90970effa8ad5b4288d21598de321c2",
+    "postReviewer.READER_COMMIT": "5f418418f90970effa8ad5b4288d21598de321c2",
+    "postReviewer.REVIEWER_COMMIT": "0edd90cfb1e352d18681e041f9414cd7e5330006",
+    "postReviewer.PUBLISHER_SHA": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9",
+    "wrapper.PUBLISHER[1]": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9"
+  },
+  "orderedPlan": [
+    {
+      "stage": "R2",
+      "path": "tools/mouse665-windows-source-review.py",
+      "lines": [
+        22,
+        142,
+        429,
+        440
+      ],
+      "change": "READER_COMMIT -> actual returned P2_new. Rehash full source helper H_new. No import/check semantics change."
+    },
+    {
+      "stage": "R2",
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "lines": [
+        36
+      ],
+      "change": "Frozen publisher checkout ref -> P2_new. Rehash exact workflow SW_new."
+    },
+    {
+      "stage": "R2",
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "lines": [
+        15,
+        16,
+        88,
+        89,
+        90
+      ],
+      "change": "PUBLISHER[1] -> SHA256(actual committed reviewed P2 publisher), HELPER_SHA -> full updated source-review helper H_R2; rehash wrapper W_R2. This adds publisher-byte repinning beyond the prior identical-code plan."
+    },
+    {
+      "stage": "Q2",
+      "path": "tools/mouse665-windows-publication-review.py",
+      "lines": [
+        24,
+        25,
+        31,
+        32,
+        33,
+        36,
+        37,
+        342,
+        343,
+        346,
+        350,
+        352,
+        358,
+        479
+      ],
+      "change": "READER_COMMIT=P2_new; REVIEWER_COMMIT=R2_new; SOURCE_REVIEW_HELPER_SHA=INVENTORY_SHA=H_new; SOURCE_REVIEW_WORKFLOW_SHA=SW_new; WRAPPER_SHA=W_new. Rehash post helper PH_new. Also PUBLISHER_SHA -> exact actual committed P2 publisher bytes."
+    },
+    {
+      "stage": "Q2",
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "lines": [
+        35,
+        42
+      ],
+      "change": "Frozen reviewer ref -> R2_new and frozen publisher ref -> P2_new. Rehash post workflow PW_new."
+    },
+    {
+      "stage": "Q2",
+      "path": "tools/test_mouse665_windows_publication_review.py",
+      "lines": [
+        23,
+        24,
+        26,
+        29,
+        30,
+        31,
+        32,
+        34
+      ],
+      "change": "Repin exact expected P/R commits; existing file/hash linkage assertions remain mandatory and strict."
+    },
+    {
+      "stage": "T2",
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "lines": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        25,
+        27,
+        28,
+        31,
+        33,
+        35,
+        36,
+        39,
+        41,
+        42
+      ],
+      "change": "Set frozenPublisherCommit=P2_new, frozenReviewerCommit/sourceReviewer.commit=R2_new, frozenPublicationReviewerCommit/publicationReviewer.commit=Q2_new; update wrapper/source/post sizes and SHA256 from actual final bytes. Also authorities.publisher.size/sha256 -> exact committed reviewed P2 implementation; old70570/ea26 is superseded by committed73365/11162db6 publisher."
+    },
+    {
+      "stage": "T2",
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "lines": [
+        10,
+        64,
+        66,
+        67
+      ],
+      "change": "CONTRACT size/hash -> updated JSON; HASHES.sourceReviewWorkflow=SW_new, postWorkflow=PW_new, postHelper=PH_new. DECODER and publisherWorkflow remain unchanged."
+    },
+    {
+      "stage": "T2",
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "lines": [
+        95,
+        96,
+        269,
+        270
+      ],
+      "change": "Actual source helper size/hash expectations -> H_new bytes; all existing refusal and binding controls retained. Also exact actual publisher-byte assertion at270 must bind new committed P2 SHA256; do not remove the check."
+    },
+    {
+      "stage": "T2",
+      "path": "tools/mouse665-windows-final-audit.md",
+      "lines": [
+        14,
+        20
+      ],
+      "change": "Record actual newly created P/R/Q authorities and new contract identity; do not label local old SHAs or tests as remotely accepted."
+    },
+    {
+      "stage": "T2",
+      "path": "tools/mouse665-windows-final-audit-tests.json",
+      "lines": [
+        373,
+        374,
+        378,
+        379,
+        389,
+        394,
+        398,
+        399,
+        403,
+        404
+      ],
+      "change": "Preserve old report as historical. After future actual affected controls, record actual new implementation/dependency/test hashes and runtime/result; do not edit old PASS into a claim for new bytes."
+    }
+  ],
+  "explicitNewValues": {
+    "P2_new": null,
+    "R2_new": null,
+    "Q2_new": null,
+    "publisherBytes": 73365,
+    "publisherSha256": "11162db6d28b6d56c4e297ec84734691bb075eddf41cf4555c83e4131c7f3f90"
+  },
+  "requiredPublisherHashConsumers": [
+    "verify-mouse665-windows-publisher-proofs.py:PUBLISHER[1]",
+    "tools/mouse665-windows-publication-review.py:PUBLISHER_SHA",
+    "tools/mouse665-windows-final-report-contract.json:authorities.publisher.size/sha256",
+    "tools/mouse665-windows-final-audit.test.cjs:actual publisher hash"
+  ],
+  "futureSemanticExtensions": "If reviewed source/post/final-audit export code changes to cover the new workspace/menu originals, recalculate those full-file hashes before the staged repin sequence. Do not preserve an old helper hash after semantic edits.",
+  "priorReview": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-publisher-wip-pin-review/report.json",
+    "bytes": 25535,
+    "sha256": "0a017440ec7109db2ec6825085472efebb70197369dcdc7fe3988095526e7e51"
+  },
+  "codeRepinnedHere": false,
+  "testsRun": false,
+  "publicationAllowed": false
+}
