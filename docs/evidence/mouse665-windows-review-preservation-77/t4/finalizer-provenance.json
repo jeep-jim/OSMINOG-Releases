@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t/finalize_stage_t.py",
+  "sourceSha256": "c9a07a85eee0318bb1cb5be04cb5a74888aede6cae8fb26ca2980e9c175a6d13",
+  "candidate": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/finalize_stage_t4.py",
+  "bytes": 12854,
+  "sha256": "a745bcecf69351e80762c682859c8262b80beea59279b0d04626ab3ab893005a",
+  "changes": {
+    "f2ce6282869e40ce75994b3d63974637768ce167": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "b56ef6789f1cd043aec6fdfaa4ce7195a4a3182d": "03c037fb831623e547c681406b23ea46a582f3af",
+    "b53657fc382adc20dc51e32091198e579092211dd0e355ceaad0019192eb6f8e": "404be048313acf27b5f684ce38002737b4e8dda6295d8faf53231a509d111d33",
+    "69dee60e773954253e1b32b062af4ea7c248b71d9d6b4f5a1b3c585d3528d598": "bef22b05d361c31fee84ee10556b71d1116b218df315eb4090bf1f1c309808b6",
+    "e3c16cca71df79033355d8a3df2d3c2b7ff605c31c27f62d8a4f83a57f11fe2d": "43a760b8cdfeea0583776284a3477ae1defbe831314978f910d59737d3996edc",
+    "7bbeaa270547f22d56e3c34a768861b80832df113705ecd8ddae33c064e17ff7": "8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23",
+    "8ddd093f172a501840a254af209bda3a6ac90562": "23d5becec380d15a00099c4a23fa8e35e387187a",
+    "len(base) == 5184": "len(base) == 5277",
+    "== 91": "== 92",
+    ":91": ":92",
+    "91/91": "92/92",
+    "mouse65-final-audit-stage-t-ready": "mouse65-final-audit-stage-t4-ready"
+  },
+  "executed": false,
+  "purpose": "Data-only finalizer after root actual V8; no JavaScript or tests are run."
+}

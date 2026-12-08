@@ -1,0 +1,8 @@
+{
+  "commit": "9d4d70fd1b3aa0b867a329d5fd3d2535207e8456",
+  "parent": "ccf249543c5d9fc6b3f96df0013f572498302a9d",
+  "tree": "9d937158af13b478f999c4f88aa32246dbfdd985",
+  "authorDate": "2026-12-08T09:05:01+02:00",
+  "committerDate": "2026-12-08T09:05:01+02:00",
+  "subject": "Use bounded public timeout observations before Windows65 publication"
+}

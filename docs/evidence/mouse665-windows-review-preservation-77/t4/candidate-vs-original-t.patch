@@ -1,0 +1,104 @@
+--- original-t/tools/mouse665-windows-final-audit.cjs
++++ candidate/tools/mouse665-windows-final-audit.cjs
+@@ -7,7 +7,7 @@
+  */
+ function createMouse65WindowsFinalAudit(options) {
+   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
+-  const CONTRACT = {size:36409,sha256:'f19618b1927a86397e57e75376d31502df24b366b87f617e2550785662bd1852'};
++  const CONTRACT = {size:36409,sha256:'6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095'};
+   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
+   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
+   function sha256(input) {
+@@ -61,10 +61,10 @@
+     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
+     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
+   const HASHES={
+-    "sourceReviewWorkflow": "2c02edfd21fc7881425fb7045116cea9aacc297afada592a2dbaab4b7c9722b4",
++    "sourceReviewWorkflow": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
+     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
+-    "postWorkflow": "872c9dd2d177a555069555dafafdb7a400924e4ffeec7d57cbf80dcf2467f71d",
+-    "postHelper": "ca7134781fdb53c3ead192627c58e1af60a382f82b5204fb24b95ac2c60f30fa"
++    "postWorkflow": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
++    "postHelper": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544"
+ };
+   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
+--- original-t/tools/mouse665-windows-final-audit.test.cjs
++++ candidate/tools/mouse665-windows-final-audit.test.cjs
+@@ -93,7 +93,7 @@
+   function review(f){return api.preflight.reviewApi(f.input,f.execution,f.kind,f.t,'external',{});}
+   const change=(f,key,fn)=>{const v=JSON.parse(f.input[key]);fn(v);f.input[key]=JSON.stringify(v);return f;};
+   test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===32029,'actual helper identity');});
+-  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='441b354c914b59f0dbd04a1f838552b7be7c9714c184a8a936a9a940b3880acd','wrong helper');});
++  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343','wrong helper');});
+   test('Last publication-review result artifact remains metadata-only',()=>{const result=review(runFixture('publication'));check(!('members'in result.artifact),'invented full result ZIP inventory');});
+   test('Failed external review cannot bind a successful-looking transport',()=>{const f=change(runFixture(),'run',r=>r.conclusion='failure');refuse(()=>review(f),/successful exact/);});
+   test('Boolean API run id refused',()=>{const f=change(runFixture(),'run',r=>r.id=true);refuse(()=>review(f),/successful exact/);});
+--- original-t/tools/mouse665-windows-final-audit.md
++++ candidate/tools/mouse665-windows-final-audit.md
+@@ -11,13 +11,13 @@
+ | Input | Bytes | SHA256 |
+ | --- | ---: | --- |
+ | tools/mouse665-review-transport.cjs | 23552 | 365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92 |
+-| tools/mouse665-windows-final-report-contract.json | 36409 | f19618b1927a86397e57e75376d31502df24b366b87f617e2550785662bd1852 |
++| tools/mouse665-windows-final-report-contract.json | 36409 | 6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095 |
+ 
+ The factory independently checks these byte identities before compiling the decoder. The decoder and contract are ASCII. The builder itself is ordinary JavaScript and works in functions.exec V8 without Node, filesystem or network.
+ 
+ The review execution commits are **not** the preparation commit. Source and publication spec children receive their actual later SHA/run/attempt, taken from accepted review status and bound to actual API observations. No candidate or review run ID is compiled into this module.
+ 
+-This Windows65 preparation is local and has not accepted or published a source. Its fixed implementation authorities are publisher `9d4d70fd1b3aa0b867a329d5fd3d2535207e8456`, source/native reviewer `d35a6452004d6cdf3a1051f5f654bc0b9a8c3953`, and publication reviewer `19a6f785a0b27de0ee4ffbdb5896b66ae9da320d`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
++This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `44010e1b141cb13995d8aab24eac197b552ba495`, source/native reviewer `633f0aa3b973f93dfaab18b3c4bd08647eab8622`, and publication reviewer `e4bac27dbfb68765d3cef1c4112edb1b75dafe03`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
+ 
+ ## Actual inputs
+ 
+@@ -127,7 +127,7 @@
+ 
+ The controlled tests exercise the actual frozen decoder and actual committed workflow/helper bytes. API IDs, jobs, transport payloads and small upgrade envelopes in these tests are visibly synthetic. Controls cover substitutions, incomplete metadata, wrong attempts/runners/repositories, timestamp/BOM and original hashes, raw base64/UTF8/JSON, envelope/member/startup identities, installed byte comparison, numeric serialization and final pending behavior.
+ 
+-The Windows65 audit has **85/85 controlled tests** executed in functions.exec V8 against the exact dependency bytes above. Owner tests reject mismatched source, execution, package or installed binary; missing integrated owner acceptance, altered owner-summary hashes, missing inventoried files and unexported dynamic JSON; and physical-device claims. The standalone signed56 tests additionally reject an unsigned fixture, Boolean-only nested verdict, missing migration acceptance, absent or substituted process-chain JSON, changed inventory members and mismatched source/execution/candidate/installed bytes. Capability tests reject Boolean/string/non-integer substitutes for the observed integer version. The decoder has a separate **86/86** report. These are implementation-control results, not real source/native/publication evidence.
++The adjacent mouse665-windows-final-audit-tests.json records the actual controlled test execution, runtime, counts and exact fileInputs for this preparation. The original 92-control report from immutable checkpoint 23d5becec380d15a00099c4a23fa8e35e387187a (SHA256 8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23) is preserved separately as historical evidence and does not validate these repinned bytes. Owner tests reject mismatched source, execution, package or installed binary; missing integrated owner acceptance, altered owner-summary hashes, missing inventoried files and unexported dynamic JSON; and physical-device claims. The standalone signed56 tests additionally reject an unsigned fixture, Boolean-only nested verdict, missing migration acceptance, absent or substituted process-chain JSON, changed inventory members and mismatched source/execution/candidate/installed bytes. Capability tests reject Boolean/string/non-integer substitutes for the observed integer version. The decoder has a separate **86/86** report. These are implementation-control results, not real source/native/publication evidence.
+ 
+ No complete fake native acceptance graph is generated. Complete successful final assembly awaits real accepted source and publication evidence. Node, Python, Windows, browser, package downloads and external API requests are not executed by the test module.
+ 
+--- original-t/tools/mouse665-windows-final-report-contract.json
++++ candidate/tools/mouse665-windows-final-report-contract.json
+@@ -10,8 +10,8 @@
+   "authorities": {
+     "sourceRepository": "jeep-jim/OSMINOG",
+     "releaseRepository": "jeep-jim/OSMINOG-Releases",
+-    "frozenPublisherCommit": "9d4d70fd1b3aa0b867a329d5fd3d2535207e8456",
+-    "frozenReviewerCommit": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
++    "frozenPublisherCommit": "44010e1b141cb13995d8aab24eac197b552ba495",
++    "frozenReviewerCommit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+     "publisher": {
+       "path": "tools/mouse665-windows-publish.py",
+       "size": 74190,
+@@ -25,21 +25,21 @@
+     "publisherRawReviewer": {
+       "path": "verify-mouse665-windows-publisher-proofs.py",
+       "size": 12810,
+-      "sha256": "bc3a8967e5c7b3f69585b388fb303829e7a4ae643e36edd516e147c80566d41c"
++      "sha256": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a"
+     },
+     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
+-    "frozenPublicationReviewerCommit": "19a6f785a0b27de0ee4ffbdb5896b66ae9da320d",
++    "frozenPublicationReviewerCommit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+     "sourceReviewer": {
+-      "commit": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
++      "commit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+       "path": "tools/mouse665-windows-source-review.py",
+       "size": 32029,
+-      "sha256": "441b354c914b59f0dbd04a1f838552b7be7c9714c184a8a936a9a940b3880acd"
++      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343"
+     },
+     "publicationReviewer": {
+-      "commit": "19a6f785a0b27de0ee4ffbdb5896b66ae9da320d",
++      "commit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+       "path": "tools/mouse665-windows-publication-review.py",
+       "size": 37832,
+-      "sha256": "ca7134781fdb53c3ead192627c58e1af60a382f82b5204fb24b95ac2c60f30fa"
++      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544"
+     }
+   },
+   "sourceExecution": {

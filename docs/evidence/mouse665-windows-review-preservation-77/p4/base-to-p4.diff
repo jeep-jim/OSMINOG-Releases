@@ -1,0 +1,178 @@
+--- a/tools/mouse665-windows-publish.py
++++ b/tools/mouse665-windows-publish.py
+@@ -73,6 +73,12 @@
+     'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
+     for trigger in NATIVE_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
+ NATIVE_PROOF_MEMBERS |= {'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS}
++SYSTEM_MENU_POSITIVE = ('button', 'ctrl-alt-s', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
++SYSTEM_MENU_JSON = {'windows-system-menu-capture65.json'}
++SYSTEM_MENU_MEMBERS = SYSTEM_MENU_JSON | {
++    'capture65-windows-system-menu-' + trigger + '-' + image + '.png'
++    for trigger in SYSTEM_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
++NATIVE_PROOF_MEMBERS |= {'mouse65-native/owner/' + name for name in SYSTEM_MENU_MEMBERS}
+ ACCOUNT_UPGRADE_JSON = {'account-upgrade-acceptance.json', 'account-upgrade56.json', 'account-upgrade65.json',
+     'owner-fixture.json', 'package-inspection.json'}
+ ACCOUNT_UPGRADE_JSON |= {'account-upgrade' + version + '-' + phase + '-' + kind + '.json'
+@@ -655,6 +661,8 @@
+     expected = binding(pin) if execution is None else execution
+     for name in sorted(WORKSPACE_MEMBERS):
+         required_raw_receipt(directory, name, 64 * 1024**2 if name.endswith('-display.png') else 16 * 1024**2)
++    for name in sorted(SYSTEM_MENU_MEMBERS):
++        required_raw_receipt(directory, name, 32 * 1024**2 if name.endswith('.png') else 16 * 1024**2)
+     original = read(required_raw_receipt(directory, 'owner-summary.json'))
+     require(isinstance(original, dict), 'Original Windows65 owner summary object required')
+     chain = original.get('workspaceRestore', {})
+@@ -926,8 +934,8 @@
+         archive.unlink()
+     result = verify_prepared(output, source_tree, pin)
+     subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
+-                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions'],
+-                   check=True, timeout=90)
++                    '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions', '--attempts', '3'],
++                   check=True, timeout=300)
+     persistent_public_policy(read(output / 'public-services.json'))
+     write(output / 'prepared.json', {'pass': True, 'scope': 'windows', 'source': binding(pin), 'verified': result})
+ 
+@@ -978,8 +986,8 @@
+         receipt['fresh'] = {'windows': {'provenance': provenance, 'native': native, 'actual56Upgrade': upgrade, 'owner': owner,
+                                       'signedIn56Upgrade': account_upgrade}}
+         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
+-                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions'],
+-                       check=True, timeout=90)
++                        '--output', str(output / 'public-services.json'), '--require-ready', '--require-connections', '--require-avatars', '--require-persistent-device-sessions', '--attempts', '3'],
++                       check=True, timeout=300)
+         persistent_public_policy(read(output / 'public-services.json'))
+         before = registry_state()
+         validate_previous_registry(before, pin)
+--- a/tools/test_mouse665_windows_publish.py
++++ b/tools/test_mouse665_windows_publish.py
+@@ -31,6 +31,11 @@
+     return {'phases': list(P.WORKSPACE_PHASES), 'pid': 21, 'observedPids': {'b': 21, 'return-a': 22, 'restored-a': 23},
+             'exitCode': 0, 'flag': '--mouse-665-owner-read', 'elapsedMs': 1234,
+             'log': 'workspace65-native.log', 'logSha256': P.identity(root/'workspace65-native.log')['sha256']}
++
++
++def system_menu_files(root):
++    # Membership controls only; the exact source reader owns native semantics.
++    for name in P.SYSTEM_MENU_MEMBERS: (root/name).write_bytes(b'original controlled system-menu fixture\n')
+ 
+ 
+ def ready_pin():
+@@ -261,10 +266,33 @@
+                     P.write(root/'ui-contracts'/name,{'syntheticInput':True})
+                 loader.assert_not_called()
+ 
++    def test_both_native_pins_and_fresh_owner_require_every_original_system_menu_file(self):
++        pin=ready_pin()
++        names={'windows-system-menu-capture65.json'}|{
++            'capture65-windows-system-menu-'+trigger+'-'+image+'.png'
++            for trigger in ('button','ctrl-alt-s','alt-ctrl-s','alt-repeat-ctrl-s')
++            for image in ('closed','menu-first','menu-second','screen','frozen')}
++        self.assertEqual(P.SYSTEM_MENU_MEMBERS,names)
++        self.assertEqual(P.SYSTEM_MENU_JSON,{'windows-system-menu-capture65.json'})
++        self.assertEqual(len(names),21)
++        for purpose in ('windows','windows-modern'):
++            for name in sorted(names):
++                bad=copy.deepcopy(pin);bad['artifacts'][purpose]['members'].pop('mouse65-native/owner/'+name)
++                with self.subTest(purpose=purpose,name=name),self.assertRaisesRegex(ValueError,'Required raw proof'):
++                    configure(bad)
++        with tempfile.TemporaryDirectory() as temp:
++            root=Path(temp);workspace_files(root);system_menu_files(root);P.write(root/'owner-summary.json',{})
++            for execution in (None,{'sha':'d'*40,'runId':'99','attempt':'2'}):
++                for name in sorted(names):
++                    file=root/name;raw=file.read_bytes();file.unlink()
++                    with patch.object(P,'source_reader') as reader,self.subTest(name=name,execution=execution),self.assertRaisesRegex(ValueError,'Mandatory Windows65 raw receipt'):
++                        P.owner_verify(root,root,root/'candidate.exe',pin,execution)
++                    reader.assert_not_called();file.write_bytes(raw)
++
+     def test_owner_reader_requires_exact_source_and_separate_publisher_execution(self):
+         pin=ready_pin();execution={'sha':'d'*40,'runId':'99','attempt':'2'}
+         with tempfile.TemporaryDirectory() as temp:
+-            root=Path(temp)
++            root=Path(temp);system_menu_files(root)
+             result={'source':P.binding(pin),'execution':execution,'version':'6.0.65','passed':True,
+                     'actualInstalled':True,'fixtureOnly':True,'physicalUserDeviceVerified':False,
+                     'workspaceRestore':workspace_files(root)}
+@@ -284,7 +312,7 @@
+                 bad=copy.deepcopy(pin);bad['artifacts'][purpose]['members'].pop('mouse65-native/owner/'+name)
+                 with self.subTest(purpose=purpose,name=name),self.assertRaises(ValueError):configure(bad)
+         with tempfile.TemporaryDirectory() as temp:
+-            root=Path(temp);workspace_files(root);P.write(root/'owner-summary.json',{})
++            root=Path(temp);workspace_files(root);system_menu_files(root);P.write(root/'owner-summary.json',{})
+             for execution in (None,{'sha':'d'*40,'runId':'99','attempt':'2'}):
+                 for name in P.WORKSPACE_MEMBERS:
+                     file=root/name;raw=file.read_bytes();file.unlink()
+@@ -295,7 +323,7 @@
+     def test_owner_cannot_substitute_a_boolean_verdict_or_an_unobserved_restore_chain(self):
+         pin=ready_pin()
+         with tempfile.TemporaryDirectory() as temp:
+-            root=Path(temp);chain=workspace_files(root)
++            root=Path(temp);chain=workspace_files(root);system_menu_files(root)
+             original={'source':P.binding(pin),'execution':P.binding(pin),'version':'6.0.65','passed':True,
+                       'actualInstalled':True,'fixtureOnly':True,'physicalUserDeviceVerified':False,'workspaceRestore':chain}
+             P.write(root/'owner-summary.json',original);module=Mock();module.verify.return_value=original
+@@ -370,6 +398,64 @@
+                 with self.assertRaisesRegex(ValueError,'required fresh signed56'):P.publish(root/'out',root,pin,10,11)
+                 signed.assert_called_once();api.assert_not_called();self.assertIs(P.read(root/'out/receipt.json')['pass'],False)
+ 
++    def exercise_public_probe_boundary(self, stage, outcome):
++        # Execute the real prepare/publish control flow. Only native/archive,
++        # network and subprocess boundaries are fixtures; no release is made.
++        pin=ready_pin()
++        with tempfile.TemporaryDirectory() as temp:
++            root=Path(temp);output=root/'out';calls=[]
++            ready={'ready':True,'connectionRequestsRequired':True,'avatarPresetsRequired':True,'persistentDeviceSessionsRequired':True,
++                   'identity':{'persistentDeviceSessionsReady':True,'persistentDeviceSessionsVersion':1}}
++            failed={**ready,'ready':False}
++            result={**ready,'maxAttempts':3,'retryDelaySeconds':10,
++                    'probeAttempts':[{'attempt':1,'result':failed},{'attempt':2,'result':ready}]}
++            def run(command, **options):
++                self.assertEqual(command,[P.sys.executable,'-B',str(root/'infra/mouse-services/public-probe.py'),
++                    '--output',str(output/'public-services.json'),'--require-ready','--require-connections',
++                    '--require-avatars','--require-persistent-device-sessions','--attempts','3'])
++                self.assertEqual(options,{'check':True,'timeout':300})
++                calls.append(command)
++                P.write(output/'public-services.json',result if outcome=='ready' else failed)
++                if outcome=='rejected':raise subprocess.CalledProcessError(1,command)
++                if outcome=='deadline':raise subprocess.TimeoutExpired(command,options['timeout'])
++                return subprocess.CompletedProcess(command,0)
++            registry=Mock(return_value={})
++            if stage=='publish':registry.side_effect=RuntimeError('stop after accepted public observation')
++            api=Mock()
++            boundaries={
++                'verify_checkout':Mock(),'registry_state':registry,'validate_previous_registry':Mock(),
++                'verify_published_macos':Mock(return_value={}),'source_provenance':Mock(return_value={}),
++                'download_artifact':Mock(side_effect=lambda repo,item,path:path.write_bytes(b'controlled archive boundary')),
++                'extract':Mock(),'verify_prepared':Mock(return_value={'native':{'windows':{}}}),
++                'publisher_identity':Mock(return_value='d'*40),'read_publisher_artifact':Mock(return_value={}),
++                'native_verify':Mock(return_value={}),'compare_installed':Mock(),'upgrade_verify':Mock(return_value={}),
++                'owner_verify':Mock(return_value={}),'account_upgrade_verify':Mock(return_value={}),'api':api,
++            }
++            with patch.dict(P.os.environ,{'GITHUB_RUN_ID':'99','GITHUB_RUN_ATTEMPT':'1'}),\
++                 patch.multiple(P,**boundaries),patch.object(P.subprocess,'run',side_effect=run):
++                invoke=lambda:P.prepare(output,root,pin) if stage=='prepare' else P.publish(output,root,pin,10,11)
++                if stage=='prepare' and outcome=='ready':invoke()
++                else:
++                    error={'ready':RuntimeError,'rejected':subprocess.CalledProcessError,
++                           'deadline':subprocess.TimeoutExpired,'not-ready':ValueError}[outcome]
++                    with self.assertRaises(error):invoke()
++            self.assertEqual(len(calls),1,'The publisher invokes the bounded probe once, without an outer retry')
++            api.assert_not_called()
++            self.assertEqual(registry.call_count,1 if stage=='prepare' or outcome=='ready' else 0)
++            if stage=='prepare':
++                self.assertEqual((output/'prepared.json').exists(),outcome=='ready')
++            else:self.assertIs(P.read(output/'receipt.json')['pass'],False)
++            self.assertEqual(P.read(output/'public-services.json'),result if outcome=='ready' else failed)
++
++    def test_prepare_and_publish_request_at_most_three_bounded_fresh_public_observations(self):
++        for stage in ('prepare','publish'):
++            with self.subTest(stage=stage):self.exercise_public_probe_boundary(stage,'ready')
++
++    def test_public_probe_failure_or_deadline_cannot_reach_publication_mutation(self):
++        for stage in ('prepare','publish'):
++            for outcome in ('rejected','deadline','not-ready'):
++                with self.subTest(stage=stage,outcome=outcome):self.exercise_public_probe_boundary(stage,outcome)
++
+     def test_public_device_session_capability_is_mandatory_exact_integer_one(self):
+         row={'ready':True,'connectionRequestsRequired':True,'avatarPresetsRequired':True,'persistentDeviceSessionsRequired':True,
+              'identity':{'persistentDeviceSessionsReady':True,'persistentDeviceSessionsVersion':1}}

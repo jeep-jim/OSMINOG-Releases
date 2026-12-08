@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "runner": {
+    "path": "v8-execution-runner.js",
+    "bytes": 13730,
+    "sha256": "43a760b8cdfeea0583776284a3477ae1defbe831314978f910d59737d3996edc"
+  },
+  "packet": {
+    "path": "v8-execution-packet.json",
+    "bytes": 326381,
+    "sha256": "bef22b05d361c31fee84ee10556b71d1116b218df315eb4090bf1f1c309808b6"
+  },
+  "hashBootstrap": {
+    "source": "original-t/tools/mouse665-windows-final-audit.cjs",
+    "function": "sha256",
+    "functionBytes": 2102,
+    "sha256": "9005e2da94f8fb314dd327fdbfa9c88480b35b1173d89c4a0c9c245fe82fa903"
+  },
+  "execution": "Root only; not yet executed. The runner itself must be evaluated in functions.exec V8.",
+  "testsExecutedByPreparation": false,
+  "invocation": "await (new Function('tools','text','store','load','return (async()=>{'+runnerSource+'})();'))(tools,text,store,load);",
+  "preloadedRootStoreKeys": [
+    "windows65_review_stage_t4_packet",
+    "windows65_t4_inputs_verified"
+  ]
+}

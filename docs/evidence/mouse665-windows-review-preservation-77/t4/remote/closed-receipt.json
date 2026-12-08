@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "inactive-T4-full-remote-readbacks",
+  "closedAtUTC": "2026-12-08 07:52:29 UTC",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "branch": "mouse/prepare65-windows-review",
+  "commit": "5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+  "tree": "95d464a43ce9dbb77fefde837bb3545efeae88fc",
+  "parent": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+  "originalT": {
+    "commit": "23d5becec380d15a00099c4a23fa8e35e387187a",
+    "tree": "f787fed5b4969664b78b6ce8a2e55ad87556ab5c"
+  },
+  "authorities": {
+    "P": "44010e1b141cb13995d8aab24eac197b552ba495",
+    "R": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+    "Q": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03"
+  },
+  "files": [
+    {
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "bytes": 63491,
+      "sha256": "67af7b0e12a0a55cd474dce409a7060bba97093a9b4ec36381d8026ee1c3b032",
+      "blob": "2d6060b55290d902732040564203fa21b7919c0a",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-audit.cjs",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "bytes": 37586,
+      "sha256": "10ffc6873b59ab18805b3598a4ce68c561aa2ccb242c2f91ed75d95abe394f5c",
+      "blob": "4f18609cdd2ae6f3d2e76bfc632f81352660220f",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-audit.test.cjs",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.md",
+      "bytes": 16309,
+      "sha256": "e0e9356ebd147b7bb42676282358f129414e565ebb9b0babb5c64cace3fa6691",
+      "blob": "bb377f5e372267e447e6249467edfa9a011bcfe3",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-audit.md",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "bytes": 36409,
+      "sha256": "6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095",
+      "blob": "596f085deaf257a0d3276b551c70617e5d3a1f8d",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-report-contract.json",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.md",
+      "bytes": 7510,
+      "sha256": "512195798b091e642176f5116e2041561fc87f4264b893041225540934fe4e90",
+      "blob": "12479faaf15415e433c62f96ab4cd4aa0ef21a9e",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-report-contract.md",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11775,
+      "sha256": "e445338687b008836c5e3ce2af9ce2f727202f1bcd13a3395995f4e1a7e9797e",
+      "blob": "8c7e07c83acc252a4ee85fd51209684a6f13e762",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/5e9422b5b881df305fc18bddb6b82eb6a3d9d862/tools/mouse665-windows-final-audit-tests.json",
+      "fullContentVerified": true
+    }
+  ],
+  "fileCount": 6,
+  "totalBytes": 173080,
+  "comparison": {
+    "allEntriesVerified": 5277,
+    "unchanged": 5271,
+    "modified": 6,
+    "added": 0,
+    "deleted": 0
+  },
+  "allFullReadbacksAndRefVerified": true,
+  "nonforceExpectedHeadCAS": true,
+  "manifest": {
+    "path": "../final-manifest.json",
+    "bytes": 19125,
+    "sha256": "858cabd27db5a6692c44701b2c3209fa26dec73f1fc11c93f89440b0a76949b0"
+  },
+  "peer": {
+    "path": "/tmp/mouse65-peer-publisher-system-menu77/t4-peer/peer-report-after-execution.json",
+    "bytes": 7466,
+    "sha256": "391fd6980286f58cb3c8c77d427245f5eb9bf3b7c83f035c2082cc76c8e75b70"
+  },
+  "actualV8Execution": {
+    "path": "actual-v8-execution.json",
+    "bytes": 6609,
+    "sha256": "de77f8d303f2f471edd325c1090c4f80f0351b7d3aff547dda1ceef77b69a98f"
+  },
+  "actualControlledTestsPassed": 92,
+  "actualInvocationCount": 1,
+  "originalReturn": {
+    "path": "actual-v8-return.json",
+    "bytes": 9589,
+    "sha256": "8643e2c40d8b89947cd657cd20175493fac1bd29590d7047dbdaffdc44d11f24"
+  },
+  "actualReport": {
+    "path": "actual-v8-report.json",
+    "bytes": 11775,
+    "sha256": "e445338687b008836c5e3ce2af9ce2f727202f1bcd13a3395995f4e1a7e9797e"
+  },
+  "historicalReport": {
+    "path": "tools/mouse665-windows-final-audit-tests.json",
+    "size": 11648,
+    "sha256": "8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23",
+    "sha": "14a7a112563289c7c704936f5710f796db2159a6",
+    "contentPath": "historical/tools/mouse665-windows-final-audit-tests.json"
+  },
+  "historicalReportUsedAsCurrentResult": false,
+  "treeApiSha256": "8d0d283a4dc78634cc205c4c65cb6eeb95bbc9c3c14ce6f35095fd91e9861142",
+  "commitApiOriginal": {
+    "sha": "5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+    "node_id": "C_kwDOUJmx8toAKDVlOTQyMmI1Yjg4MWRmMzA1ZmMxOGJkZGI2YjgyZWI2YTNkOWQ4NjI",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+    "html_url": "https://github.com/jeep-jim/OSMINOG-Releases/commit/5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+    "author": {
+      "name": "jeep-jim",
+      "email": "yokkey@ya.ru",
+      "date": "2026-12-08T07:52:01Z"
+    },
+    "committer": {
+      "name": "jeep-jim",
+      "email": "yokkey@ya.ru",
+      "date": "2026-12-08T07:52:01Z"
+    },
+    "tree": {
+      "sha": "95d464a43ce9dbb77fefde837bb3545efeae88fc",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/trees/95d464a43ce9dbb77fefde837bb3545efeae88fc"
+    },
+    "message": "chore(mouse65): bind final audit to preserved immutable authorities\n\nPreserve frozen 23d5becec380d15a00099c4a23fa8e35e387187a guard bodies and full workspace/menu original evidence schema.\nBind actual P/R/Q authority bytes and record one fresh 92/92 controlled functions.exec V8 result.\nSource/publication evidence and activation remain pending; this inactive preparation creates no acceptance.",
+    "parents": [
+      {
+        "sha": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+        "html_url": "https://github.com/jeep-jim/OSMINOG-Releases/commit/e4bac27dbfb68765d3cef1c4112edb1b75dafe03"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "refBeforeOriginal": {
+    "ref": "refs/heads/mouse/prepare65-windows-review",
+    "node_id": "REF_kwDOUJmx8toAKXJlZnMvaGVhZHMvbW91c2UvcHJlcGFyZTY1LXdpbmRvd3MtcmV2aWV3",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/refs/heads/mouse/prepare65-windows-review",
+    "object": {
+      "sha": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+      "type": "commit",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/e4bac27dbfb68765d3cef1c4112edb1b75dafe03"
+    }
+  },
+  "updateResponse": {
+    "success": true
+  },
+  "refFinalOriginal": {
+    "ref": "refs/heads/mouse/prepare65-windows-review",
+    "node_id": "REF_kwDOUJmx8toAKXJlZnMvaGVhZHMvbW91c2UvcHJlcGFyZTY1LXdpbmRvd3MtcmV2aWV3",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/refs/heads/mouse/prepare65-windows-review",
+    "object": {
+      "sha": "5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+      "type": "commit",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/5e9422b5b881df305fc18bddb6b82eb6a3d9d862"
+    }
+  },
+  "readiness": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false
+}

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "mouse65-stage-t4-independent-final-execution-and-tree-peer",
+  "reviewedAtUTC": "2026-12-08T07:51:35.671442+00:00",
+  "reviewer": "/root/release_audit",
+  "verdict": "SCOPED_PASS",
+  "blockers": [],
+  "priorPreExecutionPeer": {
+    "path": "/tmp/mouse65-peer-publisher-system-menu77/t4-peer/peer-report-before-execution.json",
+    "bytes": 12353,
+    "sha256": "f7f2782ebc19c12ecc6cf958c353a590142b08029452c24761b28f522b9626af",
+    "blob": "efae0e769706d887f3ca749abaa2505cb72cbd45"
+  },
+  "finalManifest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/final-manifest.json",
+    "bytes": 19125,
+    "sha256": "858cabd27db5a6692c44701b2c3209fa26dec73f1fc11c93f89440b0a76949b0",
+    "blob": "70181b53dfad603f49c74e5fee9f091c1051e6ad"
+  },
+  "treeRequest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/create-tree-payload.json",
+    "bytes": 178577,
+    "sha256": "a2be38e902d98ff22e7330be14325819a9d59559466003073efdf69e12a94903",
+    "blob": "405c3502e11f60595d9ce2ae9f68a04795e64d4b"
+  },
+  "commitRequest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/create-commit-payload.json",
+    "bytes": 593,
+    "sha256": "a0f8ee6697254aea2f54dee044d8cc37568fe5ff5d38cf3fdb266cf51401666c",
+    "blob": "77ddca2ed57e82823050269e85eda474ce07a604"
+  },
+  "finalizer": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/finalize_stage_t4.py",
+    "bytes": 12854,
+    "sha256": "a745bcecf69351e80762c682859c8262b80beea59279b0d04626ab3ab893005a",
+    "blob": "53de8bb51c4606f5f14fec29bbf144fe9a8ef1c3"
+  },
+  "rootOriginals": {
+    "actualStart": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-started.json",
+      "bytes": 2397,
+      "sha256": "de14a8ea80f1ad96a496bd286955c2922ecc58492338bff5d7ff6f18ea0eb068",
+      "blob": "aab6dc1bab2f1c3a67a265649d05012aeefb26bc"
+    },
+    "originalReturn": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-return.json",
+      "bytes": 9589,
+      "sha256": "8643e2c40d8b89947cd657cd20175493fac1bd29590d7047dbdaffdc44d11f24",
+      "blob": "185da7347683c54e902c2841e5d93db135689369"
+    },
+    "actualReport": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-report.json",
+      "bytes": 11775,
+      "sha256": "e445338687b008836c5e3ce2af9ce2f727202f1bcd13a3395995f4e1a7e9797e",
+      "blob": "8c7e07c83acc252a4ee85fd51209684a6f13e762"
+    },
+    "actualExecution": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-execution.json",
+      "bytes": 6609,
+      "sha256": "de77f8d303f2f471edd325c1090c4f80f0351b7d3aff547dda1ceef77b69a98f",
+      "blob": "8ebd1a2037f8b8baf59aa3d04fbb374d2b271d82"
+    }
+  },
+  "actualAuthorities": {
+    "P": "44010e1b141cb13995d8aab24eac197b552ba495",
+    "R": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+    "Q": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03"
+  },
+  "soleParent": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+  "independentlyRecomputedTree": "95d464a43ce9dbb77fefde837bb3545efeae88fc",
+  "candidateFiles": [
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-audit.cjs",
+      "bytes": 63491,
+      "sha256": "67af7b0e12a0a55cd474dce409a7060bba97093a9b4ec36381d8026ee1c3b032",
+      "blob": "2d6060b55290d902732040564203fa21b7919c0a"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-audit.test.cjs",
+      "bytes": 37586,
+      "sha256": "10ffc6873b59ab18805b3598a4ce68c561aa2ccb242c2f91ed75d95abe394f5c",
+      "blob": "4f18609cdd2ae6f3d2e76bfc632f81352660220f"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-audit.md",
+      "bytes": 16309,
+      "sha256": "e0e9356ebd147b7bb42676282358f129414e565ebb9b0babb5c64cace3fa6691",
+      "blob": "bb377f5e372267e447e6249467edfa9a011bcfe3"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-report-contract.json",
+      "bytes": 36409,
+      "sha256": "6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095",
+      "blob": "596f085deaf257a0d3276b551c70617e5d3a1f8d"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-report-contract.md",
+      "bytes": 7510,
+      "sha256": "512195798b091e642176f5116e2041561fc87f4264b893041225540934fe4e90",
+      "blob": "12479faaf15415e433c62f96ab4cd4aa0ef21a9e"
+    },
+    {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate/tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11775,
+      "sha256": "e445338687b008836c5e3ce2af9ce2f727202f1bcd13a3395995f4e1a7e9797e",
+      "blob": "8c7e07c83acc252a4ee85fd51209684a6f13e762"
+    }
+  ],
+  "checks": {
+    "fivePreviouslyReviewedFilesUnchanged": true,
+    "sixthFileByteEqualsActualNewReport": true,
+    "originalReturnFullRead": true,
+    "actualRuntime": "functions.exec V8",
+    "actualInvocationCount": 1,
+    "elapsedMsInsideSuite": 4831,
+    "passed": 92,
+    "failed": 0,
+    "uniqueTestNames": 92,
+    "allTestRowsPass": true,
+    "reportEqualsOriginalReturnPlusOnlyTimestampAndNineInputs": true,
+    "beforeAfterPacketFinalNineInputBytesExact": true,
+    "bootstrapAndRunnerUnchangedSincePreExecutionPeer": true,
+    "historical23d5ReportByteExact": true,
+    "historicalReportNotUsedAsCurrent": true,
+    "dataOnlyFinalizerSourceReadNoTestInvocation": true,
+    "closedModifiedPaths": 6,
+    "basePaths": 5277,
+    "unchangedPaths": 5271,
+    "addedPaths": 0,
+    "deletedPaths": 0,
+    "candidateContentBytes": 173080,
+    "allRequestUtf8ContentsFullReadAndExact": true,
+    "allSixGitBlobsAndTreeRecomputed": true,
+    "workflowAndNullSpecsUnchanged": true,
+    "newAcceptanceFlagsRemainFalse": true
+  },
+  "historicalReport": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/historical/tools/mouse665-windows-final-audit-tests.json",
+    "bytes": 11648,
+    "sha256": "8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23",
+    "blob": "14a7a112563289c7c704936f5710f796db2159a6"
+  },
+  "observations": [
+    "The original test function returned an object, not stdout/stderr. The saved original-return file is preserved independently from the metadata-extended report.",
+    "The root execution record and received parent message attribute the single run to actual functions.exec V8; no reviewer or finalizer test replay occurred.",
+    "The finalizer only validates existing records, copies the exact new report and assembles tree/commit requests. The independent tree and content checks do not rely on executing that finalizer."
+  ],
+  "limits": [
+    "This is bounded preparation/evidence peer review, not native or publication acceptance.",
+    "Remote T4 commit/ref/readback is still pending in this report; the authorized Windows agent owns that step.",
+    "Actual source/post evidence remains pending; all92 controls are explicitly synthetic binding tests."
+  ],
+  "readyForInactivePreservation": true,
+  "readiness": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false,
+  "reviewerTestsExecuted": false,
+  "ownerFilesWritten": false,
+  "remoteCalls": false,
+  "refsWritten": false
+}

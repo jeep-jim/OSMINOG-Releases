@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "inactive77-preparation-evidence-only",
+  "preservedAtUTC": "2026-12-08T07:52:58.960666+00:00",
+  "base": {
+    "commit": "5e9422b5b881df305fc18bddb6b82eb6a3d9d862",
+    "tree": "95d464a43ce9dbb77fefde837bb3545efeae88fc",
+    "paths": 5277
+  },
+  "authorities": {
+    "P4": "44010e1b141cb13995d8aab24eac197b552ba495",
+    "R4": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+    "Q4": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "T4": "5e9422b5b881df305fc18bddb6b82eb6a3d9d862"
+  },
+  "originalSelectedDAG": {
+    "P": "9d4d70fd1b3aa0b867a329d5fd3d2535207e8456",
+    "R": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
+    "Q": "19a6f785a0b27de0ee4ffbdb5896b66ae9da320d",
+    "T": "23d5becec380d15a00099c4a23fa8e35e387187a"
+  },
+  "proofContract": {
+    "originals": 77,
+    "json": 29,
+    "png": 47,
+    "log": 1
+  },
+  "actualNewControls": {
+    "R4": 4,
+    "Q4": 6,
+    "T4FunctionsExecV8": 92
+  },
+  "publisherBaselineRepeated": false,
+  "newTestsByEvidenceAssembler": false,
+  "newNativeExecution": false,
+  "old56Preparation": {
+    "tip": "e53ef08474ce65bd0898355e8c4abb0efa59b119",
+    "historicalOnly": true,
+    "eligibleForFinal77Activation": false,
+    "evidenceCommit": "5ed98b769c71d9a6f03323f8ce3c3bc8009bfcc6",
+    "receiptCommit": "e11f1cf797cc559009bb45eab5382a5640eba52b"
+  },
+  "historical92ReportUsedAsNewValidation": false,
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false,
+  "readiness": "NOT_READY",
+  "allSourcePublicationSpecsRemainNull": true
+}

@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "originalCount": 66,
+  "originalBytes": 743279,
+  "originals": [
+    {
+      "label": "p4/manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/manifest.json",
+      "bytes": 7283,
+      "sha256": "565a3c2cd89e8877b10eef27e6df7b31e2c12013f76053b0cf231376bd7c742a",
+      "blob": "52fbb945460186de272dca1dd02a82b3813f0599"
+    },
+    {
+      "label": "p4/assembler-snapshot.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/assembler-snapshot.py",
+      "bytes": 9879,
+      "sha256": "876d426e4020d37cd725df6c119e5b425efea115798ac8244370fdfb2d2c020a",
+      "blob": "f5c76fe5f637b1e87f3c3df81b6ab0fed1f94ff8"
+    },
+    {
+      "label": "p4/original-commit.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/original-commit.json",
+      "bytes": 347,
+      "sha256": "1e286ada275e2f0ac2265c080a1faa8d5b90b6fcc0447e6ec502d43b3a849fdf",
+      "blob": "df6151d31e57d787de779093c04899c2f3ebbadf"
+    },
+    {
+      "label": "p4/owner-readonly-observation.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/owner-readonly-observation.json",
+      "bytes": 347,
+      "sha256": "4e9ef0b647ca05270bcf48b40c71e8e7e6cb821181650c508c56a6b44c9b4aba",
+      "blob": "ef12b5924d11108efc992afd0345ae65005e15c0"
+    },
+    {
+      "label": "p4/create-commit-payload.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/create-commit-payload.json",
+      "bytes": 551,
+      "sha256": "d97c57a9ba696e70556b290a293b7551812bfe0505496762323741922c41ec8b",
+      "blob": "5a222959831b854249b3822e8d43caa457a4a00f"
+    },
+    {
+      "label": "p4/base-to-p4.diff",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/base-to-p4.diff",
+      "bytes": 12922,
+      "sha256": "aba0b456f5ee8f3a7abde7958e085ce860c6db14eda858531f91078c4e18467e",
+      "blob": "4f680f35ba25f4792cee7aab698681c7f0387080"
+    },
+    {
+      "label": "p4/author-publisher-retry-receipt.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/author-publisher-retry-receipt.json",
+      "bytes": 2611,
+      "sha256": "f39d13e78dfa4feaa381df6a9cce9fa0801ccf947fa23b94088ec9928426e231",
+      "blob": "439954a70a9c9edee81c0aac34fdd56be87c5b25"
+    },
+    {
+      "label": "p4/semantic-peer-report.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/semantic-peer-report.json",
+      "bytes": 27604,
+      "sha256": "f0443b3338482263298be0a45afc96e637d6f338a5484961df1492e2121427a5",
+      "blob": "0445a50e0c283233f070346a16a5deadd3e97b2c"
+    },
+    {
+      "label": "p4/remote/creation-responses.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/remote/creation-responses.json",
+      "bytes": 2178,
+      "sha256": "993e71ecbfcb30c31308b4f634f6a25270e7453982ce2d0ce31fcf4579e81226",
+      "blob": "b3a5b802439ffb1fc150bff6d4589e54c707ff49"
+    },
+    {
+      "label": "p4/remote/closed-receipt.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/remote/closed-receipt.json",
+      "bytes": 5283,
+      "sha256": "f3101ca9ad75d42f9e871b8f9709633897ef6e09f6908810704e4bbb5b1ff6c4",
+      "blob": "d479c7bb83080e2c30a1362298679284d14a76bd"
+    },
+    {
+      "label": "p4/remote/independent-peer.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/remote/independent-peer.json",
+      "bytes": 5513,
+      "sha256": "3d0d8c1e73f102b6fdba7c5964f0574e0fc44c2b690bda48c37e2734daf8ce27",
+      "blob": "84951025cddd716d29e2b9f8c8e7292069f80853"
+    },
+    {
+      "label": "r4/manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/manifest.json",
+      "bytes": 10614,
+      "sha256": "aed4a65f5b095984b3776c5df82065e4d2ae4a1de74d9b86c899a951ad3761ad",
+      "blob": "cbf4c565e2e54cc8db17f9921f7f8e9e63b5dcc8"
+    },
+    {
+      "label": "r4/assembler-snapshot.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/assembler-snapshot.py",
+      "bytes": 12133,
+      "sha256": "16816645cf566076aa2fa8d256ba4d979b6d8cdd1fba8fe4cf6114e1c4eb77d4",
+      "blob": "059dd2db04f9f2161ba55e4fa4e02e4eca3986b2"
+    },
+    {
+      "label": "r4/original-commit.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/original-commit.json",
+      "bytes": 345,
+      "sha256": "ba01cde20b4f312c9ead61654256c2d6155b3052489975e2a9996f1aee97fb14",
+      "blob": "8ca972e76de6f33a7b121bf4de8142c604679784"
+    },
+    {
+      "label": "r4/owner-readonly-observation.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/owner-readonly-observation.json",
+      "bytes": 347,
+      "sha256": "6e5098ce0acdf0a59aac3ce70822b5416d6e3df59279690c3d62b4fc83a3bf56",
+      "blob": "ba770140b389b617f7bd4558750606a1757587d4"
+    },
+    {
+      "label": "r4/create-commit-payload.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/create-commit-payload.json",
+      "bytes": 533,
+      "sha256": "a5a10c2bdd64bcae71674d334013ee90e28316786956885ed9caaaf994df90a4",
+      "blob": "a280e50becfb4294473061fea5113a606fb32594"
+    },
+    {
+      "label": "r4/identity-only-repin.diff",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/identity-only-repin.diff",
+      "bytes": 2162,
+      "sha256": "8a448219dab253e5816bf6b474f4fc874e8c669202d8cb36e7c434e7bcba465d",
+      "blob": "66e2383d69f69da1764729ff19d24befa3a560b0"
+    },
+    {
+      "label": "r4/source-review-tests-execution.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/source-review-tests-execution.json",
+      "bytes": 3785,
+      "sha256": "20d69f0fc82fcdf1fbc81e1a5cea16132a4769b815edaa636613c5110b44310b",
+      "blob": "d0e101fe2323f1a3db102ebec0744ad72235d63a"
+    },
+    {
+      "label": "r4/source-review-tests.stdout",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/source-review-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "label": "r4/source-review-tests.stderr",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/source-review-tests.stderr",
+      "bytes": 904,
+      "sha256": "476596a0ee7fee695a1a25e27db6c0cb00294449c2aa5a1e504815e21012b564",
+      "blob": "a3827c05cec38d4ac9a387b25aad8065c7896437"
+    },
+    {
+      "label": "r4/source-review-tests.log",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/snapshot/source-review-tests.log",
+      "bytes": 904,
+      "sha256": "476596a0ee7fee695a1a25e27db6c0cb00294449c2aa5a1e504815e21012b564",
+      "blob": "a3827c05cec38d4ac9a387b25aad8065c7896437"
+    },
+    {
+      "label": "r4/remote/creation-responses.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/remote/creation-responses.json",
+      "bytes": 2178,
+      "sha256": "fc4a27be2132ed30cf798eb6753d1269fa395f393fd3bcbed6d15431f8ebcc57",
+      "blob": "6e39106b92c807491f6bae2a0fb97210b084d09b"
+    },
+    {
+      "label": "r4/remote/closed-receipt.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/remote/closed-receipt.json",
+      "bytes": 6729,
+      "sha256": "21cf50ff877fbf884c0a826c685b8e567952c941525a851ccd950ce16de88b47",
+      "blob": "59154a2c529442ead6e3dd0cc1127e11128be36d"
+    },
+    {
+      "label": "r4/remote/independent-peer.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-r4/remote/independent-peer.json",
+      "bytes": 11269,
+      "sha256": "d036671740be0bd84a2050569fcf494e04700097396f6f6cd5236692d780ad88",
+      "blob": "ed23ccc1a3726a027d75022d7898315c1af28ac1"
+    },
+    {
+      "label": "q4/manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/manifest.json",
+      "bytes": 13179,
+      "sha256": "4e621a8ab3e399dcd5c2b3c7dc0e755942043f642b142996a1acf7404ec6b0b1",
+      "blob": "8ea2c185a229ce325c471b99f7a36171c1d23e7e"
+    },
+    {
+      "label": "q4/assembler-snapshot.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/assembler-snapshot.py",
+      "bytes": 13515,
+      "sha256": "a38e4fc62b7bde9b7c22554f77859351b8605be44e296f9a29b2afea4b50a3da",
+      "blob": "328bca249485729c159b00260a70fcc6c82b23d7"
+    },
+    {
+      "label": "q4/original-commit.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/original-commit.json",
+      "bytes": 354,
+      "sha256": "ccf9a0510b227714ed966bcd78f0eae8c6f3d5ef5f2c45c37eee716f905fc5db",
+      "blob": "42036b7e2e2e881bbf8c9076210f482d374057e8"
+    },
+    {
+      "label": "q4/owner-readonly-observation.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/owner-readonly-observation.json",
+      "bytes": 347,
+      "sha256": "8a09e53e27e74176568ee92e18a9a5feeaf5351f7238e84811f15f27adbefb10",
+      "blob": "b7fa9ee52511b5633352d61dc726066a3f9523f3"
+    },
+    {
+      "label": "q4/create-commit-payload.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/create-commit-payload.json",
+      "bytes": 529,
+      "sha256": "a119c37bb8492d55d679637ab353b4b67136de2b46645eea5e6e96f4bc0877ac",
+      "blob": "9c4bb40d40ba0a618d0bf8026f9e6561e857a9b9"
+    },
+    {
+      "label": "q4/identity-only-repin.diff",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/identity-only-repin.diff",
+      "bytes": 3642,
+      "sha256": "e750cd296a81ba90d662c97dee473ac5648f725758587d9cf7964a38bf5a7a92",
+      "blob": "9295f7f58f193d6d6e2b08a5cd1b5d12848d9d65"
+    },
+    {
+      "label": "q4/publication-review-tests-execution.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/publication-review-tests-execution.json",
+      "bytes": 6648,
+      "sha256": "bda0a1146967608a1e4524ff25e38b044da206388ebef824b5bb236a73a7ec0b",
+      "blob": "8e522dfc5cd806ee80cebce7bdb7e1a22683c0f0"
+    },
+    {
+      "label": "q4/publication-review-tests.stdout",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/publication-review-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "label": "q4/publication-review-tests.stderr",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/publication-review-tests.stderr",
+      "bytes": 1414,
+      "sha256": "9cf8fea5160cf169bf4d912129ce92f636fdcdfa142d78b5de5ff27f067c6414",
+      "blob": "d12dd48485115e902c74a2f6956c55d04a049b61"
+    },
+    {
+      "label": "q4/publication-review-tests.log",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/publication-review-tests.log",
+      "bytes": 1414,
+      "sha256": "9cf8fea5160cf169bf4d912129ce92f636fdcdfa142d78b5de5ff27f067c6414",
+      "blob": "d12dd48485115e902c74a2f6956c55d04a049b61"
+    },
+    {
+      "label": "q4/remote/creation-responses.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/remote/creation-responses.json",
+      "bytes": 2178,
+      "sha256": "d0ad03a9db1d71e37f900054cdc263111fab78b853969f875c9c7b72ad792d38",
+      "blob": "ab44f3cb39188a3705504e15d7bf7367c73feb91"
+    },
+    {
+      "label": "q4/remote/closed-receipt.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/remote/closed-receipt.json",
+      "bytes": 6545,
+      "sha256": "ead72a13a8fa2ae99ec2606d85ec61e8a886506280e54a8a505089bee591a685",
+      "blob": "6de337a4e78b1dbf5a333d7c9b039b9d5b1b4549"
+    },
+    {
+      "label": "q4/remote/independent-peer.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/remote/independent-peer.json",
+      "bytes": 12779,
+      "sha256": "823a2f6f04f939c7468447a8aa8442acf6b9ec1386dca8571bc5702cac524c15",
+      "blob": "1ba2c34f900541aa7eea00baa9a74be20c59999f"
+    },
+    {
+      "label": "t4/manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/manifest.json",
+      "bytes": 26517,
+      "sha256": "404be048313acf27b5f684ce38002737b4e8dda6295d8faf53231a509d111d33",
+      "blob": "6086ebf64455eab19cd52f4c3cdd3c4c409793d7"
+    },
+    {
+      "label": "t4/prepare_stage_t4.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/prepare_stage_t4.py",
+      "bytes": 15894,
+      "sha256": "93e244cc6928b50ae2f70280de94bd40b8a5cdb6ece368b1fd658aaea1707a39",
+      "blob": "f97e79080020c331aeba2ab15a5c3aaeaa6acfa3"
+    },
+    {
+      "label": "t4/original-t.commit",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/original-t.commit",
+      "bytes": 260,
+      "sha256": "f78c4f4eb949b71c46916a3925cf35c33853d84983bc3c74678646af0aec8ea3",
+      "blob": "4c0b79d0e29e6b3b496f84894174caf6b5aa2bbd"
+    },
+    {
+      "label": "t4/owner-readonly-observation.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/owner-readonly-observation.json",
+      "bytes": 347,
+      "sha256": "f6ea920fafa0c2c2b7e19c03d7cb1d58528b8f46d3c986e1a8c4f289377fe53a",
+      "blob": "415db8ee04c9f3282edd65ae883034dda6ea7da5"
+    },
+    {
+      "label": "t4/candidate-vs-original-t.patch",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/candidate-vs-original-t.patch",
+      "bytes": 10660,
+      "sha256": "9f7e93cd569e52a735e4010f86690b1f8ca90ad403c0fe5686378a3e1cd0cadb",
+      "blob": "4ffb9c7eb8164a1e7dc26c888f5ac0f632bdec6e"
+    },
+    {
+      "label": "t4/v8-execution-packet.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/v8-execution-packet.json",
+      "bytes": 326381,
+      "sha256": "bef22b05d361c31fee84ee10556b71d1116b218df315eb4090bf1f1c309808b6",
+      "blob": "f43ce1e43cfe1d812c54e300997130e7d505055b"
+    },
+    {
+      "label": "t4/v8-execution-runner.js",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/v8-execution-runner.js",
+      "bytes": 13730,
+      "sha256": "43a760b8cdfeea0583776284a3477ae1defbe831314978f910d59737d3996edc",
+      "blob": "33ceaa134edbcd90f9e32dbc20f1c6ab412753b2"
+    },
+    {
+      "label": "t4/v8-runner-manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/v8-runner-manifest.json",
+      "bytes": 955,
+      "sha256": "aadc4207f9f7ca565a2d9e7b0db06018e1ff786fd3447bcf13683e37974d84aa",
+      "blob": "ee7019a3c6de3d96ef772d61988ed66263f6ae7d"
+    },
+    {
+      "label": "t4/build_v8_runner.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/build_v8_runner.py",
+      "bytes": 15101,
+      "sha256": "416d97d2412790bccb94f346fba736150cf4f576ce4a713307d05e638ab79432",
+      "blob": "ec3fac7dec6995f7efdbcc509e8ba1e4791fcfc0"
+    },
+    {
+      "label": "t4/runner-builder-provenance.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/runner-builder-provenance.json",
+      "bytes": 1392,
+      "sha256": "1677131891c27f60be3a1580d83ad6b5f120651eb5e61bb517e3ef4f3a15addb",
+      "blob": "d6aede3e041806665807e00db8079f09cf910b59"
+    },
+    {
+      "label": "t4/finalize_stage_t4.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/finalize_stage_t4.py",
+      "bytes": 12854,
+      "sha256": "a745bcecf69351e80762c682859c8262b80beea59279b0d04626ab3ab893005a",
+      "blob": "53de8bb51c4606f5f14fec29bbf144fe9a8ef1c3"
+    },
+    {
+      "label": "t4/finalizer-provenance.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/finalizer-provenance.json",
+      "bytes": 1540,
+      "sha256": "9bed8607b42414fbd2450d99591eb2b9b54cf54ba7e385a5e5ac3cc1ae861de8",
+      "blob": "880c3ba47a808c156f0f8c8f6259ce45b2d38ff4"
+    },
+    {
+      "label": "t4/root-preexecution-inputs.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/root-preexecution-inputs.json",
+      "bytes": 5640,
+      "sha256": "1b6b93f4a65334516625aa133a66bf7d1e8f4770ddc0f1ae8c99b095c3eb4126",
+      "blob": "f416bd9e68dca9ad7ca696681bcd0c02e1ec0e16"
+    },
+    {
+      "label": "t4/actual-v8-started.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-started.json",
+      "bytes": 2397,
+      "sha256": "de14a8ea80f1ad96a496bd286955c2922ecc58492338bff5d7ff6f18ea0eb068",
+      "blob": "aab6dc1bab2f1c3a67a265649d05012aeefb26bc"
+    },
+    {
+      "label": "t4/actual-v8-return.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-return.json",
+      "bytes": 9589,
+      "sha256": "8643e2c40d8b89947cd657cd20175493fac1bd29590d7047dbdaffdc44d11f24",
+      "blob": "185da7347683c54e902c2841e5d93db135689369"
+    },
+    {
+      "label": "t4/actual-v8-report.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-report.json",
+      "bytes": 11775,
+      "sha256": "e445338687b008836c5e3ce2af9ce2f727202f1bcd13a3395995f4e1a7e9797e",
+      "blob": "8c7e07c83acc252a4ee85fd51209684a6f13e762"
+    },
+    {
+      "label": "t4/actual-v8-execution.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/actual-v8-execution.json",
+      "bytes": 6609,
+      "sha256": "de77f8d303f2f471edd325c1090c4f80f0351b7d3aff547dda1ceef77b69a98f",
+      "blob": "8ebd1a2037f8b8baf59aa3d04fbb374d2b271d82"
+    },
+    {
+      "label": "t4/final-manifest.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/final-manifest.json",
+      "bytes": 19125,
+      "sha256": "858cabd27db5a6692c44701b2c3209fa26dec73f1fc11c93f89440b0a76949b0",
+      "blob": "70181b53dfad603f49c74e5fee9f091c1051e6ad"
+    },
+    {
+      "label": "t4/create-commit-payload.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/create-commit-payload.json",
+      "bytes": 593,
+      "sha256": "a0f8ee6697254aea2f54dee044d8cc37568fe5ff5d38cf3fdb266cf51401666c",
+      "blob": "77ddca2ed57e82823050269e85eda474ce07a604"
+    },
+    {
+      "label": "t4/historical/provenance.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/historical/provenance.json",
+      "bytes": 2859,
+      "sha256": "d99f0a960191c9a0e2c8ab7279cb7c2bcd5c730bdc0103f50b93063c4e7a5e06",
+      "blob": "d7df9cd531ca1d7d49bbbe4368ad409f2086934a"
+    },
+    {
+      "label": "t4/historical/mouse665-windows-final-audit-tests.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/historical/tools/mouse665-windows-final-audit-tests.json",
+      "bytes": 11648,
+      "sha256": "8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23",
+      "blob": "14a7a112563289c7c704936f5710f796db2159a6"
+    },
+    {
+      "label": "t4/remote/creation-responses.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/remote/creation-responses.json",
+      "bytes": 2178,
+      "sha256": "4f126981f612d15378847518c239afaee000f6d4e5510cab742d20f8830bd191",
+      "blob": "e22ffa4b17b7a4a4e481eb5927cab35cb86ee82c"
+    },
+    {
+      "label": "t4/remote/closed-receipt.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/remote/closed-receipt.json",
+      "bytes": 7895,
+      "sha256": "f1d6894a1d70c0d0d2e5a66c88a9ef27cf59d67ceffbc5b2f87a5695bf346356",
+      "blob": "12b6571d8aa2c3f1f64cb26845b095a88cfb0c94"
+    },
+    {
+      "label": "t4/remote/independent-peer-before-execution.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/remote/independent-peer-before-execution.json",
+      "bytes": 12353,
+      "sha256": "f7f2782ebc19c12ecc6cf958c353a590142b08029452c24761b28f522b9626af",
+      "blob": "efae0e769706d887f3ca749abaa2505cb72cbd45"
+    },
+    {
+      "label": "t4/remote/independent-peer-final.json",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-t4/remote/independent-peer-final.json",
+      "bytes": 7466,
+      "sha256": "391fd6980286f58cb3c8c77d427245f5eb9bf3b7c83f035c2082cc76c8e75b70",
+      "blob": "ae016ad2ce79ce208befc713368ca0663de6a04e"
+    },
+    {
+      "label": "t4/peer-static-inspector-attempt1.json",
+      "sourcePath": "/tmp/mouse65-peer-publisher-system-menu77/t4-peer/static-inspector-attempt1.json",
+      "bytes": 868,
+      "sha256": "72ad149ec2516e891aee9c107d8869e24a5c39a3e2e07ce457a1915f110d55c4",
+      "blob": "7208f4eaae6486e56f6738c5807f3b416eea7f6c"
+    },
+    {
+      "label": "coherent77/bindings.json",
+      "sourcePath": "/tmp/mouse65-peer-publisher-system-menu77/coherent77-bounded-public-bindings.json",
+      "bytes": 12260,
+      "sha256": "dfce0e1744fa419bb7600d856dba0ca3ea01467cff8f18c3f3642b86e5c5840b",
+      "blob": "49a09a8ff9e3dfaa6584b0c81e69c8d05b5dccb2"
+    },
+    {
+      "label": "coherent77/author-authorities.json",
+      "sourcePath": "/tmp/mouse65-peer-publisher-system-menu77/author-originals/docs/desktop/evidence/mouse665-windows-public-retry-pra/authorities.json",
+      "bytes": 2255,
+      "sha256": "7879ba0eb59431add9ae458923b0a8d1b245e7a0081168024f6745ab241d0470",
+      "blob": "7252fcbf3ebcf4b2883fe154a91200c83af15a22"
+    },
+    {
+      "label": "assembler.py",
+      "sourcePath": "/workspace/scratch/45f4a6378df3/mouse65-review-preservation-77/assemble_evidence.py",
+      "bytes": 13173,
+      "sha256": "1eb12a8b8fd0845e137153b0db16665d1862aeb0dc0d18f05672a6459cf26193",
+      "blob": "d9a80549111f42bf0c25b6a2f58883bedf504d97"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "commit": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
+  "parent": "3543e3a9df8abffa5868e8b38524f4c07a93c227",
+  "tree": "985948c79e6e2ae68154f9f87d040712493e9c48",
+  "authorDate": "2026-12-08T09:10:58+02:00",
+  "committerDate": "2026-12-08T09:10:58+02:00",
+  "subject": "Freeze exact bounded public publisher in the native review wrapper"
+}

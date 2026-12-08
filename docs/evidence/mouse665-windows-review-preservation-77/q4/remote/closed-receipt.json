@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kind": "inactive-Q4-full-remote-readbacks",
+  "closedAtUTC": "2026-12-08 07:41:02 UTC",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "branch": "mouse/prepare65-windows-review",
+  "commit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+  "tree": "03c037fb831623e547c681406b23ea46a582f3af",
+  "parent": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+  "originalReviewer": {
+    "commit": "19a6f785a0b27de0ee4ffbdb5896b66ae9da320d",
+    "parent": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
+    "tree": "0604c63bceb9e941d083028177a77cc5484d7b01",
+    "authorDate": "2026-12-08T09:11:13+02:00",
+    "committerDate": "2026-12-08T09:11:13+02:00",
+    "subject": "Bind publication review to bounded public protocol and exact native wrapper"
+  },
+  "files": [
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "bytes": 37832,
+      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544",
+      "blob": "1de18dfdabfc0e19effa6977996e06de1ea66569",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/e4bac27dbfb68765d3cef1c4112edb1b75dafe03/tools/mouse665-windows-publication-review.py",
+      "fullContentVerified": true
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "bytes": 3529,
+      "sha256": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
+      "blob": "376a56179990a5974be1e4e2fc8222f5b47048af",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/e4bac27dbfb68765d3cef1c4112edb1b75dafe03/.github/workflows/review-mouse665-windows-publication.yml",
+      "fullContentVerified": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_publication_review.py",
+      "bytes": 11252,
+      "sha256": "65a697a694fab7a2a9ead6b3f0d036f7d50644c76ea5356e6fa4dc9c426e6c58",
+      "blob": "b19a06385f430b9003cc0b18926aaba445f021eb",
+      "immutableUrl": "https://github.com/jeep-jim/OSMINOG-Releases/blob/e4bac27dbfb68765d3cef1c4112edb1b75dafe03/tools/test_mouse665_windows_publication_review.py",
+      "fullContentVerified": true
+    }
+  ],
+  "fileCount": 3,
+  "totalBytes": 52613,
+  "comparison": {
+    "allEntriesVerified": 5277,
+    "unchanged": 5274,
+    "modified": 3,
+    "added": 0,
+    "deleted": 0
+  },
+  "allFullReadbacksAndRefVerified": true,
+  "nonforceExpectedHeadCAS": true,
+  "manifest": {
+    "path": "../snapshot/manifest.json",
+    "bytes": 13179,
+    "sha256": "4e621a8ab3e399dcd5c2b3c7dc0e755942043f642b142996a1acf7404ec6b0b1"
+  },
+  "peer": {
+    "path": "/tmp/mouse65-peer-publisher-system-menu77/q4-peer/peer-report.json",
+    "bytes": 12779,
+    "sha256": "823a2f6f04f939c7468447a8aa8442acf6b9ec1386dca8571bc5702cac524c15"
+  },
+  "affectedTestExecution": {
+    "path": "publication-review-tests-execution.json",
+    "bytes": 6648,
+    "sha256": "bda0a1146967608a1e4524ff25e38b044da206388ebef824b5bb236a73a7ec0b"
+  },
+  "affectedTestsPassed": 6,
+  "treeApiSha256": "cdba8d4db4bb0de61d7983569a9d23938dda7f0f66354a8edca2e7ed8bf8731a",
+  "commitApiOriginal": {
+    "sha": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "node_id": "C_kwDOUJmx8toAKGU0YmFjMjdkYmZiNjg3NjVkM2NlZjFjNDExMmVkYjFiNzVkYWZlMDM",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "html_url": "https://github.com/jeep-jim/OSMINOG-Releases/commit/e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "author": {
+      "name": "jeep-jim",
+      "email": "yokkey@ya.ru",
+      "date": "2026-12-08T07:40:38Z"
+    },
+    "committer": {
+      "name": "jeep-jim",
+      "email": "yokkey@ya.ru",
+      "date": "2026-12-08T07:40:38Z"
+    },
+    "tree": {
+      "sha": "03c037fb831623e547c681406b23ea46a582f3af",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/trees/03c037fb831623e547c681406b23ea46a582f3af"
+    },
+    "message": "chore(mouse65): bind the 77-original publication reviewer to preserved P4 and R4\n\nKeep immutable 19a6f785a0b27de0ee4ffbdb5896b66ae9da320d behavior and original-byte refusal gates.\nOnly ten immutable authority references change. All review specs remain NULL/NOT_READY.\nNo source, publication or active review workflow is activated.",
+    "parents": [
+      {
+        "sha": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+        "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+        "html_url": "https://github.com/jeep-jim/OSMINOG-Releases/commit/633f0aa3b973f93dfaab18b3c4bd08647eab8622"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "refBeforeOriginal": {
+    "ref": "refs/heads/mouse/prepare65-windows-review",
+    "node_id": "REF_kwDOUJmx8toAKXJlZnMvaGVhZHMvbW91c2UvcHJlcGFyZTY1LXdpbmRvd3MtcmV2aWV3",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/refs/heads/mouse/prepare65-windows-review",
+    "object": {
+      "sha": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+      "type": "commit",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/633f0aa3b973f93dfaab18b3c4bd08647eab8622"
+    }
+  },
+  "updateResponse": {
+    "success": true
+  },
+  "refFinalOriginal": {
+    "ref": "refs/heads/mouse/prepare65-windows-review",
+    "node_id": "REF_kwDOUJmx8toAKXJlZnMvaGVhZHMvbW91c2UvcHJlcGFyZTY1LXdpbmRvd3MtcmV2aWV3",
+    "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/refs/heads/mouse/prepare65-windows-review",
+    "object": {
+      "sha": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+      "type": "commit",
+      "url": "https://api.github.com/repos/jeep-jim/OSMINOG-Releases/git/commits/e4bac27dbfb68765d3cef1c4112edb1b75dafe03"
+    }
+  },
+  "hashes": {
+    "P": "44010e1b141cb13995d8aab24eac197b552ba495",
+    "publisher": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+    "H": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343",
+    "SW": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
+    "W": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a",
+    "R": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+    "PH": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544",
+    "PW": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b"
+  },
+  "downstreamRequireT4": true,
+  "readiness": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false
+}

@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "independent-p4-exact-payload-peer",
+  "reviewer": "/root/release_audit",
+  "reviewedAtUTC": "2026-12-08T07:33:03.720900+00:00",
+  "verdict": "SCOPED_PASS",
+  "scope": "Exact closed2 P4 byte-copy/tree/NOT_READY peer only; semantic review and author runtime not repeated",
+  "manifest": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/manifest.json",
+    "bytes": 7283,
+    "sha256": "565a3c2cd89e8877b10eef27e6df7b31e2c12013f76053b0cf231376bd7c742a"
+  },
+  "payload": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/create-tree-payload.json",
+    "bytes": 119374,
+    "sha256": "c822a50bb2e012ae19e6c04fca0a7f5111922942602f0312d40eb6841505638a"
+  },
+  "commitPayload": {
+    "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/create-commit-payload.json",
+    "bytes": 551,
+    "sha256": "d97c57a9ba696e70556b290a293b7551812bfe0505496762323741922c41ec8b"
+  },
+  "base": {
+    "commit": "e11f1cf797cc559009bb45eab5382a5640eba52b",
+    "tree": "d8c022e42e4d4c2aac807439c339f2657b020ee1",
+    "paths": 5277,
+    "fullRemoteReadbacksClosed": true
+  },
+  "intended": {
+    "parent": "e11f1cf797cc559009bb45eab5382a5640eba52b",
+    "tree": "49cf2d6806b7a6c0f3e2e09be9655ffca533a60e",
+    "branch": "mouse/prepare65-windows-review",
+    "newCommit": null
+  },
+  "originalPublisher": {
+    "commit": "9d4d70fd1b3aa0b867a329d5fd3d2535207e8456",
+    "parent": "ccf249543c5d9fc6b3f96df0013f572498302a9d",
+    "tree": "9d937158af13b478f999c4f88aa32246dbfdd985",
+    "authorDate": "2026-12-08T09:05:01+02:00",
+    "committerDate": "2026-12-08T09:05:01+02:00",
+    "subject": "Use bounded public timeout observations before Windows65 publication"
+  },
+  "changes": [
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "status": "M",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+      "blob": "d176a32d3c853695a68b13200694f87d270b7e25",
+      "contentPath": "candidate/tools/mouse665-windows-publish.py",
+      "original": {
+        "path": "original/tools/mouse665-windows-publish.py",
+        "bytes": 74190,
+        "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5"
+      },
+      "baseContent": {
+        "path": "base/tools/mouse665-windows-publish.py",
+        "bytes": 73545,
+        "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c"
+      },
+      "old": {
+        "path": "tools/mouse665-windows-publish.py",
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1143f3f6259e8144cae56ac3f468c7a9682d423a"
+      },
+      "exactImmutableCopy": true
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "status": "M",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 40822,
+      "sha256": "c4aafe829852c388a5003d74afad537baf65185eb75c3316d07577c92d5a8e7a",
+      "blob": "1e25f057fc5f7a8512fca991a2307ad3d1e1dc09",
+      "contentPath": "candidate/tools/test_mouse665_windows_publish.py",
+      "original": {
+        "path": "original/tools/test_mouse665_windows_publish.py",
+        "bytes": 40822,
+        "sha256": "c4aafe829852c388a5003d74afad537baf65185eb75c3316d07577c92d5a8e7a"
+      },
+      "baseContent": {
+        "path": "base/tools/test_mouse665_windows_publish.py",
+        "bytes": 34560,
+        "sha256": "8d6c2178ee53679bc1cd7d80876d4a670b0987566a2525e61197a5cac1486451"
+      },
+      "old": {
+        "path": "tools/test_mouse665_windows_publish.py",
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f5563b186e51844bf4ed8574da4c9e85fcfd9269"
+      },
+      "exactImmutableCopy": true
+    }
+  ],
+  "checks": {
+    "allCandidateBytesEqualOriginalImmutable9d4": true,
+    "allOriginalAndBaseContentPinsExact": true,
+    "baseInventoryIndependentlyDerivedFromPriorReviewedEAndReceiptChild": true,
+    "baseTreeRecomputed": "d8c022e42e4d4c2aac807439c339f2657b020ee1",
+    "candidateTreeRecomputed": "49cf2d6806b7a6c0f3e2e09be9655ffca533a60e",
+    "closed2Modified0Added0Deleted": true,
+    "other5275PathsUnchanged": true,
+    "candidateInventoryExact": true,
+    "apiFullUTF8ContentsExact": true,
+    "correctActualParentAndInactiveBranch": true,
+    "fourNullSpecsAndHistoricalContractUnchanged": true,
+    "allWorkflowBytesUnchanged": true,
+    "incompleteDownstreamChainExplicitlyNotReady": true,
+    "originalSemanticPeerCopiedExactly": true,
+    "manifestStableAfterReads": true
+  },
+  "authorRuntime": {
+    "recordedPublisherTests": 29,
+    "rerunByReviewer": false,
+    "rawStdoutIndependentlyReadHere": false,
+    "receipt": {
+      "path": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-p4/snapshot/author-publisher-retry-receipt.json",
+      "bytes": 2611,
+      "sha256": "f39d13e78dfa4feaa381df6a9cce9fa0801ccf947fa23b94088ec9928426e231"
+    }
+  },
+  "limitations": [
+    "Actual E receipt-child parent is bound to its existing recorded remote readback; this reviewer did not refetch remote APIs.",
+    "P4 alone intentionally leaves historical downstream readers/contract; no activation before coherent R4/Q4/T4 and actual source/Mac prerequisites.",
+    "No owner worktree mutation, CI/ref write, native rerun, original job log or ZIP retrieval."
+  ],
+  "readiness": "NOT_READY",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "publicationAllowed": false,
+  "testsExecuted": false,
+  "remoteMutationsByReviewer": false
+}

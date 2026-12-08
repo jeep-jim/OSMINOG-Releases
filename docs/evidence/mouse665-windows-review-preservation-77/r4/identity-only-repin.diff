@@ -1,0 +1,44 @@
+--- original/tools/mouse665-windows-source-review.py
++++ candidate/tools/mouse665-windows-source-review.py
+@@ -19,7 +19,7 @@
+ import time
+ import zipfile
+ 
+-READER_COMMIT = '9d4d70fd1b3aa0b867a329d5fd3d2535207e8456'
++READER_COMMIT = '44010e1b141cb13995d8aab24eac197b552ba495'
+ RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
+ SOURCE_REPO = 'jeep-jim/OSMINOG'
+ REVIEW_BRANCH = 'mouse/review65-windows-source'
+--- original/.github/workflows/review-mouse665-windows-source.yml
++++ candidate/.github/workflows/review-mouse665-windows-source.yml
+@@ -33,7 +33,7 @@
+         uses: actions/checkout@v4
+         with:
+           repository: jeep-jim/OSMINOG-Releases
+-          ref: 9d4d70fd1b3aa0b867a329d5fd3d2535207e8456
++          ref: 44010e1b141cb13995d8aab24eac197b552ba495
+           path: frozen-publisher
+           persist-credentials: false
+       - name: Read the exact complete Windows source
+--- original/verify-mouse665-windows-publisher-proofs.py
++++ candidate/verify-mouse665-windows-publisher-proofs.py
+@@ -13,7 +13,7 @@
+ from pathlib import Path
+ 
+ PUBLISHER = ('tools/mouse665-windows-publish.py', '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5')
+-HELPER_SHA = '441b354c914b59f0dbd04a1f838552b7be7c9714c184a8a936a9a940b3880acd'
++HELPER_SHA = '578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343'
+ JOBS = {key: ('windows-latest' if key == 'fresh-windows' else 'ubuntu-24.04')
+         for key in ('preflight', 'prepare', 'fresh-windows', 'publish', 'website')}
+ ARTIFACTS = {'prepared': ('publisher-prepared', 'prepare'),
+--- original/tools/test_mouse665_windows_source_review.py
++++ candidate/tools/test_mouse665_windows_source_review.py
+@@ -81,7 +81,7 @@
+ 
+ class SourceReadbackOriginals(unittest.TestCase):
+     def test_frozen_publisher_and_exact_new_schema(self):
+-        self.assertEqual(R.READER_COMMIT, '9d4d70fd1b3aa0b867a329d5fd3d2535207e8456')
++        self.assertEqual(R.READER_COMMIT, '44010e1b141cb13995d8aab24eac197b552ba495')
+         self.assertEqual(P.WORKSPACE_JSON, WORKSPACE_JSON)
+         self.assertEqual(P.NATIVE_MENU_JSON, MENU_JSON)
+         self.assertEqual(P.SYSTEM_MENU_JSON, SYSTEM_MENU_JSON)

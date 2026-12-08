@@ -1,0 +1,8 @@
+{
+  "commit": "19a6f785a0b27de0ee4ffbdb5896b66ae9da320d",
+  "parent": "d35a6452004d6cdf3a1051f5f654bc0b9a8c3953",
+  "tree": "0604c63bceb9e941d083028177a77cc5484d7b01",
+  "authorDate": "2026-12-08T09:11:13+02:00",
+  "committerDate": "2026-12-08T09:11:13+02:00",
+  "subject": "Bind publication review to bounded public protocol and exact native wrapper"
+}

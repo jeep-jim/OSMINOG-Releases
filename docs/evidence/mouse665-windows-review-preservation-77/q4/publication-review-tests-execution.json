@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "startedAtUTC": "2026-12-08T07:39:08.616470+00:00",
+  "finishedAtUTC": "2026-12-08T07:39:09.054033+00:00",
+  "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "hostPlatform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_mouse665_windows_publication_review.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/45f4a6378df3/mouse65-review-stage-q4/snapshot/candidate",
+  "exitCode": 0,
+  "elapsedSeconds": 0.43523381499835523,
+  "testCount": 6,
+  "stdout": {
+    "path": "publication-review-tests.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "publication-review-tests.stderr",
+    "bytes": 1414,
+    "sha256": "9cf8fea5160cf169bf4d912129ce92f636fdcdfa142d78b5de5ff27f067c6414"
+  },
+  "combinedLog": {
+    "path": "publication-review-tests.log",
+    "bytes": 1414,
+    "sha256": "9cf8fea5160cf169bf4d912129ce92f636fdcdfa142d78b5de5ff27f067c6414"
+  },
+  "inputsBefore": [
+    {
+      "path": ".github/workflows/publish-mouse665-windows.yml",
+      "bytes": 9294,
+      "sha256": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
+      "blob": "a7cdadde90b1007f3113893735ed864dbb48df82"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "bytes": 3529,
+      "sha256": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
+      "blob": "376a56179990a5974be1e4e2fc8222f5b47048af"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "bytes": 2760,
+      "sha256": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
+      "blob": "99f9b57ba8a29e119758d5308637181e457f36c3"
+    },
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "bytes": 37832,
+      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544",
+      "blob": "1de18dfdabfc0e19effa6977996e06de1ea66569"
+    },
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "bytes": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+      "blob": "d176a32d3c853695a68b13200694f87d270b7e25"
+    },
+    {
+      "path": "tools/mouse665-windows-site.py",
+      "bytes": 19300,
+      "sha256": "e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e",
+      "blob": "272a20a7fc09649ace6b7681f312e8b6ebde8744"
+    },
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "bytes": 32029,
+      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343",
+      "blob": "7fa95b623dd0c93c15a50dfa8ed2086f8b28ee39"
+    },
+    {
+      "path": "tools/test_mouse665_windows_publication_review.py",
+      "bytes": 11252,
+      "sha256": "65a697a694fab7a2a9ead6b3f0d036f7d50644c76ea5356e6fa4dc9c426e6c58",
+      "blob": "b19a06385f430b9003cc0b18926aaba445f021eb"
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "bytes": 40822,
+      "sha256": "c4aafe829852c388a5003d74afad537baf65185eb75c3316d07577c92d5a8e7a",
+      "blob": "1e25f057fc5f7a8512fca991a2307ad3d1e1dc09"
+    },
+    {
+      "path": "tools/test_mouse665_windows_review.py",
+      "bytes": 11145,
+      "sha256": "c9c7b00fae18ce6ea8f85c46fd2fc6929581a4bc9bb997d6ad05a452fc48a51e",
+      "blob": "4fd59fe3421c99402e92a9901024a89f9a764a8e"
+    },
+    {
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "bytes": 12810,
+      "sha256": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a",
+      "blob": "8119c27e20a9c2600506cd9c7e641373594b2615"
+    }
+  ],
+  "inputsAfter": [
+    {
+      "path": ".github/workflows/publish-mouse665-windows.yml",
+      "bytes": 9294,
+      "sha256": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
+      "blob": "a7cdadde90b1007f3113893735ed864dbb48df82"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "bytes": 3529,
+      "sha256": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
+      "blob": "376a56179990a5974be1e4e2fc8222f5b47048af"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "bytes": 2760,
+      "sha256": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
+      "blob": "99f9b57ba8a29e119758d5308637181e457f36c3"
+    },
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "bytes": 37832,
+      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544",
+      "blob": "1de18dfdabfc0e19effa6977996e06de1ea66569"
+    },
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "bytes": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+      "blob": "d176a32d3c853695a68b13200694f87d270b7e25"
+    },
+    {
+      "path": "tools/mouse665-windows-site.py",
+      "bytes": 19300,
+      "sha256": "e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e",
+      "blob": "272a20a7fc09649ace6b7681f312e8b6ebde8744"
+    },
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "bytes": 32029,
+      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343",
+      "blob": "7fa95b623dd0c93c15a50dfa8ed2086f8b28ee39"
+    },
+    {
+      "path": "tools/test_mouse665_windows_publication_review.py",
+      "bytes": 11252,
+      "sha256": "65a697a694fab7a2a9ead6b3f0d036f7d50644c76ea5356e6fa4dc9c426e6c58",
+      "blob": "b19a06385f430b9003cc0b18926aaba445f021eb"
+    },
+    {
+      "path": "tools/test_mouse665_windows_publish.py",
+      "bytes": 40822,
+      "sha256": "c4aafe829852c388a5003d74afad537baf65185eb75c3316d07577c92d5a8e7a",
+      "blob": "1e25f057fc5f7a8512fca991a2307ad3d1e1dc09"
+    },
+    {
+      "path": "tools/test_mouse665_windows_review.py",
+      "bytes": 11145,
+      "sha256": "c9c7b00fae18ce6ea8f85c46fd2fc6929581a4bc9bb997d6ad05a452fc48a51e",
+      "blob": "4fd59fe3421c99402e92a9901024a89f9a764a8e"
+    },
+    {
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "bytes": 12810,
+      "sha256": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a",
+      "blob": "8119c27e20a9c2600506cd9c7e641373594b2615"
+    }
+  ],
+  "inputBytesStable": true,
+  "fixtureOnly": true,
+  "networkAccessByTest": false,
+  "nativeAcceptance": false,
+  "publisherBaselineRerun": false
+}

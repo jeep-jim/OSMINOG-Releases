@@ -1,0 +1,6 @@
+{
+  "repository_full_name": "jeep-jim/OSMINOG-Releases",
+  "parent_sha": "44010e1b141cb13995d8aab24eac197b552ba495",
+  "tree_sha": "9ae055306ba97d3588de6d099547e0cc8b8adc9d",
+  "message": "chore(mouse65): bind the complete 77-original source reviewer to preserved publisher\n\nPreserve immutable d35a6452004d6cdf3a1051f5f654bc0b9a8c3953 source, native wrapper and original-byte tests.\nChange only four immutable authority references; retain all NULL/NOT_READY specifications.\nNo source acceptance or publication is activated.\n"
+}

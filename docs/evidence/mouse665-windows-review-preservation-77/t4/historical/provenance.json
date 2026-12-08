@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sourceCommit": "23d5becec380d15a00099c4a23fa8e35e387187a",
+  "sourceTree": "f787fed5b4969664b78b6ce8a2e55ad87556ab5c",
+  "report": {
+    "path": "tools/mouse665-windows-final-audit-tests.json",
+    "size": 11648,
+    "sha256": "8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23",
+    "sha": "14a7a112563289c7c704936f5710f796db2159a6"
+  },
+  "reportedRuntime": "functions.exec V8",
+  "reportedPassed": 92,
+  "reportedTotal": 92,
+  "reportedGeneratedAtUTC": "2026-12-08 07:12:30 UTC",
+  "originalFileInputsShape": "object",
+  "normalizedFileInputs": [
+    {
+      "path": "tools/mouse665-review-transport.cjs",
+      "size": 23552,
+      "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92",
+      "sha": "f1c423ba1b75b52870abdbadb652194e62147968"
+    },
+    {
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "size": 36409,
+      "sha256": "f19618b1927a86397e57e75376d31502df24b366b87f617e2550785662bd1852",
+      "sha": "d8c025055f71ca1c0c38675a0bc15960c6e0b9a3"
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "size": 63491,
+      "sha256": "00a4771349c8a9deee8b8905a2afe31e77a69eb111995a1913b768fe990b849c",
+      "sha": "78ba171be7bd29825497b34ccb880850dde0c3b1"
+    },
+    {
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "size": 37586,
+      "sha256": "04e11cf62598e4e6a1f1fc2ffa774313d43ca6faa53969cd8147985fd9c7b2d7",
+      "sha": "9fd22e3cc1169c0db5b92a71d81769c825a87092"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
+      "size": 2760,
+      "sha256": "2c02edfd21fc7881425fb7045116cea9aacc297afada592a2dbaab4b7c9722b4",
+      "sha": "97ddf091a0169cd5af776ce48f5bc336efcadf32"
+    },
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
+      "size": 3529,
+      "sha256": "872c9dd2d177a555069555dafafdb7a400924e4ffeec7d57cbf80dcf2467f71d",
+      "sha": "d58ef27be8a52cabc14776f3b86a5d68b7a77c8a"
+    },
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "size": 32029,
+      "sha256": "441b354c914b59f0dbd04a1f838552b7be7c9714c184a8a936a9a940b3880acd",
+      "sha": "ef9fc80815764c3fd38805720e6667467afbce9e"
+    },
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "size": 37832,
+      "sha256": "ca7134781fdb53c3ead192627c58e1af60a382f82b5204fb24b95ac2c60f30fa",
+      "sha": "822e1499f28e1793d846dbb87f785f0cd3874d7d"
+    },
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "size": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+      "sha": "d176a32d3c853695a68b13200694f87d270b7e25"
+    }
+  ],
+  "reportBytesUnchanged": true,
+  "newCandidateTestsExecuted": false,
+  "rule": "Historical result only; it does not validate repinned T4 input bytes."
+}

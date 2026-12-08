@@ -1,0 +1,6 @@
+{
+  "repository_full_name": "jeep-jim/OSMINOG-Releases",
+  "parent_sha": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+  "tree_sha": "03c037fb831623e547c681406b23ea46a582f3af",
+  "message": "chore(mouse65): bind the 77-original publication reviewer to preserved P4 and R4\n\nKeep immutable 19a6f785a0b27de0ee4ffbdb5896b66ae9da320d behavior and original-byte refusal gates.\nOnly ten immutable authority references change. All review specs remain NULL/NOT_READY.\nNo source, publication or active review workflow is activated.\n"
+}

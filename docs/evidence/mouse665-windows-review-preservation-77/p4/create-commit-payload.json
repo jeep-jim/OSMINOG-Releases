@@ -1,0 +1,6 @@
+{
+  "repository_full_name": "jeep-jim/OSMINOG-Releases",
+  "parent_sha": "e11f1cf797cc559009bb45eab5382a5640eba52b",
+  "tree_sha": "49cf2d6806b7a6c0f3e2e09be9655ffca533a60e",
+  "message": "chore(mouse65): preserve exact 77-original publisher with bounded public probes\n\nCopy only the two immutable publisher files from 9d4d70fd1b3aa0b867a329d5fd3d2535207e8456.\nPreserve all preparation history and leave review specifications NULL/NOT_READY.\nLater reader stages must bind this returned commit; no publication or active workflow is activated.\n"
+}

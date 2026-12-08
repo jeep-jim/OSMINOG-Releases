@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "reviewer-static-inspector-attempt",
+  "reviewer": "/root/release_audit",
+  "stage": "SHA bootstrap extraction after candidate, original, packet, historical, tree and NULL-spec checks",
+  "exitCode": 1,
+  "observedToolOutput": "Traceback (most recent call last):\n  File \"<stdin>\", line 103, in <module>\nAssertionError\n",
+  "cause": "The reviewer regex looked for a closing brace at column zero in the indented original factory and therefore included following functions. It also omitted the trailing newline counted by the manifest.",
+  "correction": "Read the exact function through its indented closing brace, dedent two spaces and retain its trailing newline. Exact 2102-byte runner bootstrap then equals the original source.",
+  "candidateOrTestsModified": false,
+  "healthyTestsExecuted": false,
+  "productCounterexample": false
+}
