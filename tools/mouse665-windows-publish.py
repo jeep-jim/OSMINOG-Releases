@@ -64,11 +64,14 @@ WORKSPACE_MEMBERS = WORKSPACE_JSON | {'workspace65-native.log'} | {'workspace65-
     'b-before-logout', 'a-offer', 'a-cancel-dialog', 'a-restore-dialog', 'a-restored',
     'a-cancel-dialog-display', 'a-restore-dialog-display')}
 NATIVE_PROOF_MEMBERS |= {'mouse65-native/owner/' + name for name in WORKSPACE_MEMBERS}
+NATIVE_MENU_POSITIVE = ('button', 'shortcut', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
+NATIVE_MENU_NEGATIVE = ('alt-only', 'ctrl-alt-no-s', 'disabled-ctrl-alt-s')
 NATIVE_MENU_JSON = {'notebook/native-menu-capture65.json'} | {
-    'notebook/capture65-native-menu-' + trigger + '-input.json' for trigger in ('button', 'shortcut')}
+    'notebook/capture65-native-menu-' + trigger + '-input.json'
+    for trigger in NATIVE_MENU_POSITIVE + NATIVE_MENU_NEGATIVE}
 NATIVE_MENU_MEMBERS = NATIVE_MENU_JSON | {
     'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
-    for trigger in ('button', 'shortcut') for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
+    for trigger in NATIVE_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
 NATIVE_PROOF_MEMBERS |= {'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS}
 ACCOUNT_UPGRADE_JSON = {'account-upgrade-acceptance.json', 'account-upgrade56.json', 'account-upgrade65.json',
     'owner-fixture.json', 'package-inspection.json'}

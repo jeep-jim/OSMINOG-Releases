@@ -226,7 +226,14 @@ class PublisherRefusals(unittest.TestCase):
                 loader.assert_not_called()
 
     def test_both_native_pins_and_fresh_reader_require_all_original_menu_receipts(self):
-        pin=ready_pin();self.assertEqual(len(P.NATIVE_MENU_JSON),3);self.assertEqual(len(P.NATIVE_MENU_MEMBERS),13)
+        pin=ready_pin();self.assertEqual(len(P.NATIVE_MENU_JSON),8);self.assertEqual(len(P.NATIVE_MENU_MEMBERS),28)
+        inputs={'notebook/native-menu-capture65.json'}|{'notebook/capture65-native-menu-'+name+'-input.json'
+            for name in ('button','shortcut','alt-ctrl-s','alt-repeat-ctrl-s','alt-only','ctrl-alt-no-s','disabled-ctrl-alt-s')}
+        images={'notebook/capture65-native-menu-'+name+'-'+phase+'.png'
+            for name in ('button','shortcut','alt-ctrl-s','alt-repeat-ctrl-s')
+            for phase in ('closed','menu-first','menu-second','screen','frozen')}
+        self.assertEqual(P.NATIVE_MENU_JSON,inputs);self.assertEqual(P.NATIVE_MENU_MEMBERS,inputs|images)
+        self.assertEqual(len(images),20)
         for purpose in ('windows','windows-modern'):
             for name in P.NATIVE_MENU_MEMBERS:
                 bad=copy.deepcopy(pin);bad['artifacts'][purpose]['members'].pop('mouse65-native/'+name)
