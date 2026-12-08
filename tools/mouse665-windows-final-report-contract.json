@@ -10,8 +10,8 @@
   "authorities": {
     "sourceRepository": "jeep-jim/OSMINOG",
     "releaseRepository": "jeep-jim/OSMINOG-Releases",
-    "frozenPublisherCommit": "44010e1b141cb13995d8aab24eac197b552ba495",
-    "frozenReviewerCommit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+    "frozenPublisherCommit": "08109caf186093de86adff734a3fd40d953fca58",
+    "frozenReviewerCommit": "b7c88b3d8c6d10bda914726b69aa5120e607eae1",
     "publisher": {
       "path": "tools/mouse665-windows-publish.py",
       "size": 74190,
@@ -25,21 +25,21 @@
     "publisherRawReviewer": {
       "path": "verify-mouse665-windows-publisher-proofs.py",
       "size": 12810,
-      "sha256": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a"
+      "sha256": "c02b077d110d69f1fe8def59ee47ec8e49f795cf6fedcb5cad4f5208fe82e4e0"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+    "frozenPublicationReviewerCommit": "688fc21a7ccb68bcd2828f97f223273601a226c1",
     "sourceReviewer": {
-      "commit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
+      "commit": "b7c88b3d8c6d10bda914726b69aa5120e607eae1",
       "path": "tools/mouse665-windows-source-review.py",
       "size": 32029,
-      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343"
+      "sha256": "4b012189ec92a5d65e2e0ce186deb606abaedd8acdf8834460081fe3babb54b2"
     },
     "publicationReviewer": {
-      "commit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
+      "commit": "688fc21a7ccb68bcd2828f97f223273601a226c1",
       "path": "tools/mouse665-windows-publication-review.py",
       "size": 37832,
-      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544"
+      "sha256": "ea7194e048b6f8dbd75eb19606d13d608ca17e2a4747194708dda6dcea4fc0a1"
     }
   },
   "sourceExecution": {
