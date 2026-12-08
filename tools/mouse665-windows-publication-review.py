@@ -21,20 +21,20 @@ import sys
 import types
 
 REPO = 'jeep-jim/OSMINOG-Releases'
-READER_COMMIT = '5f418418f90970effa8ad5b4288d21598de321c2'
-REVIEWER_COMMIT = '0edd90cfb1e352d18681e041f9414cd7e5330006'
+READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
+REVIEWER_COMMIT = '0af3998ee01c2d7ebeff51a5fd94657ba8e18d79'
 BRANCH = 'mouse/review65-windows-publication'
 WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
 SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
 SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
 SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
-SOURCE_REVIEW_HELPER_SHA = '03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff'
-SOURCE_REVIEW_WORKFLOW_SHA = '2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e'
-PUBLISHER_SHA = 'ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9'
+SOURCE_REVIEW_HELPER_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
+SOURCE_REVIEW_WORKFLOW_SHA = 'c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42'
+PUBLISHER_SHA = 'fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c'
 SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
 PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
-INVENTORY_SHA = '03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff'
-WRAPPER_SHA = '235f6efc13b6bd65bb13de382244eac78343166aea14263a3523f4587e1fcbf2'
+INVENTORY_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
+WRAPPER_SHA = '7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977'
 SOURCE_RESULTS = {
     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
@@ -58,6 +58,22 @@ ACCOUNT_UPGRADE_JSON = {'account-upgrade-acceptance.json', 'account-upgrade56.js
 ACCOUNT_UPGRADE_JSON |= {'account-upgrade' + version + '-' + phase + '-' + kind + '.json'
     for version, phase in (('56', 'register'), ('56', 'relaunched'), ('56', 'signed-write'), ('65', 'signed-read'))
     for kind in ('entry', 'observed', 'termination')}
+WORKSPACE_JSON = {'workspace65-' + phase + suffix + '.json' for phase in ('b', 'return-a', 'restored-a')
+                  for suffix in ('', '-entry', '-observed', '-exit', '-termination')}
+WORKSPACE_JSON |= {'workspace65-a-vault-before.json', 'workspace65-b-closed-files.json',
+                   'workspace65-return-a-closed-files.json', 'workspace65-native-cancel-input.json',
+                   'workspace65-native-restore-input.json'}
+WORKSPACE_MEMBERS = WORKSPACE_JSON | {'workspace65-native.log'} | {'workspace65-' + label + '.png' for label in (
+    'b-before-logout', 'a-offer', 'a-cancel-dialog', 'a-restore-dialog', 'a-restored',
+    'a-cancel-dialog-display', 'a-restore-dialog-display')}
+NATIVE_MENU_POSITIVE = ('button', 'shortcut', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
+NATIVE_MENU_NEGATIVE = ('alt-only', 'ctrl-alt-no-s', 'disabled-ctrl-alt-s')
+NATIVE_MENU_JSON = {'notebook/native-menu-capture65.json'} | {
+    'notebook/capture65-native-menu-' + trigger + '-input.json'
+    for trigger in NATIVE_MENU_POSITIVE + NATIVE_MENU_NEGATIVE}
+NATIVE_MENU_MEMBERS = NATIVE_MENU_JSON | {
+    'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
+    for trigger in NATIVE_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
 MAX_BYTES = 16 * 1024**2
 
 
@@ -213,15 +229,21 @@ def publisher_api(p, w, value):
 
 
 def native_exports(members):
+    owner_prefix = 'mouse65-native/owner/'
+    need({owner_prefix + name for name in WORKSPACE_MEMBERS} <= set(members),
+         'All original workspace continuation files required')
+    need({'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS} <= set(members),
+         'All original native menu capture files required')
     prefix = 'mouse65-native/upgrades/windows56/'
     upgrades = {name for name in members if name.startswith(prefix) and name.endswith('.json')}
     need({prefix + name for name in UPGRADE_JSON} <= upgrades, 'Both original published56 process chains required')
     names = {'mouse65-native/' + name for name in NATIVE_JSON} | upgrades
-    owner_prefix = 'mouse65-native/owner/'
+    names |= {'mouse65-native/' + name for name in NATIVE_MENU_JSON}
     owners = {name for name in members if name.startswith(owner_prefix) and name.endswith('.json')}
     need({owner_prefix + name for name in ('owner-summary.json', 'owner-write.json', 'owner-read.json', 'owner-guest-read.json',
           'account665-write.json', 'account665-read.json', 'account665-guest-read.json', 'password65-write.json', 'password65-read.json',
           'mouse665-fullscreen.json', 'mouse665-gestures.json')} <= owners, 'All installed65 owner raw scenarios required')
+    need({owner_prefix + name for name in WORKSPACE_JSON} <= owners, 'All original workspace continuation JSON required')
     names |= owners
     account_prefix = 'mouse65-native/upgrades/account56/'
     accounts = {name for name in members if name.startswith(account_prefix) and name.endswith('.json')}

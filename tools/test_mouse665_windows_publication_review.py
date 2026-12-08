@@ -1,4 +1,5 @@
 """Synthetic final-readback refusal controls; no live release is exercised."""
+import base64
 import copy
 import hashlib
 import importlib.util
@@ -20,8 +21,8 @@ P,H=T.P,T.H
 class PublicationReviewRefusals(unittest.TestCase):
     def test_exact_frozen65_readers_are_bound_not_historical64(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertEqual(R.READER_COMMIT,'5f418418f90970effa8ad5b4288d21598de321c2')
-        self.assertEqual(R.REVIEWER_COMMIT,'0edd90cfb1e352d18681e041f9414cd7e5330006')
+        self.assertEqual(R.READER_COMMIT,'5dd107e92bf09232636bacbd52551a2d6967c988')
+        self.assertEqual(R.REVIEWER_COMMIT,'0af3998ee01c2d7ebeff51a5fd94657ba8e18d79')
         workflow=(root/'.github/workflows/review-mouse665-windows-publication.yml').read_text()
         self.assertIn('ref: '+R.READER_COMMIT,workflow)
         self.assertIn('ref: '+R.REVIEWER_COMMIT,workflow)
@@ -33,11 +34,19 @@ class PublicationReviewRefusals(unittest.TestCase):
             self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),expected,name)
         self.assertEqual(R.INVENTORY_SHA,R.SOURCE_REVIEW_HELPER_SHA)
 
+    def test_frozen_wrapper_loads_the_same_publisher_and_inventory_bytes(self):
+        root=Path(__file__).resolve().parents[1]
+        self.assertEqual(T.W.PUBLISHER,('tools/mouse665-windows-publish.py',R.PUBLISHER_SHA))
+        self.assertEqual(T.W.HELPER_SHA,R.INVENTORY_SHA)
+        for name,expected in (T.W.PUBLISHER,('tools/mouse665-windows-source-review.py',T.W.HELPER_SHA)):
+            _,raw=T.W.load_checked(root/name,expected,'review_chain_control')
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),expected)
+
     def test_fresh_raw_export_requires_all_owner_cases_and_actual_process_JSON(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);pin,_=T.raw_fixture(root);members=pin['artifacts']['windows']['members']
             result=R.native_exports(members)
-            owner={name for name in members if name.startswith('mouse65-native/owner/')}
+            owner={name for name in members if name.startswith('mouse65-native/owner/') and name.endswith('.json')}
             self.assertLessEqual(owner,result)
             self.assertIn('mouse65-native/owner/owner-write-observed.json',result)
             self.assertIn('mouse65-native/notebook/capture-preservation65.json',result)
@@ -52,6 +61,32 @@ class PublicationReviewRefusals(unittest.TestCase):
                 self.assertIn(relative,result)
                 altered=copy.deepcopy(members);altered.pop(relative)
                 with self.subTest(name=name),self.assertRaisesRegex(ValueError,'signed56'):R.native_exports(altered)
+
+    def test_all_workspace_and_native_menu_originals_are_required_for_source_and_fresh(self):
+        for field,count in (('WORKSPACE_JSON',20),('WORKSPACE_MEMBERS',28),('NATIVE_MENU_JSON',8),('NATIVE_MENU_MEMBERS',28)):
+            self.assertEqual(getattr(R,field),getattr(P,field),field)
+            self.assertEqual(len(getattr(R,field)),count,field)
+        required={'mouse65-native/owner/'+name for name in P.WORKSPACE_MEMBERS}
+        required|={'mouse65-native/'+name for name in P.NATIVE_MENU_MEMBERS}
+        wanted={'mouse65-native/owner/'+name for name in P.WORKSPACE_JSON}
+        wanted|={'mouse65-native/'+name for name in P.NATIVE_MENU_JSON}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);pin,raw=T.raw_fixture(root)
+            for purpose in ('windows','windows-modern','fresh-windows'):
+                source='windows' if purpose=='fresh-windows' else purpose
+                members=pin['artifacts'][source]['members'];exported=R.native_exports(members)
+                self.assertLessEqual(wanted,exported)
+                self.assertTrue(all(name.endswith('.json') for name in exported))
+                for name in sorted(required):
+                    missing=copy.deepcopy(members);missing.pop(name)
+                    with self.subTest(purpose=purpose,missing=name),self.assertRaisesRegex(ValueError,'All original (workspace continuation|native menu capture) files'):
+                        R.native_exports(missing)
+                # Fresh export uses the same raw_record boundary after the
+                # unchanged native wrapper has accepted its whole ZIP bytes.
+                for name in sorted(wanted):
+                    record=R.raw_record(root/'proofs'/source/name)
+                    self.assertEqual({key:record[key] for key in ('size','sha256')},members[name])
+                    self.assertEqual(base64.b64decode(record['data'],validate=True),raw)
 
     def test_source_bundle_binds_exact_owner_bytes_and_real_persistent_service_policy(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,6 +115,31 @@ class PublicationReviewRefusals(unittest.TestCase):
             # New hashes alone cannot make an invalid observed policy acceptable.
             altered=H.export_readbacks(P,root,pin)
             with self.assertRaisesRegex(ValueError,'persistent device-session'):R.verify_source_bundle(P,altered,pin,accepted)
+
+    def test_all_new_source_json_cannot_be_omitted_or_replaced_with_rehashed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);pin,raw=T.raw_fixture(root);accepted={'verified':{'syntheticUnitFixture':True},'actualSignedIn56UpgradeVerified':True}
+            P.write(root/'prepared.json',{'pass':True,'scope':'windows','source':P.binding(pin),'verified':accepted['verified']})
+            P.write(root/'macos-anchor/verified-macos.json',{'anchor':pin['macosPublished']})
+            policy={'ready':True,'connectionRequestsRequired':True,'avatarPresetsRequired':True,'persistentDeviceSessionsRequired':True,
+                    'identity':{'persistentDeviceSessionsReady':True,'persistentDeviceSessionsVersion':1}}
+            P.write(root/'public-services.json',policy)
+            path='proofs/public-readiness/mouse65-public-readiness.json';P.write(root/path,policy)
+            pin['artifacts']['public-readiness']['members']['mouse65-public-readiness.json']=P.identity(root/path)
+            bundle=H.export_readbacks(P,root,pin);R.verify_source_bundle(P,bundle,pin,accepted)
+            wanted={'mouse65-native/owner/'+name for name in P.WORKSPACE_JSON}
+            wanted|={'mouse65-native/'+name for name in P.NATIVE_MENU_JSON}
+            for purpose in ('windows','windows-modern'):
+                for name in sorted(wanted):
+                    relative='proofs/'+purpose+'/'+name
+                    self.assertEqual(base64.b64decode(bundle['files'][relative]['data'],validate=True),raw)
+                    omitted=copy.deepcopy(bundle);omitted['files'].pop(relative)
+                    with self.subTest(purpose=purpose,name=name,mutation='missing'),self.assertRaisesRegex(ValueError,'complete source raw'):
+                        R.verify_source_bundle(P,omitted,pin,accepted)
+                    changed=copy.deepcopy(bundle);other=raw+b' '
+                    changed['files'][relative]={**R.digest(other),'encoding':'base64','data':base64.b64encode(other).decode('ascii')}
+                    with self.subTest(purpose=purpose,name=name,mutation='rehashed replacement'),self.assertRaisesRegex(ValueError,'Source raw export hash differs'):
+                        R.verify_source_bundle(P,changed,pin,accepted)
 
 
 if __name__=='__main__':unittest.main()
