@@ -32,14 +32,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jeep-jim/OSMINOG-Releases
-          ref: 633f0aa3b973f93dfaab18b3c4bd08647eab8622
+          ref: b7c88b3d8c6d10bda914726b69aa5120e607eae1
           path: frozen-reviewer
           persist-credentials: false
       - name: Read the frozen original publisher and public-site readers
         uses: actions/checkout@v4
         with:
           repository: jeep-jim/OSMINOG-Releases
-          ref: 44010e1b141cb13995d8aab24eac197b552ba495
+          ref: 08109caf186093de86adff734a3fd40d953fca58
           path: frozen-publisher
           persist-credentials: false
       - name: Read the exact already completed publisher checkout
