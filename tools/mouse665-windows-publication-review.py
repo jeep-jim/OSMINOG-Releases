@@ -21,20 +21,20 @@ import sys
 import types
 
 REPO = 'jeep-jim/OSMINOG-Releases'
-READER_COMMIT = '5dd107e92bf09232636bacbd52551a2d6967c988'
-REVIEWER_COMMIT = '0af3998ee01c2d7ebeff51a5fd94657ba8e18d79'
+READER_COMMIT = '44010e1b141cb13995d8aab24eac197b552ba495'
+REVIEWER_COMMIT = '633f0aa3b973f93dfaab18b3c4bd08647eab8622'
 BRANCH = 'mouse/review65-windows-publication'
 WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
 SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
 SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
 SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
-SOURCE_REVIEW_HELPER_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
-SOURCE_REVIEW_WORKFLOW_SHA = 'c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42'
-PUBLISHER_SHA = 'fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c'
+SOURCE_REVIEW_HELPER_SHA = '578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343'
+SOURCE_REVIEW_WORKFLOW_SHA = '3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e'
+PUBLISHER_SHA = '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5'
 SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
 PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
-INVENTORY_SHA = '54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d'
-WRAPPER_SHA = '7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977'
+INVENTORY_SHA = '578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343'
+WRAPPER_SHA = '2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a'
 SOURCE_RESULTS = {
     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
@@ -74,6 +74,11 @@ NATIVE_MENU_JSON = {'notebook/native-menu-capture65.json'} | {
 NATIVE_MENU_MEMBERS = NATIVE_MENU_JSON | {
     'notebook/capture65-native-menu-' + trigger + '-' + image + '.png'
     for trigger in NATIVE_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
+SYSTEM_MENU_POSITIVE = ('button', 'ctrl-alt-s', 'alt-ctrl-s', 'alt-repeat-ctrl-s')
+SYSTEM_MENU_JSON = {'windows-system-menu-capture65.json'}
+SYSTEM_MENU_MEMBERS = SYSTEM_MENU_JSON | {
+    'capture65-windows-system-menu-' + trigger + '-' + image + '.png'
+    for trigger in SYSTEM_MENU_POSITIVE for image in ('closed', 'menu-first', 'menu-second', 'screen', 'frozen')}
 MAX_BYTES = 16 * 1024**2
 
 
@@ -234,6 +239,8 @@ def native_exports(members):
          'All original workspace continuation files required')
     need({'mouse65-native/' + name for name in NATIVE_MENU_MEMBERS} <= set(members),
          'All original native menu capture files required')
+    need({owner_prefix + name for name in SYSTEM_MENU_MEMBERS} <= set(members),
+         'All original system menu capture files required')
     prefix = 'mouse65-native/upgrades/windows56/'
     upgrades = {name for name in members if name.startswith(prefix) and name.endswith('.json')}
     need({prefix + name for name in UPGRADE_JSON} <= upgrades, 'Both original published56 process chains required')
@@ -244,6 +251,7 @@ def native_exports(members):
           'account665-write.json', 'account665-read.json', 'account665-guest-read.json', 'password65-write.json', 'password65-read.json',
           'mouse665-fullscreen.json', 'mouse665-gestures.json')} <= owners, 'All installed65 owner raw scenarios required')
     need({owner_prefix + name for name in WORKSPACE_JSON} <= owners, 'All original workspace continuation JSON required')
+    need({owner_prefix + name for name in SYSTEM_MENU_JSON} <= owners, 'All original system menu capture JSON required')
     names |= owners
     account_prefix = 'mouse65-native/upgrades/account56/'
     accounts = {name for name in members if name.startswith(account_prefix) and name.endswith('.json')}

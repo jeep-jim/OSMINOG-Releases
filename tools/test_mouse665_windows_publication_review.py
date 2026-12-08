@@ -21,8 +21,8 @@ P,H=T.P,T.H
 class PublicationReviewRefusals(unittest.TestCase):
     def test_exact_frozen65_readers_are_bound_not_historical64(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertEqual(R.READER_COMMIT,'5dd107e92bf09232636bacbd52551a2d6967c988')
-        self.assertEqual(R.REVIEWER_COMMIT,'0af3998ee01c2d7ebeff51a5fd94657ba8e18d79')
+        self.assertEqual(R.READER_COMMIT,'44010e1b141cb13995d8aab24eac197b552ba495')
+        self.assertEqual(R.REVIEWER_COMMIT,'633f0aa3b973f93dfaab18b3c4bd08647eab8622')
         workflow=(root/'.github/workflows/review-mouse665-windows-publication.yml').read_text()
         self.assertIn('ref: '+R.READER_COMMIT,workflow)
         self.assertIn('ref: '+R.REVIEWER_COMMIT,workflow)
@@ -62,14 +62,17 @@ class PublicationReviewRefusals(unittest.TestCase):
                 altered=copy.deepcopy(members);altered.pop(relative)
                 with self.subTest(name=name),self.assertRaisesRegex(ValueError,'signed56'):R.native_exports(altered)
 
-    def test_all_workspace_and_native_menu_originals_are_required_for_source_and_fresh(self):
-        for field,count in (('WORKSPACE_JSON',20),('WORKSPACE_MEMBERS',28),('NATIVE_MENU_JSON',8),('NATIVE_MENU_MEMBERS',28)):
+    def test_all_workspace_layout_and_system_menu_originals_are_required_for_source_and_fresh(self):
+        for field,count in (('WORKSPACE_JSON',20),('WORKSPACE_MEMBERS',28),('NATIVE_MENU_JSON',8),('NATIVE_MENU_MEMBERS',28),
+                            ('SYSTEM_MENU_JSON',1),('SYSTEM_MENU_MEMBERS',21)):
             self.assertEqual(getattr(R,field),getattr(P,field),field)
             self.assertEqual(len(getattr(R,field)),count,field)
         required={'mouse65-native/owner/'+name for name in P.WORKSPACE_MEMBERS}
         required|={'mouse65-native/'+name for name in P.NATIVE_MENU_MEMBERS}
+        required|={'mouse65-native/owner/'+name for name in P.SYSTEM_MENU_MEMBERS}
         wanted={'mouse65-native/owner/'+name for name in P.WORKSPACE_JSON}
         wanted|={'mouse65-native/'+name for name in P.NATIVE_MENU_JSON}
+        wanted|={'mouse65-native/owner/'+name for name in P.SYSTEM_MENU_JSON}
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);pin,raw=T.raw_fixture(root)
             for purpose in ('windows','windows-modern','fresh-windows'):
@@ -79,7 +82,7 @@ class PublicationReviewRefusals(unittest.TestCase):
                 self.assertTrue(all(name.endswith('.json') for name in exported))
                 for name in sorted(required):
                     missing=copy.deepcopy(members);missing.pop(name)
-                    with self.subTest(purpose=purpose,missing=name),self.assertRaisesRegex(ValueError,'All original (workspace continuation|native menu capture) files'):
+                    with self.subTest(purpose=purpose,missing=name),self.assertRaisesRegex(ValueError,'All original (workspace continuation|native menu capture|system menu capture) files'):
                         R.native_exports(missing)
                 # Fresh export uses the same raw_record boundary after the
                 # unchanged native wrapper has accepted its whole ZIP bytes.
@@ -129,6 +132,7 @@ class PublicationReviewRefusals(unittest.TestCase):
             bundle=H.export_readbacks(P,root,pin);R.verify_source_bundle(P,bundle,pin,accepted)
             wanted={'mouse65-native/owner/'+name for name in P.WORKSPACE_JSON}
             wanted|={'mouse65-native/'+name for name in P.NATIVE_MENU_JSON}
+            wanted|={'mouse65-native/owner/'+name for name in P.SYSTEM_MENU_JSON}
             for purpose in ('windows','windows-modern'):
                 for name in sorted(wanted):
                     relative='proofs/'+purpose+'/'+name
