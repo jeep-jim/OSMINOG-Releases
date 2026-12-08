@@ -4,8 +4,8 @@
   "runtime": "functions.exec V8",
   "synthetic": true,
   "pass": true,
-  "total": 91,
-  "passed": 91,
+  "total": 92,
+  "passed": 92,
   "failed": 0,
   "tests": [
     {
@@ -241,6 +241,10 @@
       "pass": true
     },
     {
+      "name": "SystemMenu original JSON is retained and all21 owner originals are mandatory",
+      "pass": true
+    },
+    {
       "name": "Owner namespace exports every dynamic original JSON and retains its mandatory minimum",
       "pass": true
     },
@@ -253,7 +257,7 @@
       "pass": true
     },
     {
-      "name": "Both source and fresh inventories retain56 workspace/menu originals and export their28 JSON",
+      "name": "Both source and fresh inventories retain77 workspace/menu originals and export their29 JSON",
       "pass": true
     },
     {
@@ -378,7 +382,7 @@
   "finalAuditGeneratedFromRealEvidence": false,
   "scope": "New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.",
   "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending.",
-  "generatedAtUTC": "2026-12-08T06:53:28.313Z",
+  "generatedAtUTC": "2026-12-08T07:49:50.929Z",
   "fileInputs": [
     {
       "path": "tools/mouse665-review-transport.cjs",
@@ -388,51 +392,51 @@
     },
     {
       "path": "tools/mouse665-windows-final-report-contract.json",
-      "size": 34472,
-      "sha256": "5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6",
-      "sha": "600d5ec2ff407f1fbfca6a23592b1278be74837a"
+      "size": 36409,
+      "sha256": "6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095",
+      "sha": "596f085deaf257a0d3276b551c70617e5d3a1f8d"
     },
     {
       "path": "tools/mouse665-windows-final-audit.cjs",
-      "size": 63192,
-      "sha256": "a3b980ebdd64297f3859efefd4f1dd603c8a9ffb3b312e2d87f81566b46097bd",
-      "sha": "7a94383b00916611f9ff9bbd9d37f206c5ff5623"
+      "size": 63491,
+      "sha256": "67af7b0e12a0a55cd474dce409a7060bba97093a9b4ec36381d8026ee1c3b032",
+      "sha": "2d6060b55290d902732040564203fa21b7919c0a"
     },
     {
       "path": "tools/mouse665-windows-final-audit.test.cjs",
-      "size": 36263,
-      "sha256": "cab9d6cb03b8b74155aa037002502fbbcdde92482697044fc5c4cc1c075d2405",
-      "sha": "7be1215c75682e2eaf9516db94bb93ffea1432f9"
+      "size": 37586,
+      "sha256": "10ffc6873b59ab18805b3598a4ce68c561aa2ccb242c2f91ed75d95abe394f5c",
+      "sha": "4f18609cdd2ae6f3d2e76bfc632f81352660220f"
     },
     {
       "path": ".github/workflows/review-mouse665-windows-source.yml",
       "size": 2760,
-      "sha256": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
-      "sha": "7440296df48bfbc752c101cda38201781a0ad244"
+      "sha256": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
+      "sha": "99f9b57ba8a29e119758d5308637181e457f36c3"
     },
     {
       "path": ".github/workflows/review-mouse665-windows-publication.yml",
       "size": 3529,
-      "sha256": "98c10eba286d253088513a0ab7f12e91a15ebf29237811dd9534d5f13014ff52",
-      "sha": "f883a7c441e3644b57ca6e40c2e3890d1ac3e65c"
+      "sha256": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
+      "sha": "376a56179990a5974be1e4e2fc8222f5b47048af"
     },
     {
       "path": "tools/mouse665-windows-source-review.py",
-      "size": 31700,
-      "sha256": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
-      "sha": "52b50dd078d7a1863f81e27eb51054b94fb788ba"
+      "size": 32029,
+      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343",
+      "sha": "7fa95b623dd0c93c15a50dfa8ed2086f8b28ee39"
     },
     {
       "path": "tools/mouse665-windows-publication-review.py",
-      "size": 37203,
-      "sha256": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164",
-      "sha": "cfb8fb6f05de9863a9edc85d26c2d2b1cacb01a8"
+      "size": 37832,
+      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544",
+      "sha": "1de18dfdabfc0e19effa6977996e06de1ea66569"
     },
     {
       "path": "tools/mouse665-windows-publish.py",
-      "size": 73545,
-      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
-      "sha": "1143f3f6259e8144cae56ac3f468c7a9682d423a"
+      "size": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
+      "sha": "d176a32d3c853695a68b13200694f87d270b7e25"
     }
   ]
 }

@@ -10,12 +10,12 @@
   "authorities": {
     "sourceRepository": "jeep-jim/OSMINOG",
     "releaseRepository": "jeep-jim/OSMINOG-Releases",
-    "frozenPublisherCommit": "5dd107e92bf09232636bacbd52551a2d6967c988",
-    "frozenReviewerCommit": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+    "frozenPublisherCommit": "44010e1b141cb13995d8aab24eac197b552ba495",
+    "frozenReviewerCommit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
     "publisher": {
       "path": "tools/mouse665-windows-publish.py",
-      "size": 73545,
-      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c"
+      "size": 74190,
+      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5"
     },
     "site": {
       "path": "tools/mouse665-windows-site.py",
@@ -25,21 +25,21 @@
     "publisherRawReviewer": {
       "path": "verify-mouse665-windows-publisher-proofs.py",
       "size": 12810,
-      "sha256": "7d7780d04aa2d9de699a417a296d93b1472b29c2c25839248e72434c20bb8977"
+      "sha256": "2bac84fc54c482dec7a67a34d4e449b03307a57378862dbe0738408f1a3dd59a"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "f2ce6282869e40ce75994b3d63974637768ce167",
+    "frozenPublicationReviewerCommit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
     "sourceReviewer": {
-      "commit": "0af3998ee01c2d7ebeff51a5fd94657ba8e18d79",
+      "commit": "633f0aa3b973f93dfaab18b3c4bd08647eab8622",
       "path": "tools/mouse665-windows-source-review.py",
-      "size": 31700,
-      "sha256": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d"
+      "size": 32029,
+      "sha256": "578ad2454210727e38c179c8216aed1d98a61d6942d7155569f011313cd4f343"
     },
     "publicationReviewer": {
-      "commit": "f2ce6282869e40ce75994b3d63974637768ce167",
+      "commit": "e4bac27dbfb68765d3cef1c4112edb1b75dafe03",
       "path": "tools/mouse665-windows-publication-review.py",
-      "size": 37203,
-      "sha256": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164"
+      "size": 37832,
+      "sha256": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544"
     }
   },
   "sourceExecution": {
@@ -186,7 +186,8 @@
       "notebook/capture65-native-menu-alt-only-input.json",
       "notebook/capture65-native-menu-alt-repeat-ctrl-s-input.json",
       "notebook/capture65-native-menu-ctrl-alt-no-s-input.json",
-      "notebook/capture65-native-menu-disabled-ctrl-alt-s-input.json"
+      "notebook/capture65-native-menu-disabled-ctrl-alt-s-input.json",
+      "owner/windows-system-menu-capture65.json"
     ],
     "upgradeRoot": "upgrades/windows56",
     "requiredUpgradeRelativeJson": [
@@ -293,6 +294,29 @@
       "notebook/capture65-native-menu-shortcut-menu-second.png",
       "notebook/capture65-native-menu-shortcut-screen.png",
       "notebook/native-menu-capture65.json"
+    ],
+    "requiredSystemMenuRelativeMembers": [
+      "capture65-windows-system-menu-alt-ctrl-s-closed.png",
+      "capture65-windows-system-menu-alt-ctrl-s-frozen.png",
+      "capture65-windows-system-menu-alt-ctrl-s-menu-first.png",
+      "capture65-windows-system-menu-alt-ctrl-s-menu-second.png",
+      "capture65-windows-system-menu-alt-ctrl-s-screen.png",
+      "capture65-windows-system-menu-alt-repeat-ctrl-s-closed.png",
+      "capture65-windows-system-menu-alt-repeat-ctrl-s-frozen.png",
+      "capture65-windows-system-menu-alt-repeat-ctrl-s-menu-first.png",
+      "capture65-windows-system-menu-alt-repeat-ctrl-s-menu-second.png",
+      "capture65-windows-system-menu-alt-repeat-ctrl-s-screen.png",
+      "capture65-windows-system-menu-button-closed.png",
+      "capture65-windows-system-menu-button-frozen.png",
+      "capture65-windows-system-menu-button-menu-first.png",
+      "capture65-windows-system-menu-button-menu-second.png",
+      "capture65-windows-system-menu-button-screen.png",
+      "capture65-windows-system-menu-ctrl-alt-s-closed.png",
+      "capture65-windows-system-menu-ctrl-alt-s-frozen.png",
+      "capture65-windows-system-menu-ctrl-alt-s-menu-first.png",
+      "capture65-windows-system-menu-ctrl-alt-s-menu-second.png",
+      "capture65-windows-system-menu-ctrl-alt-s-screen.png",
+      "windows-system-menu-capture65.json"
     ]
   },
   "publisherExecution": {
@@ -398,7 +422,8 @@
       "fresh-windows/mouse65-native/notebook/capture65-native-menu-alt-only-input.json",
       "fresh-windows/mouse65-native/notebook/capture65-native-menu-alt-repeat-ctrl-s-input.json",
       "fresh-windows/mouse65-native/notebook/capture65-native-menu-ctrl-alt-no-s-input.json",
-      "fresh-windows/mouse65-native/notebook/capture65-native-menu-disabled-ctrl-alt-s-input.json"
+      "fresh-windows/mouse65-native/notebook/capture65-native-menu-disabled-ctrl-alt-s-input.json",
+      "fresh-windows/mouse65-native/owner/windows-system-menu-capture65.json"
     ],
     "freshUpgradeRoot": "fresh-windows/mouse65-native/upgrades/windows56",
     "requiredFreshUpgradeRelativeJson": [
@@ -483,7 +508,8 @@
     "Primary, modern and fresh native summary.accountUpgrade is the exact parsed original account-upgrade-acceptance.json; its separately replayed signedIn56Upgrade identity, source/execution/package and installed executable/ASAR/addon all agree. Source candidate accountUpgradeProof binds the original primary acceptance path, byte size and SHA256 under the frozen publisher.",
     "Every standalone signed56 inventory member matches the original ZIP membership and byte identity. All original JSON, including the published56 register/relaunch/signed-write and65 cold signed-read process entry/observed/termination chains, is exported. The unchanged source-owned signed56 reader retains semantic authority for signed owner, rooms, cookies, v1 vault and actual kernel lifetimes.",
     "Primary, modern and fresh owner inventories require all28 original workspace continuation files:20 JSON,7 PNG and1 log. The ordered b/return-a/restored-a chain requires three distinct integer process IDs, original log SHA256 and bounded elapsed time; complete kernel lifetimes, real dialogs and profile preservation remain enforced by the source-owned workspace reader.",
-    "Primary, modern and fresh native inventories require all28 original layout-menu capture files:8 JSON and20 PNG. All28 workspace/menu JSON originals are exported without reconstruction; actual User32 ownership/input/menu timing and original pixel validation remain enforced by the source-owned capture readers."
+    "Primary, modern and fresh native inventories require all28 original layout-menu capture files:8 JSON and20 PNG. All28 workspace/menu JSON originals are exported without reconstruction; actual User32 ownership/input/menu timing and original pixel validation remain enforced by the source-owned capture readers.",
+    "The separate actual Windows SystemMenu uses21 original owner files: one windows-system-menu-capture65.json and20 original PNG. Every source and fresh inventory requires these originals; the complete JSON, including original input transcripts, is exported without reconstruction. The source-owned SystemMenu reader remains authority for its native HMENU/UI-thread ownership, input phases, actual OS/editor pixels and acquisition refusal."
   ],
   "publicStreams": {
     "requiredFreshObservations": 2,

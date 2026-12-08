@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:34472,sha256:'5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6'};
+  const CONTRACT = {size:36409,sha256:'6b37b69a0203c8a790974918190e239e87c0a5b2fd7f97603b89f20d0f93e095'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -61,10 +61,10 @@ function createMouse65WindowsFinalAudit(options) {
     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
   const HASHES={
-    "sourceReviewWorkflow": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+    "sourceReviewWorkflow": "3e692b9f257f745b69c68691e5394ebd487326e1424dcddfcc8cc884ab75bd4e",
     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
-    "postWorkflow": "98c10eba286d253088513a0ab7f12e91a15ebf29237811dd9534d5f13014ff52",
-    "postHelper": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164"
+    "postWorkflow": "42278345da2112e8035460578cbca2b49f7f946c68f4e7d463ff14ae3432142b",
+    "postHelper": "9c05d3179282be4fee353196eb83accfd307f71f7d59d990fdd42a0653813544"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
@@ -161,6 +161,7 @@ function createMouse65WindowsFinalAudit(options) {
     for(const n of c.sourceExport.requiredAccountUpgradeRelativeJson)need(own(members,signed+n),'required signed56 JSON absent: '+n);
     for(const n of c.sourceExport.requiredWorkspaceRelativeMembers)need(own(members,owner+n),'required workspace original absent: '+n);
     for(const n of c.sourceExport.requiredNativeMenuRelativeMembers)need(own(members,prefix+n),'required native-menu original absent: '+n);
+    for(const n of c.sourceExport.requiredSystemMenuRelativeMembers)need(own(members,owner+n),'required SystemMenu original absent: '+n);
     for(const n of Object.keys(members))if((n.startsWith(up)||n.startsWith(owner)||n.startsWith(signed))&&n.endsWith('.json'))names.add(n);
     for(const n of names)need(own(members,n),'required native JSON absent: '+n);
     return [...names].sort();
@@ -310,6 +311,7 @@ function createMouse65WindowsFinalAudit(options) {
     const names=value.artifacts.map(item=>{need(obj(item)&&typeof item.name==='string'&&!item.name.includes('/'),label+' owner inventory basename');return memberPrefix+safePath(item.name);});
     same(names.slice().sort(),pinned.slice().sort(),label+' complete owner inventory membership');
     for(const name of c.sourceExport.requiredWorkspaceRelativeMembers)need(own(members,memberPrefix+name),label+' original workspace continuation absent: '+name);
+    for(const name of c.sourceExport.requiredSystemMenuRelativeMembers)need(own(members,memberPrefix+name),label+' original SystemMenu evidence absent: '+name);
     const chain=value.workspaceRestore,phases=['b','return-a','restored-a'];
     need(obj(chain)&&equal(chain.phases,phases)&&obj(chain.observedPids)&&
       equal(Object.keys(chain.observedPids).sort(),phases.slice().sort())&&

@@ -41,3 +41,13 @@ The exact raw REST paths, V8 invocation, immutable hashes and report field mappi
 ## Workspace and native-menu original evidence
 
 All primary, modern and fresh native inventories require28 workspace continuation originals (20JSON,7PNG,1log) and28 layout-menu originals (8JSON,20PNG). The28 JSON files are exported byte-for-byte; PNG and log identities remain in the complete verified ZIP/member inventories. The owner binding requires the original three-process continuation and exact log hash. Actual kernel lifetimes, protected profiles, native dialog input, native-menu ownership and pixels remain decisions of the independently replayed source-owned readers. No controlled fixture is accepted as installed evidence.
+
+
+## Separate Windows SystemMenu evidence
+
+The actual Alt+Space SystemMenu adds 21 required owner originals: one windows-system-menu-capture65.json and 20 PNG. Its original input transcripts remain embedded in that unchanged JSON. Together workspace28, layout-menu28 and SystemMenu21 contain 77 originals: 29 JSON, 47 PNG and one log. Source primary, modern and fresh inventories require every member, and every JSON is exported as original bytes. The source-owned reader decides actual HMENU/UI-thread ownership, acknowledged input, pixel integrity and acquisition refusal; controlled assembler tests do not replace installed acceptance.
+
+
+## Bounded public reachability observations
+
+Both fresh prepare and prepublication checks execute the exact accepted source probe with at most three complete observations and a 300-second process bound. Only the source probe retries qualifying transport timeouts; issuer, TLS, capability and STUN protocol failures remain refusals. All original attempts are retained in the exported JSON. The publisher keeps check=True and its independent readiness policy before any publication mutation. This local authority update does not accept a source or a release.
