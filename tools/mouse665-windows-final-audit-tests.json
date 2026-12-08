@@ -4,8 +4,8 @@
   "runtime": "functions.exec V8",
   "synthetic": true,
   "pass": true,
-  "total": 87,
-  "passed": 87,
+  "total": 91,
+  "passed": 91,
   "failed": 0,
   "tests": [
     {
@@ -229,6 +229,18 @@
       "pass": true
     },
     {
+      "name": "Workspace continuation retains all20 original JSON and refuses every omitted raw original",
+      "pass": true
+    },
+    {
+      "name": "Even a self-consistent owner inventory cannot omit any of28 workspace originals",
+      "pass": true
+    },
+    {
+      "name": "Workspace chain requires three distinct typed process IDs, original log and bounded execution",
+      "pass": true
+    },
+    {
       "name": "Owner namespace exports every dynamic original JSON and retains its mandatory minimum",
       "pass": true
     },
@@ -238,6 +250,10 @@
     },
     {
       "name": "Renderer capture preservation and start-page originals cannot disappear from source exports",
+      "pass": true
+    },
+    {
+      "name": "Both source and fresh inventories retain56 workspace/menu originals and export their28 JSON",
       "pass": true
     },
     {
@@ -362,52 +378,61 @@
   "finalAuditGeneratedFromRealEvidence": false,
   "scope": "New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.",
   "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending.",
-  "generatedAtUTC": "2026-12-08 05:17:53 UTC",
-  "fileInputs": {
-    "tools/mouse665-review-transport.cjs": {
+  "generatedAtUTC": "2026-12-08T06:53:28.313Z",
+  "fileInputs": [
+    {
+      "path": "tools/mouse665-review-transport.cjs",
       "size": 23552,
       "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92",
-      "gitBlob": "f1c423ba1b75b52870abdbadb652194e62147968"
+      "sha": "f1c423ba1b75b52870abdbadb652194e62147968"
     },
-    "tools/mouse665-windows-final-report-contract.json": {
-      "size": 27097,
-      "sha256": "e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d",
-      "gitBlob": "b61378fdb0131264a684f9ea17ebdb35c25a1633"
+    {
+      "path": "tools/mouse665-windows-final-report-contract.json",
+      "size": 34472,
+      "sha256": "5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6",
+      "sha": "600d5ec2ff407f1fbfca6a23592b1278be74837a"
     },
-    "tools/mouse665-windows-final-audit.cjs": {
-      "size": 62015,
-      "sha256": "6e566e42bcefee4b7b39d03ea7b9925234a71a42bb4b003972b4cc781090e4a7",
-      "gitBlob": "1520d7995c8f551cd5156937b29938402b56ab00"
+    {
+      "path": "tools/mouse665-windows-final-audit.cjs",
+      "size": 63192,
+      "sha256": "a3b980ebdd64297f3859efefd4f1dd603c8a9ffb3b312e2d87f81566b46097bd",
+      "sha": "7a94383b00916611f9ff9bbd9d37f206c5ff5623"
     },
-    "tools/mouse665-windows-final-audit.test.cjs": {
-      "size": 31802,
-      "sha256": "78f512c797d281fdf8544a9ce6d2045a5f537055fb196ef5e9eff0448ad300a8",
-      "gitBlob": "dcc97bc4139a40609d0f854c45e9b8f2cb4367fa"
+    {
+      "path": "tools/mouse665-windows-final-audit.test.cjs",
+      "size": 36263,
+      "sha256": "cab9d6cb03b8b74155aa037002502fbbcdde92482697044fc5c4cc1c075d2405",
+      "sha": "7be1215c75682e2eaf9516db94bb93ffea1432f9"
     },
-    ".github/workflows/review-mouse665-windows-source.yml": {
+    {
+      "path": ".github/workflows/review-mouse665-windows-source.yml",
       "size": 2760,
-      "sha256": "2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e",
-      "gitBlob": "9d97a32b7b7c574900c18b4d12d7619cc7c40764"
+      "sha256": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
+      "sha": "7440296df48bfbc752c101cda38201781a0ad244"
     },
-    ".github/workflows/review-mouse665-windows-publication.yml": {
+    {
+      "path": ".github/workflows/review-mouse665-windows-publication.yml",
       "size": 3529,
-      "sha256": "dec294f3299ebb3861b2c011a45da4e9ebd4bb54bc406dac44e5d7e519f21d54",
-      "gitBlob": "193456fdd394a771692191f82aced114f8da81da"
+      "sha256": "98c10eba286d253088513a0ab7f12e91a15ebf29237811dd9534d5f13014ff52",
+      "sha": "f883a7c441e3644b57ca6e40c2e3890d1ac3e65c"
     },
-    "tools/mouse665-windows-source-review.py": {
-      "size": 31114,
-      "sha256": "03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff",
-      "gitBlob": "a3a0d300cf3fcc64df4a0b2359987e96227c59ca"
+    {
+      "path": "tools/mouse665-windows-source-review.py",
+      "size": 31700,
+      "sha256": "54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d",
+      "sha": "52b50dd078d7a1863f81e27eb51054b94fb788ba"
     },
-    "tools/mouse665-windows-publication-review.py": {
-      "size": 35448,
-      "sha256": "5ee6841c350f51adf81671108965a6e007ab97483d36fd0c981d8994420cefef",
-      "gitBlob": "a63ed6981c3c44433878593190c1962bb5a3ea12"
+    {
+      "path": "tools/mouse665-windows-publication-review.py",
+      "size": 37203,
+      "sha256": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164",
+      "sha": "cfb8fb6f05de9863a9edc85d26c2d2b1cacb01a8"
     },
-    "tools/mouse665-windows-publish.py": {
-      "size": 70570,
-      "sha256": "ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9",
-      "gitBlob": "f9a03e0ac4be1617dd66ffcfaa0188c6647b72fe"
+    {
+      "path": "tools/mouse665-windows-publish.py",
+      "size": 73545,
+      "sha256": "fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c",
+      "sha": "1143f3f6259e8144cae56ac3f468c7a9682d423a"
     }
-  }
+  ]
 }

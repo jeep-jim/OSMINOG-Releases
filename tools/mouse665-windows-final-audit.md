@@ -11,13 +11,13 @@ Load these exact files before using the factory:
 | Input | Bytes | SHA256 |
 | --- | ---: | --- |
 | tools/mouse665-review-transport.cjs | 23552 | 365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92 |
-| tools/mouse665-windows-final-report-contract.json | 27097 | e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d |
+| tools/mouse665-windows-final-report-contract.json | 34472 | 5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6 |
 
 The factory independently checks these byte identities before compiling the decoder. The decoder and contract are ASCII. The builder itself is ordinary JavaScript and works in functions.exec V8 without Node, filesystem or network.
 
 The review execution commits are **not** the preparation commit. Source and publication spec children receive their actual later SHA/run/attempt, taken from accepted review status and bound to actual API observations. No candidate or review run ID is compiled into this module.
 
-This Windows65 preparation is local and has not accepted or published a source. Its fixed implementation authorities are publisher `5f418418f90970effa8ad5b4288d21598de321c2`, source/native reviewer `0edd90cfb1e352d18681e041f9414cd7e5330006`, and publication reviewer `e28fe3ceb732e67d5cb0abf322b01862e22f6a54`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
+This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `5dd107e92bf09232636bacbd52551a2d6967c988`, source/native reviewer `0af3998ee01c2d7ebeff51a5fd94657ba8e18d79`, and publication reviewer `f2ce6282869e40ce75994b3d63974637768ce167`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
 
 ## Actual inputs
 
@@ -127,7 +127,7 @@ assemble returns PENDING_EVIDENCE with pass:false, finalReportGenerated:false an
 
 The controlled tests exercise the actual frozen decoder and actual committed workflow/helper bytes. API IDs, jobs, transport payloads and small upgrade envelopes in these tests are visibly synthetic. Controls cover substitutions, incomplete metadata, wrong attempts/runners/repositories, timestamp/BOM and original hashes, raw base64/UTF8/JSON, envelope/member/startup identities, installed byte comparison, numeric serialization and final pending behavior.
 
-The Windows65 audit has **85/85 controlled tests** executed in functions.exec V8 against the exact dependency bytes above. Owner tests reject mismatched source, execution, package or installed binary; missing integrated owner acceptance, altered owner-summary hashes, missing inventoried files and unexported dynamic JSON; and physical-device claims. The standalone signed56 tests additionally reject an unsigned fixture, Boolean-only nested verdict, missing migration acceptance, absent or substituted process-chain JSON, changed inventory members and mismatched source/execution/candidate/installed bytes. Capability tests reject Boolean/string/non-integer substitutes for the observed integer version. The decoder has a separate **86/86** report. These are implementation-control results, not real source/native/publication evidence.
+The adjacent mouse665-windows-final-audit-tests.json records the actual controlled test execution, runtime, counts and exact fileInputs for this preparation. The original report from immutable checkpoint 8ddd093f172a501840a254af209bda3a6ac90562 (SHA256 7bbeaa270547f22d56e3c34a768861b80832df113705ecd8ddae33c064e17ff7) is preserved separately as historical evidence and does not validate these repinned bytes. Owner tests reject mismatched source, execution, package or installed binary; missing integrated owner acceptance, altered owner-summary hashes, missing inventoried files and unexported dynamic JSON; and physical-device claims. The standalone signed56 tests additionally reject an unsigned fixture, Boolean-only nested verdict, missing migration acceptance, absent or substituted process-chain JSON, changed inventory members and mismatched source/execution/candidate/installed bytes. Capability tests reject Boolean/string/non-integer substitutes for the observed integer version. The decoder has a separate **86/86** report. These are implementation-control results, not real source/native/publication evidence.
 
 No complete fake native acceptance graph is generated. Complete successful final assembly awaits real accepted source and publication evidence. Node, Python, Windows, browser, package downloads and external API requests are not executed by the test module.
 
@@ -146,3 +146,8 @@ These test-only file objects differ from the raw REST JSON texts required for re
 ## Additional65 raw receipts
 
 The source and fresh native inventories must retain `mouse65-native/notebook/capture-preservation65.json`. Both source native archives and the fresh publisher archive are replayed through their exact pinned source readers. The source export additionally retains `capture-preservation65/summary.json` and `start-page/start-ui.json` under `proofs/ui-contracts/`. The assembler binds their original bytes to the full ZIP inventories and includes their unmodified reports. Scenario counts, original images, input provenance and pixel assertions remain the responsibility of those pinned independent source readers; no synthetic acceptance is added.
+
+
+## Workspace and native-menu original evidence
+
+All primary, modern and fresh native inventories require28 workspace continuation originals (20JSON,7PNG,1log) and28 layout-menu originals (8JSON,20PNG). The28 JSON files are exported byte-for-byte; PNG and log identities remain in the complete verified ZIP/member inventories. The owner binding requires the original three-process continuation and exact log hash. Actual kernel lifetimes, protected profiles, native dialog input, native-menu ownership and pixels remain decisions of the independently replayed source-owned readers. No controlled fixture is accepted as installed evidence.

@@ -92,8 +92,8 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   }
   function review(f){return api.preflight.reviewApi(f.input,f.execution,f.kind,f.t,'external',{});}
   const change=(f,key,fn)=>{const v=JSON.parse(f.input[key]);fn(v);f.input[key]=JSON.stringify(v);return f;};
-  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===31114,'actual helper identity');});
-  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='03491e9de5c05bc91b126e6b32a9b7b6b2d415e5647a2e8fa3a8ff32ba885bff','wrong helper');});
+  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===31700,'actual helper identity');});
+  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='54817ad95ef03f60bc28944f7504d6884a4ceefe08383b3aade8686ddb15e29d','wrong helper');});
   test('Last publication-review result artifact remains metadata-only',()=>{const result=review(runFixture('publication'));check(!('members'in result.artifact),'invented full result ZIP inventory');});
   test('Failed external review cannot bind a successful-looking transport',()=>{const f=change(runFixture(),'run',r=>r.conclusion='failure');refuse(()=>review(f),/successful exact/);});
   test('Boolean API run id refused',()=>{const f=change(runFixture(),'run',r=>r.id=true);refuse(()=>review(f),/successful exact/);});
@@ -123,9 +123,16 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     function put(name,value){const text=JSON.stringify(value)+'\n',pin=id(text);raw[prefix+name]={identity:pin,text,value};members[memberPrefix+name]={...pin};return {name,...pin};}
     const report=put('account665-write.json',{schema:1,completed:true,fixtureOnly:true}),png={name:'owned.png',size:3,sha256:d.sha256(d.utf8Encode('PNG'))};
     members[memberPrefix+png.name]={size:png.size,sha256:png.sha256};
+    const workspace=[];
+    for(const name of JSON.parse(contractText).sourceExport.requiredWorkspaceRelativeMembers){
+      if(name.endsWith('.json'))workspace.push(put(name,{schema:1,synthetic:true,original:name}));
+      else {const pin=id('controlled original '+name);members[memberPrefix+name]=pin;workspace.push({name,...pin});}
+    }
     const value={schema:1,version:'6.0.65',platform:'win32',arch:'x64',passed:true,fixtureOnly:true,actualInstalled:true,
       physicalUserDeviceVerified:false,source:clone(source),execution:clone(run),package:clone(packageValue),
-      installed:{executableSha256:'2'.repeat(64),asarSha256:'3'.repeat(64),nativeAddonSha256:'4'.repeat(64)},artifacts:[report,png]};
+      installed:{executableSha256:'2'.repeat(64),asarSha256:'3'.repeat(64),nativeAddonSha256:'4'.repeat(64)},artifacts:[report,png,...workspace],
+      workspaceRestore:{phases:['b','return-a','restored-a'],pid:501,observedPids:{b:501,'return-a':502,'restored-a':503},
+        exitCode:0,flag:'--mouse-665-owner-read',elapsedMs:1234,log:'workspace65-native.log',logSha256:members[memberPrefix+'workspace65-native.log'].sha256}};
     const ownerIdentity=put('owner-summary.json',value),summary={...native(),ownerContinuityVerified:true,owner:value};
     return {root,raw,members,summary,ownerIdentity,source,run,packageValue,value};
   }
@@ -146,8 +153,33 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     ['missing dynamic owner JSON',f=>delete f.raw[f.root+'/owner/account665-write.json'],/original JSON missing/],
     ['changed exported owner JSON',f=>f.raw[f.root+'/owner/account665-write.json'].identity.sha256='c'.repeat(64),/exported owner original/]
   ])test(name+' refused',()=>{const f=ownerFixture();change(f);refuse(()=>owner(f),pattern);});
+  test('Workspace continuation retains all20 original JSON and refuses every omitted raw original',()=>{
+    const names=JSON.parse(contractText).sourceExport.requiredWorkspaceRelativeMembers.filter(name=>name.endsWith('.json'));
+    check(names.length===20,'workspace JSON cardinality');const accepted=owner(ownerFixture());
+    for(const name of names){check(accepted.files[name].report.original===name,'workspace original omitted');
+      const f=ownerFixture();delete f.raw[f.root+'/owner/'+name];refuse(()=>owner(f),/original JSON missing/);}
+  });
+  test('Even a self-consistent owner inventory cannot omit any of28 workspace originals',()=>{
+    const names=JSON.parse(contractText).sourceExport.requiredWorkspaceRelativeMembers;check(names.length===28,'workspace original cardinality');
+    for(const name of names){const f=ownerFixture();f.value.artifacts=f.value.artifacts.filter(item=>item.name!==name);
+      delete f.members['mouse65-native/owner/'+name];delete f.raw[f.root+'/owner/'+name];
+      refuse(()=>owner(f),/original workspace continuation absent/);}
+  });
+  test('Workspace chain requires three distinct typed process IDs, original log and bounded execution',()=>{
+    const changes=[v=>v.workspaceRestore=true,v=>v.workspaceRestore.phases.reverse(),v=>v.workspaceRestore.pid=true,
+      v=>v.workspaceRestore.exitCode=false,v=>v.workspaceRestore.elapsedMs=true,v=>v.workspaceRestore.elapsedMs=370001,
+      v=>v.workspaceRestore.observedPids.b=true,v=>v.workspaceRestore.observedPids['return-a']=501,
+      v=>v.workspaceRestore.logSha256='0'.repeat(64),v=>delete v.workspaceRestore.observedPids['restored-a']];
+    for(const change of changes){const f=ownerFixture();change(f.value);refuse(()=>owner(f),/typed workspace process continuation/);}
+  });
+  function addWorkspaceAndMenuMembers(members){
+    const contract=JSON.parse(contractText);
+    for(const name of contract.sourceExport.requiredWorkspaceRelativeMembers)members['mouse65-native/owner/'+name]={size:1,sha256:'a'.repeat(64)};
+    for(const name of contract.sourceExport.requiredNativeMenuRelativeMembers)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
+  }
   test('Owner namespace exports every dynamic original JSON and retains its mandatory minimum',()=>{
     const contract=JSON.parse(contractText),members={};
+    addWorkspaceAndMenuMembers(members);
     for(const name of contract.sourceExport.requiredNativeRelativeJson)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
     for(const name of contract.sourceExport.requiredUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.upgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
     for(const name of contract.sourceExport.requiredAccountUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.accountUpgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
@@ -157,6 +189,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   });
   test('Original native capture preservation JSON is mandatory for source and fresh inventories',()=>{
     const contract=JSON.parse(contractText),members={};
+    addWorkspaceAndMenuMembers(members);
     for(const name of contract.sourceExport.requiredNativeRelativeJson)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
     for(const name of contract.sourceExport.requiredUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.upgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
     for(const name of contract.sourceExport.requiredAccountUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.accountUpgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
@@ -174,6 +207,21 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
       same(expected['proofs/ui-contracts/'+name],artifacts['ui-contracts'].members[name],'exact original renderer identity');
       const missing=clone(artifacts);delete missing['ui-contracts'].members[name];
       refuse(()=>api.preflight.sourceAuxiliaryPaths(missing),/required source auxiliary JSON absent/);
+    }
+  });
+  test('Both source and fresh inventories retain56 workspace/menu originals and export their28 JSON',()=>{
+    const contract=JSON.parse(contractText),members={};addWorkspaceAndMenuMembers(members);
+    for(const name of contract.sourceExport.requiredNativeRelativeJson)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
+    for(const name of contract.sourceExport.requiredUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.upgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
+    for(const name of contract.sourceExport.requiredAccountUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.accountUpgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
+    const required=[...contract.sourceExport.requiredWorkspaceRelativeMembers.map(name=>'mouse65-native/owner/'+name),
+      ...contract.sourceExport.requiredNativeMenuRelativeMembers.map(name=>'mouse65-native/'+name)];
+    check(required.length===56,'exact workspace/menu cardinality');const exported=api.preflight.nativePaths(members);
+    for(const name of required){if(name.endsWith('.json')){
+      check(exported.includes(name),'source original JSON absent '+name);
+      check(contract.publisherExport.requiredRaw.includes('fresh-windows/'+name),'fresh original JSON absent '+name);
+    }else check(!exported.includes(name),'binary/log incorrectly exported as JSON');
+      const missing=clone(members);delete missing[name];refuse(()=>api.preflight.nativePaths(missing),/required (workspace|native-menu) original absent/);
     }
   });
   function signed56Fixture(){
@@ -215,6 +263,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   ])test(name+' refused',()=>{const f=signed56Fixture();change(f);refuse(()=>signed56(f),pattern);});
   test('Native export binds all original signed56 JSON and refuses a missing process-chain file',()=>{
     const contract=JSON.parse(contractText),f=signed56Fixture(),members=f.members;
+    addWorkspaceAndMenuMembers(members);
     for(const name of contract.sourceExport.requiredNativeRelativeJson)members['mouse65-native/'+name]={size:1,sha256:'a'.repeat(64)};
     for(const name of contract.sourceExport.requiredUpgradeRelativeJson)members['mouse65-native/'+contract.sourceExport.upgradeRoot+'/'+name]={size:1,sha256:'a'.repeat(64)};
     members['mouse65-native/upgrades/account56/observed-additional.json']={size:1,sha256:'b'.repeat(64)};
@@ -267,7 +316,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   test('Original native receipt cannot claim a public-channel download',()=>{const f=upgradeFixture();f.aggregate.publicChannelDownloadVerified=true;refuse(()=>upgrade(f),/unchanged upgrade verdict/);});
   test('Source archive names equal the actual frozen publisher PROOF_NAMES',()=>{
     const producer=actualFiles['tools/mouse665-windows-publish.py']?.content;check(typeof producer==='string','actual frozen publisher required');
-    check(id(producer).sha256==='ea26c94995ec40177db58930714641091a55599ccc66d30e0e3d882af89670f9','publisher byte identity');
+    check(id(producer).sha256==='fcd4b915ac021b017f488064858bbf29d91e8836f1660fe04952271b0be7178c','publisher byte identity');
     const block=/PROOF_NAMES = \{([^}]+)\}/.exec(producer);check(block,'actual PROOF_NAMES');
     const prefixes=Object.fromEntries([...block[1].matchAll(/'([^']+)':\s*'([^']+)'/g)].map(m=>[m[1],m[2]]));
     check(Object.keys(prefixes).length===4,'full original prefix set');

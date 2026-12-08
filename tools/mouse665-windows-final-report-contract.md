@@ -35,4 +35,9 @@ The source-reviewed ZIP inventories bind all five source artifacts. The postpubl
 
 `assemble` returns `PENDING_EVIDENCE`, `pass:false` and explicit issues until the complete successful observations exist. Keep those issues; never populate missing fields with example IDs or a synthetic success graph. Use the assembler's lossless serializer for the eventual report.
 
-The exact raw REST paths, V8 invocation, immutable hashes and report field mapping are in `mouse665-windows-final-audit.md`. The controlled reports record86 decoder cases and85 audit cases with exact implementation/test input identities. All controlled IDs/data are synthetic; no actual source or publication has been accepted by those tests.
+The exact raw REST paths, V8 invocation, immutable hashes and report field mapping are in `mouse665-windows-final-audit.md`. The controlled reports retain their exact case counts and implementation/test input identities. All controlled IDs/data are synthetic; no actual source or publication has been accepted by those tests.
+
+
+## Workspace and native-menu original evidence
+
+All primary, modern and fresh native inventories require28 workspace continuation originals (20JSON,7PNG,1log) and28 layout-menu originals (8JSON,20PNG). The28 JSON files are exported byte-for-byte; PNG and log identities remain in the complete verified ZIP/member inventories. The owner binding requires the original three-process continuation and exact log hash. Actual kernel lifetimes, protected profiles, native dialog input, native-menu ownership and pixels remain decisions of the independently replayed source-owned readers. No controlled fixture is accepted as installed evidence.

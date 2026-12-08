@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:27097,sha256:'e69397b547fb994297a2c398d1f590a3690f3bfefcc9c9749991967e23d0118d'};
+  const CONTRACT = {size:34472,sha256:'5d9ad78bfb5fe210b249cd2bcb6f1d42629b8ac69b0281e530594f9da70ccdc6'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -61,10 +61,10 @@ function createMouse65WindowsFinalAudit(options) {
     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
   const HASHES={
-    "sourceReviewWorkflow": "2349a0b49d92516399241cf8878c5a520e72de2c3f10920cea937564432acf1e",
+    "sourceReviewWorkflow": "c10bf39b407c85da98c4ea084ef4adaea92dbcbd91330013f2dbe115839f8d42",
     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
-    "postWorkflow": "dec294f3299ebb3861b2c011a45da4e9ebd4bb54bc406dac44e5d7e519f21d54",
-    "postHelper": "5ee6841c350f51adf81671108965a6e007ab97483d36fd0c981d8994420cefef"
+    "postWorkflow": "98c10eba286d253088513a0ab7f12e91a15ebf29237811dd9534d5f13014ff52",
+    "postHelper": "7b302c71bb6dca969014bc862d25f4916ba8f3bb7da4558fde3106dd42061164"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
@@ -159,6 +159,8 @@ function createMouse65WindowsFinalAudit(options) {
     const names=new Set(c.sourceExport.requiredNativeRelativeJson.map(n=>prefix+n));
     for(const n of c.sourceExport.requiredUpgradeRelativeJson)need(own(members,up+n),'required upgrade JSON absent: '+n);
     for(const n of c.sourceExport.requiredAccountUpgradeRelativeJson)need(own(members,signed+n),'required signed56 JSON absent: '+n);
+    for(const n of c.sourceExport.requiredWorkspaceRelativeMembers)need(own(members,owner+n),'required workspace original absent: '+n);
+    for(const n of c.sourceExport.requiredNativeMenuRelativeMembers)need(own(members,prefix+n),'required native-menu original absent: '+n);
     for(const n of Object.keys(members))if((n.startsWith(up)||n.startsWith(owner)||n.startsWith(signed))&&n.endsWith('.json'))names.add(n);
     for(const n of names)need(own(members,n),'required native JSON absent: '+n);
     return [...names].sort();
@@ -307,6 +309,15 @@ function createMouse65WindowsFinalAudit(options) {
     const pinned=Object.keys(members).filter(n=>n.startsWith(memberPrefix)&&n!==memberPrefix+'owner-summary.json');
     const names=value.artifacts.map(item=>{need(obj(item)&&typeof item.name==='string'&&!item.name.includes('/'),label+' owner inventory basename');return memberPrefix+safePath(item.name);});
     same(names.slice().sort(),pinned.slice().sort(),label+' complete owner inventory membership');
+    for(const name of c.sourceExport.requiredWorkspaceRelativeMembers)need(own(members,memberPrefix+name),label+' original workspace continuation absent: '+name);
+    const chain=value.workspaceRestore,phases=['b','return-a','restored-a'];
+    need(obj(chain)&&equal(chain.phases,phases)&&obj(chain.observedPids)&&
+      equal(Object.keys(chain.observedPids).sort(),phases.slice().sort())&&
+      phases.every(phase=>positive(chain.observedPids[phase]))&&new Set(Object.values(chain.observedPids)).size===3&&
+      positive(chain.pid)&&chain.pid===chain.observedPids.b&&Number.isSafeInteger(chain.exitCode)&&chain.exitCode===0&&
+      chain.flag==='--mouse-665-owner-read'&&positive(chain.elapsedMs)&&chain.elapsedMs<=370000&&
+      chain.log==='workspace65-native.log'&&chain.logSha256===members[memberPrefix+chain.log].sha256,
+      label+' complete typed workspace process continuation required');
     const files={};
     for(const item of value.artifacts){
       const name=item.name,pin=members[memberPrefix+name];same(identity(item),pin,label+' owner inventoried original '+name);
