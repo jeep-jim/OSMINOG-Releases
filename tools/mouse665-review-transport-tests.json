@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "kind": "mouse65-review-decoder-controlled-tests",
+  "runtime": "functions.exec V8; no Node/filesystem/native execution",
+  "syntheticOnly": true,
+  "acceptanceVerified": false,
+  "tests": 86,
+  "passed": 86,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "SHA256 byte known vectors",
+      "pass": true
+    },
+    {
+      "name": "Canonical base64 known vectors",
+      "pass": true
+    },
+    {
+      "name": "UTF8 exact nonASCII and supplementary roundtrip",
+      "pass": true
+    },
+    {
+      "name": "Source9 closed files timestamped CRLF + original raw bytes",
+      "pass": true
+    },
+    {
+      "name": "Postpublication16 closed files and UTF8 HTML BOM preserved",
+      "pass": true
+    },
+    {
+      "name": "4096 split, manifest canonical artifact exact",
+      "pass": true
+    },
+    {
+      "name": "Unsafe integer remains lossless instead of rounding",
+      "pass": true
+    },
+    {
+      "name": "Python scalar key sorting and ensure_ascii escapes",
+      "pass": true
+    },
+    {
+      "name": "JSON __proto__ is an own data key without prototype mutation",
+      "pass": true
+    },
+    {
+      "name": "Explicit expected names mandatory",
+      "pass": true
+    },
+    {
+      "name": "Duplicate expected name",
+      "pass": true
+    },
+    {
+      "name": "Unexpected external member",
+      "pass": true
+    },
+    {
+      "name": "Wrong external file hash",
+      "pass": true
+    },
+    {
+      "name": "Wrong external manifest hash",
+      "pass": true
+    },
+    {
+      "name": "Duplicate BEGIN",
+      "pass": true
+    },
+    {
+      "name": "Duplicate PART",
+      "pass": true
+    },
+    {
+      "name": "PART wrong index",
+      "pass": true
+    },
+    {
+      "name": "PART wrong name",
+      "pass": true
+    },
+    {
+      "name": "PART removed",
+      "pass": true
+    },
+    {
+      "name": "PART order swapped",
+      "pass": true
+    },
+    {
+      "name": "PART size enlarged",
+      "pass": true
+    },
+    {
+      "name": "Substituted same-size PART contents",
+      "pass": true
+    },
+    {
+      "name": "BEGIN wrong part count",
+      "pass": true
+    },
+    {
+      "name": "BEGIN wrong encoding",
+      "pass": true
+    },
+    {
+      "name": "BEGIN extra key",
+      "pass": true
+    },
+    {
+      "name": "BEGIN boolean size",
+      "pass": true
+    },
+    {
+      "name": "BEGIN noninteger lexical number",
+      "pass": true
+    },
+    {
+      "name": "BEGIN duplicate name key",
+      "pass": true
+    },
+    {
+      "name": "END wrong digest",
+      "pass": true
+    },
+    {
+      "name": "END missing",
+      "pass": true
+    },
+    {
+      "name": "Manifest missing",
+      "pass": true
+    },
+    {
+      "name": "Manifest duplicate",
+      "pass": true
+    },
+    {
+      "name": "Manifest mismatched member",
+      "pass": true
+    },
+    {
+      "name": "Manifest extra file",
+      "pass": true
+    },
+    {
+      "name": "File BEGIN after manifest",
+      "pass": true
+    },
+    {
+      "name": "Missing final protocol newline",
+      "pass": true
+    },
+    {
+      "name": "Truncated terminal PART text",
+      "pass": true
+    },
+    {
+      "name": "Unknown review marker",
+      "pass": true
+    },
+    {
+      "name": "Indented hidden protocol marker",
+      "pass": true
+    },
+    {
+      "name": "Source refusal marker after complete output",
+      "pass": true
+    },
+    {
+      "name": "Publication refusal marker",
+      "pass": true
+    },
+    {
+      "name": "Telemetry inside output block",
+      "pass": true
+    },
+    {
+      "name": "Ordinary line inside contiguous frame block",
+      "pass": true
+    },
+    {
+      "name": "Output byte bound cannot increase",
+      "pass": true
+    },
+    {
+      "name": "Narrow output bound enforced",
+      "pass": true
+    },
+    {
+      "name": "Wrong injected SHA callback",
+      "pass": true
+    },
+    {
+      "name": "Outer payload duplicate key rehashed",
+      "pass": true
+    },
+    {
+      "name": "Raw escaped duplicate key",
+      "pass": true
+    },
+    {
+      "name": "NaN token rehashed",
+      "pass": true
+    },
+    {
+      "name": "Infinity token rehashed",
+      "pass": true
+    },
+    {
+      "name": "Overflow exponent rehashed",
+      "pass": true
+    },
+    {
+      "name": "Underflow exponent rehashed",
+      "pass": true
+    },
+    {
+      "name": "Unsorted outer JSON keys",
+      "pass": true
+    },
+    {
+      "name": "Noncompact outer JSON whitespace",
+      "pass": true
+    },
+    {
+      "name": "Outer literal Unicode",
+      "pass": true
+    },
+    {
+      "name": "Outer unnecessary ASCII escape",
+      "pass": true
+    },
+    {
+      "name": "Uppercase canonical Unicode hex",
+      "pass": true
+    },
+    {
+      "name": "Unpaired JSON high surrogate",
+      "pass": true
+    },
+    {
+      "name": "Extra outer trailing newline",
+      "pass": true
+    },
+    {
+      "name": "Missing outer trailing newline",
+      "pass": true
+    },
+    {
+      "name": "Raw record wrong hash",
+      "pass": true
+    },
+    {
+      "name": "Raw record wrong size",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 whitespace",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 nonzero padding bits",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 nonzero single padding bits",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 URL-safe alias",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 extra padding",
+      "pass": true
+    },
+    {
+      "name": "Raw base64 misplaced padding",
+      "pass": true
+    },
+    {
+      "name": "Raw UTF8 overlong encoding with matching hash",
+      "pass": true
+    },
+    {
+      "name": "Raw UTF8 truncated scalar with matching hash",
+      "pass": true
+    },
+    {
+      "name": "Raw UTF8 surrogate",
+      "pass": true
+    },
+    {
+      "name": "Raw UTF8 out of range",
+      "pass": true
+    },
+    {
+      "name": "Raw JSON BOM is not stripped",
+      "pass": true
+    },
+    {
+      "name": "Raw JSON nonfinite",
+      "pass": true
+    },
+    {
+      "name": "Raw unsafe relative path",
+      "pass": true
+    },
+    {
+      "name": "Raw backslash path",
+      "pass": true
+    },
+    {
+      "name": "Raw file unknown encoding",
+      "pass": true
+    },
+    {
+      "name": "Raw bundle extra keys",
+      "pass": true
+    },
+    {
+      "name": "Raw bundle boolean schema",
+      "pass": true
+    },
+    {
+      "name": "Raw binding wrong SHA type",
+      "pass": true
+    },
+    {
+      "name": "JSON depth bound",
+      "pass": true
+    },
+    {
+      "name": "Unknown decoder option refuses a misspelled identity binding",
+      "pass": true
+    },
+    {
+      "name": "One BOM before exact GitHub timestamps preserves original log and PART bytes",
+      "pass": true
+    },
+    {
+      "name": "BOM before marker without GitHub timestamp",
+      "pass": true
+    },
+    {
+      "name": "Two BOMs before exact GitHub timestamp",
+      "pass": true
+    },
+    {
+      "name": "BOM after GitHub timestamp before marker",
+      "pass": true
+    }
+  ],
+  "implementation": {
+    "path": "tools/mouse665-review-transport.cjs",
+    "size": 23552,
+    "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92"
+  },
+  "testDriver": {
+    "path": "tools/mouse665-review-transport.test.cjs",
+    "size": 17461,
+    "sha256": "4274c4a084a012928895aaa1f94ae6f1ff45a31dd600b1c334233ec3bdb191a1"
+  },
+  "nodeExecuted": false,
+  "filesystemUsed": false,
+  "sourceOrPublicationAcceptanceClaimed": false
+}

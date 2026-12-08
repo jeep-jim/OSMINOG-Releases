@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "source": null,
+  "publisher": null,
+  "run": null,
+  "attempt": null,
+  "sourceReview": {
+    "sha": null,
+    "run": null,
+    "attempt": null,
+    "artifact": {
+      "id": null,
+      "name": null,
+      "job": "review-source",
+      "size": null,
+      "sha256": null
+    }
+  }
+}

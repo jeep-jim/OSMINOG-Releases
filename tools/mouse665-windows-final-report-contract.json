@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "kind": "mouse65-windows-final-report-input-contract",
+  "state": "PREPARATION_ONLY",
+  "version": "6.0.65",
+  "scope": "windows",
+  "sourceAccepted": false,
+  "publicationAccepted": false,
+  "finalReportGenerated": false,
+  "authorities": {
+    "sourceRepository": "jeep-jim/OSMINOG",
+    "releaseRepository": "jeep-jim/OSMINOG-Releases",
+    "frozenPublisherCommit": "24dee34c706b2c5da03e185ea2493617ded58e84",
+    "frozenReviewerCommit": "159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb",
+    "publisher": {
+      "path": "tools/mouse665-windows-publish.py",
+      "size": 69917,
+      "sha256": "c9a1f5c96ef645208b1865767f57e02fcfd042cccc0ba4b5134d78d3d1f18399"
+    },
+    "site": {
+      "path": "tools/mouse665-windows-site.py",
+      "size": 19300,
+      "sha256": "e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e"
+    },
+    "publisherRawReviewer": {
+      "path": "verify-mouse665-windows-publisher-proofs.py",
+      "size": 12810,
+      "sha256": "ef75b2babbf09f90e828a70f08a66b4344a17d9b2ae92338079674c9969392b9"
+    },
+    "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
+    "frozenPublicationReviewerCommit": "d7a9da02bf50123c5758394bb737e34cdf5644dd",
+    "sourceReviewer": {
+      "commit": "159a3c85b4c3e38a7c3d9c59cda8c9766e1bc2cb",
+      "path": "tools/mouse665-windows-source-review.py",
+      "size": 30828,
+      "sha256": "897c9b60acd9aa8ece0312da5d155ef56f32f2e16130fbbedddced047c6f25e8"
+    },
+    "publicationReviewer": {
+      "commit": "d7a9da02bf50123c5758394bb737e34cdf5644dd",
+      "path": "tools/mouse665-windows-publication-review.py",
+      "size": 35132,
+      "sha256": "87aa3479b9ec38ae1772555b0195acbf5b8738d31a8c8d8d0bb8bd0a7d7f8fe9"
+    }
+  },
+  "sourceExecution": {
+    "workflow": ".github/workflows/mouse-windows-ui65.yml",
+    "branch": "mouse/windows65-session-continuity",
+    "requiredWholeSuccess": true,
+    "jobCount": 4,
+    "artifactCount": 5,
+    "jobs": {
+      "public-readiness": {
+        "name": "Mouse65 public identity and file rendezvous readiness",
+        "runner": "ubuntu-24.04"
+      },
+      "ui-contracts": {
+        "name": "Mouse65 Windows renderer and retained profile contracts",
+        "runner": "ubuntu-24.04"
+      },
+      "mouse-windows-x64": {
+        "name": "Mouse65 installed Windows x64 editing tools",
+        "runner": "windows-2022"
+      },
+      "mouse-windows-x64-modern": {
+        "name": "Mouse65 installed Windows x64 modern runner",
+        "runner": "windows-latest"
+      }
+    },
+    "artifacts": [
+      "windows",
+      "windows-modern",
+      "ui-contracts",
+      "public-readiness",
+      "windows-candidate"
+    ],
+    "workflowBytesBinding": "Exact source workflow from the accepted source pin and original Contents API at that same source SHA; source reviewer validates whole native execution before emitting that pin."
+  },
+  "sourceReview": {
+    "route": "hosted-read-only-v1",
+    "workflow": ".github/workflows/review-mouse665-windows-source.yml",
+    "branch": "mouse/review65-windows-source",
+    "requiredWholeSuccess": true,
+    "job": "review-source",
+    "runner": "ubuntu-24.04",
+    "artifactName": "mouse65-windows-source-review-{attempt}",
+    "requiredOutputs": [
+      "accepted-pin.json",
+      "accepted-source.json",
+      "source-provenance.json",
+      "api-final.json",
+      "macosPublished.json",
+      "protected-feeds.json",
+      "contract-fields.json",
+      "review-status.json",
+      "source-readback-files.json",
+      "result-manifest.json"
+    ],
+    "apiFinalKeys": [
+      "run",
+      "jobs",
+      "artifacts",
+      "workflow"
+    ],
+    "executionKeys": [
+      "repository",
+      "workflow",
+      "branch",
+      "sha",
+      "runId",
+      "attempt"
+    ],
+    "noFabricatedLocalApiCapsule": true
+  },
+  "sourceExport": {
+    "filename": "source-readback-files.json",
+    "keys": [
+      "schema",
+      "kind",
+      "source",
+      "files"
+    ],
+    "schema": 1,
+    "kind": "source-readback-files",
+    "sourceBinding": "{sha: accepted-pin.source, runId: decimal-string(accepted-pin.run), attempt: decimal-string(accepted-pin.attempt)}",
+    "preparedFiles": [
+      "prepared.json",
+      "public-services.json",
+      "macos-anchor/verified-macos.json"
+    ],
+    "auxiliaryFiles": [
+      "proofs/ui-contracts/windows-renderer.json",
+      "proofs/public-readiness/mouse65-public-readiness.json"
+    ],
+    "nativeRoots": [
+      "proofs/windows/mouse65-native",
+      "proofs/windows-modern/mouse65-native"
+    ],
+    "requiredNativeRelativeJson": [
+      "summary.json",
+      "authenticode.json",
+      "package-inspection.json",
+      "avatar/avatar-summary.json",
+      "notebook/notebook-summary.json",
+      "documents/summary.json",
+      "connections/summary.json",
+      "tools/tools-summary.json",
+      "tools/tools64-controls.json",
+      "owner/owner-summary.json",
+      "owner/owner-write.json",
+      "owner/owner-read.json",
+      "owner/owner-guest-read.json",
+      "owner/account665-write.json",
+      "owner/account665-read.json",
+      "owner/account665-guest-read.json",
+      "owner/password65-write.json",
+      "owner/password65-read.json",
+      "owner/mouse665-fullscreen.json",
+      "owner/mouse665-gestures.json"
+    ],
+    "upgradeRoot": "upgrades/windows56",
+    "requiredUpgradeRelativeJson": [
+      "upgrade-acceptance.json",
+      "mouse-637-update-button.json",
+      "mouse-637-update-button-native.json",
+      "mouse-637-update-button-profile-write.json",
+      "mouse-637-update-button-profile-read.json",
+      "mouse-637-upgrade.json",
+      "mouse-637-upgrade-write.json",
+      "mouse-637-upgrade-read.json"
+    ],
+    "additionalUpgradeJson": "Every already-pinned ordinary .json member strictly under mouse65-native/upgrades/windows56/, including referenced avatar-startup receipts.",
+    "recordKeys": [
+      "size",
+      "sha256",
+      "encoding",
+      "data"
+    ],
+    "encoding": "base64",
+    "memberBinding": "For proofs/{purpose}/{member}, decoded identity must exactly equal accepted-pin.artifacts[purpose].members[member].",
+    "generatedBinding": "Decoded prepared.json.verified must equal accepted-source.verified. Its scope/source must match the accepted pin; verified-macos must match the accepted macosPublished anchor.",
+    "maxAllCanonicalOutputBytes": 16777216,
+    "overflowBehavior": "Refuse before emitting accepted outputs; never truncate, omit required files or silently enlarge the bound.",
+    "ownerRoot": "owner",
+    "additionalOwnerJson": "Every already-pinned ordinary .json member strictly under mouse65-native/owner/, including original package inspection, fixture, native process entry/observation/exit and startup receipts.",
+    "accountUpgradeRoot": "upgrades/account56",
+    "requiredAccountUpgradeRelativeJson": [
+      "account-upgrade-acceptance.json",
+      "account-upgrade56-register-entry.json",
+      "account-upgrade56-register-observed.json",
+      "account-upgrade56-register-termination.json",
+      "account-upgrade56-relaunched-entry.json",
+      "account-upgrade56-relaunched-observed.json",
+      "account-upgrade56-relaunched-termination.json",
+      "account-upgrade56-signed-write-entry.json",
+      "account-upgrade56-signed-write-observed.json",
+      "account-upgrade56-signed-write-termination.json",
+      "account-upgrade56.json",
+      "account-upgrade65-signed-read-entry.json",
+      "account-upgrade65-signed-read-observed.json",
+      "account-upgrade65-signed-read-termination.json",
+      "account-upgrade65.json",
+      "owner-fixture.json",
+      "package-inspection.json"
+    ],
+    "additionalAccountUpgradeJson": "Every already-pinned ordinary .json member strictly under mouse65-native/upgrades/account56/, including original four kernel process entry/observation/termination chains."
+  },
+  "publisherExecution": {
+    "workflow": ".github/workflows/publish-mouse665-windows.yml",
+    "branch": "mouse/publish65-windows-session",
+    "requiredWholeSuccess": true,
+    "jobCount": 5,
+    "artifactCount": 4,
+    "jobs": {
+      "preflight": "ubuntu-24.04",
+      "prepare": "ubuntu-24.04",
+      "fresh-windows": "windows-latest",
+      "publish": "ubuntu-24.04",
+      "website": "ubuntu-24.04"
+    },
+    "artifacts": {
+      "prepared": {
+        "stem": "publisher-prepared",
+        "job": "prepare"
+      },
+      "fresh-windows": {
+        "stem": "publisher-windows",
+        "job": "fresh-windows"
+      },
+      "publication": {
+        "stem": "publication",
+        "job": "publish"
+      },
+      "website": {
+        "stem": "website",
+        "job": "website"
+      }
+    },
+    "artifactNameRule": "mouse65-windows-{stem}-{attempt}",
+    "candidate": "Mouse-Browser-6.0.65-Windows-x64.exe"
+  },
+  "publisherExport": {
+    "filename": "publication-readback-files.json",
+    "requiredRaw": [
+      "fresh-windows/mouse65-native/summary.json",
+      "fresh-windows/mouse65-native/authenticode.json",
+      "fresh-windows/mouse65-native/package-inspection.json",
+      "publication/receipt.json",
+      "publication/public-services.json",
+      "website/public-downloads.json",
+      "review/independent-native-acceptance.json",
+      "review/independent-github-readback.json",
+      "review/publisher-api.json",
+      "independent-public-readback/public-downloads.json",
+      "fresh-windows/mouse65-native/owner/owner-summary.json",
+      "fresh-windows/mouse65-native/owner/owner-write.json",
+      "fresh-windows/mouse65-native/owner/owner-read.json",
+      "fresh-windows/mouse65-native/owner/owner-guest-read.json",
+      "fresh-windows/mouse65-native/owner/account665-write.json",
+      "fresh-windows/mouse65-native/owner/account665-read.json",
+      "fresh-windows/mouse65-native/owner/account665-guest-read.json",
+      "fresh-windows/mouse65-native/owner/password65-write.json",
+      "fresh-windows/mouse65-native/owner/password65-read.json",
+      "fresh-windows/mouse65-native/owner/mouse665-fullscreen.json",
+      "fresh-windows/mouse65-native/owner/mouse665-gestures.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade-acceptance.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-register-entry.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-register-observed.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-register-termination.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-relaunched-entry.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-relaunched-observed.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-relaunched-termination.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-signed-write-entry.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-signed-write-observed.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56-signed-write-termination.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade56.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65-signed-read-entry.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65-signed-read-observed.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65-signed-read-termination.json",
+      "fresh-windows/mouse65-native/upgrades/account56/account-upgrade65.json",
+      "fresh-windows/mouse65-native/upgrades/account56/owner-fixture.json",
+      "fresh-windows/mouse65-native/upgrades/account56/package-inspection.json"
+    ],
+    "freshUpgradeRoot": "fresh-windows/mouse65-native/upgrades/windows56",
+    "requiredFreshUpgradeRelativeJson": [
+      "upgrade-acceptance.json",
+      "mouse-637-update-button.json",
+      "mouse-637-update-button-native.json",
+      "mouse-637-update-button-profile-write.json",
+      "mouse-637-update-button-profile-read.json",
+      "mouse-637-upgrade.json",
+      "mouse-637-upgrade-write.json",
+      "mouse-637-upgrade-read.json"
+    ],
+    "additionalFreshUpgradeJson": "All original pinned .json members in the fresh upgrade directory, including dynamic actual startup receipts.",
+    "websiteMembers": "Every ordinary HTML, JS and JSON website artifact member required by the unchanged site reader, with exact member identities.",
+    "additionalRequiredEvidence": [
+      "Independent source-review artifact identity and full member map",
+      "Exact publisher API run/jobs/artifacts/workflow snapshot",
+      "Fresh/publication/website ZIP identities and complete member maps",
+      "Full unchanged site-reader replay result",
+      "New anonymous GitHub EXE full-stream receipt",
+      "New same-origin website EXE HEAD/full GET/Range receipt",
+      "Current release/tag/main/complete-registry readback"
+    ],
+    "recordRule": "Use the same strict original-byte size/SHA256/base64 records; bind raw artifact paths to their exact publisher ZIP members. Generated reader reports have explicit original identities and input identities.",
+    "noSourceNativeArchiveRedownload": true,
+    "sourceCandidateReuse": "A fresh independent reader may fetch the single exact pinned candidate ZIP if its complete EXE bytes are needed. This does not substitute for either public full stream.",
+    "hostedReview": {
+      "repository": "jeep-jim/OSMINOG-Releases",
+      "branch": "mouse/review65-windows-publication",
+      "workflow": ".github/workflows/review-mouse665-windows-publication.yml",
+      "job": "review-publication",
+      "runner": "ubuntu-24.04",
+      "timeoutMinutes": 180,
+      "readOnly": true,
+      "execution": "Require actual successful review run/attempt/head/job/artifact and exact committed adapter/workflow; no pending or synthetic IDs.",
+      "transportPrefix": "MOUSE65_REVIEW",
+      "sourceArtifactReuse": "Exact accepted source-review ZIP and full member manifest; source-readback-files.json reused unchanged."
+    },
+    "additionalFreshOwnerJson": "All original pinned .json members strictly under fresh-windows/mouse65-native/owner/; identities bind the original owner summary inventory and reader verdict.",
+    "freshAccountUpgradeRoot": "fresh-windows/mouse65-native/upgrades/account56",
+    "requiredFreshAccountUpgradeRelativeJson": [
+      "account-upgrade-acceptance.json",
+      "account-upgrade56-register-entry.json",
+      "account-upgrade56-register-observed.json",
+      "account-upgrade56-register-termination.json",
+      "account-upgrade56-relaunched-entry.json",
+      "account-upgrade56-relaunched-observed.json",
+      "account-upgrade56-relaunched-termination.json",
+      "account-upgrade56-signed-write-entry.json",
+      "account-upgrade56-signed-write-observed.json",
+      "account-upgrade56-signed-write-termination.json",
+      "account-upgrade56.json",
+      "account-upgrade65-signed-read-entry.json",
+      "account-upgrade65-signed-read-observed.json",
+      "account-upgrade65-signed-read-termination.json",
+      "account-upgrade65.json",
+      "owner-fixture.json",
+      "package-inspection.json"
+    ],
+    "additionalFreshAccountUpgradeJson": "All original pinned .json members strictly under fresh-windows/mouse65-native/upgrades/account56/, preserving original signed56 migration and process proofs."
+  },
+  "crossBindings": [
+    "Positive integer API/run/job/artifact IDs; booleans are not integers. SHA1 identities have 40 lowercase hex characters and SHA256 has64.",
+    "Source IDs and bytes are read from one accepted pin. Source jobs, artifacts, workflow bytes and accepted-source fields must agree; no mixing attempts or later runs.",
+    "Hosted review execution, complete chunk manifest and review artifact must agree with actual review API metadata and exact reviewed helper bytes.",
+    "Both source summaries have schema1/version6.0.65/platformwin32/archx64/statusPASS; source and execution both equal the accepted source binding.",
+    "Fresh summary keeps the same source binding, but execution equals exact publisher SHA/run/attempt. Its installed executable, ASAR and native addon equal both source instances under unchanged compare_installed.",
+    "Each original native summary identity equals the corresponding native verdict.summary. Its execution/package/installed/authenticode fields equal that verdict; source verdicts are accepted-source.verified.native[windows|windows-modern], fresh verdict is independent-native-acceptance.native. Each raw summary.upgrades equals the one-element array containing its original upgrade-acceptance JSON, which equals the corresponding actual56Upgrade verdict.",
+    "Each upgrade acceptance is unchanged reader PASS/passed/actual56Upgrade, from6.0.56 to6.0.65 win32, publicChannelDownloadVerified=false and physicalUserDeviceVerified=false.",
+    "Each update-button/replacement top raw report equals its verified envelope, and its oldWrite/newRead result/reportSha256 bindings match the original exported write/read bytes. Native update raw report and any referenced startup JSON identities must match.",
+    "Actual update-button lifecycle, separate replacement, distinct process identities, saved profile data, owner sentinels, closed-profile checks and native evidence remain enforced by the original source readers.",
+    "Publication receipt pin/source/sourceRun/sourceAttempt equals the accepted source; publisher/publisherRun/publisherAttempt equals the exact successful publisher. Consumed prepared/fresh provenance must match actual API jobs/artifacts.",
+    "Publication receipt fresh.windows.native and actual56Upgrade equal the independent raw replay; sourceProvenance agrees with exact source API, never merely with a displayed PASS field.",
+    "Website result uses publishedPlatforms equal to the exact list ['windows'], and receiptSHA256 hashes the original publication receipt bytes.",
+    "Artifact ZIP full hash/size/CRC and complete member map must have been independently verified. Exported JSON identities are compared to those member pins; neither reconstructed JSON nor summaries replace original bytes.",
+    "All input identities are checked before and after report assembly. Missing, duplicate, malformed, truncated, substituted or unbound input refuses final output.",
+    "All three native summaries require ownerContinuityVerified=true. Original owner-summary.json bytes equal the separately replayed owner identity; parsed summary equals the native summary owner report. Source/execution/package and actual installed executable/ASAR/addon hashes all agree.",
+    "The complete owner JSON inventory is exported without reconstruction, including actual process lifetimes, signup/login/no-reload, cold denial/restart/logout guest, protected local passwords, HTML fullscreen, header tabs, previews and Windows wheel-quiet gesture evidence. The unchanged source-owned readers retain semantic authority; this assembler binds their original raw bytes and outcomes.",
+    "Original source public-services, source readiness and publisher public-services each require persistentDeviceSessionsRequired=true, identity.persistentDeviceSessionsReady=true, exact integer persistentDeviceSessionsVersion=1, and ready=true. Boolean true is not capability version 1.",
+    "Accepted final Mac65 anchor requires ownerContinuityVerified, actual64UpgradeVerified and actualSignedIn64UpgradeVerified before Windows publication, together with whole Mac publisher success, final feed/tag/package and public site checks.",
+    "Accepted source, source contract fields, final publication-review status, independent native replay and publication receipt all require actualSignedIn56UpgradeVerified=true. A diagnostic source without this standalone gate cannot be accepted.",
+    "Primary, modern and fresh native summary.accountUpgrade is the exact parsed original account-upgrade-acceptance.json; its separately replayed signedIn56Upgrade identity, source/execution/package and installed executable/ASAR/addon all agree. Source candidate accountUpgradeProof binds the original primary acceptance path, byte size and SHA256 under the frozen publisher.",
+    "Every standalone signed56 inventory member matches the original ZIP membership and byte identity. All original JSON, including the published56 register/relaunch/signed-write and65 cold signed-read process entry/observed/termination chains, is exported. The unchanged source-owned signed56 reader retains semantic authority for signed owner, rooms, cookies, v1 vault and actual kernel lifetimes."
+  ],
+  "publicStreams": {
+    "requiredFreshObservations": 2,
+    "github": {
+      "kind": "anonymous GitHub release EXE full GET",
+      "urlBinding": "Exact browser_download_url for the candidate EXE in the actual current Windows65 release snapshot",
+      "requireFullSizeAndSha256EqualCandidate": true,
+      "noAuthorizationOrCookieHeaders": true,
+      "wholeStreamMustReachEof": true,
+      "doNotStoreSecondExe": true
+    },
+    "website": {
+      "kind": "anonymous same-origin website EXE",
+      "url": "https://mouse.black/downloads/Mouse-Browser-6.0.65-Windows-x64.exe",
+      "required": [
+        "HEAD200 exact Content-Length and attachment disposition",
+        "GET200 complete exact size/SHA256 and attachment disposition",
+        "No redirect from mouse.black",
+        "Range0-1023 response206, exact Content-Range, body equals first1024 bytes of the complete GET",
+        "Catalog/script/feed checked before and after streams"
+      ],
+      "noAuthorizationOrCookieHeaders": true,
+      "doNotStoreSecondExe": true
+    },
+    "separation": "A source/native receipt has publicChannelDownloadVerified=false. Only separately recorded new anonymous full streams substantiate public byte readback; an API digest or HEAD alone is insufficient."
+  },
+  "preservation": {
+    "onlyActivatedFeed": "platforms/windows/mouse-x64/latest.json",
+    "protectedFeedPaths": [
+      "channels/mouse/macos-arm64.json",
+      "channels/mouse/home-android.json",
+      "platforms/linux/mouse-x64/latest.json",
+      "platforms/android/mouse-tv/latest.json",
+      "registry.json"
+    ],
+    "requireExactOriginalBlobBytes": true,
+    "requireCompleteUntruncatedRegistryBeforeAfter": true,
+    "requireOnlyExpectedWindowsLeafChange": true,
+    "requirePriorReleaseAndTagSnapshotsUnchanged": true,
+    "macos": "Preserve the complete accepted Mac65 anchor, release asset identities, publication/site receipt hashes and feed blob; no Mac rebuild or activation.",
+    "catalog": "Preserve unrelated platform/optional metadata and Mouse TV; no optional installer requests."
+  },
+  "finalReport": {
+    "stateBeforeAllEvidence": "PENDING_EVIDENCE",
+    "successMeaning": "Verified Windows65 source, fresh publisher, channel and public website package bytes within CI scope",
+    "requiredSections": [
+      "exact source/review/publisher/API identities and links",
+      "four source jobs, five source archives, five publisher jobs and four publisher artifacts",
+      "primary/modern/fresh native summaries and installed byte equality",
+      "both actual56 upgrade paths for all three native instances",
+      "three complete source/execution/installed-bound owner lifecycle reports and raw process/input JSON; no Mac physical-trackpad claim for Windows wheel",
+      "three standalone signed56-account/v1-vault migration acceptances and complete original inventories, including all four actual kernel process chains per instance",
+      "public GitHub and website full-stream hashes/sizes",
+      "published release/tag/feed/main readback and protected platforms",
+      "measured Authenticode results and explicit device limits",
+      "every consumed input original size/SHA256"
+    ],
+    "physicalUserDeviceVerified": false,
+    "physicalPhoneVerified": false,
+    "physicalTVVerified": false,
+    "fullAcceptance": false,
+    "authenticode": "Record measured installer/executable status and signer fields from all original authenticode.json receipts. Do not infer a trusted signature, notarization, reputation or physical-device result."
+  },
+  "transport": {
+    "chunkProtocol": "Original MOUSE65_REVIEW BEGIN/PART/END/MANIFEST with canonical ASCII outer JSON",
+    "requirement": "Exactly one BEGIN and END per manifest file, contiguous unique indices0..parts-1, same declared full size/SHA256, no missing/extra/duplicate/truncated chunks. Verify complete bytes independently before parsing strict duplicate-free finite JSON.",
+    "artifactBinding": "Bind complete terminal output to the actual whole successful review run/head/immutable helper/workflow/job and exact result-artifact API metadata. Recompute every reconstructed byte identity and manifest. This is complete terminal transport verification, not proof that the result ZIP itself was downloaded.",
+    "rawEncoding": "Strict canonical base64 -> original bytes -> exact size/SHA256 -> strict JSON where applicable; preserve original whitespace/Unicode bytes.",
+    "verificationLevels": {
+      "originalSourceProofArchives": "All five original source ZIPs, CRCs and members are actually verified by the immutable hosted source-review execution before its accepted output.",
+      "sourceReviewResultAtInitialReady": "Root may use the complete byte-verified terminal payload with exact successful review/job/helper and artifact API binding. externalArtifactMembersVerified remains false until actual result-ZIP inventory is supplied; never invent a ZIP CRC/download claim.",
+      "sourceReviewResultAtFinal": "The postpublication adapter downloads and inventories the exact pinned source-review ZIP once, supplies the full member map, and reuses its raw source exports.",
+      "originalPublisherProofArchives": "The immutable postpublication wrapper actually verifies fresh-windows, publication and website ZIPs and all members; prepared artifact remains explicit metadata-only as designed.",
+      "lastPostReviewResult": "The last review result ZIP may remain API-metadata-only. Complete terminal chunk/manifest verification plus actual whole successful immutable review execution and underlying verified proof maps is sufficient; no recursive review-of-review ZIP gate.",
+      "reporting": "Record separate booleans and execution provenance for originalProofZipVerification, terminalTransportVerification and resultArchiveInventoryVerification; never collapse them into an unsupported full ZIP claim."
+    }
+  },
+  "implementationLineage": {
+    "parent": "Windows64 original-byte final audit in immutable Releases416639e4db0058fed2fbe42416db5c2051b6bc54",
+    "successor": "Separate Windows65 contract and assembler; Windows64 code and receipts remain unchanged.",
+    "actualSourceAccepted": false,
+    "actualPublicationAccepted": false
+  }
+}
