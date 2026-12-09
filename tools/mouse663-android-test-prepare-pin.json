@@ -1,18 +1,416 @@
 {
   "schema": "mouse-home63-test-pin/v1",
   "scope": "android-only",
-  "template": true,
-  "enabled": false,
-  "readiness": false,
+  "template": false,
+  "enabled": true,
+  "readiness": true,
   "version": "6.0.63",
-  "source": null,
-  "run": null,
-  "attempt": null,
-  "workflowSha256": null,
-  "debugApkSha256": null,
+  "source": "cadd997bc785f497955b38365c9ee0ece14bdd6f",
+  "run": 48321104999,
+  "attempt": 1,
+  "workflowSha256": "1dba5cf772722689f0f522ee0f67773ea817ddf48bb44195f9800d6e04b92254",
+  "debugApkSha256": "a2ccf376d0fb2f43a6acefb532b3ebffc1af1932bf905d7ffb1b71b9ac353bb9",
   "artifacts": {
-    "unsigned": null,
-    "native": null
+    "unsigned": {
+      "job": 148363541041,
+      "id": 16294674326,
+      "size": 259876910,
+      "sha256": "b4bf00036a11cd2acf48bc060c5e325298179481e4225c8b1be3beebd3596a64",
+      "files": {
+        "Mouse-Home-6.0.63-Android-unsigned.apk": {
+          "size": 261226762,
+          "sha256": "166a5c89b5b963b0e741361a310a77516420dc8f910458e5335f6a3460595120"
+        },
+        "badging.txt": {
+          "size": 6540,
+          "sha256": "56ce739a700265a722fe39b1374c4dec6621612c3f9f8715183190847924fcf9"
+        },
+        "build.json": {
+          "size": 1205,
+          "sha256": "25ac85773de4d43f1ac311ee80fbfdc50263cf7e81948422a682c675820686a8"
+        },
+        "SHA256SUMS.txt": {
+          "size": 105,
+          "sha256": "fb941e8b4db3d428a9a7e7ce911ea9184d9afb6f6565230690a5133b454079d7"
+        },
+        "manifest.txt": {
+          "size": 80393,
+          "sha256": "f39dc7f8d3dc2627a6fffa902e4a636d39150fd38054e843b8a5afb5dee5376a"
+        },
+        "test-scope.json": {
+          "size": 11591,
+          "sha256": "291c139f9a99a3d7f4a8112a25f0c22ce541e0e9b174fd90f8921d0dc7b49bfd"
+        }
+      }
+    },
+    "native": {
+      "job": 148371015515,
+      "id": 16296635285,
+      "size": 3268227,
+      "sha256": "a201f53ccfb7eaf8d74210175bae46277ed08b8d039cc010127d2e5e3b24abfb",
+      "files": {
+        "app-debug-androidTest.apk-badging.txt": {
+          "size": 1119,
+          "sha256": "f9384d6f6cc35f596643054c85f828c1082d62bab12a43bd6e14e8c7ecdccad8"
+        },
+        "app-debug-androidTest.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "app-debug.apk-badging.txt": {
+          "size": 6897,
+          "sha256": "f4ea045a867c0fe7367651430faf12d3f6e3263bf14134cf266d5a7a5039f9d1"
+        },
+        "app-debug.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "boot-before-app.png": {
+          "size": 982514,
+          "sha256": "f2e2692e943dc5a196712206b550a2506fc1e7ca2f606f12b71424bf13353b8c"
+        },
+        "boot-display-windows.txt": {
+          "size": 18324,
+          "sha256": "a12949e9b6d2d51f471dc7c390181dfa9a0379bda5a8e8d438f18a81bb20d0a5"
+        },
+        "boot-dump-0.txt": {
+          "size": 51,
+          "sha256": "5f2c86917348ec07cc17d18a29b2926e8232872b8fab6ba778419c0ecb9b3270"
+        },
+        "boot-dump-1.txt": {
+          "size": 51,
+          "sha256": "7acaf42407eade078a60c1a20c1b309698e04db5612f2c751031fed757558f16"
+        },
+        "boot-dump-2.txt": {
+          "size": 51,
+          "sha256": "9cc17f46638741ea3ba685f3c0e19ea4e2fda0c88007f95fba1820de6a7965fc"
+        },
+        "boot-home-readiness.json": {
+          "size": 374,
+          "sha256": "a9a334b9b3d53561c766f325d46a8ea94bb2e30d35efb52abc74529d6629655a"
+        },
+        "boot-home-restart.txt": {
+          "size": 374,
+          "sha256": "4fbeabd2fbd1b60b9d4531e419f1c3168ad7ded2da0661ab82f47dd3b2d2508e"
+        },
+        "boot-last-anr.txt": {
+          "size": 10446,
+          "sha256": "f9438c150e316c875da7afdfa45de40aacad60a70651a16b726a059c3081fa20"
+        },
+        "boot-launcher-anr.png": {
+          "size": 438001,
+          "sha256": "1af18cd04d8551fee0ef8597ec7deeae0ba62fddafe34126aba5caf28b980e3b"
+        },
+        "boot-logcat.txt": {
+          "size": 4073332,
+          "sha256": "411171cd3df17de4cfb9a9be205fbccd951907b5f4f5d19fc339e44b97aec1ac"
+        },
+        "boot-window-0.xml": {
+          "size": 4458,
+          "sha256": "a69b3f5419a8082cbef21be30aa7fefccb8bc6a203c62ebc0cd57850f37e936d"
+        },
+        "boot-window-1.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "boot-window-2.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "diagnostic-collection.json": {
+          "size": 778,
+          "sha256": "f49e89a692a96386871e3a80c925340ca5747a55a7342530646650abc1004f79"
+        },
+        "emulator-ready.json": {
+          "size": 54,
+          "sha256": "5c73e8b634a94f893265d7052a44333919b6120354cfd883ee54782ac09e1712"
+        },
+        "final-display-windows.txt": {
+          "size": 18930,
+          "sha256": "3e3bd4eada439a5cbf62ab925228551e5863ea0c10b3134c2bc2034192ea4697"
+        },
+        "final-window.png": {
+          "size": 981251,
+          "sha256": "fc820ca1f6c05a23d60d56f635f1d14ff5af066c7342e01ff48371f4c5266726"
+        },
+        "final-window.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "home63-pull-refresh-horizontal.json": {
+          "size": 73307,
+          "sha256": "937f9665a9c3e9100b4924b4fa671fd9252e289c2e562cd65fee05d4ab3e3c5b"
+        },
+        "home63-pull-refresh-inner-scroll.json": {
+          "size": 73757,
+          "sha256": "60c4cd6225961bef6c44d98a8f7cd99fc9f4b0d1ac0b7532812b00daaadf7fdf"
+        },
+        "home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "d2a72f1a86cdfae8617da6c33f784a263a975a554349cbbae3272b28d92e51c3"
+        },
+        "home63-pull-refresh-overscroll-none.json": {
+          "size": 73440,
+          "sha256": "e6161808873c76e4b8572d2bba6635daa1e15a7bca4a1ebd83af74ed48b81f8c"
+        },
+        "home63-pull-refresh-prevent-default.json": {
+          "size": 67182,
+          "sha256": "ae7697a10bae046effa60b7669fdbc2430f0454bd3ad6191ca7fbae098b134cd"
+        },
+        "home63-pull-refresh-server.json": {
+          "size": 2358,
+          "sha256": "0eb2af11cc0a5f9a6cbdfc5a6e4af1e9337f09aaffe66f8417f7a291f2d42512"
+        },
+        "home63-pull-refresh-short-indicator.png": {
+          "size": 54320,
+          "sha256": "2c81d0548477b7ea7440f13d36ca422b99ea895795ae540e4e2e3511f3e7695c"
+        },
+        "home63-pull-refresh-short-indicator.xml": {
+          "size": 30362,
+          "sha256": "0b67338d4daa00a9d5c4df99697ff9c1b0d7582d32c6c04a24616a48bf8f9f08"
+        },
+        "home63-pull-refresh-short.json": {
+          "size": 17766,
+          "sha256": "64830bea931af8665a898a8f6baa1158e2b767e72c33382afd6f05866bb9b6ef"
+        },
+        "home63-pull-refresh-top-indicator.png": {
+          "size": 59981,
+          "sha256": "427ae3360c09c320b58f6ffb93bd0078231b5b00df453581ce5c2d7683626c24"
+        },
+        "home63-pull-refresh-top-indicator.xml": {
+          "size": 30367,
+          "sha256": "49b3a5654b81c810ff240abf4229385ef90ef204eaa726f45cb9e2384f63c53d"
+        },
+        "home63-pull-refresh-top.json": {
+          "size": 17722,
+          "sha256": "1817b899b0f2ab7e618c03512fc17283c35bfa521facb6413ae4bb54b40aa8d0"
+        },
+        "home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "ed6cd318b832090a0043464ef609d428807fe4016b5ec2be83371112c12c7f8f"
+        },
+        "keyboard/after.json": {
+          "size": 178,
+          "sha256": "6d3c71e0ddc1c936e5a5d8df2993f4cbaff1eeab6403bdbf98d7e67c6396babb"
+        },
+        "keyboard/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "keyboard/before.json": {
+          "size": 178,
+          "sha256": "02010ca800a1999f4a3981caf4db0aa1afb19067862a1162eb492b93c5b4df71"
+        },
+        "keyboard/input-method-after.txt": {
+          "size": 43637,
+          "sha256": "702153b2fe6256bff32befc8b38a4f79b6e20c0b4b9edbaa03eb55abc30ab23c"
+        },
+        "keyboard/input-method-before.txt": {
+          "size": 43637,
+          "sha256": "702153b2fe6256bff32befc8b38a4f79b6e20c0b4b9edbaa03eb55abc30ab23c"
+        },
+        "keyboard/keyboard-precondition.json": {
+          "size": 1423,
+          "sha256": "1f99e62201fbf25b5737ee4ba913f0367808e4a8f566f25c51e15899bf0d50ff"
+        },
+        "keyboard/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "platform/avd-config.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "platform/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "platform/build.prop": {
+          "size": 5281,
+          "sha256": "565447ab254aa5f2b974186471c28d10cfcab25c346470673d9f7b4d3ac0ac0b"
+        },
+        "platform/image-provenance.json": {
+          "size": 1921,
+          "sha256": "0c3890ad294b017666c463d48a016c1e40ceb0b11d60ccefcc512a0c3c20feae"
+        },
+        "platform/context.json": {
+          "size": 128,
+          "sha256": "1a68e7247cdcf40d836fb3757cf33a7f405af47a8ecffe3ce93104c1d20565ad"
+        },
+        "platform/package.xml": {
+          "size": 18683,
+          "sha256": "02f7acac4d02d5a2379dac7ec6e5ac52c7a390891782070f822bb6eb803cc58e"
+        },
+        "platform/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "platform/source.properties": {
+          "size": 319,
+          "sha256": "1a6e7c0b326c24c28ba501aa5ada247dd9fb0f087b662865f7bc649991fe74d1"
+        },
+        "pull-refresh63-instrumentation.txt": {
+          "size": 775,
+          "sha256": "0fe055a2ee6dbe6c218dd890ec86d8003c25dbce3cbdb627b77d26000f83da95"
+        },
+        "renderer/asg/asg-address-space-device.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "renderer/asg/asg-avd-after.ini": {
+          "size": 3548,
+          "sha256": "be07f29fda55c41efab9e4b96bc8c6864176344a3d0a751c1c8b13965a8cc37c"
+        },
+        "renderer/asg/asg-avd-before-native.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "renderer/asg/asg-avd-before.ini": {
+          "size": 3549,
+          "sha256": "a5bf0ae046c54dacea4d15bd68b7bb43d575084c10fb89bce2469644b9c452c9"
+        },
+        "renderer/asg/asg-avd-change.json": {
+          "size": 610,
+          "sha256": "55e06d9e22aa43aa574af1f72a8f52244a5b5e3df927ec850014aee703658ea8"
+        },
+        "renderer/asg/asg-avd-diff.txt": {
+          "size": 318,
+          "sha256": "2dc4b39c3517c35df8e7e52a282d1a2f46375e7721f564d3c6f6e3e4441133b2"
+        },
+        "renderer/asg/asg-avd-name.txt": {
+          "size": 23,
+          "sha256": "9730b546bb53d94221693196431256ef27827d36c145f349c90973cfb834633f"
+        },
+        "renderer/asg/asg-boot-bootconfig.json": {
+          "size": 151,
+          "sha256": "06b20213e6f4cde3084b33fb294462bde306fa5db5cd22cd2c5c17d7e18d896e"
+        },
+        "renderer/asg/asg-property-before-native.txt": {
+          "size": 4,
+          "sha256": "ae1866b2461c2a925de5dc4ace83f151f6791b18b4e642c87e6106ca094cef8c"
+        },
+        "renderer/asg/asg-boot-cmdline.json": {
+          "size": 145,
+          "sha256": "361dfa454bb4c0d7836659c374c32cc35afadde800b84e05ad11305c690d6305"
+        },
+        "renderer/asg/asg-runtime-before-native.json": {
+          "size": 788,
+          "sha256": "5e1bf5f68db8d1c6bc41922cad0d89ea01d3acc937f59ae31b6f7ca1a5f65c48"
+        },
+        "renderer/asg/mesa-runtime-before-native.json": {
+          "size": 3895,
+          "sha256": "3f52b1bc5082770baf691bd7e67fc3a71a0640de7ec9f3cd7be9ebdd0fe247fa"
+        },
+        "renderer/asg/source-context.json": {
+          "size": 249,
+          "sha256": "dcc436a9e8d56f4713256c537bfd2a44fbc1dd2c5623131c9b12ac2b369a8d28"
+        },
+        "renderer/asg/source-preflight.json": {
+          "size": 507,
+          "sha256": "c0defd5ea7af51e965d851db819b81d62bb203af169c4b37c4e2185c0b787b00"
+        },
+        "renderer/asg/surfaceflinger-before-native.txt": {
+          "size": 48267,
+          "sha256": "6d5468a11837b9b609a6013a1da65793ca6161e9a8418efbe74d5c39de108cf5"
+        },
+        "renderer/display.txt": {
+          "size": 96779,
+          "sha256": "a8f174a89a108fa994898eec8785be7f6ae54d2a88e3e7bd6d006e5ec7522e34"
+        },
+        "renderer/guest-cpu-online.txt": {
+          "size": 4,
+          "sha256": "b2f03f42d35e331b1b8f8b03648dab495a27d703b10d8df4fe5c3346f34de4cc"
+        },
+        "renderer/host-cpu.json": {
+          "size": 4331,
+          "sha256": "244d338703b572bff2acdf7c04638f09a101a6f94e795abd8ecd539661b0e874"
+        },
+        "renderer/host-glxinfo.txt": {
+          "size": 1745,
+          "sha256": "549519da270fd91de66be0b952a7f41cae2886d68f3030728f3c7986ff148648"
+        },
+        "renderer/tools-after.json": {
+          "size": 98,
+          "sha256": "3d190bd495a7948d6783f4a724a8ec1b29000ea0ae4c9dd2399ebfacc95dd414"
+        },
+        "renderer/tools-before.json": {
+          "size": 61,
+          "sha256": "13cd2170073927d87a8852caa9774571880cb7e40c52151eff196e356ccd000b"
+        },
+        "renderer/xvfb-owner.json": {
+          "size": 35,
+          "sha256": "8d102ff837031ebb615460f9a282e30216ce14decd5e4b3bece93608c0c8d1ea"
+        },
+        "renderer/xvfb-readiness.json": {
+          "size": 311,
+          "sha256": "440de2c0f7cb71c27c63aad615f4039dd06257f1d537d5a259ff7163c3dcf076"
+        },
+        "renderer/xvfb.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "runtime-errors.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "screens/home54-evidence/home63-pull-refresh-inner-scroll.json": {
+          "size": 73757,
+          "sha256": "60c4cd6225961bef6c44d98a8f7cd99fc9f4b0d1ac0b7532812b00daaadf7fdf"
+        },
+        "screens/home54-evidence/home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "d2a72f1a86cdfae8617da6c33f784a263a975a554349cbbae3272b28d92e51c3"
+        },
+        "screens/home54-evidence/home63-pull-refresh-horizontal.json": {
+          "size": 73307,
+          "sha256": "937f9665a9c3e9100b4924b4fa671fd9252e289c2e562cd65fee05d4ab3e3c5b"
+        },
+        "screens/home54-evidence/home63-pull-refresh-overscroll-none.json": {
+          "size": 73440,
+          "sha256": "e6161808873c76e4b8572d2bba6635daa1e15a7bca4a1ebd83af74ed48b81f8c"
+        },
+        "screens/home54-evidence/home63-pull-refresh-prevent-default.json": {
+          "size": 67182,
+          "sha256": "ae7697a10bae046effa60b7669fdbc2430f0454bd3ad6191ca7fbae098b134cd"
+        },
+        "screens/home54-evidence/home63-pull-refresh-server.json": {
+          "size": 2358,
+          "sha256": "0eb2af11cc0a5f9a6cbdfc5a6e4af1e9337f09aaffe66f8417f7a291f2d42512"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short-indicator.png": {
+          "size": 54320,
+          "sha256": "2c81d0548477b7ea7440f13d36ca422b99ea895795ae540e4e2e3511f3e7695c"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short-indicator.xml": {
+          "size": 30362,
+          "sha256": "0b67338d4daa00a9d5c4df99697ff9c1b0d7582d32c6c04a24616a48bf8f9f08"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short.json": {
+          "size": 17766,
+          "sha256": "64830bea931af8665a898a8f6baa1158e2b767e72c33382afd6f05866bb9b6ef"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top-indicator.png": {
+          "size": 59981,
+          "sha256": "427ae3360c09c320b58f6ffb93bd0078231b5b00df453581ce5c2d7683626c24"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top-indicator.xml": {
+          "size": 30367,
+          "sha256": "49b3a5654b81c810ff240abf4229385ef90ef204eaa726f45cb9e2384f63c53d"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top.json": {
+          "size": 17722,
+          "sha256": "1817b899b0f2ab7e618c03512fc17283c35bfa521facb6413ae4bb54b40aa8d0"
+        },
+        "screens/home54-evidence/home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "ed6cd318b832090a0043464ef609d428807fe4016b5ec2be83371112c12c7f8f"
+        },
+        "source-check-receipt.json": {
+          "size": 5195,
+          "sha256": "52c047c3ef0b01ecb01872e23ac511fc63143633c8fea21245eb7671275f8268"
+        }
+      }
+    }
   },
   "existingFeed": {
     "path": "channels/mouse/home-android.json",
@@ -37,11 +435,31 @@
   "fullAcceptance": false,
   "changes": [
     "Тестовая версия 6.0.63 для проверки на телефоне. Полная приёмка ещё не завершена; следующая версия придёт через ту же кнопку обновления.",
-    "Добавлено обновление страницы жестом вниз; можно проверить расположение панелей, последние изображения окон и прокрутку под поиском.",
-    "Используется собственный движок с исправлением RGBA; для этой тестовой версии взяты ранее успешно собранные нативные части. Новый полный выпуск движка ещё не принят."
+    "Добавлено обновление страницы жестом вниз; можно проверить расположение панелей, последние изображения окон и прокрутку под поиском."
   ],
   "releaseMode": "test",
-  "engine": null,
+  "engine": {
+    "aar": {
+      "sha256": "0898dba71f099f55565f7ccb748d07e65e17f0305e5cb7cd67af635321b57ce2",
+      "size": 237876916
+    },
+    "coordinate": "black.mouse.geckoview:geckoview-rgba:161.0.20261209005154-mouse-rgba1",
+    "kind": "diagnostic-custom-rgba",
+    "provenance": {
+      "aarMember": "black/mouse/geckoview/geckoview-rgba/161.0.20261209005154-mouse-rgba1/geckoview-rgba-161.0.20261209005154-mouse-rgba1.aar",
+      "artifact": {
+        "id": 16293120885,
+        "name": "mouse63-test-gecko-maven-48315167640-1",
+        "sha256": "736e29cdbc9d04205cd9d099a98edeea9c798af11fc855ab3487695e49fa8f9c",
+        "size": 240238951
+      },
+      "attempt": 1,
+      "job": 148342506274,
+      "repository": "jeep-jim/OSMINOG",
+      "run": 48315167640,
+      "source": "a92a6d06dd441fd1c5451888a532f0f1ca647165"
+    }
+  },
   "customEngine": true,
   "productionQualified": false
 }
