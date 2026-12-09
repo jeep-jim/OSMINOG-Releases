@@ -40,6 +40,10 @@ with zipfile.ZipFile(archive) as z:
  reportRaw=read('raw/mouse65-native/installed-read.json',64*1024**2);report=json.loads(reportRaw)
  need(report['mode']=='read' and report['pass'] is False,'Original failed installed-read report differs')
  home=report.get('checks',{}).get('homeOverview',{})
+ need(identity(reportRaw)=={'size':20854218,'sha256':'5264159540d10542120ff774d5a0a1b2d799ff6d0e122ad9d5f194c4d2ebd41d'},'Original failed report identity differs')
+ drag=home.get('drags',[]);need(len(drag)==2,'Expected original second drag missing')
+ rawDrag=json.dumps(drag[-1],ensure_ascii=True,separators=(',',':'));need(len(rawDrag)<=100000,'Native drag record exceeds bound')
+ print('MOUSE65_MAC_RAW_DRAG_DETAIL '+rawDrag)
  result={'originalReport':identity(reportRaw),'sourceRun':48396079372,'sourceAttempt':1,'checkKeys':diagnosis['checksInsertionOrder'],'failure':diagnosis.get('failure'),'nativeInputs':diagnosis.get('nativeInputs'),'homeOverview':diagnosis.get('checks',{}).get('homeOverview'),'homeKeys':list(home),'acceptanceVerified':False,'publicationTriggered':False}
  # Stack frames contain source locations only; omit exception messages/values.
  result['failureFrames']=[line.strip() for obj in [report.get('failure',{}),home.get('failure',{})] for line in str(obj.get('stack','')).splitlines() if line.strip().startswith('at ')][:30]
