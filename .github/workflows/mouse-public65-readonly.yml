@@ -1,0 +1,34 @@
+name: Read-only Mouse public channel observation
+'on':
+  push:
+    branches: [mouse/read-only-public65-preflight]
+    paths:
+      - .github/workflows/mouse-public65-readonly.yml
+      - tools/mouse-public65-readonly.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse-public65-readonly
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/read-only-public65-preflight'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record bounded original public responses and canonical release snapshots
+        run: python3 -B tools/mouse-public65-readonly.py --output "$RUNNER_TEMP/mouse-public65-readonly"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse-public65-readonly-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse-public65-readonly/
+          if-no-files-found: error
+          retention-days: 14
