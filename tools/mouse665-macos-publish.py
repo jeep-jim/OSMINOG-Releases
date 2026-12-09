@@ -78,7 +78,7 @@ TV_DOWNLOAD = {'platform': 'androidTv', 'version': '1.0.1', 'filename': 'Mouse-T
 PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/windows/mouse-x64/latest.json',
                    'platforms/linux/mouse-x64/latest.json', TV_FEED, 'registry.json')
 PROTECTED_BASELINE = {
-    'channels/mouse/home-android.json': 'f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c',
+    'channels/mouse/home-android.json': 'ab4282d93bb7a22f4f89a56f1447e85cca5d54fa',
     'platforms/windows/mouse-x64/latest.json': '073bdd823fab4dc37dcac312c6b11f9859506703',
     'platforms/linux/mouse-x64/latest.json': 'a2785eb072ab4e564d063e5618c2f5fb8c516da6',
     TV_FEED: TV_FEED_BLOB,
@@ -114,6 +114,7 @@ PREDECESSOR_TAG_COMMITS.update({
 })
 PREDECESSOR_TAG_COMMITS['quadro-macos-v6.0.61-arm64'] = '4fbdea9fdb61c9da09893c5d7f7400a73f34f728'
 PREDECESSOR_TAG_COMMITS['mouse-home-android-v6.0.62'] = 'e1f3613c64133f9075d34e835885e8cbea4e4a8b'
+PREDECESSOR_TAG_COMMITS['mouse-home-android-v6.0.63'] = 'd0b10948253ce52c9c28c84bbf7078ddcd906bd0'
 PREDECESSOR_TAG_COMMITS['quadro-macos-v6.0.62-arm64'] = 'dafae798d9ad8b4021e37cc05deda6b909a0dcad'
 PREDECESSOR_TAG_COMMITS['quadro-macos-v6.0.63-arm64'] = '0fecb8bee2aaa06a6715673b5f5d9e71efa898c1'
 PREDECESSOR_TAG_COMMITS['quadro-macos-v6.0.64-arm64'] = 'e7189de4f62763215ad0aa8458922505db39636a'
@@ -683,7 +684,7 @@ def validate_previous_registry(state, pin):
         require(state['blobs'].get(definition['feed']) == definition['previousBlob'],
                 'Official predecessor feed changed; review the current channel before publishing')
     require(all(state['blobs'].get(name) == blob for name, blob in PROTECTED_BASELINE.items()),
-            'Reviewed Android62/Windows56/Linux42/TV1.0.1 feed changed before Mac65 publication')
+            'Reviewed Android63 TEST updater/Windows56/Linux42/TV1.0.1 feed changed before Mac65 publication')
 
 
 def check_registry_change(before, after, expected, scope):

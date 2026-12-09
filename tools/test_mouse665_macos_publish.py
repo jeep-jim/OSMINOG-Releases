@@ -654,23 +654,32 @@ class Mac65Refusals(unittest.TestCase):
             with patch.object(module.subprocess,'run',side_effect=AssertionError('No DELETE may reach gh')):
                 with self.assertRaises(ValueError):module.api('repos/'+M.RELEASE_REPO+'/releases/1','DELETE')
 
-    def test_reviewed_android62_feed_and_tag_are_preserved_and_android61_rollback_is_refused(self):
+    def test_reviewed_android63_test_feed_and_both_android_tags_are_preserved(self):
         path = 'channels/mouse/home-android.json'
-        tag = 'mouse-home-android-v6.0.62'
-        self.assertEqual(M.PROTECTED_BASELINE[path], 'f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c')
-        self.assertEqual(M.PREDECESSOR_TAG_COMMITS[tag], 'e1f3613c64133f9075d34e835885e8cbea4e4a8b')
-        self.assertIn(tag, M.PREDECESSOR_TAGS)
+        self.assertEqual(M.PROTECTED_BASELINE[path], 'ab4282d93bb7a22f4f89a56f1447e85cca5d54fa')
         self.assertEqual(set(M.KINDS), {'macos'})
+        tags = {
+            'mouse-home-android-v6.0.62': 'e1f3613c64133f9075d34e835885e8cbea4e4a8b',
+            'mouse-home-android-v6.0.63': 'd0b10948253ce52c9c28c84bbf7078ddcd906bd0',
+        }
         state = {'blobs': {M.KINDS['macos']['feed']: M.KINDS['macos']['previousBlob'], **M.PROTECTED_BASELINE}}
         M.validate_previous_registry(state, mac_pin())
-        state['blobs'][path] = 'e639b1682e6b080d188139c717d0bb42d8e8a7b5'
-        with self.assertRaisesRegex(ValueError, 'Reviewed Android62'):
-            M.validate_previous_registry(state, mac_pin())
-        tag_ref = {'ref': 'refs/tags/' + tag, 'object': {'type': 'commit', 'sha': 'e1f3613c64133f9075d34e835885e8cbea4e4a8b'}}
-        M.validate_release_tag(tag_ref, tag, M.PREDECESSOR_TAG_COMMITS[tag])
-        tag_ref['object']['sha'] = 'ff5f30195d96ef5d008f54cc8d6de92d7786f109'
-        with self.assertRaises(ValueError):
-            M.validate_release_tag(tag_ref, tag, M.PREDECESSOR_TAG_COMMITS[tag])
+        for previous in ('f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c',
+                         'e639b1682e6b080d188139c717d0bb42d8e8a7b5'):
+            with self.subTest(rollback=previous):
+                changed = copy.deepcopy(state)
+                changed['blobs'][path] = previous
+                with self.assertRaisesRegex(ValueError, 'Reviewed Android63 TEST updater'):
+                    M.validate_previous_registry(changed, mac_pin())
+        for tag, commit in tags.items():
+            with self.subTest(tag=tag):
+                self.assertEqual(M.PREDECESSOR_TAG_COMMITS[tag], commit)
+                self.assertIn(tag, M.PREDECESSOR_TAGS)
+                tag_ref = {'ref': 'refs/tags/' + tag, 'object': {'type': 'commit', 'sha': commit}}
+                M.validate_release_tag(tag_ref, tag, M.PREDECESSOR_TAG_COMMITS[tag])
+                tag_ref['object']['sha'] = 'ff5f30195d96ef5d008f54cc8d6de92d7786f109'
+                with self.assertRaises(ValueError):
+                    M.validate_release_tag(tag_ref, tag, M.PREDECESSOR_TAG_COMMITS[tag])
 
     def test_transient_github_get_recovers_with_at_most_three_attempts_and_one_two_second_backoff(self):
         endpoint = 'repos/' + M.RELEASE_REPO + '/releases/tags/quadro-macos-v6.0.55-arm64'

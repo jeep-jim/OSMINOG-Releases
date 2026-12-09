@@ -133,12 +133,23 @@ retry applies only to read-only GitHub502/503/504 responses, with1/2second
 delays. An unexpected concurrent feed/tree change requires fresh inspection;
 the publisher must never restore a stale repository tree.
 
-The protected channels are Android62
-`f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c`, Windows56
+The protected channels are the current Android63 TEST updater
+`ab4282d93bb7a22f4f89a56f1447e85cca5d54fa`, Windows56
 `073bdd823fab4dc37dcac312c6b11f9859506703`, Linux42
 `a2785eb072ab4e564d063e5618c2f5fb8c516da6`, and TV1.0.1
 `c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea`. Historical tags/releases and all
-unrelated tree leaves remain protected.
+unrelated tree leaves remain protected. Android63 tag
+`mouse-home-android-v6.0.63` is pinned to
+`d0b10948253ce52c9c28c84bbf7078ddcd906bd0`; Android62 remains separately pinned.
+The reviewed Android activation is release475356954 and feed commit
+`3a3b684fd462b1e2f2690e455dc3aa08805c738b`, whose only changed leaf is the Android
+feed. The complete Android publisher run48329598055/1 remains FAILURE because
+the later installed Update-button job failed after the publication job succeeded.
+Protecting these current bytes does not qualify that test release or accept its
+failed whole run. The separate published-update verifier run48332300783/1
+(source `dd518b3be6ad9970139cf5083d2b08e63f550d64`) subsequently completed
+SUCCESS; the original run remains FAILURE. Mac publication must not change
+the current TEST/qualification flags.
 
 ## Limits
 
