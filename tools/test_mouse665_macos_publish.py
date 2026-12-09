@@ -234,7 +234,7 @@ class Mac65Refusals(unittest.TestCase):
         tree = self.root / 'source'; files = tree / 'desktop/mouse'; files.mkdir(parents=True)
         hashes = {}
         for name in ('browser.js', 'room-tabs.js', 'room-tabs.css', 'index.html', 'mouse-613-ui.js',
-                     'mouse-613.css', 'mac-workspace-polish.css', 'browser.css', 'chrome-glass.css', 'layout.js'):
+                     'mouse-613.css', 'mac-workspace-polish.css', 'browser.css', 'chrome-glass.css', 'layout.js', 'mac-polish.css'):
             (files / name).write_text('owned synthetic ' + name)
             hashes[name] = M.sha(files / name)
         proofs = self.root / 'proofs'; ui = proofs / 'ui-contracts'
@@ -249,6 +249,20 @@ class Mac65Refusals(unittest.TestCase):
             self.assertEqual(set(M.verify_auxiliary_proofs(proofs, tree, mac_pin())),
                              {'roomTabs', 'settingsAndFlash', 'avatars', 'roomRaster', 'publicReadiness', 'renderer'})
             renderer.assert_called_once_with(tree, ui, mac_pin())
+        # The source producer and reader both bind eleven files. Preserve the
+        # closed inventory and each byte digest, including its added Mac CSS.
+        for label, observed, error in (
+            ('stale-ten', {name: digest for name, digest in hashes.items() if name != 'mac-polish.css'}, 'source hashes are incomplete'),
+            ('missing-existing', {name: digest for name, digest in hashes.items() if name != 'browser.js'}, 'source hashes are incomplete'),
+            ('unknown', {**hashes, 'unreviewed.css': 'a' * 64}, 'source hashes are incomplete'),
+            ('wrong-mac-css-digest', {**hashes, 'mac-polish.css': '0' * 64}, 'different source bytes'),
+        ):
+            M.write(ui / 'room-tabs/summary.json', {**room, 'sourceHashes': observed})
+            with self.subTest(source_hashes=label), patch.object(M, 'renderer_verify', return_value={'fixture': True}) as renderer:
+                with self.assertRaisesRegex(ValueError, error):
+                    M.verify_auxiliary_proofs(proofs, tree, mac_pin())
+                renderer.assert_not_called()
+        M.write(ui / 'room-tabs/summary.json', room)
         (files / 'room-tabs.js').write_text('changed source')
         with self.assertRaisesRegex(ValueError, 'different source bytes'):
             M.verify_auxiliary_proofs(proofs, tree, mac_pin())

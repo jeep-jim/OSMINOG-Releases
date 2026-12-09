@@ -213,7 +213,7 @@ def verify_auxiliary_proofs(proofs, source_tree, pin):
     require(room.get('pass') is True and room.get('pageErrors') == [], 'Room tab UI source evidence did not pass')
     hashes = room.get('sourceHashes')
     require(isinstance(hashes, dict) and set(hashes) == {'browser.js', 'room-tabs.js', 'room-tabs.css', 'index.html',
-            'mouse-613-ui.js', 'mouse-613.css', 'mac-workspace-polish.css', 'browser.css', 'chrome-glass.css', 'layout.js'},
+            'mouse-613-ui.js', 'mouse-613.css', 'mac-workspace-polish.css', 'browser.css', 'chrome-glass.css', 'layout.js', 'mac-polish.css'},
             'Room tab UI source hashes are incomplete')
     for name, digest in hashes.items():
         require(exact_sha(digest) and sha(source_tree / 'desktop/mouse' / name) == digest,
