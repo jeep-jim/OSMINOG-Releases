@@ -1,0 +1,47 @@
+{
+  "schema": "mouse-home63-test-pin/v1",
+  "scope": "android-only",
+  "template": true,
+  "enabled": false,
+  "readiness": false,
+  "version": "6.0.63",
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "debugApkSha256": null,
+  "artifacts": {
+    "unsigned": null,
+    "native": null
+  },
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c",
+    "size": 2889,
+    "sha256": "c2eb1f3196e616186911555cecef21765933bb5bd4729a1f66b5f2e02be240ff",
+    "version": "6.0.62",
+    "versionCode": 662,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.62",
+    "versionCode": 662,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.62/Mouse-Home-6.0.62-Android.apk",
+    "size": 272947606,
+    "sha256": "2e068bbe0835602e5c795eab071195880c708a0c46932edd374cba1f52b8669c",
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "signedPreflight": null,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Тестовая версия 6.0.63 для проверки на телефоне. Полная приёмка ещё не завершена; следующая версия придёт через ту же кнопку обновления.",
+    "Добавлено обновление страницы жестом вниз; можно проверить расположение панелей, последние изображения окон и прокрутку под поиском.",
+    "Используется собственный движок с исправлением RGBA; для этой тестовой версии взяты ранее успешно собранные нативные части. Новый полный выпуск движка ещё не принят."
+  ],
+  "releaseMode": "test",
+  "engine": null,
+  "customEngine": true,
+  "productionQualified": false
+}
