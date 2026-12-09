@@ -247,7 +247,7 @@ def load_context(args, pin):
                                'upgradePreservesWindowsBookmarksThemeAndSiteData': True,
                                'ownerDesignVerified': True, 'pageSafeAreasVerified': True, 'flashLayoutVerified': True,
                                'viewport63Verified': True, 'previews63Verified': True, 'glassMotion63Verified': True,
-                               'sourceNativeStageCount': 24,
+                               'pullRefresh63Verified': True, 'sourceNativeStageCount': 25,
                                'tvThemeContrastVerified': True,
                                'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
                                'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,

@@ -347,7 +347,7 @@ def verify_prompt_presentation(directory):
          'Actual foreground prompt admission and paused completion scope assertions must execute')
 
 
-STAGES63 = frozenset(('welcome', 'avatars', 'chrome', 'glass-motion63', 'viewport63', 'previews63',
+STAGES63 = frozenset(('welcome', 'avatars', 'chrome', 'glass-motion63', 'viewport63', 'previews63', 'pull-refresh63',
                      'shorts-viewport', 'tv-port', 'media-playback', 'prompt-presentation', 'glass', 'layout',
                      'page-boundaries', 'search', 'home', 'process-restart', 'credentials', 'web-files',
                      'icons', 'update-policy', 'flash-durability', 'flash-process-restart', 'flash', 'update-button'))
@@ -365,17 +365,24 @@ CURRENT63 = (
     ('glass-motion63', 'glassMotion63', 'HomeGlassMotion63NativeTest', 'framePacedGlassTracksMotionAndStopsWhenHidden',
      'home63-glass-motion.json', 'home63-glass-motion-evidence.py', 'verify_motion', frozenset(
          'home63-motion-' + theme + '.' + ext for theme in ('light', 'dark') for ext in ('png', 'xml'))),
+    ('pull-refresh63', 'pullRefresh63', 'HomePullRefresh63NativeTest', 'nativePullRefreshRespectsPageOwnership',
+     'home63-pull-refresh.json', 'home63-pull-refresh-evidence.py', 'verify_pull_refresh', frozenset(
+         'home63-pull-refresh-' + case + '.json'
+         for case in ('top', 'short', 'midpage', 'inner-scroll', 'overscroll-none', 'prevent-default', 'horizontal'))
+     | frozenset('home63-pull-refresh-' + case + '-indicator.' + ext
+                 for case in ('top', 'short') for ext in ('png', 'xml'))
+     | frozenset(('home63-pull-refresh-server.json',))),
 )
 
 
 def verify_stages63(receipt):
     rows = receipt.get('stageTimings')
-    need(type(rows) is list and len(rows) == len(STAGES63) == 24
+    need(type(rows) is list and len(rows) == len(STAGES63) == 25
          and all(type(row) is dict and set(row) == {'stage', 'completed', 'elapsedSeconds'}
                  and type(row.get('stage')) is str and row['completed'] is True
                  and finite(row['elapsedSeconds']) and row['elapsedSeconds'] >= 0 for row in rows)
          and {row['stage'] for row in rows} == STAGES63,
-         'All24 independent source63 stages must complete successfully exactly once')
+         'All25 independent source63 stages must complete successfully exactly once')
 
 
 def verify_current63(directory, read, receipt, glass):

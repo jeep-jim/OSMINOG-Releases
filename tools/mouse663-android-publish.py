@@ -77,6 +77,7 @@ NATIVE_GROUPS = {
     'viewport63Tests': ('viewport63-instrumentation.txt', 1, False),
     'previews63Tests': ('previews63-instrumentation.txt', 1, False),
     'glassMotion63Tests': ('glass-motion63-instrumentation.txt', 1, False),
+    'pullRefresh63Tests': ('pull-refresh63-instrumentation.txt', 1, False),
     'shortsViewportTests': ('shorts-viewport-instrumentation.txt', 1, False),
     'mediaPlaybackTests': ('media-playback-instrumentation.txt', 1, False),
     'promptPresentationTests': ('prompt-presentation-instrumentation.txt', 1, False),
@@ -150,14 +151,18 @@ NATIVE_REQUIRED_FILES |= {'home61-tv-contrast.json', 'screens/home54-evidence/ho
 NATIVE_REQUIRED_FILES |= {'home61-search.json', 'screens/home54-evidence/home61-search.json'} | {
     prefix + 'home61-search-' + theme + '.png'
     for prefix in ('', 'screens/home54-evidence/') for theme in ('light', 'dark')}
-CURRENT63_FILES = {'home63-viewport-proof.json', 'home63-window-previews.json', 'home63-glass-motion.json'} | {
+CURRENT63_FILES = {'home63-viewport-proof.json', 'home63-window-previews.json', 'home63-glass-motion.json',
+                   'home63-pull-refresh.json', 'home63-pull-refresh-server.json'} | {
     'home63-viewport-' + orientation + '-' + kind + '-' + phase + '.' + ext
     for orientation in ('portrait', 'landscape') for kind in ('fixed', 'sticky')
     for phase in ('initial', 'scrolled') for ext in ('png', 'json')} | {
     'home63-preview-' + phase + '.' + ext
     for phase in ('loaded', 'home', 'restored', 'preloaded', 'selected', 'partition') for ext in ('png', 'xml')} | {
     'home63-preview-cache-' + phase + '.png' for phase in ('original', 'restored')} | {
-    'home63-motion-' + theme + '.' + ext for theme in ('light', 'dark') for ext in ('png', 'xml')}
+    'home63-motion-' + theme + '.' + ext for theme in ('light', 'dark') for ext in ('png', 'xml')} | {
+    'home63-pull-refresh-' + case + '.json'
+    for case in ('top', 'short', 'midpage', 'inner-scroll', 'overscroll-none', 'prevent-default', 'horizontal')} | {
+    'home63-pull-refresh-' + case + '-indicator.' + ext for case in ('top', 'short') for ext in ('png', 'xml')}
 NATIVE_REQUIRED_FILES |= {prefix + name for prefix in ('', 'screens/home54-evidence/') for name in CURRENT63_FILES}
 FLASH_RESTART_BYTES, FLASH_RESTART_OFFSET = 2097243, 1048576
 # FlashProcessRestartTest.payload: byte[i]=(19*i+7)%251, 2 MiB + 91 bytes.
@@ -1267,7 +1272,7 @@ def publish(pin, out, sdk):
                     'upgradePreservesWindowsBookmarksThemeAndSiteData': True, 'scope': 'android-only',
                     'ownerDesignVerified': True, 'pageSafeAreasVerified': True, 'flashLayoutVerified': True,
                     'viewport63Verified': True, 'previews63Verified': True, 'glassMotion63Verified': True,
-                    'sourceNativeStageCount': 24,
+                    'pullRefresh63Verified': True, 'sourceNativeStageCount': 25,
                     'tvThemeContrastVerified': True,
                     'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
                     'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,

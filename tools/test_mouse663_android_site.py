@@ -216,7 +216,8 @@ class WebsiteVerification(unittest.TestCase):
                         'productionUpgradeFromCode': 662, 'productionUpgradeToCode': 663,
                         'upgradePreservesWindowsBookmarksThemeAndSiteData': True, 'scope': 'android-only',
                         'ownerDesignVerified': True, 'pageSafeAreasVerified': True, 'flashLayoutVerified': True,
-                        'viewport63Verified': True, 'previews63Verified': True, 'glassMotion63Verified': True, 'sourceNativeStageCount': 24,
+                        'viewport63Verified': True, 'previews63Verified': True, 'glassMotion63Verified': True,
+                        'pullRefresh63Verified': True, 'sourceNativeStageCount': 25,
                         'tvThemeContrastVerified': True,
                         'searchProviderIconsVerified': True, 'searchSuggestionsFixtureVerified': True,
                         'searchProviderCount': 12, 'searchSuggestionAdapterCount': 11,
@@ -278,6 +279,34 @@ class WebsiteVerification(unittest.TestCase):
             stream.write(b'\n')
         with self.assertRaisesRegex(ValueError, 'verification/checksum evidence bytes differ'):
             S.load_context(args, pin)
+
+    def test_website_requires_pull_refresh_and_all25_stages_even_with_rebound_file_digests(self):
+        args, pin, _, _, _ = self.publication()
+        verification_path = args.input / 'release/verification.json'
+        receipt_path = args.input / 'receipt.json'
+        original_verification = json.loads(verification_path.read_bytes())
+        original_receipt = json.loads(receipt_path.read_bytes())
+        for key, value in (('sourceNativeStageCount', 24), ('pullRefresh63Verified', None),
+                           ('pullRefresh63Verified', False), ('pullRefresh63Verified', 1)):
+            verification = copy.deepcopy(original_verification)
+            if value is None:
+                verification.pop(key)
+            else:
+                verification[key] = value
+            raw = json.dumps(verification).encode()
+            receipt = copy.deepcopy(original_receipt)
+            receipt['files']['verification.json'] = S.byte_record(raw)
+            sums = ''.join(receipt['files'][name]['sha256'] + '  ' + name + '\n'
+                           for name in sorted(S.PUBLISHER.PAYLOAD_FILES - {'SHA256SUMS.txt'})).encode()
+            receipt['files']['SHA256SUMS.txt'] = S.byte_record(sums)
+            receipt['publicReadback'] = {name: {**item, 'anonymousFullGet': True}
+                                         for name, item in receipt['files'].items()}
+            verification_path.write_bytes(raw)
+            (args.input / 'release/SHA256SUMS.txt').write_bytes(sums)
+            receipt_path.write_text(json.dumps(receipt))
+            with self.subTest(key=key, value=value), self.assertRaisesRegex(
+                    ValueError, 'Signed APK/source/publisher identity differs'):
+                S.load_context(args, pin)
 
 
 if __name__ == '__main__':

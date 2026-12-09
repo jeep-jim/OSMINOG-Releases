@@ -10,6 +10,7 @@ from test_mouse663_android_contract import P, E, pin_value
 import test_mouse663_android_viewport as viewport
 import test_mouse663_android_previews as previews
 import test_mouse663_android_motion as motion
+import test_mouse663_android_pull_refresh as pull_refresh
 
 
 def stages():
@@ -17,7 +18,7 @@ def stages():
 
 
 class CompleteSourceSchedule(unittest.TestCase):
-    def test_all24_in_any_observed_order_are_required(self):
+    def test_all25_in_any_observed_order_are_required(self):
         rows = stages()
         E.verify_stages63({'stageTimings': rows})
         E.verify_stages63({'stageTimings': rows[::-1]})
@@ -28,6 +29,12 @@ class CompleteSourceSchedule(unittest.TestCase):
             with self.subTest(changed=changed[0]), self.assertRaises(ValueError):
                 E.verify_stages63({'stageTimings': changed})
 
+    def test_old24_stage_success_cannot_omit_pull_refresh(self):
+        rows = [row for row in stages() if row['stage'] != 'pull-refresh63']
+        self.assertEqual(len(rows), 24)
+        with self.assertRaises(ValueError):
+            E.verify_stages63({'stageTimings': rows})
+
     def test_pin_requires_every_current63_original_and_raw_instrumentation(self):
         pin = pin_value()
         files = pin['artifacts']['native']['files']
@@ -36,11 +43,11 @@ class CompleteSourceSchedule(unittest.TestCase):
             self.assertEqual(P.NATIVE_GROUPS[field + 'Tests'], (stage + '-instrumentation.txt', 1, False))
             expected |= {proof} | set(captures)
         self.assertEqual(P.CURRENT63_FILES, expected)
-        self.assertEqual(len(expected), 37)
+        self.assertEqual(len(expected), 50)
         self.assertTrue({prefix + name for prefix in ('', 'screens/home54-evidence/') for name in expected} <= files.keys())
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'pin.json'
-            for name in sorted(expected):
+            for name in sorted(expected | {'pull-refresh63-instrumentation.txt'}):
                 value = copy.deepcopy(pin)
                 value['artifacts']['native']['files'].pop(name)
                 P.write_json(path, value)
@@ -57,7 +64,8 @@ class Current63ArchiveBindings(unittest.TestCase):
             row = case['capture']['png']
             motion_files[row['file']] = raw_png
             row.update(size=len(raw_png), sha256=hashlib.sha256(raw_png).hexdigest())
-        values = (viewport.fixture(), previews.fixture(), (motion_proof, motion_files))
+        values = (viewport.fixture(), previews.fixture(), (motion_proof, motion_files), pull_refresh.fixture())
+        assert len(values) == len(E.CURRENT63) == 4
         cls.files, cls.receipt = {}, {'stageTimings': stages()}
         for config, (proof, files) in zip(E.CURRENT63, values):
             stage, field, class_name, method, proof_name, reader_file, entrypoint, _ = config
@@ -94,7 +102,38 @@ class Current63ArchiveBindings(unittest.TestCase):
         return E.verify_current63(self.root, P.read_json, self.value, P.glass_helper())
 
     def test_current63_success_is_read_from_all_raw_originals(self):
-        self.assertEqual(self.verify(), {'viewport63Verified': True, 'previews63Verified': True, 'glassMotion63Verified': True})
+        self.assertEqual(self.verify(), {'viewport63Verified': True, 'previews63Verified': True,
+                                        'glassMotion63Verified': True, 'pullRefresh63Verified': True})
+
+    def test_pull_refresh_missing_proof_capture_log_or_verified_flag_is_rejected(self):
+        stage, field, _, _, proof_name, _, _, captures = next(config for config in E.CURRENT63
+                                                             if config[0] == 'pull-refresh63')
+        for name in (proof_name, stage + '-instrumentation.txt', *sorted(captures)):
+            path = self.root / name
+            original = path.read_bytes()
+            path.unlink()
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                self.verify()
+            path.write_bytes(original)
+        for value in (None, False, 1):
+            self.value[field + 'Verified'] = value
+            with self.subTest(verified=value), self.assertRaises(ValueError):
+                self.verify()
+        self.value.pop(field + 'Verified')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_pull_refresh_requires_exact_installed_class_and_method(self):
+        stage, _, class_name, method, *_ = next(config for config in E.CURRENT63
+                                               if config[0] == 'pull-refresh63')
+        path = self.root / (stage + '-instrumentation.txt')
+        original = path.read_bytes()
+        for changed in (original.replace(class_name.encode(), b'HomeViewport63NativeTest'),
+                        original.replace(method.encode(), b'foreignMethod'),
+                        original + b'FAILURES!!!\n'):
+            path.write_bytes(changed)
+            with self.subTest(log=changed), self.assertRaises(ValueError):
+                self.verify()
 
     def test_each_proof_requires_identical_native_mirror(self):
         for _, _, _, _, proof, _, _, _ in E.CURRENT63:
