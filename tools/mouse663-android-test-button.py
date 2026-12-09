@@ -104,6 +104,19 @@ def update_scroll(tree, name):
     return (x, high, x, low) if above else (x, low, x, high)
 
 
+def verified_ready(tree):
+    """Both signed662 Ready messages follow APK verification in HomeUpdater."""
+    status = app_action(tree, 'update_status')
+    install = app_action(tree, 'update_install')
+    need(status is not None and install is not None,
+         'Verified Ready requires the visible installed Mouse status and enabled install action')
+    message = status.get('text', '')
+    need(message in ('Version 6.0.63 is ready to install',
+                     'Allow updates from Mouse in Android settings, then tap Install.'),
+         'Actual updater must finish APK verification before installation')
+    return install, message
+
+
 def permission_switch(tree, label):
     candidates = [node for node in tree.iter('node') if node.get('package') == 'com.android.settings'
                   and all(node.get(key) == 'true' for key in ('enabled', 'checkable', 'clickable'))
@@ -403,10 +416,9 @@ def run_public_update(pin, out, sdk, publisher):
              'Installed public updater must show the exact test version and first release note')
         tap(download, 'update_download')
         proof['actualSettingsDownload'] = True; save()
-        install = wait_tag('update_install', timeout=600)
+        wait_tag('update_install', timeout=600)
         ready = hierarchy('update-ready', image=True)
-        need(any(node.get('package') == PACKAGE and 'Version 6.0.63 is ready to install' in node.get('text', '')
-                 for node in ready.iter('node')), 'Actual updater must finish APK verification before installation')
+        install, proof['verifiedReadyStatus'] = verified_ready(ready)
         proof['verifiedReady'] = True; save()
         tap(install, 'update_install')
         switch = wait_for('update-unknown-sources-before', lambda tree: permission_switch(tree, label))

@@ -23,6 +23,17 @@ def app_tree(name='update_install', qualified=False):
     return root, item
 
 
+def ready_tree(message='Allow updates from Mouse in Android settings, then tap Install.'):
+    # Original update-ready.xml from run48329598055/1, artifact16297989419.
+    tree = ET.Element('hierarchy')
+    viewport = node(tree, scrollable='true', bounds='[0,100][1080,2400]')
+    status = node(viewport, text=message, **{'resource-id': 'update_status',
+                  'class': 'android.widget.TextView', 'bounds': '[42,2032][1038,2074]'})
+    action = node(viewport, clickable='true', **{'resource-id': 'update_install',
+                  'class': 'android.view.View', 'bounds': '[42,2096][1038,2222]'})
+    return tree, status, action
+
+
 def settings_tree(label='Mouse'):
     root = ET.Element('hierarchy')
     node(root, package='com.android.settings', text='Install unknown apps')
@@ -57,6 +68,39 @@ def pin_and_feed():
 
 
 class RealUiSelectors(unittest.TestCase):
+    def test_captured_permission_required_ready_is_verified(self):
+        tree, status, action = ready_tree()
+        actual_action, actual_status = button.verified_ready(tree)
+        self.assertIs(actual_action, action)
+        self.assertEqual(actual_status, status.get('text'))
+
+    def test_exact_version_ready_is_verified(self):
+        tree, _, action = ready_tree('Version 6.0.63 is ready to install')
+        self.assertIs(button.verified_ready(tree)[0], action)
+
+    def test_incomplete_wrong_version_and_error_statuses_are_not_ready(self):
+        for message in ('Downloading: 234 / 261 MB', 'Verifying the update…',
+                        'Version 6.0.63 is available', 'Version 6.0.64 is ready to install',
+                        'The update failed verification. The file will not be installed.',
+                        'Allow updates from Mouse in Android settings',
+                        'Allow updates from Another app in Android settings, then tap Install.'):
+            with self.subTest(message=message), self.assertRaises(ValueError):
+                button.verified_ready(ready_tree(message)[0])
+
+    def test_ready_requires_owned_visible_enabled_status_and_install(self):
+        for index in (1, 2):
+            for key, value in (('package', 'black.mouse.home.debug'), ('package', 'com.other.app'),
+                               ('enabled', 'false'), ('bounds', '[42,2500][1038,2600]'),
+                               ('resource-id', 'unrelated_control')):
+                with self.subTest(index=index, key=key, value=value), self.assertRaises(ValueError):
+                    fixture = ready_tree(); fixture[index].set(key, value)
+                    button.verified_ready(fixture[0])
+
+    def test_ambiguous_ready_status_is_rejected(self):
+        tree, status, _ = ready_tree(); tree.append(copy.deepcopy(status))
+        with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+            button.verified_ready(tree)
+
     def test_owned_bare_and_namespaced_tags(self):
         for qualified in (False, True):
             tree, item = app_tree(qualified=qualified)
