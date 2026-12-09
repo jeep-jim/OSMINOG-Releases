@@ -270,4 +270,6 @@ jobs:
     paths:
     - .github/workflows/publish-mouse665-macos.yml
     - tools/mouse665-macos-pin.json
+    - tools/mouse665-macos-publish.py
+    - tools/test_mouse665_macos_publish.py
   workflow_dispatch: {}
