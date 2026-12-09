@@ -842,7 +842,8 @@ class Mac65Refusals(unittest.TestCase):
         self.assertIn('- mouse/publish65-macos-session', triggers)
         self.assertIn('workflow_dispatch: {}', triggers)
         self.assertEqual([line.strip()[2:] for line in triggers.split('    paths:', 1)[1].splitlines() if line.strip().startswith('- ')],
-                         [M.WORKFLOW, M.PIN_PATH])
+                         [M.WORKFLOW, M.PIN_PATH, 'tools/mouse665-macos-publish.py',
+                          'tools/test_mouse665_macos_publish.py'])
         self.assertIn('pin = module.configure(path)', workflow)
         self.assertIn('needs: preflight', workflow)
         self.assertIn('needs.preflight.outputs.reviewed == \'true\'', workflow)
