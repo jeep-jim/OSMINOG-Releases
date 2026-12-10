@@ -14,8 +14,8 @@ RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 BRANCH = 'mouse/read-only-mac65-prerequisite'
 WORKFLOW = '.github/workflows/mouse65-macos-prerequisite-collect.yml'
 SPEC = 'tools/mouse65-macos-prerequisite-collect.json'
-READER = '1330c9e882a566a165348a75bb90c9aab1ca7ce7'
-PUBLISHER = '7797a1eefdf693ff06edc2ff018c7efc873eb3c5'
+READER = '4691c396d7abc74b9ee35ab16c8f337509dc9376'
+PUBLISHER = '8b8467450129def4ae97a74d0a8785140d309e70'
 
 def require(value, message):
     if not value:
