@@ -19,7 +19,7 @@ import sys
 import time
 import zipfile
 
-READER_COMMIT = '7797a1eefdf693ff06edc2ff018c7efc873eb3c5'
+READER_COMMIT = '8b8467450129def4ae97a74d0a8785140d309e70'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 REVIEW_BRANCH = 'mouse/review65-windows-source'

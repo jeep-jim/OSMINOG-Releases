@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jeep-jim/OSMINOG-Releases
-          ref: 7797a1eefdf693ff06edc2ff018c7efc873eb3c5
+          ref: 8b8467450129def4ae97a74d0a8785140d309e70
           path: frozen-publisher
           persist-credentials: false
       - name: Read the exact complete Windows source

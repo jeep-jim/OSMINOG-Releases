@@ -81,7 +81,7 @@ def fixture(root):
 
 class SourceReadbackOriginals(unittest.TestCase):
     def test_frozen_publisher_and_exact_new_schema(self):
-        self.assertEqual(R.READER_COMMIT, '7797a1eefdf693ff06edc2ff018c7efc873eb3c5')
+        self.assertEqual(R.READER_COMMIT, '8b8467450129def4ae97a74d0a8785140d309e70')
         self.assertEqual(P.WORKSPACE_JSON, WORKSPACE_JSON)
         self.assertEqual(P.NATIVE_MENU_JSON, MENU_JSON)
         self.assertEqual(P.SYSTEM_MENU_JSON, SYSTEM_MENU_JSON)
