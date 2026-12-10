@@ -1,0 +1,156 @@
+name: Publish exact prepared Mouse65 Android test and preserve other channels
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: [mouse/publish65-test-android]
+    paths:
+    - .github/workflows/publish-mouse665-android-test.yml
+    - tools/mouse665-android-test-pin.json
+permissions:
+  contents: read
+concurrency:
+  group: mouse-home-android-v6.0.65
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify immutable-artifact and feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse665_android_*.py' -v
+    - name: Require the exact completed signed-preparation anchor
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse665-android-test-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('home61', 'tools/mouse665-android-test-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        approved = False
+        if pin.get('template') is True or pin.get('enabled') is not True or pin.get('readiness') is not True:
+            print('Unreviewed template: signing and publication remain disabled.')
+        elif pin.get('signedPreflight') is None:
+            module.configure(path, publication=False)
+            print('Source preparation only: publication awaits the completed signed candidate.')
+        else:
+            module.configure(path)
+            approved = True
+            print('Exact signed Android preparation accepted for publication.')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write('reviewed=' + str(approved).lower() + '\n')
+        PY
+  published-release:
+    needs: preflight
+    outputs:
+      publisher_artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      publisher_attempt: ${{ steps.publisher_identity.outputs.attempt }}
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish65-test-android' &&
+      needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Allocate the private publisher stage
+      id: publisher_identity
+      run: |
+        echo "HOME65_STAGE=$RUNNER_TEMP/mouse-home65-publisher" >> "$GITHUB_ENV"
+        echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install exact Android36 package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Restore and reverify the exact signed preparation without rebuilding
+      run: python3 -B tools/mouse665-android-test-publish.py --phase publication-prepare --output "$HOME65_STAGE"
+    - name: Publish prepared bytes and advance only the reviewed Android64 feed
+      run: python3 -B tools/mouse665-android-test-publish.py --phase publish --output "$HOME65_STAGE"
+    - name: Preserve signed candidate and publication evidence even on failure
+      id: publisher_evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home65-test-publisher-${{ github.run_attempt }}
+        path: |
+          ${{ env.HOME65_STAGE }}/release/
+          ${{ env.HOME65_STAGE }}/signed/
+          ${{ env.HOME65_STAGE }}/prepared.json
+          ${{ env.HOME65_STAGE }}/reviewed-pin.json
+          ${{ env.HOME65_STAGE }}/publication-pin.json
+          ${{ env.HOME65_STAGE }}/signed-preflight.json
+          ${{ env.HOME65_STAGE }}/preflight-origin.json
+          ${{ env.HOME65_STAGE }}/source-provenance*.json
+          ${{ env.HOME65_STAGE }}/public-services.json
+          ${{ env.HOME65_STAGE }}/feed-intent.json
+          ${{ env.HOME65_STAGE }}/receipt.json
+        if-no-files-found: warn
+        retention-days: 14
+    name: Publish exact prepared Mouse65 Android test
+  public-update-button:
+    name: Verify the published test through the installed Mouse Update button
+    needs: published-release
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify the production UI selector and public-feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse665_android_test_button.py' -v
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install the exact Android package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Enable acceleration for the isolated update verification emulator
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - name: Use the real published feed and Android installer from signed Mouse64
+      uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+      with:
+        api-level: 36
+        system-image-api-level: 36
+        target: default
+        arch: x86_64
+        profile: pixel_6
+        avd-name: mouse-home60-upgrade
+        force-avd-creation: true
+        emulator-boot-timeout: 240
+        emulator-options: -no-window -no-snapshot -wipe-data -gpu software -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+        script: timeout --signal=TERM 25m python3 -B tools/mouse665-android-test-button.py --pin tools/mouse665-android-test-pin.json --evidence "$RUNNER_TEMP/mouse-home65-test-button"
+    - name: Preserve the original public Update-button observations even on failure
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home65-test-update-button-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse-home65-test-button/
+          !${{ runner.temp }}/mouse-home65-test-button/**/*.apk
+        if-no-files-found: warn
+        retention-days: 14
