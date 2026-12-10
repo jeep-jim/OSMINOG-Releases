@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "kind": "mouse65-new-windows-authorities-transport-preparation",
+  "preparedAtUTC": "2026-12-10T02:57:57.712644+00:00",
+  "stateAtPreparation": "UNATTACHED_DRAFTS_NO_ACCEPTANCE",
+  "repository": "jeep-jim/OSMINOG-Releases",
+  "intendedReceiptPath": "docs/evidence/mouse65-new-windows-authorities-transport-preparation.json",
+  "commonPreparationBase": {
+    "commit": "21c3f0fb04983574ed540259545ac7d9178c8bce",
+    "tree": "ec8eeb34d5ac567565b31a69486ff28b8b9789b4",
+    "purpose": "Optional base for isolated read-only collectors; source review/publisher/publication review use their corresponding authorities below."
+  },
+  "authorities": {
+    "publisher": {
+      "commit": "7797a1eefdf693ff06edc2ff018c7efc873eb3c5",
+      "tree": "5ef43b55912e473d0d3febe1b5365657592b4168",
+      "helper": "tools/mouse665-windows-publish.py",
+      "helperBlob": "d176a32d3c853695a68b13200694f87d270b7e25"
+    },
+    "sourceReviewer": {
+      "commit": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+      "tree": "8e22579e7ad8b8263c5ec946ec6566ba91085ebc",
+      "helper": "tools/mouse665-windows-source-review.py",
+      "helperBlob": "64556ab047b7b95042771043c75f9a99f991e2d5"
+    },
+    "publicationReviewer": {
+      "commit": "0128e38490cedac9c48f3379f035b4a77dd0e5c0",
+      "tree": "cdc333d8347e70eba44924c3fc1dc1209b7883b1",
+      "helper": "tools/mouse665-windows-publication-review.py",
+      "helperBlob": "f6dec4fea559f0c9d0c476dbac6ce0e169aebbf9"
+    },
+    "finalAudit": {
+      "commit": "21c3f0fb04983574ed540259545ac7d9178c8bce",
+      "tree": "ec8eeb34d5ac567565b31a69486ff28b8b9789b4",
+      "parent": "0128e38490cedac9c48f3379f035b4a77dd0e5c0"
+    }
+  },
+  "windowsActivation": [
+    {
+      "stage": "source-review",
+      "base": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+      "branch": "mouse/review65-windows-source",
+      "workflow": ".github/workflows/review-mouse665-windows-source.yml",
+      "workflowBlob": "5ac16ca5d794b9fdf10fa74892fef56321ee1bf1",
+      "helper": "tools/mouse665-windows-source-review.py",
+      "minimalChangedPaths": [
+        "tools/mouse665-windows-source-review.json",
+        "tools/mouse665-windows-macos-prerequisite.json"
+      ],
+      "specPath": "tools/mouse665-windows-source-review.json",
+      "specTemplate": {
+        "schema": 1,
+        "source": null,
+        "run": null,
+        "attempt": null
+      },
+      "prerequisitePath": "tools/mouse665-windows-macos-prerequisite.json",
+      "prerequisiteSource": "Exact completed hosted Mac prerequisite collector output bytes",
+      "preconditions": [
+        "Whole Windows source attempt has all four jobs successful",
+        "Actual Mac65 publisher and website whole success; READY prerequisite",
+        "Current protected feed blobs still equal reviewed prerequisite"
+      ],
+      "jobs": {
+        "review-source": "ubuntu-24.04"
+      },
+      "resultArtifactName": "mouse65-windows-source-review-{attempt}",
+      "resultMembers": 10,
+      "framedFiles": 9,
+      "repositoryPublisherPinMustRemain": "NOT_READY",
+      "activation": "Create a reviewed child of frozen R with only actual source spec and completed Mac prerequisite; repository publisher pin remains NOT_READY.",
+      "baseTree": "8e22579e7ad8b8263c5ec946ec6566ba91085ebc",
+      "helperBlob": "64556ab047b7b95042771043c75f9a99f991e2d5"
+    },
+    {
+      "stage": "publisher",
+      "base": "7797a1eefdf693ff06edc2ff018c7efc873eb3c5",
+      "branch": "mouse/publish65-windows-session",
+      "workflow": ".github/workflows/publish-mouse665-windows.yml",
+      "workflowBlob": "a7cdadde90b1007f3113893735ed864dbb48df82",
+      "helper": "tools/mouse665-windows-publish.py",
+      "minimalChangedPaths": [
+        "tools/mouse665-windows-pin.json"
+      ],
+      "pinPath": "tools/mouse665-windows-pin.json",
+      "pinSource": "Exact original accepted-pin.json text decoded from the completed source review",
+      "preconditions": [
+        "Whole source review and its single job completed SUCCESS before publisher preflight starts",
+        "Source-review raw terminal framing, manifest, size/SHA and original API identities verified",
+        "Root reviewed exact accepted pin"
+      ],
+      "jobs": {
+        "preflight": "ubuntu-24.04",
+        "prepare": "ubuntu-24.04",
+        "fresh-windows": "windows-latest",
+        "publish": "ubuntu-24.04",
+        "website": "ubuntu-24.04"
+      },
+      "resultArtifactNames": [
+        "mouse65-windows-publisher-prepared-{attempt}",
+        "mouse65-windows-publisher-windows-{attempt}",
+        "mouse65-windows-publication-{attempt}",
+        "mouse65-windows-website-{attempt}"
+      ],
+      "activation": "Create a separate reviewed child of frozen P with exactly the original accepted-pin.json text; preserve workflow/helper/site bytes.",
+      "baseTree": "5ef43b55912e473d0d3febe1b5365657592b4168",
+      "helperBlob": "d176a32d3c853695a68b13200694f87d270b7e25",
+      "templatePin": {
+        "path": "tools/mouse665-windows-pin.json",
+        "blob": "3364e088af3e5785452f0a25731fa28266403274",
+        "size": 4591,
+        "sha256": "546f7aa517b3ad083cb37f4998501b9ceb9c2d14197897e2dc8b4c4dcc6c6b1e"
+      },
+      "templateFlags": {
+        "template": true,
+        "readiness": "NOT_READY"
+      }
+    },
+    {
+      "stage": "publication-review",
+      "base": "0128e38490cedac9c48f3379f035b4a77dd0e5c0",
+      "branch": "mouse/review65-windows-publication",
+      "workflow": ".github/workflows/review-mouse665-windows-publication.yml",
+      "workflowBlob": "c1bfc01bfdc190d4b3b4ba2986d93384f47141ea",
+      "helper": "tools/mouse665-windows-publication-review.py",
+      "minimalChangedPaths": [
+        "tools/mouse665-windows-publication-review.json"
+      ],
+      "specPath": "tools/mouse665-windows-publication-review.json",
+      "specTemplate": {
+        "schema": 1,
+        "source": null,
+        "publisher": null,
+        "run": null,
+        "attempt": null,
+        "sourceReview": {
+          "sha": null,
+          "run": null,
+          "attempt": null,
+          "artifact": {
+            "id": null,
+            "name": null,
+            "job": "review-source",
+            "size": null,
+            "sha256": null
+          }
+        }
+      },
+      "preconditions": [
+        "Exact publisher whole attempt has all five jobs successful",
+        "sourceReview.sha/run/attempt identify actual completed review execution, not frozen authority",
+        "sourceReview.artifact comes from original API: exact ID/name/size/SHA without sha256: prefix"
+      ],
+      "jobs": {
+        "review-publication": "ubuntu-24.04"
+      },
+      "resultArtifactName": "mouse65-windows-publication-review-{attempt}",
+      "sourceReviewArtifactName": "mouse65-windows-source-review-{sourceReview.attempt}",
+      "sourceReviewArtifactMaxBytes": 33554432,
+      "resultMembers": 17,
+      "framedFiles": 16,
+      "activation": "Create a separate reviewed child of frozen Q with the actual successful source-review and publisher identifiers; preserve frozen workflow/helper/wrapper bytes.",
+      "baseTree": "cdc333d8347e70eba44924c3fc1dc1209b7883b1",
+      "helperBlob": "f6dec4fea559f0c9d0c476dbac6ce0e169aebbf9"
+    }
+  ],
+  "acceptedPinTransport": {
+    "decoderPath": "tools/mouse665-review-transport.cjs",
+    "decoderBlob": "f1c423ba1b75b52870abdbadb652194e62147968",
+    "expectedNamesSource": "Unchanged assembler.expectedFiles.source",
+    "decode": "decoder.decodeMouse65ReviewLog(completeOriginalJobLog, {expectedNames: assembler.expectedFiles.source})",
+    "exactBytes": "decoded.files['accepted-pin.json'].text",
+    "identity": "Recompute UTF-8 byte length/SHA256 and match decoded row and final manifest before creating publisher pin blob",
+    "doNotReserialize": "Do not substitute JSON.stringify(decoded.files['accepted-pin.json'].value) for original text",
+    "pendingResultZipInventory": "Initial source result ZIP inventory may remain unclaimed; publication reviewer independently verifies the complete source-review ZIP later"
+  },
+  "adapters": {
+    "macSourcePinFreezer": {
+      "repository": "jeep-jim/OSMINOG",
+      "branch": "mouse/read-only-mac65-source-pin",
+      "files": [
+        {
+          "path": "tools/mouse65-mac-source-freeze.py",
+          "blob": "45a37cff6b854d9787376c9038416067ff097577",
+          "size": 11643
+        },
+        {
+          "path": ".github/workflows/mouse65-mac-source-freeze.yml",
+          "blob": "ff9811ee2f6ccbe44c9d7c7416dce29b4525234a",
+          "size": 3002
+        },
+        {
+          "path": "tools/mouse65-mac-source-freeze.json",
+          "blob": "ba5f4bbcf266ac2f8d6a6a16e9370b9336bb965a",
+          "size": 70
+        }
+      ],
+      "job": "freeze",
+      "outputArtifact": "mouse65-mac-source-freeze-{attempt}",
+      "precondition": "Actual exact Mac source/run/attempt with whole three-job SUCCESS",
+      "specTemplate": {
+        "schema": 1,
+        "source": null,
+        "run": null,
+        "attempt": null
+      },
+      "immutablePublisher": "4dc2435227926661c6a6ef6becbc198687be6545",
+      "publisherHelperBlob": "eb8d1e242991a5c6edfbbed4eea6ba695d8ba0ec",
+      "emptyTemplateCommit": "fb3711fd225b45ea893ce0439b6ae7456673f106",
+      "inventoryAndEmitterCommit": "9759817556043950ddabf10e691b3edf43533c1e",
+      "originalZipsPreserved": 4,
+      "verdictFunctions": [
+        "configure",
+        "source_provenance",
+        "verify_prepared"
+      ],
+      "finalPin": "source-reviewed-pin.json"
+    },
+    "macPublicationPrerequisite": {
+      "repository": "jeep-jim/OSMINOG-Releases",
+      "branch": "mouse/read-only-mac65-prerequisite",
+      "files": [
+        {
+          "path": "tools/mouse65-macos-prerequisite-collect.py",
+          "blob": "5486d5735137665cbaf13e71712d63a4d463b397",
+          "size": 13108,
+          "sha256": "715a5e27ec8958c19ff688bf0a107cac268bd2374b91d26a7020ba2f92d3471d"
+        },
+        {
+          "path": ".github/workflows/mouse65-macos-prerequisite-collect.yml",
+          "blob": "c5391aeae662e8b4d106d6242567d47a0f9102c4",
+          "size": 1951,
+          "sha256": "aaf75bb71bedfec1a9c663bced29863ed28daa9248bf4cfaf4bd28ed6461201d"
+        },
+        {
+          "path": "tools/mouse65-macos-prerequisite-collect.json",
+          "blob": "f69c424b817dee3f190544a222bbc88e729683d0",
+          "size": 73
+        }
+      ],
+      "job": "collect",
+      "outputArtifact": "mouse65-macos-prerequisite-{attempt}",
+      "precondition": "Actual exact Mac publisher/run/attempt with whole five-job SUCCESS",
+      "specTemplate": {
+        "schema": 1,
+        "publisher": null,
+        "run": null,
+        "attempt": null
+      },
+      "reviewerCommit": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+      "publisherCommit": "7797a1eefdf693ff06edc2ff018c7efc873eb3c5",
+      "import": "Original r.import_publisher(publisher_tree) guard retained",
+      "originalZipsPreserved": 2,
+      "originalApiBodies": 10,
+      "realContentsWrapper": true,
+      "finalPrerequisite": "mouse665-windows-macos-prerequisite.json",
+      "note": "Only two authority constants in helper and two checkout refs in workflow changed. Frozen prerequisite predicates and output schema are byte-identical; old collector output was schema-compatible, new draft aligns provenance with current chain."
+    },
+    "windowsFinalAudit": {
+      "repository": "jeep-jim/OSMINOG-Releases",
+      "branch": "mouse/read-only-windows65-final-audit",
+      "files": [
+        {
+          "path": "tools/mouse65-windows-final-audit-collect.cjs",
+          "blob": "e4ded4f1216b60ba64c7ce6f6e9ff8f9fbf109b0",
+          "size": 11916,
+          "sha256": "6096be4796feb518d54f5bae18bcbb348d3119d91756e54f6c11f03a1d3760b1"
+        },
+        {
+          "path": ".github/workflows/mouse65-windows-final-audit-collect.yml",
+          "blob": "1228cdca4a22feca09f8fdce86ae439c33a8ac1e",
+          "size": 2057,
+          "sha256": "458f7f234ab794bfe1442eac203335ec88c7b370221737dd1151664da66545d8"
+        },
+        {
+          "path": "tools/mouse65-windows-final-audit-collect.json",
+          "blob": "9abb8c867a2a311e6f51735ed7b58f7f1f4e528e",
+          "size": 215
+        }
+      ],
+      "job": "assemble",
+      "outputArtifact": "mouse65-windows-final-audit-{attempt}",
+      "precondition": "Both actual source review and publication review completed whole SUCCESS",
+      "specTemplate": {
+        "schema": 1,
+        "sourceReview": {
+          "sha": null,
+          "run": null,
+          "attempt": null,
+          "job": null
+        },
+        "publicationReview": {
+          "sha": null,
+          "run": null,
+          "attempt": null,
+          "job": null
+        }
+      },
+      "implementationCommit": "21c3f0fb04983574ed540259545ac7d9178c8bce",
+      "emitterCommit": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+      "assembler": {
+        "path": "tools/mouse665-windows-final-audit.cjs",
+        "blob": "bfdb3c63982c191d001208498362e3e78c8bf227",
+        "size": 63491,
+        "sha256": "cf161a42ddc08c10897cc4d9bd931e281b9d5ade0952c6b71cca6d2cc606861b"
+      },
+      "decoder": {
+        "path": "tools/mouse665-review-transport.cjs",
+        "blob": "f1c423ba1b75b52870abdbadb652194e62147968",
+        "size": 23552,
+        "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92"
+      },
+      "contract": {
+        "path": "tools/mouse665-windows-final-report-contract.json",
+        "blob": "a6659e930ae01c56db363c5c161fd7fa7f9f43ec",
+        "size": 36409,
+        "sha256": "e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1"
+      },
+      "originalJobLogs": 2,
+      "originalApiBodies": 10,
+      "reviewResultZipsDownloaded": false,
+      "finalReport": "mouse665-windows-final-audit.json",
+      "reportTransport": "Exact assembler.serialize UTF-8 bytes inside base64 envelope via unchanged emit_chunks; verify full byte size/SHA256 before parsing",
+      "existingTransportLimitBytes": 16777216,
+      "overflowBehavior": "Original report and receipt already saved; emitter refuses oversized envelope without truncation or changing assembler verdict",
+      "changes": "Only four helper dependency constants and two workflow checkout refs. Actual logs/API bodies, unsafe-integer serialization, original-byte envelopes and existing bounds remain unchanged."
+    }
+  },
+  "preparationValidation": {
+    "allFourNewBlobReadbacksExact": true,
+    "finalAuditNodeSyntax": "PASS; no collector main invoked",
+    "prerequisitePythonAstSyntax": "PASS; module not executed",
+    "frozenFactoryDependencyLoad": "PASS; no evidence assembled",
+    "frozenFunctionsByteIdenticalOldToNew": [
+      "canonical",
+      "check_prerequisite",
+      "import_publisher",
+      "inventory",
+      "emit_chunks"
+    ],
+    "frozenPublisherHelperByteIdentical": true,
+    "peerReview": {
+      "status": "APPROVED exact constants-only bytes",
+      "reviewer": "/root/windows_state",
+      "testsRepeated": false,
+      "refsChanged": false
+    },
+    "nativeOrReleaseAcceptanceExecutedByPreparation": false,
+    "refsChanged": false,
+    "ciTriggered": false,
+    "archiveDownloads": 0,
+    "broadTestsExecuted": false
+  },
+  "authorityRule": "Authority commits stay immutable. Future actual source/review/publisher execution SHAs, run IDs and attempts are observed separately; placeholders are not acceptance evidence.",
+  "supersedesPreparationBlob": "2e6b0f25812c3fadd7ccbb092c787ee29246cf39",
+  "authoritySourceNote": {
+    "repository": "jeep-jim/OSMINOG",
+    "path": "docs/desktop/2026-12-10-windows65-site-accent-release-notes.md",
+    "blob": "2136b15190f17a29109231ba5d6e4e30c75f5fb4"
+  },
+  "documentationIdentityCaution": "The frozen T README dependency table still lists an older contract SHA256. Use the actual a6659e930ae01c56db363c5c161fd7fa7f9f43ec bytes/SHA256 e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1, which match the executable frozen assembler constant and passed dependency loading. No frozen file was edited.",
+  "futureExecutions": "All actual source/review/publisher spec identifiers remain placeholders until their original whole successful executions exist. Source49 is FAILED; this preparation does not accept it or any running successor."
+}

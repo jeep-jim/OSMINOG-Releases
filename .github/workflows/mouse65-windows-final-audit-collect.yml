@@ -1,0 +1,56 @@
+name: Read-only Windows65 final audit from original review logs
+on:
+  push:
+    branches: [mouse/read-only-windows65-final-audit]
+    paths:
+      - .github/workflows/mouse65-windows-final-audit-collect.yml
+      - tools/mouse65-windows-final-audit-collect.cjs
+      - tools/mouse65-windows-final-audit-collect.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 21c3f0fb04983574ed540259545ac7d9178c8bce
+          path: frozen-audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/mouse665-windows-final-audit.cjs
+            tools/mouse665-review-transport.cjs
+            tools/mouse665-windows-final-report-contract.json
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 1330c9e882a566a165348a75bb90c9aab1ca7ce7
+          path: frozen-emitter
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/mouse665-windows-source-review.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bind original review logs and assemble unchanged final audit
+        run: >-
+          node tools/mouse65-windows-final-audit-collect.cjs
+          "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/frozen-audit" "$GITHUB_WORKSPACE/frozen-emitter"
+          "$RUNNER_TEMP/mouse65-windows-final-audit-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse65-windows-final-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse65-windows-final-audit-result/
+          if-no-files-found: error
+          retention-days: 14

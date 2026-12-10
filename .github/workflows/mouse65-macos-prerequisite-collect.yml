@@ -1,0 +1,52 @@
+name: Read-only completed Mac65 publication prerequisite
+on:
+  push:
+    branches: [mouse/read-only-mac65-prerequisite]
+    paths:
+      - .github/workflows/mouse65-macos-prerequisite-collect.yml
+      - tools/mouse65-macos-prerequisite-collect.py
+      - tools/mouse65-macos-prerequisite-collect.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 1330c9e882a566a165348a75bb90c9aab1ca7ce7
+          path: frozen-reader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/mouse665-windows-source-review.py
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG-Releases
+          ref: 7797a1eefdf693ff06edc2ff018c7efc873eb3c5
+          path: frozen-publisher
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/mouse665-windows-publish.py
+      - name: Collect original publication and website evidence
+        run: >-
+          python3 -B tools/mouse65-macos-prerequisite-collect.py
+          --root "$GITHUB_WORKSPACE" --reader-tree "$GITHUB_WORKSPACE/frozen-reader"
+          --publisher-tree "$GITHUB_WORKSPACE/frozen-publisher"
+          --output "$RUNNER_TEMP/mouse65-macos-prerequisite-result"
+          --work "$RUNNER_TEMP/mouse65-macos-prerequisite-work"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouse65-macos-prerequisite-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mouse65-macos-prerequisite-result/
+          if-no-files-found: error
+          retention-days: 14
