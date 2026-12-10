@@ -13,7 +13,7 @@ import types
 from pathlib import Path
 
 PUBLISHER = ('tools/mouse665-windows-publish.py', '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5')
-HELPER_SHA = '4b012189ec92a5d65e2e0ce186deb606abaedd8acdf8834460081fe3babb54b2'
+HELPER_SHA = 'cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd'
 JOBS = {key: ('windows-latest' if key == 'fresh-windows' else 'ubuntu-24.04')
         for key in ('preflight', 'prepare', 'fresh-windows', 'publish', 'website')}
 ARTIFACTS = {'prepared': ('publisher-prepared', 'prepare'),
