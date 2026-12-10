@@ -668,22 +668,24 @@ class Mac65Refusals(unittest.TestCase):
             with patch.object(module.subprocess,'run',side_effect=AssertionError('No DELETE may reach gh')):
                 with self.assertRaises(ValueError):module.api('repos/'+M.RELEASE_REPO+'/releases/1','DELETE')
 
-    def test_reviewed_android63_test_feed_and_both_android_tags_are_preserved(self):
+    def test_reviewed_android64_test_feed_and_android_tags_are_preserved(self):
         path = 'channels/mouse/home-android.json'
-        self.assertEqual(M.PROTECTED_BASELINE[path], 'ab4282d93bb7a22f4f89a56f1447e85cca5d54fa')
+        self.assertEqual(M.PROTECTED_BASELINE[path], 'b59b6260ec8c97fb973ea49e281e8b537897cdbb')
         self.assertEqual(set(M.KINDS), {'macos'})
         tags = {
             'mouse-home-android-v6.0.62': 'e1f3613c64133f9075d34e835885e8cbea4e4a8b',
             'mouse-home-android-v6.0.63': 'd0b10948253ce52c9c28c84bbf7078ddcd906bd0',
+            'mouse-home-android-v6.0.64': '5aa8212f94a3ddc18042784ea47257b403e663d1',
         }
         state = {'blobs': {M.KINDS['macos']['feed']: M.KINDS['macos']['previousBlob'], **M.PROTECTED_BASELINE}}
         M.validate_previous_registry(state, mac_pin())
         for previous in ('f4cea15a0d6e319dbf5c4d39c9b9bee4a0f7d98c',
-                         'e639b1682e6b080d188139c717d0bb42d8e8a7b5'):
+                         'e639b1682e6b080d188139c717d0bb42d8e8a7b5',
+                         'ab4282d93bb7a22f4f89a56f1447e85cca5d54fa'):
             with self.subTest(rollback=previous):
                 changed = copy.deepcopy(state)
                 changed['blobs'][path] = previous
-                with self.assertRaisesRegex(ValueError, 'Reviewed Android63 TEST updater'):
+                with self.assertRaisesRegex(ValueError, 'Reviewed Android64 TEST updater'):
                     M.validate_previous_registry(changed, mac_pin())
         for tag, commit in tags.items():
             with self.subTest(tag=tag):
