@@ -1,9 +1,11 @@
 'use strict';
 
 /* Portable controls only. Synthetic IDs/data below are never acceptance evidence. */
-function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,actualFiles) {
-  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder();')();
-  const api=factory({decoderSource,contractText}), rows=[];
+function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,actualFiles,providedZlib) {
+  const zlib=providedZlib||(typeof require==='function'?require('node:zlib'):undefined),inflateSync=zlib?.inflateSync;
+  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder;')()({inflateSync});
+  const api=factory({decoderSource,contractText,inflateSync}), rows=[];
+  const sourceReviewer=d.parseStrictJson(contractText).value.authorities.sourceReviewer;
   function check(ok,message){if(!ok)throw Error(message);}
   function same(a,b,message){check(JSON.stringify(a)===JSON.stringify(b),message);}
   function refuse(fn,pattern){let error;try{fn();}catch(e){error=e;}check(error&&pattern.test(String(error.message)),'Expected refusal '+pattern+', got '+String(error?.message));}
@@ -26,7 +28,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     return d.decodeMouse65ReviewLog(logFor(texts),{expectedNames:Object.keys(texts)});
   }
   const read=(value,names=['sample.json'])=>api.preflight.verifyTransport(value,names,'fixture',{});
-  test('Pinned decoder and contract initialize without Node or network',()=>check(api.dependencies.decoder.size===23552,'dependency'));
+  test('Pinned decoder and contract initialize without network',()=>same(api.dependencies.decoder,id(decoderSource),'dependency'));
   test('Modified decoder refused before it can execute',()=>refuse(()=>factory({decoderSource:decoderSource+'\nthrow Error("must never run");',contractText}),/decoder frozen bytes/));
   test('Modified contract refused',()=>refuse(()=>factory({decoderSource,contractText:contractText+' '}),/contract frozen bytes/));
   test('Original Python float lexemes and unsafe integer survive transport/report serialization',()=>{
@@ -71,6 +73,46 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     f.bundle.files['raw.json']={...pin,encoding:'base64',data:d.base64Encode(d.utf8Encode(text))};
     refuse(()=>rawRead(f),/Duplicate/);
   });
+  if(zlib){
+    function compressed(kind='source-readback-files'){
+      const text='{"name":"Мышь","n":9007199254740993,"value":31.0}'+' '.repeat(2048)+'\n',pin=id(text);
+      const packed=zlib.deflateSync(d.utf8Encode(text),{level:9});
+      const item={...pin,encoding:'zlib+base64',data:d.base64Encode(packed)};
+      const source=rawFixture().source,publication=kind==='publication-readback-files';
+      const path=publication?'fresh-windows/mouse65-native/owner/report.json':'proofs/windows/mouse65-native/owner/report.json';
+      const bundle={schema:1,kind,source,files:{[path]:item}};
+      if(publication)Object.assign(bundle,{publisher:'b'.repeat(40),publisherRun:10,publisherAttempt:1});
+      return {source,pin,text,packed,path,item,bundle,expected:{[path]:pin}};
+    }
+    for(const kind of ['source-readback-files','publication-readback-files'])test('Compressed '+kind+' survives both audit passes without trusting cached data',()=>{
+      const f=compressed(kind),name=kind+'.json',packet=transport({[name]:d.canonicalMetadata(f.bundle)+'\n'});
+      packet.rawBundles[name].files[f.path].text='substituted';
+      packet.files[name].value.files[f.path].data='ignored';
+      for(let i=0;i<2;i++){
+        const parsed=read(packet,[name]).values[name],ledger={};
+        const result=api.preflight.rawBundle(parsed,f.expected,kind,f.source,'proof',ledger)[f.path];
+        check(result.text===f.text&&result.value.n.lexeme==='9007199254740993','unmodified bytes and number');
+        same(result.identity,f.pin,'original hash');same(ledger['proof/'+f.path],f.pin,'ledger');
+      }
+    });
+    test('Compressed inner record is independently checked against the ZIP',()=>{
+      const f=compressed();f.expected[f.path]={...f.pin,size:f.pin.size+1};
+      refuse(()=>rawRead(f),/ZIP member/);
+    });
+    test('Audit rejects appended bytes after the first zlib stream',()=>{
+      const f=compressed();f.item.data=d.base64Encode(Uint8Array.of(...f.packed,0));
+      refuse(()=>rawRead(f),/unconsumed/);
+    });
+    test('Rehash of compressed stream cannot replace original-byte SHA',()=>{
+      const f=compressed();f.expected[f.path]=null;f.item.sha256=d.sha256(f.packed);
+      refuse(()=>rawRead(f),/Raw member SHA/);
+    });
+    test('Audit checks machine partition size even outside the terminal decoder',()=>{
+      const f=compressed(),second='proofs/windows/mouse65-native/owner/other.json';
+      f.bundle.files[second]={...f.item,size:16777216};f.expected[second]=null;
+      refuse(()=>rawRead(f),/partition exceeds bound/);
+    });
+  }
   function runFixture(kind='source') {
     const source=kind==='source',workflow=source?'.github/workflows/review-mouse665-windows-source.yml':'.github/workflows/review-mouse665-windows-publication.yml',
       helper=source?'tools/mouse665-windows-source-review.py':'tools/mouse665-windows-publication-review.py',
@@ -92,8 +134,8 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   }
   function review(f){return api.preflight.reviewApi(f.input,f.execution,f.kind,f.t,'external',{});}
   const change=(f,key,fn)=>{const v=JSON.parse(f.input[key]);fn(v);f.input[key]=JSON.stringify(v);return f;};
-  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===32029,'actual helper identity');});
-  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd','wrong helper');});
+  test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===sourceReviewer.size,'actual helper identity');});
+  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256===sourceReviewer.sha256,'wrong helper');});
   test('Last publication-review result artifact remains metadata-only',()=>{const result=review(runFixture('publication'));check(!('members'in result.artifact),'invented full result ZIP inventory');});
   test('Failed external review cannot bind a successful-looking transport',()=>{const f=change(runFixture(),'run',r=>r.conclusion='failure');refuse(()=>review(f),/successful exact/);});
   test('Boolean API run id refused',()=>{const f=change(runFixture(),'run',r=>r.id=true);refuse(()=>review(f),/successful exact/);});
@@ -356,10 +398,10 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     check(result.pass===false&&result.state==='PENDING_EVIDENCE','partial transport promoted');
   });
   const failed=rows.filter(r=>!r.pass);
-  return {schema:1,kind:'mouse65-final-audit-controlled-tests',runtime:'functions.exec V8',synthetic:true,
+  return {schema:1,kind:'mouse65-final-audit-controlled-tests',runtime:zlib?'Node built-in zlib':'V8 without zlib',synthetic:true,
     pass:failed.length===0,total:rows.length,passed:rows.length-failed.length,failed:failed.length,tests:rows,
     actualSourceAccepted:false,actualPublicationAccepted:false,finalAuditGeneratedFromRealEvidence:false,
-    scope:'New assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download, Python/Node/native replay.',
+    scope:'Assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download or native replay.',
     remainingValidation:'Complete assembly with actual successful source/post evidence remains pending.'};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={runMouse65WindowsFinalAuditTests};

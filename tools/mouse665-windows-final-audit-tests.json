@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "kind": "mouse65-final-audit-controlled-tests",
-  "runtime": "Node v24.22.3",
+  "runtime": "Node built-in zlib",
   "synthetic": true,
   "pass": true,
-  "total": 92,
-  "passed": 92,
+  "total": 98,
+  "passed": 98,
   "failed": 0,
   "tests": [
     {
-      "name": "Pinned decoder and contract initialize without Node or network",
+      "name": "Pinned decoder and contract initialize without network",
       "pass": true
     },
     {
@@ -86,6 +86,30 @@
     },
     {
       "name": "Duplicate JSON keys refused in correctly hashed raw input",
+      "pass": true
+    },
+    {
+      "name": "Compressed source-readback-files survives both audit passes without trusting cached data",
+      "pass": true
+    },
+    {
+      "name": "Compressed publication-readback-files survives both audit passes without trusting cached data",
+      "pass": true
+    },
+    {
+      "name": "Compressed inner record is independently checked against the ZIP",
+      "pass": true
+    },
+    {
+      "name": "Audit rejects appended bytes after the first zlib stream",
+      "pass": true
+    },
+    {
+      "name": "Rehash of compressed stream cannot replace original-byte SHA",
+      "pass": true
+    },
+    {
+      "name": "Audit checks machine partition size even outside the terminal decoder",
       "pass": true
     },
     {
@@ -380,63 +404,6 @@
   "actualSourceAccepted": false,
   "actualPublicationAccepted": false,
   "finalAuditGeneratedFromRealEvidence": false,
-  "scope": "Existing final-assembler input and binding controls over synthetic fixtures; no source/native/publication acceptance or public network operation.",
-  "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending.",
-  "generatedAtUTC": "2026-12-10T02:40:07.678Z",
-  "fileInputs": [
-    {
-      "path": "tools/mouse665-review-transport.cjs",
-      "size": 23552,
-      "sha256": "365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92",
-      "sha": "f1c423ba1b75b52870abdbadb652194e62147968"
-    },
-    {
-      "path": "tools/mouse665-windows-final-report-contract.json",
-      "size": 36409,
-      "sha256": "e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1",
-      "sha": "a6659e930ae01c56db363c5c161fd7fa7f9f43ec"
-    },
-    {
-      "path": "tools/mouse665-windows-final-audit.cjs",
-      "size": 63491,
-      "sha256": "cf161a42ddc08c10897cc4d9bd931e281b9d5ade0952c6b71cca6d2cc606861b",
-      "sha": "bfdb3c63982c191d001208498362e3e78c8bf227"
-    },
-    {
-      "path": "tools/mouse665-windows-final-audit.test.cjs",
-      "size": 37586,
-      "sha256": "8e81c449a115adfdf1aa2a811aa2aace7c58b12e18bb6fcf4006d2b8cb01a62d",
-      "sha": "bffaee4e32466faacce1ca9261de146ae25240fe"
-    },
-    {
-      "path": ".github/workflows/review-mouse665-windows-source.yml",
-      "size": 2760,
-      "sha256": "1723028aaf7ec57d2baeabad46781cc0d8d3d424e995bdfc228dfb2719052784",
-      "sha": "5ac16ca5d794b9fdf10fa74892fef56321ee1bf1"
-    },
-    {
-      "path": ".github/workflows/review-mouse665-windows-publication.yml",
-      "size": 3529,
-      "sha256": "8f1591aeeacdff5a32edb9bde9a1599b3c942a7317f9bfdba04f21fe5a174086",
-      "sha": "c1bfc01bfdc190d4b3b4ba2986d93384f47141ea"
-    },
-    {
-      "path": "tools/mouse665-windows-source-review.py",
-      "size": 32029,
-      "sha256": "cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd",
-      "sha": "64556ab047b7b95042771043c75f9a99f991e2d5"
-    },
-    {
-      "path": "tools/mouse665-windows-publication-review.py",
-      "size": 37832,
-      "sha256": "e008971eb66dc8f4bc97c37cf996d568fb14f0d9625c7376c7fe8c2edd4f85d4",
-      "sha": "f6dec4fea559f0c9d0c476dbac6ce0e169aebbf9"
-    },
-    {
-      "path": "tools/mouse665-windows-publish.py",
-      "size": 74190,
-      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5",
-      "sha": "d176a32d3c853695a68b13200694f87d270b7e25"
-    }
-  ]
+  "scope": "Assembler input and binding controls; no complete synthetic native acceptance graph, network, ZIP download or native replay.",
+  "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending."
 }

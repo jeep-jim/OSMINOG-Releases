@@ -10,8 +10,8 @@
   "authorities": {
     "sourceRepository": "jeep-jim/OSMINOG",
     "releaseRepository": "jeep-jim/OSMINOG-Releases",
-    "frozenPublisherCommit": "7797a1eefdf693ff06edc2ff018c7efc873eb3c5",
-    "frozenReviewerCommit": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+    "frozenPublisherCommit": "8b8467450129def4ae97a74d0a8785140d309e70",
+    "frozenReviewerCommit": "8a8bf52045cd1a38d7e6c4f3481de0b408ff5557",
     "publisher": {
       "path": "tools/mouse665-windows-publish.py",
       "size": 74190,
@@ -25,21 +25,21 @@
     "publisherRawReviewer": {
       "path": "verify-mouse665-windows-publisher-proofs.py",
       "size": 12810,
-      "sha256": "39c6758619cab7dd43f4ce4e4ddbc619a0b60b1797fbb60e46097fb439381027"
+      "sha256": "d9531b72971cb9247db8c27dac54e431c7da0f79ed7b7332a13b6e26917b9768"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "0128e38490cedac9c48f3379f035b4a77dd0e5c0",
+    "frozenPublicationReviewerCommit": "bc3823f512814e114e9597f6ecd64397ab5e4fb5",
     "sourceReviewer": {
-      "commit": "1330c9e882a566a165348a75bb90c9aab1ca7ce7",
+      "commit": "8a8bf52045cd1a38d7e6c4f3481de0b408ff5557",
       "path": "tools/mouse665-windows-source-review.py",
-      "size": 32029,
-      "sha256": "cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd"
+      "size": 32869,
+      "sha256": "f011d07f55340cd2dcd850af28e979fd14146303f53517282be045303b98517a"
     },
     "publicationReviewer": {
-      "commit": "0128e38490cedac9c48f3379f035b4a77dd0e5c0",
+      "commit": "bc3823f512814e114e9597f6ecd64397ab5e4fb5",
       "path": "tools/mouse665-windows-publication-review.py",
-      "size": 37832,
-      "sha256": "e008971eb66dc8f4bc97c37cf996d568fb14f0d9625c7376c7fe8c2edd4f85d4"
+      "size": 39615,
+      "sha256": "72a3ba6404a8fd7b694d757ff521ff8834dc59714bac09686cb04993bbf02ac7"
     }
   },
   "sourceExecution": {
@@ -207,7 +207,9 @@
       "encoding",
       "data"
     ],
-    "encoding": "base64",
+    "encoding": ["base64", "zlib+base64"],
+    "maxOriginalBytesPerInstallationOrSharedPart": 16777216,
+    "partition": "Use proofs/windows/ and proofs/windows-modern/ for source, fresh-windows/ for publication, and one shared bucket per kind for all other paths. Exact name sets remain mandatory.",
     "memberBinding": "For proofs/{purpose}/{member}, decoded identity must exactly equal accepted-pin.artifacts[purpose].members[member].",
     "generatedBinding": "Decoded prepared.json.verified must equal accepted-source.verified. Its scope/source must match the accepted pin; verified-macos must match the accepted macosPublished anchor.",
     "maxAllCanonicalOutputBytes": 16777216,
@@ -447,7 +449,7 @@
       "New same-origin website EXE HEAD/full GET/Range receipt",
       "Current release/tag/main/complete-registry readback"
     ],
-    "recordRule": "Use the same strict original-byte size/SHA256/base64 records; bind raw artifact paths to their exact publisher ZIP members. Generated reader reports have explicit original identities and input identities.",
+    "recordRule": "Use the same strict original-byte size/SHA256/base64 or zlib+base64 records; bind raw artifact paths to their exact publisher ZIP members. Generated reader reports have explicit original identities and input identities.",
     "noSourceNativeArchiveRedownload": true,
     "sourceCandidateReuse": "A fresh independent reader may fetch the single exact pinned candidate ZIP if its complete EXE bytes are needed. This does not substitute for either public full stream.",
     "hostedReview": {
@@ -577,7 +579,7 @@
     "chunkProtocol": "Original MOUSE65_REVIEW BEGIN/PART/END/MANIFEST with canonical ASCII outer JSON",
     "requirement": "Exactly one BEGIN and END per manifest file, contiguous unique indices0..parts-1, same declared full size/SHA256, no missing/extra/duplicate/truncated chunks. Verify complete bytes independently before parsing strict duplicate-free finite JSON.",
     "artifactBinding": "Bind complete terminal output to the actual whole successful review run/head/immutable helper/workflow/job and exact result-artifact API metadata. Recompute every reconstructed byte identity and manifest. This is complete terminal transport verification, not proof that the result ZIP itself was downloaded.",
-    "rawEncoding": "Strict canonical base64 -> original bytes -> exact size/SHA256 -> strict JSON where applicable; preserve original whitespace/Unicode bytes.",
+    "rawEncoding": "Strict canonical base64 -> optional single bounded RFC 1950 stream, no tail, at least 1024 original bytes and strictly smaller stored payload -> original bytes -> exact size/SHA256 -> strict JSON where applicable; preserve original whitespace/Unicode bytes.",
     "verificationLevels": {
       "originalSourceProofArchives": "All five original source ZIPs, CRCs and members are actually verified by the immutable hosted source-review execution before its accepted output.",
       "sourceReviewResultAtInitialReady": "Root may use the complete byte-verified terminal payload with exact successful review/job/helper and artifact API binding. externalArtifactMembersVerified remains false until actual result-ZIP inventory is supplied; never invent a ZIP CRC/download claim.",

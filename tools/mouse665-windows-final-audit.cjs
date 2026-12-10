@@ -6,8 +6,8 @@
  * See mouse665-windows-final-report-contract.json and the adjacent README.
  */
 function createMouse65WindowsFinalAudit(options) {
-  const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:36409,sha256:'e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1'};
+  const DECODER = {size:25799,sha256:'cffe913d303510fe26268dc4d7807fb4782068cd2b8f6c53ebfdc1b0c4792b28'};
+  const CONTRACT = {size:36817,sha256:'60054c83652af7aeb746485528ac3c20c0aa14effe11580d21f4c1329fa3fcc5'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -50,7 +50,7 @@ function createMouse65WindowsFinalAudit(options) {
   }
   need(options && typeof options==='object','dependencies required');
   const decoderSource=pinnedAscii(options.decoderSource,DECODER,'decoder');
-  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder();')();
+  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder;')()({inflateSync:options.inflateSync});
   const contractText=pinnedAscii(options.contractText,CONTRACT,'contract');
   const c=d.parseStrictJson(contractText).value;
   const A=c.authorities, SR=A.sourceRepository, RR=A.releaseRepository;
@@ -61,10 +61,10 @@ function createMouse65WindowsFinalAudit(options) {
     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
   const HASHES={
-    "sourceReviewWorkflow": "1723028aaf7ec57d2baeabad46781cc0d8d3d424e995bdfc228dfb2719052784",
+    "sourceReviewWorkflow": "2085d85f6c0babaf062526827e7ee473337ec7cd7637d2d42ecbcc35ab23c971",
     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
-    "postWorkflow": "8f1591aeeacdff5a32edb9bde9a1599b3c942a7317f9bfdba04f21fe5a174086",
-    "postHelper": "e008971eb66dc8f4bc97c37cf996d568fb14f0d9625c7376c7fe8c2edd4f85d4"
+    "postWorkflow": "cf46a9931aa7ea822a25c936965ba29b9e6f2c2432e731ccbe732a970583fed7",
+    "postHelper": "72a3ba6404a8fd7b694d757ff521ff8834dc59714bac09686cb04993bbf02ac7"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
@@ -140,16 +140,19 @@ function createMouse65WindowsFinalAudit(options) {
       ['schema','kind','source','publisher','publisherRun','publisherAttempt','files'];
     keys(bundle,fields,label);need(bundle.schema===1&&bundle.kind===kind,label+' schema/kind differs');same(bundle.source,source,label+' source');
     keys(bundle.files,Object.keys(expected),label+' complete raw file set');
-    const parsed={};
     for(const [name,pin] of Object.entries(expected)){
       safePath(name);const row=bundle.files[name];keys(row,['size','sha256','encoding','data'],label+'/'+name);
-      need(row.encoding==='base64',label+'/'+name+' encoding');
-      const raw=d.base64Decode(row.data,row.size),actual={size:raw.length,sha256:d.sha256(raw)};
+      if(pin!==null)same(identity(row),identity(pin),label+'/'+name+' original ZIP member');
+    }
+    // Re-decode originals from the verified outer texts on both passes.
+    // The transport's mutable rawBundles cache is never an input authority.
+    const files=d.decodeRawBundle(kind+'.json',bundle).files,parsed={};
+    for(const [name,pin] of Object.entries(expected)){
+      const row=bundle.files[name],file=files[name],actual=identity(file);
       same(actual,identity(row),label+'/'+name+' original raw bytes');
       if(pin!==null)same(actual,identity(pin),label+'/'+name+' original ZIP member');
-      const text=d.utf8Decode(raw);
-      parsed[name]={identity:actual,text};
-      if(name.endsWith('.json'))parsed[name].value=d.parseStrictJson(text).value;
+      parsed[name]={identity:actual,text:file.text};
+      if(name.endsWith('.json'))parsed[name].value=file.value;
       ledger[label+'/'+name]=actual;
     }
     return parsed;

@@ -1,8 +1,9 @@
 'use strict';
 
-function runMouse65ReviewDecoderTests(create) {
+function runMouse65ReviewDecoderTests(create,providedZlib) {
   "use strict";
-  const d=create(), results=[], sourceNames=["accepted-pin.json","accepted-source.json","source-provenance.json","api-final.json","macosPublished.json","protected-feeds.json","contract-fields.json","review-status.json","source-readback-files.json"];
+  const zlib=providedZlib||(typeof require==="function"?require("node:zlib"):undefined);
+  const d=create({inflateSync:zlib?.inflateSync}), results=[], sourceNames=["accepted-pin.json","accepted-source.json","source-provenance.json","api-final.json","macosPublished.json","protected-feeds.json","contract-fields.json","review-status.json","source-readback-files.json"];
   const postNames=["accepted-pin.json","accepted-source.json","source-readback-files.json","source-api-final.json","source-review-api.json","source-review-artifact-pin.json","publisher-api-final.json","publisher-archive-pins.json","publication-receipt.json","website-result.json","independent-native-acceptance.json","independent-public-downloads.json","independent-github-readback.json","publication-readback-files.json","public-provenance.json","publication-review-status.json"];
   function check(value,message){if(!value)throw Error(message);}
   function test(name,fn){try{fn();results.push({name,pass:true});}catch(error){results.push({name,pass:false,error:String(error.message||error)});}}
@@ -112,6 +113,61 @@ function runMouse65ReviewDecoderTests(create) {
   refuses("Raw unsafe relative path",()=>{const b=sourceBundle();b.files["../summary.json"]=b.files[Object.keys(b.files)[0]];decode(bundlePacket(b));},/Unsafe raw/);
   refuses("Raw backslash path",()=>{const b=sourceBundle();b.files["proofs\\summary.json"]=b.files[Object.keys(b.files)[0]];decode(bundlePacket(b));},/Unsafe raw/);
   refuses("Raw file unknown encoding",()=>{const b=sourceBundle();b.files[Object.keys(b.files)[0]].encoding="base64url";decode(bundlePacket(b));},/base64 raw file/);
+  // Original Python zlib.compress(raw,9) bytes, including the exact LF.
+  const compressedText='{"message":"Мышь","number":9007199254740993,"data":"'+"x".repeat(1024)+'"}\n';
+  const packed={encoding:"zlib+base64",size:1083,sha256:"db0f10a9926365c7f41055e9f6d7bdd3e24ffd252084ea6d0a880e83d6ddc9d8",
+    data:"eNqrVspNLS5OTE9VslK6MOdi98WOiz1KOkp5pblJqUVKVpYGBuaGlpZGpibmJgaWlsY6SimJJYlAtRWjYBSMghELlGq5AH5h80A="};
+  const rawPacket=(record=packed)=>bundlePacket({...sourceBundle(),files:{"original.json":record}});
+  const rejected=(name,fields,pattern)=>refuses(name,()=>decode(rawPacket({...packed,...fields})),pattern);
+  refuses("Missing inflater never treats compressed data as plain bytes",()=>create().decodeRawRecord(packed,"original.json"),/inflater required/);
+  rejected("Empty packed value rejected",{data:""},/base64/);
+  rejected("Compressed whitespace alias rejected",{data:packed.data+"\r\n"},/base64/);
+  rejected("Compressed noncanonical padding rejected",{data:packed.data.slice(0,-2)+"B="},/pad bits/);
+  rejected("Sub-threshold packed original rejected",{size:1023},/undersized/);
+  rejected("Non-shrinking packed record rejected",{data:d.base64Encode(new Uint8Array(1083))},/Non-beneficial/);
+  rejected("Declared expansion exceeds original per-file maximum",{size:16777217},/identity/);
+  function partPacket(publication,paths){
+    const b=publication?postBundle():sourceBundle();
+    b.files=Object.fromEntries(paths.map(path=>[path,{...packed,size:8388609}]));
+    return emit({[b.kind+".json"]:canonical(b)+"\n"});
+  }
+  for(const [name,post,paths]of [
+    ["primary",false,["proofs/windows/a.json","proofs/windows/upload/b.json"]],
+    ["modern",false,["proofs/windows-modern/a.json","proofs/windows-modern/b.json"]],
+    ["common source",false,["proofs/windows-alt/a.json","fresh-windows/b.json"]],
+    ["fresh",true,["fresh-windows/a.json","fresh-windows/b.json"]],
+    ["common post",true,["proofs/fresh-windows/a.json","proofs/windows/b.json"]]
+  ])refuses("Declared "+name+" partition over 16MiB rejected before inflate",()=>decode(partPacket(post,paths)),/partition exceeds bound/);
+  if(zlib){
+    test("Python RFC1950 original and unsafe integer survive the full transport",()=>{
+      const transport=decode(rawPacket()),file=transport.rawBundles["source-readback-files.json"].files["original.json"];
+      check(file.text===compressedText&&file.size===packed.size&&file.sha256===packed.sha256,"original bytes differ");
+      check(file.value.number.lexeme==="9007199254740993"&&transport.transportVerified&&!transport.acceptanceVerified,"number or scope");
+    });
+    const body=d.base64Decode(packed.data),extra=tail=>d.base64Encode(Uint8Array.of(...body,...tail));
+    rejected("Trailing zero refused",{data:extra([0])},/unconsumed/);
+    rejected("Second complete stream refused",{data:extra(body)},/unconsumed/);
+    rejected("Truncated checksum refused",{data:d.base64Encode(body.slice(0,-1))});
+    rejected("Empty decoded stream refused",{data:d.base64Encode(zlib.deflateSync(new Uint8Array(0),{level:9}))},/decoded size/);
+    rejected("Compressed original cannot exceed declared output",{size:1024},/larger|length|buffer/i);
+    rejected("Compressed original cannot fall short",{size:1084},/decoded size/);
+    rejected("Compressed payload with incorrect original SHA refused",{sha256:"0".repeat(64)},/Raw member SHA/);
+    function pack(text){return{...identity(text),encoding:"zlib+base64",data:d.base64Encode(zlib.deflateSync(textBytes(text),{level:9}))};}
+    test("Threshold 1024 accepted with capped inflater",()=>{
+      const record=pack("{}"+" ".repeat(1022));
+      let called=0;const bounded=create({inflateSync:(raw,options)=>{
+        check(options.info===true&&options.maxOutputLength===1024,"incorrect output bound");called++;return zlib.inflateSync(raw,options);
+      }});
+      check(bounded.decodeRawRecord(record,"x.json").length===1024&&called===1,"threshold");
+    });
+    rejected("Compressed duplicate-key JSON rejected after exact digest",pack('{"a":1,"a":2}'+" ".repeat(1024)),/Duplicate JSON key/);
+    test("One complete compressed source with two machines and common originals over 16MiB aggregate",()=>{
+      const record=pack("{}"+" ".repeat(1048574)),b=sourceBundle();b.files={};
+      for(let i=0;i<17;i++)b.files[(i<8?"proofs/windows/":i<16?"proofs/windows-modern/":"common/")+i+".json"]=record;
+      const transport=decode(bundlePacket(b)),bundle=transport.rawBundles["source-readback-files.json"];
+      check(bundle.totalBytes===17*1048576&&Object.keys(bundle.files).length===17&&transport.totalBytes<16777216,"bounded partitions");
+    });
+  }
   refuses("Raw bundle extra keys",()=>{const b=sourceBundle();b.extra=true;decode(bundlePacket(b));},/raw bundle keys/);
   refuses("Raw bundle boolean schema",()=>{const b=sourceBundle();b.schema=true;decode(bundlePacket(b));},/schema/);
   refuses("Raw binding wrong SHA type",()=>{const b=sourceBundle();b.source={...bind,sha:[bind.sha]};decode(bundlePacket(b));},/source binding/);
@@ -122,7 +178,7 @@ function runMouse65ReviewDecoderTests(create) {
   refuses("Two BOMs before exact GitHub timestamp",()=>decode({...p,log:"\ufeff\ufeff2026-12-07T18:01:02.1234567Z "+p.log}),/Unknown or malformed/);
   refuses("BOM after GitHub timestamp before marker",()=>decode({...p,log:"2026-12-07T18:01:02.1234567Z \ufeff"+p.log}),/Unknown or malformed/);
   const failed=results.filter(x=>!x.pass);
-  return {schema:1,kind:"mouse65-review-decoder-controlled-tests",runtime:"functions.exec V8; no Node/filesystem/native execution",syntheticOnly:true,
+  return {schema:1,kind:"mouse65-review-decoder-controlled-tests",runtime:zlib?"Node built-in zlib; no native app execution":"V8; no Node zlib execution",syntheticOnly:true,
     acceptanceVerified:false,tests:results.length,passed:results.length-failed.length,failed:failed.length,cases:results};
 }
 

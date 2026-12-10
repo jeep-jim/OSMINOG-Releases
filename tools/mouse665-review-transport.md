@@ -1,3 +1,15 @@
+# Lossless Windows 65 review transport — 2026-12-10
+
+The installer, installation tests, upgrade, publication and website checks are not changed. A successful reviewed run must include all required native and auxiliary files. The original source-review job and postpublication job remain read-only, with a 16 MiB ceiling on all canonical results together in each job. No archive is accepted by name or size alone.
+
+Original diagnostic 16410371464 on db24b754: gestures and fullscreen JSON were 2,391,347 and 1,009,447 bytes. The same values in owner-write use about 2,391,346 and 520,296 bytes before other fields. Two machines carrying just these bytes use about 12,624,872 original bytes. Base64 alone needs at least 16,833,164 bytes even before the required other fields, inventories or reports.
+
+Use canonical base64 for the raw records or (only for payloads of at least 1024 bytes and only when shorter) base64 of one RFC 1950 zlib stream. Byte lengths and SHA-256 always refer to originals. Decode with a fixed maximum output, require the entire input consumed with no trailing data, then compare length, hash and exact ZIP member where applicable. No canonical reserialization of originals. Approved machine partitions: source proofs/windows/, proofs/windows-modern/, common; publication fresh-windows/, common. Each partition is bounded to 16 MiB of originals; no arbitrary shard names. Coverage, strict JSON, key sets, byte ledger and before/after comparisons are mandatory.
+
+Use createMouse65ReviewDecoder({inflateSync}) and createMouse65WindowsFinalAudit({decoderSource,contractText,inflateSync}) with inflateSync from node:zlib. The final report is independently written first. The terminal envelope carries the original bytes in ordered blocks of at most 16 MiB each, each checked against its own SHA-256 and the aggregate receipt. The unchanged emitter still refuses any total canonical transport over 16 MiB.
+
+Historical transport description below; the precedence of the bounded compressed format is described above.
+
 # Mouse65 hosted review transport decoder
 
 This proposal decodes the complete terminal log emitted by the reviewed source and postpublication helpers. It verifies transport integrity and original raw bytes. It does not accept a source, a publisher, a release, or a final user-device result.

@@ -1,8 +1,12 @@
 'use strict';
 
-function createMouse65ReviewDecoder() {
+function createMouse65ReviewDecoder(options) {
   "use strict";
   const LIMIT = 16 * 1024 * 1024, CHUNK = 4096, LOG_LIMIT = 64 * 1024 * 1024;
+  // The hosted Node collector passes node:zlib.inflateSync. Plain records
+  // remain readable when this factory is loaded without Node in a V8 isolate.
+  const inflateSync = options?.inflateSync;
+  need(inflateSync === undefined || typeof inflateSync === "function", "Invalid zlib dependency");
   const HEX = /^[a-f0-9]{64}$/, NAME = /^[A-Za-z0-9-]+\.json$/;
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   function need(ok, message) { if (!ok) throw new Error("Mouse65 transport: " + message); }
@@ -243,20 +247,49 @@ function createMouse65ReviewDecoder() {
     need(object(value),"Unsupported metadata value");
     return"{"+Object.keys(value).sort(scalarCompare).map(k=>asciiString(k)+":"+canonicalMetadata(value[k])).join(",")+"}";
   }
-  function decodeRawBundle(name, value, hash) {
+  function decodeRawRecord(item, path, hash = sha256) {
+    keys(item,["size","sha256","encoding","data"],"raw file");
+    identity(item,"raw file");
+    const packed=item.encoding==="zlib+base64";
+    need((packed||item.encoding==="base64")&&typeof item.data==="string"&&item.data.length>0,
+         "Byte-preserving base64 raw file required");
+    let raw=base64Decode(item.data,packed?undefined:item.size);
+    if(packed){
+      need(item.size>=1024&&raw.length>0&&raw.length<item.size,"Non-beneficial or undersized zlib record");
+      need(typeof inflateSync==="function","Node zlib inflater required for compressed originals");
+      // Require exactly one RFC 1950 stream. Node also accepts a valid prefix
+      // followed by trailing bytes unless the actual consumed count is checked.
+      const result=inflateSync(raw,{info:true,maxOutputLength:Math.min(item.size,LIMIT)});
+      need(result?.engine?.bytesWritten===raw.length,"Trailing or unconsumed zlib input");
+      raw=bytes(result.buffer);
+    }
+    need(raw.length===item.size,"Raw member decoded size differs: "+path);
+    need(hash(raw)===item.sha256,"Raw member SHA256 differs: "+path);
+    return raw;
+  }
+  function decodeRawBundle(name, value, hash = sha256) {
+    need(name==="source-readback-files.json"||name==="publication-readback-files.json","Unexpected raw bundle name");
     const source=name==="source-readback-files.json";
     keys(value,source?["schema","kind","source","files"]:["schema","kind","source","publisher","publisherRun","publisherAttempt","files"],"raw bundle");
     need(value.schema===1&&value.kind===(source?"source-readback-files":"publication-readback-files"),"Unexpected raw bundle schema/kind");
     binding(value.source);
     if(!source)need(typeof value.publisher==="string"&&/^[a-f0-9]{40}$/.test(value.publisher)&&positive(value.publisherRun)&&positive(value.publisherAttempt),"Invalid publisher raw binding");
     need(object(value.files)&&Object.keys(value.files).length>0&&Object.keys(value.files).length<=10000,"Bounded nonempty raw file mapping required");
-    const result=Object.create(null);let total=0;
+    // Closed machine partitions, never caller-chosen buckets. Every other
+    // path shares the same 16MiB allowance for common records in this bundle.
+    // The complete wire transport is separately bounded before this point.
+    const parts={primary:0,modern:0,fresh:0,common:0};
     for(const [path,item]of Object.entries(value.files)){
       safePath(path);keys(item,["size","sha256","encoding","data"],"raw file");identity(item,"raw file");
-      need(item.encoding==="base64"&&typeof item.data==="string","Byte-preserving base64 raw file required");
-      const raw=base64Decode(item.data,item.size);
-      need(hash(raw)===item.sha256,"Raw member SHA256 differs: "+path);
-      total+=raw.length;need(total<=LIMIT,"Raw bundle total exceeds bound");
+      const part=source&&path.startsWith("proofs/windows/")?"primary":
+        source&&path.startsWith("proofs/windows-modern/")?"modern":
+        !source&&path.startsWith("fresh-windows/")?"fresh":"common";
+      parts[part]+=item.size;need(parts[part]<=LIMIT,"Raw bundle partition exceeds bound: "+part);
+    }
+    const result=Object.create(null);let total=0;
+    for(const [path,item]of Object.entries(value.files)){
+      const raw=decodeRawRecord(item,path,hash);
+      total+=raw.length;
       const text=utf8Decode(raw), row={size:raw.length,sha256:item.sha256,text,encoding:"utf-8"};
       if(path.endsWith(".json")){
         const parsed=parseStrictJson(text);
@@ -353,8 +386,11 @@ function createMouse65ReviewDecoder() {
       externalArtifactMembersVerified:pinned!==undefined,log:{size:logBytes.length,sha256:hash(logBytes)},files,manifest,manifestFile,rawBundles,
       totalBytes:total,originalTextPreserved:true,numberPolicy:"Finite JSON; unsafe integral values retain a LosslessInteger lexeme; original bytes are authoritative."};
   }
-  return Object.freeze({decodeMouse65ReviewLog,parseStrictJson,utf8Encode,utf8Decode,base64Encode,base64Decode,sha256,canonicalMetadata,
+  return Object.freeze({decodeMouse65ReviewLog,decodeRawRecord:(item,path)=>decodeRawRecord(item,path),
+    decodeRawBundle:(name,value)=>decodeRawBundle(name,value),
+    parseStrictJson,utf8Encode,utf8Decode,base64Encode,base64Decode,sha256,canonicalMetadata,
     isLosslessInteger:value=>value instanceof LosslessInteger,limits:Object.freeze({outputBytes:LIMIT,chunkCharacters:CHUNK,logBytes:LOG_LIMIT})});
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = createMouse65ReviewDecoder();
+if (typeof module !== 'undefined' && module.exports) module.exports = createMouse65ReviewDecoder(
+  typeof require === "function" ? {inflateSync:require("node:zlib").inflateSync} : undefined);
