@@ -23,6 +23,7 @@ def load(name, filename):
 
 PUBLISH = load('test_android64_explicit_test_publisher', 'mouse664-android-test-publish.py')
 PRODUCTION = load('test_android63_unchanged_production_contract', 'mouse663-android-publish.py')
+FILTER_FIXTURE = load('test_android64_network_fixture', 'test_mouse664_android_filter.py')
 
 
 def fixture():
@@ -85,6 +86,9 @@ class TestExplicitTestContract(unittest.TestCase):
     def test_missing_originals_private_members_and_same_job_are_rejected(self):
         mutations = [lambda p: p['artifacts']['unsigned']['files'].pop('test-scope.json'),
                      lambda p: p['artifacts']['native']['files'].pop('home63-pull-refresh-server.json'),
+                     lambda p: p['artifacts']['native']['files'].pop(PUBLISH.FILTER.LOG),
+                     lambda p: p['artifacts']['native']['files'].pop(PUBLISH.FILTER.PROOF),
+                     lambda p: p['artifacts']['native']['files'].pop('screens/home54-evidence/' + PUBLISH.FILTER.PROOF),
                      lambda p: p['artifacts']['native']['files'].update({'private.key': {'size': 1, 'sha256': '0' * 64}}),
                      lambda p: p['artifacts']['native'].update(job=p['artifacts']['unsigned']['job']),
                      lambda p: p['artifacts']['native'].update(id=p['artifacts']['unsigned']['id'])]
@@ -103,6 +107,48 @@ class TestExplicitTestContract(unittest.TestCase):
         self.assertEqual(helper.WORKFLOW, '.github/workflows/prepare-mouse664-android-test.yml')
         self.assertEqual(helper.ANCHOR_SCHEMA, 'mouse-home64-test-signed-preflight-anchor/v1')
         self.assertEqual(PRODUCTION.preflight_helper().ANCHOR_SCHEMA, 'mouse-home63-signed-preflight-anchor/v2')
+
+
+class TestNativeFilterReleaseGate(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.directory = Path(self.temp.name)
+        self.mirror = self.directory / 'screens/home54-evidence'
+        self.mirror.mkdir(parents=True)
+        self.apk = FILTER_FIXTURE.write_apk(self.directory / 'unsigned.apk')
+        self.raw = json.dumps(FILTER_FIXTURE.fixture()).encode()
+        self.log = FILTER_FIXTURE.instrumentation()
+        (self.directory / PUBLISH.FILTER.PROOF).write_bytes(self.raw)
+        (self.mirror / PUBLISH.FILTER.PROOF).write_bytes(self.raw)
+        (self.directory / PUBLISH.FILTER.LOG).write_bytes(self.log)
+        self.receipt = {'filterInstrumentationSelector': PUBLISH.FILTER.SELECTOR,
+                        'filterInstrumentation': PUBLISH.FILTER.verify_instrumentation(self.log),
+                        'filterProof': {'file': PUBLISH.FILTER.PROOF, 'size': len(self.raw),
+                                        'sha256': hashlib.sha256(self.raw).hexdigest()},
+                        'filterReview': PUBLISH.FILTER.verify_filter_evidence(FILTER_FIXTURE.fixture(), FILTER_FIXTURE.ASSET_DIGESTS)}
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_original_native_records_and_actual_unsigned_assets_are_rechecked(self):
+        review = PUBLISH.validate_filter_native(self.directory, self.receipt, self.apk)
+        self.assertEqual(review, self.receipt['filterReview'])
+        self.assertEqual(len(review['visits']), 12)
+
+    def test_receipt_claims_cannot_replace_method_originals_or_unsigned_asset_equality(self):
+        for mutation in ('selector', 'log-binding', 'proof-binding', 'review-boolean', 'mirror', 'unsigned-asset'):
+            receipt = copy.deepcopy(self.receipt)
+            (self.mirror / PUBLISH.FILTER.PROOF).write_bytes(self.raw)
+            FILTER_FIXTURE.write_apk(self.apk)
+            if mutation == 'selector': receipt['filterInstrumentationSelector'] = 'other.Class#method'
+            if mutation == 'log-binding': receipt['filterInstrumentation']['sha256'] = '0' * 64
+            if mutation == 'proof-binding': receipt['filterProof']['sha256'] = '0' * 64
+            if mutation == 'review-boolean': receipt['filterReview'] = {'passed': True}
+            if mutation == 'mirror': (self.mirror / PUBLISH.FILTER.PROOF).write_bytes(self.raw + b' ')
+            if mutation == 'unsigned-asset':
+                FILTER_FIXTURE.write_apk(self.apk, {**FILTER_FIXTURE.ASSET_BYTES, 'background.js': b'changed runtime'})
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                PUBLISH.validate_filter_native(self.directory, receipt, self.apk)
 
 
 def synthetic_zip(items, compression=zipfile.ZIP_DEFLATED):

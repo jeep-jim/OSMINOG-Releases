@@ -114,7 +114,7 @@ def freeze_source(template, directory):
         scope = P.read_json(extracted / 'unsigned/test-scope.json')
         pin['debugApkSha256'] = scope['debug']['sha256']
         _, scope = P.validate_build(pin, extracted / 'unsigned')
-        P.validate_native(pin, extracted / 'native', scope)
+        P.validate_native(pin, extracted / 'native', scope, extracted / 'unsigned' / P.UNSIGNED)
     return pin
 
 

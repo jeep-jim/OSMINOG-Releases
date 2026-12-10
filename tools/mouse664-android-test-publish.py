@@ -38,6 +38,7 @@ BASE.UNSIGNED_FILES = {BASE.UNSIGNED, 'build.json', 'badging.txt', 'manifest.txt
 BASE.PAYLOAD_FILES = {BASE.APK, 'SHA256SUMS.txt', 'verification.json', 'mouse-home64-evidence.zip'}
 UI = load('mouse64_signed_interface_reader', 'mouse664-android-signed-ui.py')
 INTERFACE = load('mouse64_original_interface_evidence', 'home64-interface-evidence.py')
+FILTER = load('mouse64_original_filter_evidence', 'home64-filter-evidence.py')
 PULL = load('mouse63_test_reused_gesture_reader', 'home63-pull-refresh-evidence.py')
 OMNI = load('mouse63_test_reused_optimized_omni_reader', 'home63-test-omni-reader.py')
 SOURCE_REPO = BASE.SOURCE_REPO
@@ -63,6 +64,7 @@ NATIVE_FILES = {'source-check-receipt.json', 'pull-refresh63-instrumentation.txt
 NATIVE_FILES |= {'screens/home54-evidence/' + name for name in PULL.FILES | {'home63-pull-refresh.json'}}
 NATIVE_FILES |= {'home64-interface-instrumentation.txt', 'home64-private-storage-instrumentation.txt'} | {prefix + name for prefix in ('', 'screens/home54-evidence/')
     for name in INTERFACE.UI_SCREENSHOTS | {'home64-simplify.json'}}
+NATIVE_FILES |= {FILTER.LOG, FILTER.PROOF, 'screens/home54-evidence/' + FILTER.PROOF}
 LIMIT = 768 * 1024**2
 ARCHIVE_LIMIT = 512 * 1024**2
 require, read_json, write_json = BASE.require, BASE.read_json, BASE.write_json
@@ -275,7 +277,24 @@ def validate_build(pin, directory):
     return build, scope
 
 
-def validate_native(pin, directory, scope):
+def validate_filter_native(directory, receipt, unsigned_apk):
+    require(receipt.get('filterInstrumentationSelector') == FILTER.SELECTOR,
+            'Exact installed all-site filter method required')
+    raw = (directory / FILTER.LOG).read_bytes()
+    FILTER.verify_instrumentation(raw)
+    require(receipt.get('filterInstrumentation') == {'file': FILTER.LOG, 'size': len(raw),
+            'sha256': hashlib.sha256(raw).hexdigest()}, 'Original network filter instrumentation binding differs')
+    proof_raw = (directory / FILTER.PROOF).read_bytes()
+    require(receipt.get('filterProof') == {'file': FILTER.PROOF, 'size': len(proof_raw),
+            'sha256': hashlib.sha256(proof_raw).hexdigest()}, 'Original network filter proof binding differs')
+    require(proof_raw == (directory / 'screens/home54-evidence' / FILTER.PROOF).read_bytes(),
+            'Host/native network filter mirror differs')
+    review = FILTER.verify_filter_evidence(FILTER.decode_json(proof_raw), FILTER.apk_asset_digests(unsigned_apk))
+    require(receipt.get('filterReview') == review, 'Independent real network filter review differs')
+    return review
+
+
+def validate_native(pin, directory, scope, unsigned_apk):
     receipt = read_json(directory / 'source-check-receipt.json')
     require(receipt.get('schema') == 'mouse-home64-test-native/v1' and receipt.get('source') == pin['source']
             and str(receipt.get('run')) == str(pin['run']) and str(receipt.get('attempt')) == str(pin['attempt'])
@@ -286,6 +305,7 @@ def validate_native(pin, directory, scope):
     require(receipt.get('apks') == {scope[key]['file']: scope[key] for key in ('debug', 'instrumentation')}, 'Native tested APKs differ from the exact source build')
     require(receipt.get('testScope') == {'file': 'test-scope.json', **pin['artifacts']['unsigned']['files']['test-scope.json']}
             and receipt.get('unsignedTestApk') == scope['unsigned'], 'Native receipt must bind the exact original unsigned test scope')
+    validate_filter_native(directory, receipt, unsigned_apk)
     selector = 'black.mouse.home.HomePullRefresh63NativeTest#nativePullRefreshRespectsPageOwnership'
     require(receipt.get('instrumentationSelector') == selector, 'Exact installed gesture method required')
     raw = (directory / 'pull-refresh63-instrumentation.txt').read_bytes()
@@ -344,7 +364,7 @@ def stage(pin, out):
     for kind, item in pin['artifacts'].items():
         verify_members(out / 'input' / kind, item['files'])
     _, scope = validate_build(pin, out / 'input/unsigned')
-    validate_native(pin, out / 'input/native', scope)
+    validate_native(pin, out / 'input/native', scope, out / 'input/unsigned' / UNSIGNED)
     return stamp
 
 
@@ -358,7 +378,8 @@ def prepare(pin, pin_path, out):
             result = subprocess.run(['gh', 'api', f'repos/{SOURCE_REPO}/actions/artifacts/{item["id"]}/zip', '--method', 'GET'], stdout=stream, stderr=subprocess.DEVNULL, timeout=900)
         require(result.returncode == 0, 'Exact original test source archive download failed')
         extract_artifact(archive, item, out / 'input' / kind)
-    _, scope = validate_build(pin, out / 'input/unsigned'); validate_native(pin, out / 'input/native', scope)
+    _, scope = validate_build(pin, out / 'input/unsigned')
+    validate_native(pin, out / 'input/native', scope, out / 'input/unsigned' / UNSIGNED)
     write_json(out / 'source-provenance.json', proof)
     shutil.copyfile(pin_path, out / 'reviewed-pin.json')
     write_json(out / 'prepared.json', {'schema': 'mouse-home64-test-prepared/v1', 'pinSHA256': hashlib.sha256(json.dumps(pin, sort_keys=True).encode()).hexdigest()})

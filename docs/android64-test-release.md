@@ -15,14 +15,18 @@ The source workflow is `.github/workflows/mouse-android64-test-update.yml`.
 Both jobs must finish successfully: `Build Mouse64 test update` and
 `Verify Mouse64 test gestures`.
 
-The native artifact must contain the actual original outputs of all three
+The native artifact must contain the actual original outputs of all four
 installed instrumentation selectors:
 
-1. `HomePullRefresh63NativeTest#nativePullRefreshRespectsPageOwnership` with the
+1. `HomeFilter64NativeTest#nativeNetworkFilterPreservesLocalPolicy` with two
+   owned HTTP hosts, six policy transitions, original server request records,
+   actual settings switch actions and matching packaged filter asset hashes.
+   The test must not republish the policy after a switch action.
+2. `HomePullRefresh63NativeTest#nativePullRefreshRespectsPageOwnership` with the
    same seven measured gesture cases and raw capture reader.
-2. `HomeSimplify64NativeTest#simplifiedInterfaceAndPrivateState` with the exact
+3. `HomeSimplify64NativeTest#simplifiedInterfaceAndPrivateState` with the exact
    eleven64 cases, nine original PNGs and matching byte identities.
-3. `HomePrivateState64NativeTest#privateVisitsNeverEnterDiskAndClosingTheLastWindowReturnsToNormal`
+4. `HomePrivateState64NativeTest#privateVisitsNeverEnterDiskAndClosingTheLastWindowReturnsToNormal`
    with one successful exact instrumentation method and bound transcript.
 
 Keep the actual GitHub API outputs in an owned temporary directory:
