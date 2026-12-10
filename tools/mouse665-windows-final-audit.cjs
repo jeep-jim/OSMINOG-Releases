@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:36409,sha256:'8c2353406baafc271576b2ad28908c71a32186d18b79d44d9d708bfb0c29e4ff'};
+  const CONTRACT = {size:36409,sha256:'e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -61,10 +61,10 @@ function createMouse65WindowsFinalAudit(options) {
     'publication-receipt.json','website-result.json','independent-native-acceptance.json','independent-public-downloads.json',
     'independent-github-readback.json','publication-readback-files.json','public-provenance.json','publication-review-status.json'];
   const HASHES={
-    "sourceReviewWorkflow": "c6cf761de3c58d3d05535d8ee0815ea08a6b12c75383c9b7bf4d2d6a10d923e4",
+    "sourceReviewWorkflow": "1723028aaf7ec57d2baeabad46781cc0d8d3d424e995bdfc228dfb2719052784",
     "publisherWorkflow": "0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d",
-    "postWorkflow": "57a105e4441371cf26d2f3343b29db933d987d264eda45971a8c9a5cf69b6f2a",
-    "postHelper": "ea7194e048b6f8dbd75eb19606d13d608ca17e2a4747194708dda6dcea4fc0a1"
+    "postWorkflow": "8f1591aeeacdff5a32edb9bde9a1599b3c942a7317f9bfdba04f21fe5a174086",
+    "postHelper": "e008971eb66dc8f4bc97c37cf996d568fb14f0d9625c7376c7fe8c2edd4f85d4"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);

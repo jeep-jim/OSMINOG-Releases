@@ -17,7 +17,7 @@ The factory independently checks these byte identities before compiling the deco
 
 The review execution commits are **not** the preparation commit. Source and publication spec children receive their actual later SHA/run/attempt, taken from accepted review status and bound to actual API observations. No candidate or review run ID is compiled into this module.
 
-This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `08109caf186093de86adff734a3fd40d953fca58`, source/native reviewer `b7c88b3d8c6d10bda914726b69aa5120e607eae1`, and publication reviewer `688fc21a7ccb68bcd2828f97f223273601a226c1`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
+This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `7797a1eefdf693ff06edc2ff018c7efc873eb3c5`, source/native reviewer `1330c9e882a566a165348a75bb90c9aab1ca7ce7`, and publication reviewer `0128e38490cedac9c48f3379f035b4a77dd0e5c0`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
 
 ## Actual inputs
 

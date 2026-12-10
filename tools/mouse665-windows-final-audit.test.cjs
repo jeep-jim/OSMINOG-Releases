@@ -93,7 +93,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   function review(f){return api.preflight.reviewApi(f.input,f.execution,f.kind,f.t,'external',{});}
   const change=(f,key,fn)=>{const v=JSON.parse(f.input[key]);fn(v);f.input[key]=JSON.stringify(v);return f;};
   test('Source review binds actual frozen source/workflow bytes and synthetic complete API',()=>{const f=runFixture();const result=review(f);check(result.artifact.id===401&&result.helper.size===32029,'actual helper identity');});
-  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='4b012189ec92a5d65e2e0ce186deb606abaedd8acdf8834460081fe3babb54b2','wrong helper');});
+  test('Exact source helper identity survives API extraction',()=>{const result=review(runFixture());check(result.helper.sha256==='cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd','wrong helper');});
   test('Last publication-review result artifact remains metadata-only',()=>{const result=review(runFixture('publication'));check(!('members'in result.artifact),'invented full result ZIP inventory');});
   test('Failed external review cannot bind a successful-looking transport',()=>{const f=change(runFixture(),'run',r=>r.conclusion='failure');refuse(()=>review(f),/successful exact/);});
   test('Boolean API run id refused',()=>{const f=change(runFixture(),'run',r=>r.id=true);refuse(()=>review(f),/successful exact/);});
