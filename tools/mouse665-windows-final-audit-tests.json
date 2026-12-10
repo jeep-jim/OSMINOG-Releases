@@ -382,7 +382,7 @@
   "finalAuditGeneratedFromRealEvidence": false,
   "scope": "Existing final-assembler input and binding controls over synthetic fixtures; no source/native/publication acceptance or public network operation.",
   "remainingValidation": "Complete assembly with actual successful source/post evidence remains pending.",
-  "generatedAtUTC": "2026-12-10T02:40:07.678Z",
+  "generatedAtUTC": "2026-12-10T03:59:41.218Z",
   "fileInputs": [
     {
       "path": "tools/mouse665-review-transport.cjs",
@@ -392,15 +392,15 @@
     },
     {
       "path": "tools/mouse665-windows-final-report-contract.json",
-      "size": 36409,
-      "sha256": "e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1",
-      "sha": "a6659e930ae01c56db363c5c161fd7fa7f9f43ec"
+      "size": 37994,
+      "sha256": "02ee67ca7b9beb4b586813015d053c83bc5da85d17e4000778262b8350c302d9",
+      "sha": "7caae6de4efced10088c982f1a39e78539f29cd4"
     },
     {
       "path": "tools/mouse665-windows-final-audit.cjs",
-      "size": 63491,
-      "sha256": "cf161a42ddc08c10897cc4d9bd931e281b9d5ade0952c6b71cca6d2cc606861b",
-      "sha": "bfdb3c63982c191d001208498362e3e78c8bf227"
+      "size": 67233,
+      "sha256": "0ef5cfe896fd8156022cbf36d9cef5f7f0575042c3553e013793f6450ac8ffd7",
+      "sha": "8b6f1c86ac4793836f1ad2566585998ce1f6aed7"
     },
     {
       "path": "tools/mouse665-windows-final-audit.test.cjs",

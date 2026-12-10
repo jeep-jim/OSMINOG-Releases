@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:23552,sha256:'365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92'};
-  const CONTRACT = {size:36409,sha256:'e913b0e8e0e7baf9db2ad8e7718d4478a887848cf065a9439b6e208c07b526e1'};
+  const CONTRACT = {size:37994,sha256:'02ee67ca7b9beb4b586813015d053c83bc5da85d17e4000778262b8350c302d9'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -183,6 +183,46 @@ function createMouse65WindowsFinalAudit(options) {
     need(d.sha256(raw)===sha&&record.size===raw.length,label+' committed bytes differ');
     return {path,blob:record.sha,size:raw.length,sha256:sha};
   }
+  function externalText(text,label,ledger) {
+    const value=jsonText(text,label+'.json',ledger);
+    if(obj(value)&&value.format==='github_fetch_file.structuredContent'){
+      keys(value,['format','response'],label+' connector observation');
+      jsonText(value.response,label+'.connector.json',ledger);
+    }
+    return value;
+  }
+  function reviewFileObservation(record,path,sha,blob,kind,bind,field,original,label) {
+    if(obj(record)&&record.format==='publication-transport-record'){
+      keys(record,['format','file','field'],label+' transport reference');
+      need(kind==='source'&&record.file==='source-review-api.json'&&record.field===field&&obj(original),
+        label+' original publication transport reference required');
+      same(textIdentity(original.text),identity(original.identity),label+' original publication transport file');
+      const saved=jsonText(original.text,label+' original publication transport file');
+      need(saved.run?.head_sha===bind.sha&&saved.run?.id===Number(bind.runId)&&saved.run?.run_attempt===Number(bind.attempt),
+        label+' observed source-review execution differs');
+      const value=contentApi(saved[field],path,sha,label+' saved Contents record');
+      need(value.blob===blob,label+' frozen Git blob differs');
+      return {value,observation:{format:record.format,file:record.file,field,
+        sourceFileIdentity:identity(original.identity),publicationReviewExecution:original.execution,
+        originalContentsRecord:saved[field],originalHTTPTextClaimed:false}};
+    }
+    if(obj(record)&&record.format==='github_fetch_file.structuredContent'){
+      keys(record,['format','response'],label+' connector observation');
+      need(kind==='publication',label+' connector alternative is for publication-review files only');
+      const result=jsonText(record.response,label+' connector response');
+      keys(result,['content','encoding','sha','display_url','display_title'],label+' authentic connector result');
+      need(result.encoding==='base64'&&typeof result.content==='string'&&result.sha===blob&&
+        result.display_url==='https://github.com/'+RR+'/blob/'+bind.sha+'/'+path&&
+        result.display_title===path.split('/').pop(),label+' exact connector commit/path/blob required');
+      const raw=d.base64Decode(result.content.replace(/[ \t\r\n]/g,''));
+      d.utf8Decode(raw);
+      need(d.sha256(raw)===sha,label+' frozen connector bytes differ');
+      return {value:{path,blob:result.sha,size:raw.length,sha256:sha},observation:{format:record.format,
+        originalContentsRestBody:false,responseIdentity:textIdentity(record.response),repository:RR,
+        commit:bind.sha,path,result}};
+    }
+    return {value:contentApi(record,path,sha,label)};
+  }
   function verifyRun(api,bind,repository,branch,workflow,jobs,label) {
     need(obj(api)&&obj(api.run)&&obj(api.jobs)&&obj(api.artifacts),label+' complete API required');
     const r=api.run;
@@ -216,17 +256,20 @@ function createMouse65WindowsFinalAudit(options) {
       epoch(record.updated_at,label)<=epoch(job.completed_at,label),label+' artifact outside own job');
     return record;
   }
-  function reviewApi(input,reviewExecution,kind,transport,label,ledger) {
+  function reviewApi(input,reviewExecution,kind,transport,label,ledger,sourceReviewOriginal=null) {
     keys(input,['run','jobs','artifacts','workflow','helper','terminal'],label);
-    const api={};for(const key of ['run','jobs','artifacts','workflow','helper'])api[key]=jsonText(input[key],label+'/'+key+'.json',ledger);
+    const api={};for(const key of ['run','jobs','artifacts','workflow','helper'])api[key]=['workflow','helper'].includes(key)?
+      externalText(input[key],label+'/'+key,ledger):jsonText(input[key],label+'/'+key+'.json',ledger);
     const source=kind==='source',rule=source?c.sourceReview:c.publisherExport.hostedReview;
     keys(reviewExecution,c.sourceReview.executionKeys,label+' execution');
     need(reviewExecution.repository===RR&&reviewExecution.workflow===rule.workflow&&reviewExecution.branch===rule.branch,label+' execution repository/workflow');
     const bind=execution(reviewExecution.sha,reviewExecution.runId,reviewExecution.attempt);
     const jobs=verifyRun(api,bind,RR,rule.branch,rule.workflow,{[rule.job]:{name:rule.job,runner:rule.runner}},label);
-    const workflow=contentApi(api.workflow,rule.workflow,source?HASHES.sourceReviewWorkflow:HASHES.postWorkflow,label+' workflow');
-    const helper=contentApi(api.helper,source?A.sourceReviewer.path:'tools/mouse665-windows-publication-review.py',
-      source?A.sourceReviewer.sha256:HASHES.postHelper,label+' helper');
+    const blobs=c.transport.externalFileObservations.frozenGitBlobs;
+    const workflow=reviewFileObservation(api.workflow,rule.workflow,source?HASHES.sourceReviewWorkflow:HASHES.postWorkflow,
+      blobs[source?'sourceWorkflow':'publicationWorkflow'],kind,bind,'workflow',sourceReviewOriginal,label+' workflow');
+    const helper=reviewFileObservation(api.helper,source?A.sourceReviewer.path:'tools/mouse665-windows-publication-review.py',
+      source?A.sourceReviewer.sha256:HASHES.postHelper,blobs[source?'sourceHelper':'publicationHelper'],kind,bind,'helper',sourceReviewOriginal,label+' helper');
     const list=api.artifacts.artifacts;
     need(list.length===1,label+' one result artifact required');
     const item=list[0],pin={id:item.id,name:item.name,size:item.size_in_bytes,sha256:String(item.digest).replace(/^sha256:/,'')};
@@ -235,7 +278,8 @@ function createMouse65WindowsFinalAudit(options) {
     const log=input.terminal;keys(log,['runId','attempt','jobId','size','sha256'],label+' terminal receipt');
     need(log.runId===api.run.id&&log.attempt===api.run.run_attempt&&log.jobId===jobs[rule.job].id,label+' terminal execution binding');
     same(identity(log),transport.log,label+' actual downloaded terminal bytes');
-    return {api,execution:reviewExecution,job:jobs[rule.job],artifact:pin,workflow,helper,
+    return {api,execution:reviewExecution,job:jobs[rule.job],artifact:pin,workflow:workflow.value,helper:helper.value,
+      ...((workflow.observation||helper.observation)?{fileObservations:{workflow:workflow.observation||{format:'original-contents-rest'},helper:helper.observation||{format:'original-contents-rest'}}}:{}),
       links:{run:'https://github.com/'+RR+'/actions/runs/'+bind.runId+'/attempts/'+bind.attempt,
         job:'https://github.com/'+RR+'/actions/runs/'+bind.runId+'/job/'+jobs[rule.job].id,
         artifact:'https://github.com/'+RR+'/actions/runs/'+bind.runId+'/artifacts/'+pin.id,
@@ -465,7 +509,9 @@ function createMouse65WindowsFinalAudit(options) {
     need(accepted.actualSignedIn56UpgradeVerified===true,'actual standalone signed56 source acceptance required');
     same(accepted.workflowSha256,pin.workflowSha256,'accepted workflow');
     same(accepted.reviewHelper,{size:A.sourceReviewer.size,sha256:A.sourceReviewer.sha256},'source review helper');
-    const sr=reviewApi(input.external.sourceReview,accepted.reviewExecution,'source',s,'source-review-api',ledger);
+    const sourceReviewOriginal={text:input.publicationTransport.files['source-review-api.json'].text,
+      identity:ledger['publication/source-review-api.json'],execution:status.execution};
+    const sr=reviewApi(input.external.sourceReview,accepted.reviewExecution,'source',s,'source-review-api',ledger,sourceReviewOriginal);
     const pr=reviewApi(input.external.publicationReview,status.execution,'publication',p,'publication-review-api',ledger);
     const reviewPin=pv['source-review-artifact-pin.json'];
     same(identity(reviewPin),identity(sr.artifact),'source-review full archive identity');
@@ -718,8 +764,11 @@ function createMouse65WindowsFinalAudit(options) {
     const finalLedger={};
     verifyTransport(input.sourceTransport,SOURCE_NAMES,'source',finalLedger);
     verifyTransport(input.publicationTransport,POST_NAMES,'publication',finalLedger);
-    for(const [kind,api] of Object.entries(input.external))for(const key of ['run','jobs','artifacts','workflow','helper'])
-      jsonText(api[key],(kind==='sourceReview'?'source-review-api':'publication-review-api')+'/'+key+'.json',finalLedger);
+    for(const [kind,api] of Object.entries(input.external))for(const key of ['run','jobs','artifacts','workflow','helper']){
+      const label=(kind==='sourceReview'?'source-review-api':'publication-review-api')+'/'+key;
+      if(['workflow','helper'].includes(key))externalText(api[key],label,finalLedger);
+      else jsonText(api[key],label+'.json',finalLedger);
+    }
     rawBundle(sv['source-readback-files.json'],sourceExpected,'source-readback-files',source,'source-raw',finalLedger);
     rawBundle(postBundle,postExpected,'publication-readback-files',source,'publication-raw',finalLedger);
     same(serialize(finalLedger),originalLedger,'input byte identities after assembly');
@@ -728,7 +777,7 @@ function createMouse65WindowsFinalAudit(options) {
     return report;
   }
   return Object.freeze({assemble,serialize,
-    preflight:Object.freeze({verifyTransport,rawBundle,installedEqual,contentApi,verifyRun,artifact,reviewApi,bindUpgrade,bindOwner,bindSigned56,persistentPolicy,nativePaths,sourceAuxiliaryPaths,sourceArtifactName,completedBefore}),
+    preflight:Object.freeze({verifyTransport,rawBundle,installedEqual,contentApi,externalText,reviewFileObservation,verifyRun,artifact,reviewApi,bindUpgrade,bindOwner,bindSigned56,persistentPolicy,nativePaths,sourceAuxiliaryPaths,sourceArtifactName,completedBefore}),
     expectedFiles:Object.freeze({source:Object.freeze(SOURCE_NAMES.slice()),publication:Object.freeze(POST_NAMES.slice())}),
     dependencies:Object.freeze({decoder:DECODER,contract:CONTRACT})});
 }

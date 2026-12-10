@@ -585,6 +585,33 @@
       "originalPublisherProofArchives": "The immutable postpublication wrapper actually verifies fresh-windows, publication and website ZIPs and all members; prepared artifact remains explicit metadata-only as designed.",
       "lastPostReviewResult": "The last review result ZIP may remain API-metadata-only. Complete terminal chunk/manifest verification plus actual whole successful immutable review execution and underlying verified proof maps is sufficient; no recursive review-of-review ZIP gate.",
       "reporting": "Record separate booleans and execution provenance for originalProofZipVerification, terminalTransportVerification and resultArchiveInventoryVerification; never collapse them into an unsupported full ZIP claim."
+    },
+    "externalFileObservations": {
+      "legacyContentsRest": "The existing original Contents REST JSON text path remains unchanged.",
+      "sourceReviewRecord": {
+        "format": "publication-transport-record",
+        "file": "source-review-api.json",
+        "fields": [
+          "workflow",
+          "helper"
+        ],
+        "authority": "Original nested REST record from the already byte-verified actual publication-review transport. Its source-file identity and actual publication-review execution must remain explicit; no claim that a reserialization is original HTTP text."
+      },
+      "publicationReviewConnector": {
+        "format": "github_fetch_file.structuredContent",
+        "fields": [
+          "workflow",
+          "helper"
+        ],
+        "response": "Original saved JSON text of the authentic connector structuredContent; not an original Contents REST body. Verify exact execution SHA/path URL, strict Base64 and UTF-8, frozen SHA256 and Git blob."
+      },
+      "frozenGitBlobs": {
+        "sourceWorkflow": "5ac16ca5d794b9fdf10fa74892fef56321ee1bf1",
+        "sourceHelper": "64556ab047b7b95042771043c75f9a99f991e2d5",
+        "publicationWorkflow": "c1bfc01bfdc190d4b3b4ba2986d93384f47141ea",
+        "publicationHelper": "f6dec4fea559f0c9d0c476dbac6ce0e169aebbf9"
+      },
+      "limits": "These optional file-observation formats do not change run/job/artifact/terminal checks, authority commits, accepted verdicts, raw native evidence, public streams or cross-bindings. No constructed REST wrapper is accepted as connector provenance."
     }
   },
   "implementationLineage": {

@@ -11,7 +11,7 @@ Load these exact files before using the factory:
 | Input | Bytes | SHA256 |
 | --- | ---: | --- |
 | tools/mouse665-review-transport.cjs | 23552 | 365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92 |
-| tools/mouse665-windows-final-report-contract.json | 36409 | 8c2353406baafc271576b2ad28908c71a32186d18b79d44d9d708bfb0c29e4ff |
+| tools/mouse665-windows-final-report-contract.json | 37994 | 02ee67ca7b9beb4b586813015d053c83bc5da85d17e4000778262b8350c302d9 |
 
 The factory independently checks these byte identities before compiling the decoder. The decoder and contract are ASCII. The builder itself is ordinary JavaScript and works in functions.exec V8 without Node, filesystem or network.
 
@@ -29,7 +29,7 @@ The three top-level input keys are exactly:
 
 Each external review observation has exactly run, jobs, artifacts, workflow, helper and terminal.
 
-The first five values are **original JSON text strings from the GitHub REST response**. For the cloud GitHub fetch tool, use the response structuredContent.content only when it is that raw JSON response. Do not pass the decoded fetch_file wrapper or a hand-assembled file object.
+Run, jobs and artifacts remain original JSON response text strings. Workflow and helper retain the existing original Contents REST text path and additionally accept the two explicit file-observation formats below, encoded as JSON text strings. For the cloud GitHub fetch tool, use structuredContent.content as REST JSON only when it actually is that response. A decoded file or a constructed Contents REST wrapper is not an original REST observation.
 
 | Key | Actual request for that review execution |
 | --- | --- |
@@ -41,7 +41,29 @@ The first five values are **original JSON text strings from the GitHub REST resp
 
 Source review paths are .github/workflows/review-mouse665-windows-source.yml and tools/mouse665-windows-source-review.py. Publication review paths are .github/workflows/review-mouse665-windows-publication.yml and tools/mouse665-windows-publication-review.py.
 
-The Contents API records must retain type, encoding, path, sha, size and base64 content. These are checked against the frozen helper/workflow byte digests. Other fields remain available in the report as original parsed API observations.
+Original Contents API records must retain type, encoding, path, sha, size and base64 content. Their existing checks remain unchanged. Other original fields remain available in the report.
+
+### Optional file observations with explicit provenance
+
+For sourceReview only, the completed publication reviewer already exports genuine R workflow/helper Contents records in its original `source-review-api.json`. Reference those records directly:
+
+```javascript
+sourceReview.workflow = JSON.stringify({format:'publication-transport-record',file:'source-review-api.json',field:'workflow'});
+sourceReview.helper = JSON.stringify({format:'publication-transport-record',file:'source-review-api.json',field:'helper'});
+```
+
+The assembler supplies this context only from the already verified publication transport. It rehashes and reparses the original file text, binds the observed R execution, selects the exact field and checks the existing frozen Contents predicates plus its frozen Git blob. The existing post/source-review comparison still runs. Final `fileObservations` records the original transport file identity, the actual Q execution and original nested REST record. `originalHTTPTextClaimed:false` prevents presenting a local reserialization as original HTTP text. No separate or caller-supplied parsed cache supplies that authority.
+
+For publicationReview only, Q does not export its own Contents records. The GitHub connector can supply an authentic Base64 file observation at the actual Q execution SHA. Save the complete returned `structuredContent` as JSON text, preserving `content, encoding, sha, display_url, display_title`, then use:
+
+```javascript
+publicationReview.workflow = JSON.stringify({format:'github_fetch_file.structuredContent',response:savedWorkflowConnectorJSONText});
+publicationReview.helper = JSON.stringify({format:'github_fetch_file.structuredContent',response:savedHelperConnectorJSONText});
+```
+
+Fetch each file with `github_fetch_file` at the actual review execution commit and `encoding:'base64'`. The adapter requires the exact immutable commit/path URL, strict Base64 and UTF-8, the frozen content SHA256 and frozen Git blob. The four Git blob constants are derived from the exact frozen helper/workflow bytes; controlled checks recompute the Q blobs from the actual fetched bytes. It never constructs a REST wrapper. Final provenance identifies `github_fetch_file.structuredContent`, preserves the original parsed connector result and saved response identity, and explicitly sets `originalContentsRestBody:false`. The original saved connector JSON text remains inside the external observation; its outer descriptor and inner response bytes are both rehashed in the input ledger.
+
+These options affect four external file observations only. They do not relax the actual execution, job, artifact, terminal, native evidence, public stream or completed-reader checks. The legacy all-REST path retains its existing output shape and checks.
 
 terminal is the explicit receipt for the actual job-log response used by the decoder:
 
@@ -55,7 +77,7 @@ terminal is the explicit receipt for the actual job-log response used by the dec
 
 The downloaded log byte hash includes its timestamp prefixes and any narrowly allowed timestamp BOM. The receipt is bound to the actual single successful review job and to decoder.log. Do not derive jobId from log text or invent a terminal receipt without having obtained that job's original log.
 
-The source review API can be the already captured original successful observation; the post adapter independently re-reads the source review and supplies source-review-api.json. Publication review API is observed after its complete success. This is not a request for a recursive result-ZIP verifier.
+The source review run/jobs/artifacts can use the already captured original successful observation; the post adapter independently re-reads the source review and supplies source-review-api.json. Its original workflow/helper records can be referenced as above. Publication review run/jobs/artifacts are observed after complete success; its file observations may use the explicit connector alternative. This is not a request for a recursive result-ZIP verifier.
 
 ## V8 invocation
 
@@ -83,7 +105,7 @@ The following variables stand for actual already fetched text/decoder outputs, n
 
 Use assembler.expectedFiles.source/publication as the independent closed file lists when calling the frozen decoder. The result-manifest.json identity is computed by that decoder from the final complete manifest; it is not a tenth or seventeenth BEGIN/PART file.
 
-Keep the two original terminal logs, decoded outputs and original API response texts. The assembler rehashes original file texts and base64-decoded raw files before and after assembly. Mutable decoder .value and .rawBundles caches are not authority. The original text is reparsed with the frozen duplicate-free, finite JSON parser.
+Keep the two original terminal logs, decoded outputs, API response texts and any original saved connector response texts. The assembler rehashes original file texts and base64-decoded raw files before and after assembly. Mutable decoder .value and .rawBundles caches are not authority. The original text is reparsed with the frozen duplicate-free, finite JSON parser.
 
 Use assembler.serialize, not JSON.stringify, to write the final report. Unsafe integer lexemes remain exact decimal integers; a normal JSON.stringify would turn the decoder's LosslessInteger wrapper into a different JSON object. The report's input identity ledger always refers to original input bytes, not to its newly serialized representation of a parsed object.
 
@@ -92,9 +114,9 @@ Use assembler.serialize, not JSON.stringify, to write the final report. Unsafe i
 | Report section | Original authority and binding |
 | --- | --- |
 | executions.source | source/api-final.json run/jobs/artifacts/workflow; exact accepted pin source/run/attempt, four job pins and five full archive maps |
-| executions.sourceReview | Actual external source-review REST records, accepted-source.reviewExecution/reviewHelper, complete source terminal identity |
+| executions.sourceReview | Actual external run/jobs/artifact records, original Contents records or explicitly referenced original Q transport records, accepted-source.reviewExecution/reviewHelper and complete source terminal identity |
 | executions.publisher | publication/publisher-api-final.json, exact receipt publisher/run/attempt, five successful jobs and four artifact API records |
-| executions.publicationReview | Actual external post-review REST records, publication-review-status.execution, exact immutable adapter/workflow and complete post terminal identity |
+| executions.publicationReview | Actual external post-review run/jobs/artifact records, original Contents records or labeled authentic connector file observations, publication-review-status.execution, exact immutable adapter/workflow and complete post terminal identity |
 | candidate | accepted-pin.files.windows, identical candidate member map, raw installed package identity |
 | nativeInstances.windows/windows-modern | Original summary.json identity equals accepted-source.verified.native[purpose].summary; parsed summary source/execution/package/installed/signature fields equal that original verdict |
 | nativeInstances.fresh-windows | Original fresh summary identity equals independent-native-acceptance.native.summary; source stays candidate, execution is publisher |
@@ -106,7 +128,7 @@ Use assembler.serialize, not JSON.stringify, to write the final report. Unsafe i
 | unchangedVerdicts | The original accepted-source, native replay and post-review status records are retained; native.independentPublicPackageStreamsCompleted remains false |
 | publicBytes | Separate new anonymous GitHub EXE full-stream receipt and unchanged site-reader result with its same-origin HEAD/full GET/Range fields |
 | publication | Original receipt.json, archived site result, current release/tag snapshot, activated Windows feed, complete registry maps, predecessor snapshots and accepted Mac anchor |
-| inputIdentities | Every consumed original canonical output, manifest, raw exported file, terminal log and original external API response text |
+| inputIdentities | Every consumed original canonical output, manifest, raw exported file, terminal log, external API response text, and optional file-observation descriptor/original connector text |
 | implementation | Exact dependency identities plus identity of the executed factory function text; the enclosing persisted Git file/commit remains the runbook provenance |
 
 The assembler checks file/envelope/metadata cross-bindings. It does not recompute UI, profile, timing, pixel, trust-event or upgrade semantic verdicts. Original full reports and their reader verdicts remain available for that purpose.
@@ -126,6 +148,8 @@ The source/native reports retain publicChannelDownloadVerified=false. The two se
 assemble returns PENDING_EVIDENCE with pass:false, finalReportGenerated:false and an explicit issue for missing, malformed, mixed or unbound inputs. It sets no physical-device acceptance flag. It never fills unknown fields with guessed values. Programmer/input exceptions also prevent a positive final output.
 
 The controlled tests exercise the actual frozen decoder and actual committed workflow/helper bytes. API IDs, jobs, transport payloads and small upgrade envelopes in these tests are visibly synthetic. Controls cover substitutions, incomplete metadata, wrong attempts/runners/repositories, timestamp/BOM and original hashes, raw base64/UTF8/JSON, envelope/member/startup identities, installed byte comparison, numeric serialization and final pending behavior.
+
+The separate `tools/test_mouse665_windows_final_observations.cjs` adds 17 file-observation controls using authentic saved Base64 connector responses for the frozen Q workflow/helper at commit `0128e38490cedac9c48f3379f035b4a77dd0e5c0`. The two original observations are under `docs/desktop/evidence/mouse665-windows-final-observation-inputs/`. These controls invent no run, job or artifact IDs and construct no whole acceptance graph. They cover exact bytes/Git blobs/provenance and refusal of substituted commits, paths, blobs, encoding, Base64, UTF-8, duplicate JSON, fabricated REST fields and missing/wrong source-transport references. No completed Q transport existed when this compatibility preparation was made; the successful source-reference path must consume the real Q output when available, rather than a fabricated positive receipt.
 
 The adjacent mouse665-windows-final-audit-tests.json records the actual controlled test execution, runtime, counts and exact fileInputs for this preparation. The original 92-control report from immutable checkpoint 23d5becec380d15a00099c4a23fa8e35e387187a (SHA256 8a43a75996fd95158fbff1f68e2509324417a222a10271dc29f759b9f075ca23) is preserved separately as historical evidence and does not validate these repinned bytes. Owner tests reject mismatched source, execution, package or installed binary; missing integrated owner acceptance, altered owner-summary hashes, missing inventoried files and unexported dynamic JSON; and physical-device claims. The standalone signed56 tests additionally reject an unsigned fixture, Boolean-only nested verdict, missing migration acceptance, absent or substituted process-chain JSON, changed inventory members and mismatched source/execution/candidate/installed bytes. Capability tests reject Boolean/string/non-integer substitutes for the observed integer version. The decoder has a separate **86/86** report. These are implementation-control results, not real source/native/publication evidence.
 
