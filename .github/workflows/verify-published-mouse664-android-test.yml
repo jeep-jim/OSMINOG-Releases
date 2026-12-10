@@ -1,0 +1,61 @@
+name: Verify published Mouse64 Android test through the installed Update button
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mouse64-public-update-button-verification
+  cancel-in-progress: false
+jobs:
+  public-update-button:
+    name: Verify the published test through the installed Mouse Update button
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish64-test-android'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify the production UI selector and public-feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse664_android_test_button.py' -v
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install the exact Android package verification tools
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Enable acceleration for the isolated update verification emulator
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - name: Use the real published feed and Android installer from signed Mouse63
+      uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+      with:
+        api-level: 36
+        system-image-api-level: 36
+        target: default
+        arch: x86_64
+        profile: pixel_6
+        avd-name: mouse-home60-upgrade
+        force-avd-creation: true
+        emulator-boot-timeout: 240
+        emulator-options: -no-window -no-snapshot -wipe-data -gpu software -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+        script: timeout --signal=TERM 25m python3 -B tools/mouse664-android-test-button.py --pin tools/mouse664-android-test-pin.json --evidence "$RUNNER_TEMP/mouse-home64-test-button"
+    - name: Preserve the original public Update-button observations even on failure
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home64-test-update-button-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse-home64-test-button/
+          !${{ runner.temp }}/mouse-home64-test-button/**/*.apk
+        if-no-files-found: warn
+        retention-days: 14
