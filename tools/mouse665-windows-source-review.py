@@ -6,6 +6,7 @@ a separate candidate pin for human/agent review; this script cannot publish.
 """
 import argparse
 import base64
+import zlib
 import copy
 import hashlib
 import importlib.util
@@ -38,6 +39,21 @@ def require(value, message):
 def canonical(value):
     return (json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(',', ':'),
                        allow_nan=False) + '\n').encode('ascii')
+
+
+def compressed_record(raw):
+    # Preserve the original bytes, size and digest. Never parse/reserialize a source report.
+    packed = zlib.compress(raw, level=9) if len(raw) >= 1024 else raw
+    use_packed = len(packed) < len(raw)
+    return {**digest(raw), 'encoding': 'zlib+base64' if use_packed else 'base64',
+            'data': base64.b64encode(packed if use_packed else raw).decode('ascii')}
+
+
+def charge_part(totals, name, size, prefixes):
+    # Separate the primary installation, modern installation and common records.
+    part = next((prefix for prefix in prefixes if name.startswith(prefix)), 'shared')
+    totals[part] = totals.get(part, 0) + size
+    require(totals[part] <= MAX_RESULT_BYTES, 'Raw installation or shared reports exceed bound: ' + part)
 
 
 def digest(raw):
@@ -326,6 +342,7 @@ def export_readbacks(p, prepared, pin):
         require(name in pin['artifacts'][purpose]['members'], 'Already accepted auxiliary JSON export member missing')
         expected['proofs/' + purpose + '/' + name] = pin['artifacts'][purpose]['members'][name]
     files = {}
+    totals = {}
     for relative, identity in sorted(expected.items()):
         p.safe_name(relative)
         path = prepared / relative
@@ -341,7 +358,8 @@ def export_readbacks(p, prepared, pin):
         actual = digest(raw)
         require(actual['size'] == info.st_size and (identity is None or actual == identity)
                 and p.identity(path) == actual, 'Accepted raw JSON changed before export: ' + relative)
-        files[relative] = {**actual, 'encoding': 'base64', 'data': base64.b64encode(raw).decode('ascii')}
+        charge_part(totals, relative, actual['size'], ('proofs/windows/', 'proofs/windows-modern/'))
+        files[relative] = compressed_record(raw)
     return {'schema': 1, 'kind': 'source-readback-files', 'source': p.binding(pin), 'files': files}
 
 
