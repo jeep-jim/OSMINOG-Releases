@@ -1,16 +1,505 @@
 {
   "schema": "mouse-home64-test-pin/v1",
   "scope": "android-only",
-  "template": true,
-  "enabled": false,
-  "readiness": false,
+  "template": false,
+  "enabled": true,
+  "readiness": true,
   "version": "6.0.64",
-  "source": null,
-  "run": null,
-  "attempt": null,
-  "workflowSha256": null,
-  "debugApkSha256": null,
-  "artifacts": {},
+  "source": "8e91ebdbdaae7bab4700bdd1505b1ca99ee148bf",
+  "run": 48484919155,
+  "attempt": 1,
+  "workflowSha256": "352f16d275ecfeba6dfd9f83b42dce10365b1b7c388b3747fa90a78e90e9fd5b",
+  "debugApkSha256": "2a93da015b817bcbca95642e6b5602fe3f5d208454d96ae3d84808be51c889d1",
+  "artifacts": {
+    "unsigned": {
+      "job": 148941307520,
+      "id": 16372965604,
+      "size": 259883495,
+      "sha256": "58447400d3379e83bc7442bd1297cf5b4d5cdadbfecf8b37bfd2f54eb43c8108",
+      "files": {
+        "Mouse-Home-6.0.64-Android-unsigned.apk": {
+          "size": 261235594,
+          "sha256": "01dfebdf528e047621b9ed91c3afeaaa2c725bc82906a710fe03c32b98a038df"
+        },
+        "SHA256SUMS.txt": {
+          "size": 105,
+          "sha256": "332c70aee64216ca481379821fe20462b540e8c34719243eb79675b40a1e5055"
+        },
+        "badging.txt": {
+          "size": 6540,
+          "sha256": "ea05484688c775db5592d7dda5df52bc1b518977b590cf103f72339802de279c"
+        },
+        "build.json": {
+          "size": 1205,
+          "sha256": "72440227e9c4a3952b43360f6392b3aa0bcd3eeada7f290e8e19eb9ab3563cb0"
+        },
+        "manifest.txt": {
+          "size": 80393,
+          "sha256": "9755a217056a857911d49558167de43471bc291803650683c9b2118c1a9ddb1a"
+        },
+        "test-scope.json": {
+          "size": 11588,
+          "sha256": "bdded159075daee02be9308821df14fe228c79174b65393f1499a50018288ade"
+        }
+      }
+    },
+    "native": {
+      "job": 148942448095,
+      "id": 16372301927,
+      "size": 4464889,
+      "sha256": "8b92186919f63f28c364dc329848dc92fe069f56a3c5287ed6fb4d050e5b6465",
+      "files": {
+        "app-debug-androidTest.apk-badging.txt": {
+          "size": 1119,
+          "sha256": "f9384d6f6cc35f596643054c85f828c1082d62bab12a43bd6e14e8c7ecdccad8"
+        },
+        "app-debug-androidTest.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "app-debug.apk-badging.txt": {
+          "size": 6897,
+          "sha256": "f2c348cf03bd9965e655fd2a8c3cf072c15bca22488508f64c8623249af13430"
+        },
+        "app-debug.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "boot-before-app.png": {
+          "size": 982406,
+          "sha256": "210e2732d202056ea5ebfd61e5de102ac50c24cb88575326e9011c9526f7b8b1"
+        },
+        "boot-display-windows.txt": {
+          "size": 18193,
+          "sha256": "fb60ae328c4e910c2efe710c1218209a72feb91d5d50e9adb065fc0614ae2ab0"
+        },
+        "boot-dump-0.txt": {
+          "size": 51,
+          "sha256": "5f2c86917348ec07cc17d18a29b2926e8232872b8fab6ba778419c0ecb9b3270"
+        },
+        "boot-dump-1.txt": {
+          "size": 51,
+          "sha256": "7acaf42407eade078a60c1a20c1b309698e04db5612f2c751031fed757558f16"
+        },
+        "boot-home-readiness.json": {
+          "size": 374,
+          "sha256": "98295e001b0268cdc6dd93bc42aabdff0b7f16a037d4a2d3c231f5a32836d84c"
+        },
+        "boot-last-anr.txt": {
+          "size": 10386,
+          "sha256": "14ba0198f5ed0ceb464c568d1986b8a5cd64a0221bb231c91ed8b78ffa6e2e48"
+        },
+        "boot-logcat.txt": {
+          "size": 3926691,
+          "sha256": "ddc8fb601202aa1b05e7d07e0bd584975d47b27bc9a1027d3ace0e4a0e6f6732"
+        },
+        "boot-window-0.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "boot-window-1.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "diagnostic-collection.json": {
+          "size": 778,
+          "sha256": "f49e89a692a96386871e3a80c925340ca5747a55a7342530646650abc1004f79"
+        },
+        "emulator-ready.json": {
+          "size": 55,
+          "sha256": "c55accbbaf86d3276184fce2804d50581dd2a060acb9f8dbd475e0f1e65733a2"
+        },
+        "final-display-windows.txt": {
+          "size": 18960,
+          "sha256": "b4181d6fadef718cdfa440c51b8221e56ba46e6339dfcbe3455502f1cd2060b8"
+        },
+        "final-window.png": {
+          "size": 980934,
+          "sha256": "79ac8b6b933c6965ab70b4a0d77e409084b29328bf62919f2cd3437c9c2f1835"
+        },
+        "final-window.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "home63-pull-refresh-horizontal.json": {
+          "size": 85297,
+          "sha256": "0f6b1b6d32c568aee07938690ef102549642ca802a7e7478c70f8bd51a68a485"
+        },
+        "home63-pull-refresh-inner-scroll.json": {
+          "size": 86166,
+          "sha256": "31b3aa35bf2cf62a48c414273fd9c4df9ade2063b52253cb5ff5bffde07bfb0a"
+        },
+        "home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "13f28b8103488ec7d3a2fc3ceb35f53e0086c357f19a9511b6e7b41288cec264"
+        },
+        "home63-pull-refresh-overscroll-none.json": {
+          "size": 85450,
+          "sha256": "ea2ce1bc6dc4d4670d51591b71b6675859bb36cacae948c0d746ccd136521ebb"
+        },
+        "home63-pull-refresh-prevent-default.json": {
+          "size": 91110,
+          "sha256": "b776c75f4500ee9f1ff138da49e52407fe2a109b3106335aef32e4d410f7f84b"
+        },
+        "home63-pull-refresh-server.json": {
+          "size": 2368,
+          "sha256": "0c02668c0b7cc8a34227fbf32ff65421751812e0412d2152ba7fe150dba8d16e"
+        },
+        "home63-pull-refresh-short-indicator.png": {
+          "size": 39442,
+          "sha256": "60654217727a23c55020a1f0d59c1b6e5c93de3cb5e61d19122a5dad81ffc1a7"
+        },
+        "home63-pull-refresh-short-indicator.xml": {
+          "size": 29605,
+          "sha256": "ffad2a0fde9d4add851434c5b581e1c1afb1d7536be37ee527aa4bf9ca8e0b40"
+        },
+        "home63-pull-refresh-short.json": {
+          "size": 23144,
+          "sha256": "3416d767553ade748b03dfda06b8d1f465ff30cd923dbb7b47328902209e653b"
+        },
+        "home63-pull-refresh-top-indicator.png": {
+          "size": 44513,
+          "sha256": "c9f84b610f2db9641bb883e99fcaf1e9c6ca47b07a5dcd35c183f9d4afe66c9b"
+        },
+        "home63-pull-refresh-top-indicator.xml": {
+          "size": 29612,
+          "sha256": "48ed18a1348ee88b800c4f041df54da9a5ad48ab7aa7f5efca2b6cf7b8ace282"
+        },
+        "home63-pull-refresh-top.json": {
+          "size": 20411,
+          "sha256": "31ed2bf7da29db5a6757bf08daee18f10510d6fd47c6d702144139778924682d"
+        },
+        "home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "1c93026090001ec4436daa8a0af6419e15444634464789d332d6fd50b407db7a"
+        },
+        "home64-appearance-dark.png": {
+          "size": 116030,
+          "sha256": "e7023b10c61cb3bbc3fec6035a05f5383f564dc10d7650e3b32201c300e79a31"
+        },
+        "home64-filter-instrumentation.txt": {
+          "size": 762,
+          "sha256": "ec995182cd58b3df6e09deb902956a46eae675429d9178d85a59280de6ceb740"
+        },
+        "home64-filter.json": {
+          "size": 19817,
+          "sha256": "973e2d7f7ae21899b8b5504a9197e95d2a07dee95c5bf0ed2f69aceb090e941f"
+        },
+        "home64-home-dark.png": {
+          "size": 116268,
+          "sha256": "e643f46ff2c9e6617c2edada2667a4527ff6ea5e541c985467747641e82f3fc4"
+        },
+        "home64-home-light.png": {
+          "size": 142527,
+          "sha256": "ffd4026002f6c2b8d4db5398fc7964190e836f224fb18555474e8439b411e7b4"
+        },
+        "home64-home-more-windows.png": {
+          "size": 142704,
+          "sha256": "d43a89cad7102363f8c2052172cb9eb9cf767f0d08b06e967b8c9d3004de5911"
+        },
+        "home64-interface-instrumentation.txt": {
+          "size": 757,
+          "sha256": "c31f2ff8ef35be1acae407bcfeb825e9ab192ec123a618ca034271bd107af342"
+        },
+        "home64-page-dark.png": {
+          "size": 89633,
+          "sha256": "1bbf83f4714cc35bf7b90618e080b094ce5db53168c5c8c50b71f2359d8e3163"
+        },
+        "home64-page-light.png": {
+          "size": 74624,
+          "sha256": "931a677e5574f1b2eb61e3d52efa6dde73d7a2c104078eeb1d104069b44ffb7d"
+        },
+        "home64-page-menu.png": {
+          "size": 106617,
+          "sha256": "bcfbbb3d1ea33a63d14752aa3a9c48c413092186ddd1752eb9b5c7cf3d1d8eee"
+        },
+        "home64-page-reading.png": {
+          "size": 38335,
+          "sha256": "5db2ab9a4d241de181d9884e1b071d2b46d1b1003be26e460b8b682e9be02ee6"
+        },
+        "home64-private-storage-instrumentation.txt": {
+          "size": 831,
+          "sha256": "4b10df026843b0760d6feb8119b00ce0a1a18bbf6bb341f6ffc53cd55202fcf4"
+        },
+        "home64-settings.png": {
+          "size": 127732,
+          "sha256": "677dcaac4ab32df08e901c6fd36fc2b1f759f17e65fcec335977f16614e71b9a"
+        },
+        "home64-simplify.json": {
+          "size": 5382,
+          "sha256": "f92c2dd037ca4d08238b1af1609b1ff6b477649236a09287911fdec3fd1a73f3"
+        },
+        "keyboard/after.json": {
+          "size": 178,
+          "sha256": "6d3c71e0ddc1c936e5a5d8df2993f4cbaff1eeab6403bdbf98d7e67c6396babb"
+        },
+        "keyboard/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "keyboard/before.json": {
+          "size": 178,
+          "sha256": "02010ca800a1999f4a3981caf4db0aa1afb19067862a1162eb492b93c5b4df71"
+        },
+        "keyboard/input-method-after.txt": {
+          "size": 45080,
+          "sha256": "9178b74aa80814771e2201b3b17ef2c0812d2d1946b1f62f63985abdb4dd7408"
+        },
+        "keyboard/input-method-before.txt": {
+          "size": 45080,
+          "sha256": "9178b74aa80814771e2201b3b17ef2c0812d2d1946b1f62f63985abdb4dd7408"
+        },
+        "keyboard/keyboard-precondition.json": {
+          "size": 1423,
+          "sha256": "9b23a644c54e35c9d89795ec082b7992ecaade3ee5e97bbc622b67909d2500ff"
+        },
+        "keyboard/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "platform/avd-config.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "platform/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "platform/context.json": {
+          "size": 128,
+          "sha256": "1a68e7247cdcf40d836fb3757cf33a7f405af47a8ecffe3ce93104c1d20565ad"
+        },
+        "platform/build.prop": {
+          "size": 5281,
+          "sha256": "565447ab254aa5f2b974186471c28d10cfcab25c346470673d9f7b4d3ac0ac0b"
+        },
+        "platform/image-provenance.json": {
+          "size": 1921,
+          "sha256": "0c3890ad294b017666c463d48a016c1e40ceb0b11d60ccefcc512a0c3c20feae"
+        },
+        "platform/package.xml": {
+          "size": 18683,
+          "sha256": "02f7acac4d02d5a2379dac7ec6e5ac52c7a390891782070f822bb6eb803cc58e"
+        },
+        "platform/source.properties": {
+          "size": 319,
+          "sha256": "1a6e7c0b326c24c28ba501aa5ada247dd9fb0f087b662865f7bc649991fe74d1"
+        },
+        "platform/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "pull-refresh63-instrumentation.txt": {
+          "size": 775,
+          "sha256": "8dcf93ec308a794cdd483bf9a97e52ed97729087dd28dfea9916e499fc6ef833"
+        },
+        "renderer/asg/asg-address-space-device.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "renderer/asg/asg-avd-after.ini": {
+          "size": 3548,
+          "sha256": "be07f29fda55c41efab9e4b96bc8c6864176344a3d0a751c1c8b13965a8cc37c"
+        },
+        "renderer/asg/asg-avd-before-native.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "renderer/asg/asg-avd-before.ini": {
+          "size": 3549,
+          "sha256": "a5bf0ae046c54dacea4d15bd68b7bb43d575084c10fb89bce2469644b9c452c9"
+        },
+        "renderer/asg/asg-avd-change.json": {
+          "size": 610,
+          "sha256": "1c2c1256415bca4cb2873dabeaecbcb3e646f5c5ed7ea444a44fb07f93eac3c2"
+        },
+        "renderer/asg/asg-avd-diff.txt": {
+          "size": 318,
+          "sha256": "2dc4b39c3517c35df8e7e52a282d1a2f46375e7721f564d3c6f6e3e4441133b2"
+        },
+        "renderer/asg/asg-avd-name.txt": {
+          "size": 23,
+          "sha256": "9730b546bb53d94221693196431256ef27827d36c145f349c90973cfb834633f"
+        },
+        "renderer/asg/asg-boot-bootconfig.json": {
+          "size": 151,
+          "sha256": "06b20213e6f4cde3084b33fb294462bde306fa5db5cd22cd2c5c17d7e18d896e"
+        },
+        "renderer/asg/asg-property-before-native.txt": {
+          "size": 4,
+          "sha256": "ae1866b2461c2a925de5dc4ace83f151f6791b18b4e642c87e6106ca094cef8c"
+        },
+        "renderer/asg/asg-boot-cmdline.json": {
+          "size": 145,
+          "sha256": "361dfa454bb4c0d7836659c374c32cc35afadde800b84e05ad11305c690d6305"
+        },
+        "renderer/asg/asg-runtime-before-native.json": {
+          "size": 788,
+          "sha256": "5e1bf5f68db8d1c6bc41922cad0d89ea01d3acc937f59ae31b6f7ca1a5f65c48"
+        },
+        "renderer/asg/mesa-runtime-before-native.json": {
+          "size": 3614,
+          "sha256": "6bb2f77e55f7454dfe0cba270951d1b61982ccb8c0053b7297e69825e99eeb31"
+        },
+        "renderer/asg/source-context.json": {
+          "size": 249,
+          "sha256": "d547d321ba5369b1cca73ebd00a1720c92af70823bf663d8ef1810b894cdcd3b"
+        },
+        "renderer/asg/source-preflight.json": {
+          "size": 507,
+          "sha256": "be82ab28fc22b33dad9fd44d88d5c433fb28f8b57a5513ed55bb76cee0ae16c9"
+        },
+        "renderer/asg/surfaceflinger-before-native.txt": {
+          "size": 43730,
+          "sha256": "a165340174683d78b7eb0564ea7f315ce7a561b6a6f75074abc7cd402de65ab3"
+        },
+        "renderer/display.txt": {
+          "size": 96779,
+          "sha256": "a8f174a89a108fa994898eec8785be7f6ae54d2a88e3e7bd6d006e5ec7522e34"
+        },
+        "renderer/guest-cpu-online.txt": {
+          "size": 4,
+          "sha256": "b2f03f42d35e331b1b8f8b03648dab495a27d703b10d8df4fe5c3346f34de4cc"
+        },
+        "renderer/host-cpu.json": {
+          "size": 4331,
+          "sha256": "244d338703b572bff2acdf7c04638f09a101a6f94e795abd8ecd539661b0e874"
+        },
+        "renderer/host-glxinfo.txt": {
+          "size": 1751,
+          "sha256": "7e25b093914a4640cf011b9fd41cda3e0649132138869221f58d29e2fdddf366"
+        },
+        "renderer/tools-after.json": {
+          "size": 98,
+          "sha256": "3d190bd495a7948d6783f4a724a8ec1b29000ea0ae4c9dd2399ebfacc95dd414"
+        },
+        "renderer/tools-before.json": {
+          "size": 61,
+          "sha256": "13cd2170073927d87a8852caa9774571880cb7e40c52151eff196e356ccd000b"
+        },
+        "renderer/xvfb-owner.json": {
+          "size": 34,
+          "sha256": "e85412755cc213451e7383d6e4897799b0c46b2ffd04f13fbc756f1186d64eaf"
+        },
+        "renderer/xvfb-readiness.json": {
+          "size": 311,
+          "sha256": "788758fbc5af3702a6efb770c09c47bb1563b2977e97979704e1630bef5e564f"
+        },
+        "renderer/xvfb.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "runtime-errors.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "screens/home54-evidence/home63-pull-refresh-horizontal.json": {
+          "size": 85297,
+          "sha256": "0f6b1b6d32c568aee07938690ef102549642ca802a7e7478c70f8bd51a68a485"
+        },
+        "screens/home54-evidence/home63-pull-refresh-inner-scroll.json": {
+          "size": 86166,
+          "sha256": "31b3aa35bf2cf62a48c414273fd9c4df9ade2063b52253cb5ff5bffde07bfb0a"
+        },
+        "screens/home54-evidence/home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "13f28b8103488ec7d3a2fc3ceb35f53e0086c357f19a9511b6e7b41288cec264"
+        },
+        "screens/home54-evidence/home63-pull-refresh-overscroll-none.json": {
+          "size": 85450,
+          "sha256": "ea2ce1bc6dc4d4670d51591b71b6675859bb36cacae948c0d746ccd136521ebb"
+        },
+        "screens/home54-evidence/home63-pull-refresh-prevent-default.json": {
+          "size": 91110,
+          "sha256": "b776c75f4500ee9f1ff138da49e52407fe2a109b3106335aef32e4d410f7f84b"
+        },
+        "screens/home54-evidence/home63-pull-refresh-server.json": {
+          "size": 2368,
+          "sha256": "0c02668c0b7cc8a34227fbf32ff65421751812e0412d2152ba7fe150dba8d16e"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short-indicator.png": {
+          "size": 39442,
+          "sha256": "60654217727a23c55020a1f0d59c1b6e5c93de3cb5e61d19122a5dad81ffc1a7"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short-indicator.xml": {
+          "size": 29605,
+          "sha256": "ffad2a0fde9d4add851434c5b581e1c1afb1d7536be37ee527aa4bf9ca8e0b40"
+        },
+        "screens/home54-evidence/home63-pull-refresh-short.json": {
+          "size": 23144,
+          "sha256": "3416d767553ade748b03dfda06b8d1f465ff30cd923dbb7b47328902209e653b"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top-indicator.png": {
+          "size": 44513,
+          "sha256": "c9f84b610f2db9641bb883e99fcaf1e9c6ca47b07a5dcd35c183f9d4afe66c9b"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top-indicator.xml": {
+          "size": 29612,
+          "sha256": "48ed18a1348ee88b800c4f041df54da9a5ad48ab7aa7f5efca2b6cf7b8ace282"
+        },
+        "screens/home54-evidence/home63-pull-refresh-top.json": {
+          "size": 20411,
+          "sha256": "31ed2bf7da29db5a6757bf08daee18f10510d6fd47c6d702144139778924682d"
+        },
+        "screens/home54-evidence/home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "1c93026090001ec4436daa8a0af6419e15444634464789d332d6fd50b407db7a"
+        },
+        "screens/home54-evidence/home64-appearance-dark.png": {
+          "size": 116030,
+          "sha256": "e7023b10c61cb3bbc3fec6035a05f5383f564dc10d7650e3b32201c300e79a31"
+        },
+        "screens/home54-evidence/home64-filter-diagnostic.json": {
+          "size": 55817,
+          "sha256": "a863003480bf54215196cbc1fb520fb8f8bdbac297231b5b884bcd004210a8fd"
+        },
+        "screens/home54-evidence/home64-filter.json": {
+          "size": 19817,
+          "sha256": "973e2d7f7ae21899b8b5504a9197e95d2a07dee95c5bf0ed2f69aceb090e941f"
+        },
+        "screens/home54-evidence/home64-home-dark.png": {
+          "size": 116268,
+          "sha256": "e643f46ff2c9e6617c2edada2667a4527ff6ea5e541c985467747641e82f3fc4"
+        },
+        "screens/home54-evidence/home64-home-light.png": {
+          "size": 142527,
+          "sha256": "ffd4026002f6c2b8d4db5398fc7964190e836f224fb18555474e8439b411e7b4"
+        },
+        "screens/home54-evidence/home64-home-more-windows.png": {
+          "size": 142704,
+          "sha256": "d43a89cad7102363f8c2052172cb9eb9cf767f0d08b06e967b8c9d3004de5911"
+        },
+        "screens/home54-evidence/home64-page-dark.png": {
+          "size": 89633,
+          "sha256": "1bbf83f4714cc35bf7b90618e080b094ce5db53168c5c8c50b71f2359d8e3163"
+        },
+        "screens/home54-evidence/home64-page-light.png": {
+          "size": 74624,
+          "sha256": "931a677e5574f1b2eb61e3d52efa6dde73d7a2c104078eeb1d104069b44ffb7d"
+        },
+        "screens/home54-evidence/home64-page-menu.png": {
+          "size": 106617,
+          "sha256": "bcfbbb3d1ea33a63d14752aa3a9c48c413092186ddd1752eb9b5c7cf3d1d8eee"
+        },
+        "screens/home54-evidence/home64-page-reading.png": {
+          "size": 38335,
+          "sha256": "5db2ab9a4d241de181d9884e1b071d2b46d1b1003be26e460b8b682e9be02ee6"
+        },
+        "screens/home54-evidence/home64-settings.png": {
+          "size": 127732,
+          "sha256": "677dcaac4ab32df08e901c6fd36fc2b1f759f17e65fcec335977f16614e71b9a"
+        },
+        "screens/home54-evidence/home64-simplify.json": {
+          "size": 5382,
+          "sha256": "f92c2dd037ca4d08238b1af1609b1ff6b477649236a09287911fdec3fd1a73f3"
+        },
+        "source-check-receipt.json": {
+          "size": 19287,
+          "sha256": "d7dbb7f5ba7f16d8df7163d7bb86038485f134456f1b86362d2eccfe13d8e904"
+        }
+      }
+    }
+  },
   "existingFeed": {
     "path": "channels/mouse/home-android.json",
     "gitBlobSha": "ab4282d93bb7a22f4f89a56f1447e85cca5d54fa",
@@ -29,7 +518,2210 @@
     "sha256": "83907b1d2feb780a249c254e9b7416f2717ee00f42cbfac4352e1dbba3ef95aa",
     "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
   },
-  "signedPreflight": null,
+  "signedPreflight": {
+    "schema": "mouse-home64-test-signed-preflight-anchor/v1",
+    "publisher": "f74e01d38ed44de0384c33f8ddc567ef98e2db74",
+    "workflowSha256": "ec8a4dbea12d3bae224a7675930d6f531b1e8a78143657758a49f11c322be248",
+    "run": 48489963770,
+    "attempt": 1,
+    "job": 148958288769,
+    "artifact": {
+      "id": 16376185205,
+      "name": "mouse-home64-signed-preflight-1",
+      "size": 274869317,
+      "sha256": "d5460e70233912c11c66a42794969beeb3fb5e0440a27adea9862d0f40997622",
+      "files": {
+        "release/Mouse-Home-6.0.64-Android.apk": {
+          "size": 261249930,
+          "sha256": "b1bd52eac9b4a9ae4e273fc9630fb3b257e01939916581ea5389c8ac37e0a43d"
+        },
+        "signed/00-signed-welcome.png": {
+          "size": 139040,
+          "sha256": "16d0f4eda9c2f19a2fcd533e8c12a45eb029a1bc0369eabe85869e94aab8636a"
+        },
+        "signed/00-signed-welcome.xml": {
+          "size": 9774,
+          "sha256": "2bf5e19fe6ebada1baecbc5005124f6e0e4f25f74476125ba7b76176a9f33c5f"
+        },
+        "signed/00b-signed-language-choice.png": {
+          "size": 139040,
+          "sha256": "16d0f4eda9c2f19a2fcd533e8c12a45eb029a1bc0369eabe85869e94aab8636a"
+        },
+        "signed/00b-signed-language-choice.xml": {
+          "size": 9774,
+          "sha256": "2bf5e19fe6ebada1baecbc5005124f6e0e4f25f74476125ba7b76176a9f33c5f"
+        },
+        "signed/00c-signed-avatar-first.png": {
+          "size": 744412,
+          "sha256": "3b6adc4907ab1c85d52d32f4c39ca4678e31d740de504c6e68956b6e538ccf87"
+        },
+        "signed/00c-signed-avatar-first.xml": {
+          "size": 43846,
+          "sha256": "f7f3848e15789077f3475aac05e6a1588171f19cffff8d220249c5aabf07cf5e"
+        },
+        "signed/00d-signed-avatar-selected.png": {
+          "size": 690856,
+          "sha256": "e78ec3942a306825511fb347c6dd3e777699d304f0a3e4969684cc7194c5eddc"
+        },
+        "signed/00d-signed-avatar-selected.xml": {
+          "size": 42113,
+          "sha256": "b7f5659b9c3ac14e18167be4a662c6b982cf17349f7f1d6af1776d2ef8e10a18"
+        },
+        "signed/01-settings.png": {
+          "size": 152417,
+          "sha256": "4eeb08135cc6220c93a032e48a67c3b99c6318e2360585c6429e668df4a60200"
+        },
+        "signed/01-settings.xml": {
+          "size": 12216,
+          "sha256": "887d5c603373d798e8acc405922796a6cacad4f7ac2915fb096a4f06dfcd9e17"
+        },
+        "signed/01-signed-home.png": {
+          "size": 129672,
+          "sha256": "2873f4cda63c12492e04cf3cdacc785d19eeaa0210c1d6c41c27aef9c2b29a8d"
+        },
+        "signed/01-signed-home.xml": {
+          "size": 42678,
+          "sha256": "87cdaa9d486af9690838e1a5185ec3fe09f1216194b8e4f8f9afe9a480cbbe93"
+        },
+        "signed/01a-signed-tv-entry.png": {
+          "size": 83606,
+          "sha256": "3f48a6cb8651cf46a5cbc992a819c84d74c5c7b301f46fc7b71c2feac99b1dfd"
+        },
+        "signed/01a-signed-tv-entry.xml": {
+          "size": 9045,
+          "sha256": "cf019f7da425750c72d93c44c6ffd75c48ebbdea3a1deec828cc2d20a2034c19"
+        },
+        "signed/01b-signed-tv-port.png": {
+          "size": 83898,
+          "sha256": "c448ec22d614e7e4ed197752cca8fdb6afe5e2ca9b184ad6306608e8e01ac9a7"
+        },
+        "signed/01b-signed-tv-port.xml": {
+          "size": 9045,
+          "sha256": "cf019f7da425750c72d93c44c6ffd75c48ebbdea3a1deec828cc2d20a2034c19"
+        },
+        "signed/02-signed-rooms.png": {
+          "size": 129907,
+          "sha256": "09cda0e4ff0d663b6666ca13fb8c70a41f118136ab3168fedfb54a9fa7e4d6db"
+        },
+        "signed/02-signed-rooms.xml": {
+          "size": 42678,
+          "sha256": "87cdaa9d486af9690838e1a5185ec3fe09f1216194b8e4f8f9afe9a480cbbe93"
+        },
+        "signed/03-signed-windows.png": {
+          "size": 129907,
+          "sha256": "09cda0e4ff0d663b6666ca13fb8c70a41f118136ab3168fedfb54a9fa7e4d6db"
+        },
+        "signed/03-signed-windows.xml": {
+          "size": 42678,
+          "sha256": "87cdaa9d486af9690838e1a5185ec3fe09f1216194b8e4f8f9afe9a480cbbe93"
+        },
+        "signed/03a-signed-new-window.png": {
+          "size": 140344,
+          "sha256": "a33826c8311c8f900dfd87532e8ce1c820af43ad09a17d89ce90c3172db3e8cc"
+        },
+        "signed/03a-signed-new-window.xml": {
+          "size": 21973,
+          "sha256": "1a7c7f418e5d8622da114785119c43ed11b222244ce930b809233cefc066bddd"
+        },
+        "signed/04-signed-restart.png": {
+          "size": 129942,
+          "sha256": "00f653205589b8ee2330fb70b6a52c68c547ee9a2b3e7ec2f4aecd5862d49e5c"
+        },
+        "signed/04-signed-restart.xml": {
+          "size": 42678,
+          "sha256": "87cdaa9d486af9690838e1a5185ec3fe09f1216194b8e4f8f9afe9a480cbbe93"
+        },
+        "signed/04a-signed-avatar-restored.png": {
+          "size": 695550,
+          "sha256": "bf290547c8784e7cd0b444cd54dd228f2d703c1a247563c98022f5355f035493"
+        },
+        "signed/04a-signed-avatar-restored.xml": {
+          "size": 43149,
+          "sha256": "025e2c7f1b7f4f1ef28e7d27e929d28f62155f0067cbf68edcd5a11cc17c72ee"
+        },
+        "signed/04b-signed-avatar-rare-locked.png": {
+          "size": 701689,
+          "sha256": "e6c8754cd39e1a93400a555ed2e2986b32b6aa59a878097287fd55f9eeabe636"
+        },
+        "signed/04b-signed-avatar-rare-locked.xml": {
+          "size": 43165,
+          "sha256": "f0cd431769ae970411c8f8eb2aa2191a77fad4971a8bafc3cfa02972795a2d7d"
+        },
+        "signed/04c-signed-avatar-unchanged.png": {
+          "size": 695550,
+          "sha256": "bf290547c8784e7cd0b444cd54dd228f2d703c1a247563c98022f5355f035493"
+        },
+        "signed/04c-signed-avatar-unchanged.xml": {
+          "size": 43149,
+          "sha256": "025e2c7f1b7f4f1ef28e7d27e929d28f62155f0067cbf68edcd5a11cc17c72ee"
+        },
+        "signed/apk.json": {
+          "size": 365,
+          "sha256": "c415457f5dba9a10fff069287ee5ee0200260ce26e2c3e80c9ff246d34596cfc"
+        },
+        "signed/badging.txt": {
+          "size": 6540,
+          "sha256": "ea05484688c775db5592d7dda5df52bc1b518977b590cf103f72339802de279c"
+        },
+        "signed/boot-dump-1.json": {
+          "size": 95,
+          "sha256": "da7d9df7a29546ef2d7d4759199c98ee3bd010642e2380548110b0774f5097b0"
+        },
+        "signed/boot-dump-2.json": {
+          "size": 95,
+          "sha256": "da5471b34c0c7d1398efea0739071c04547cefed56827f2874d78daf8b491f09"
+        },
+        "signed/boot-home-readiness.json": {
+          "size": 374,
+          "sha256": "80ad0c7cb2834f49b1dc3eadc5e78aa224d909c937e8c39ff8d0e3a2ae6771f9"
+        },
+        "signed/boot-last-anr.txt": {
+          "size": 88,
+          "sha256": "42cf4931006fd0ff42d3522af31f9346431b409aa22a793ecc16b5aedeed28a1"
+        },
+        "signed/boot-logcat.txt": {
+          "size": 4361459,
+          "sha256": "acc5105ec80788db2e99f0b16d3a07c662c7b121030bbd7dcc9da8e79d99c526"
+        },
+        "signed/boot-read-1.json": {
+          "size": 11050,
+          "sha256": "2c3af2f719c80a0844f94aed35a8cd29d7e684f3a7e26ef49d164e4497736843"
+        },
+        "signed/boot-read-2.json": {
+          "size": 11050,
+          "sha256": "2c3af2f719c80a0844f94aed35a8cd29d7e684f3a7e26ef49d164e4497736843"
+        },
+        "signed/boot-window-1.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "signed/boot-window-2.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "signed/device-display.txt": {
+          "size": 47,
+          "sha256": "925449c6b316d88de96b075ab0f867bebf11df5c6e89e79b3b03ed55eb04b1a9"
+        },
+        "signed/emulator-ready.json": {
+          "size": 61,
+          "sha256": "ff00168318bc1c86a4b61112c470f128f8529a4c706147572b35d6eb6f7b1c75"
+        },
+        "signed/installed-package.txt": {
+          "size": 9408,
+          "sha256": "7ec5aa6e8d95a0a70d72fe15c5f3936e3e82faaba69d5b5c7a72f628fce19614"
+        },
+        "signed/keyboard/after.json": {
+          "size": 178,
+          "sha256": "6d3c71e0ddc1c936e5a5d8df2993f4cbaff1eeab6403bdbf98d7e67c6396babb"
+        },
+        "signed/keyboard/avd-name.txt": {
+          "size": 25,
+          "sha256": "1acf58ead7352f4d1369dedb053e04e9b18a772b8bb0f8353c85849664c6c4f7"
+        },
+        "signed/keyboard/before.json": {
+          "size": 178,
+          "sha256": "02010ca800a1999f4a3981caf4db0aa1afb19067862a1162eb492b93c5b4df71"
+        },
+        "signed/keyboard/input-method-after.txt": {
+          "size": 43036,
+          "sha256": "9fb3dbb4dbe521c040f2dd44461c13aca18aadc08da2b4d456645569ac3e2357"
+        },
+        "signed/keyboard/input-method-before.txt": {
+          "size": 43036,
+          "sha256": "9fb3dbb4dbe521c040f2dd44461c13aca18aadc08da2b4d456645569ac3e2357"
+        },
+        "signed/keyboard/keyboard-precondition.json": {
+          "size": 1423,
+          "sha256": "cddf9062fff5ece212d97923e439bbdc08f0b89d95cdc656d29b706d5299951c"
+        },
+        "signed/keyboard/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "signed/launch.txt": {
+          "size": 166,
+          "sha256": "0c125dc3f898059b224926e50d5ccd9d4a8cb1e9a79a9f73e83e64edfb9280f8"
+        },
+        "signed/manifest.txt": {
+          "size": 80393,
+          "sha256": "9755a217056a857911d49558167de43471bc291803650683c9b2118c1a9ddb1a"
+        },
+        "signed/platform/avd-name.txt": {
+          "size": 25,
+          "sha256": "1acf58ead7352f4d1369dedb053e04e9b18a772b8bb0f8353c85849664c6c4f7"
+        },
+        "signed/platform/avd-config.ini": {
+          "size": 3816,
+          "sha256": "c40b8b0dae699998182121c2af9e9bf3689a35480de042e3225fbd5e849caa81"
+        },
+        "signed/platform/build.prop": {
+          "size": 5281,
+          "sha256": "565447ab254aa5f2b974186471c28d10cfcab25c346470673d9f7b4d3ac0ac0b"
+        },
+        "signed/platform/context.json": {
+          "size": 128,
+          "sha256": "d43c34f95e6d02514e1b81ac2878a4719d9b100b5e8306d8d316cf63d9d53bce"
+        },
+        "signed/platform/image-provenance.json": {
+          "size": 1921,
+          "sha256": "c7fd7a8f676851ef6b04c2bfbd05786b66ea06778c34cf0dd28fb1ca3a438e64"
+        },
+        "signed/platform/package.xml": {
+          "size": 18683,
+          "sha256": "02f7acac4d02d5a2379dac7ec6e5ac52c7a390891782070f822bb6eb803cc58e"
+        },
+        "signed/platform/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "signed/platform/source.properties": {
+          "size": 319,
+          "sha256": "1a6e7c0b326c24c28ba501aa5ada247dd9fb0f087b662865f7bc649991fe74d1"
+        },
+        "signed/process-stop.json": {
+          "size": 101,
+          "sha256": "875bcb0ac6777463ec551b22bbd9e468dc13ff59a50481142c2ad42ec65573f9"
+        },
+        "signed/receipt.json": {
+          "size": 1292,
+          "sha256": "fcf5de2fd5728950fc6afe98a737df7f812a67d10480919bc38708df0d2115aa"
+        },
+        "signed/runtime-errors.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "signed/signature.txt": {
+          "size": 974,
+          "sha256": "b1aeca5b04406b6d7b76a1825f7cb2be19f97d9b922faa579b92d72ab7cd01a0"
+        },
+        "signed/ui-hierarchy-1.json": {
+          "size": 11530,
+          "sha256": "e04ba538758320d0cd17004f626d4e89f6846f9743947bb309dc06581e34d650"
+        },
+        "signed/ui-hierarchy-10.json": {
+          "size": 49300,
+          "sha256": "98fd9e67aaa90ddbb2823ebd6fb7b8f41e29ea9b324e52d770a776170027d562"
+        },
+        "signed/ui-hierarchy-11.json": {
+          "size": 47377,
+          "sha256": "8a14f5a5a3209a1748d7ddf8433362cbc9cd5971f620660e7e47c65fa377eb3a"
+        },
+        "signed/ui-hierarchy-12.json": {
+          "size": 47377,
+          "sha256": "4f23308ab56425beaa1098051215831ae9f3a16cb69a17e00a6e0f7f76274e84"
+        },
+        "signed/ui-hierarchy-13.json": {
+          "size": 47377,
+          "sha256": "ed221fa1e3d0d8b6424b138b6cfc7f448b41df9f080ada1ac804f85ca7119fd7"
+        },
+        "signed/ui-hierarchy-14.json": {
+          "size": 47377,
+          "sha256": "20562cdaf702a39ce6726d40f868ba1f1e3fe3ce06b3b73418a223d120b44ce9"
+        },
+        "signed/ui-hierarchy-15.json": {
+          "size": 47933,
+          "sha256": "d20f0fb4c48a39ceca871bea03b00730ac496d646899738e8001bc9c333ebb24"
+        },
+        "signed/ui-hierarchy-16.json": {
+          "size": 47933,
+          "sha256": "9138f4a7c77b40b84318033ba8420e1752692071d320c8a99ca76f359401e628"
+        },
+        "signed/ui-hierarchy-17.json": {
+          "size": 47932,
+          "sha256": "26d48675d3deb3e61d8fe24633223a100a8607cb3baa3575dc75c6f44d26c56b"
+        },
+        "signed/ui-hierarchy-18.json": {
+          "size": 47932,
+          "sha256": "dbcf7653528bc772d20a95c00eafe2e8c668eef85766d322e879b4784325fcfc"
+        },
+        "signed/ui-hierarchy-19.json": {
+          "size": 47933,
+          "sha256": "82b456805a0906948cec641b59a58469574a969962de2063182dae59f2c01255"
+        },
+        "signed/ui-hierarchy-2.json": {
+          "size": 11531,
+          "sha256": "bca442236c7f5ea8ecbcf754cc28ee189d0c047d24a57c0624e826fef0ca404f"
+        },
+        "signed/ui-hierarchy-20.json": {
+          "size": 47933,
+          "sha256": "e1de17596f34c9048a4fdc2aa8c7b3745beef5d11a386a4102272c3521d229fc"
+        },
+        "signed/ui-hierarchy-21.json": {
+          "size": 47932,
+          "sha256": "926e58dccfa5d7c2c7bb891cb47d24ac0ffff9ed1c3cc0ad7c0ab1606e39e6e6"
+        },
+        "signed/ui-hierarchy-22.json": {
+          "size": 47932,
+          "sha256": "329f746543589e8986c105ff2a1bbddbe235c21ef52dd16d5403d1d2cb4efd28"
+        },
+        "signed/ui-hierarchy-23.json": {
+          "size": 47932,
+          "sha256": "ecb910b7ebf08baeefd9caa6b18ab2ab406d963fc87807dcae91854882041e65"
+        },
+        "signed/ui-hierarchy-24.json": {
+          "size": 47932,
+          "sha256": "0a9c0bc26a579045d42b9a20d52e3e26d3790e3214f79c56208ede081b971020"
+        },
+        "signed/ui-hierarchy-25.json": {
+          "size": 14242,
+          "sha256": "66e6a05cd33de3052f668331c134937f083e59899697506ca0bb445f0e153c4d"
+        },
+        "signed/ui-hierarchy-26.json": {
+          "size": 14242,
+          "sha256": "f83a662790bcbd6ca0799b74e7c940d892c56147e9779191d9d929a5ab8dd87a"
+        },
+        "signed/ui-hierarchy-27.json": {
+          "size": 14243,
+          "sha256": "9fbd7f55f16b81b26ad7356d956e2d473bf0e1e4513a86ecf2689e0a79382eb3"
+        },
+        "signed/ui-hierarchy-28.json": {
+          "size": 10727,
+          "sha256": "3c086f3d76c30b82a592b4d9cde08947beee1d8bd1bdb0065d43946478c2239c"
+        },
+        "signed/ui-hierarchy-29.json": {
+          "size": 10727,
+          "sha256": "96e5a2ae2d667791ac43f2bea1ebb1c62cee2caa73ba9e46f799cd8357b30921"
+        },
+        "signed/ui-hierarchy-30.json": {
+          "size": 10727,
+          "sha256": "506349d9f59160fa614143466d749e620882b528974e6f7e16e452dcd58ad88a"
+        },
+        "signed/ui-hierarchy-3.json": {
+          "size": 11530,
+          "sha256": "3b3635b3f06eed7312a5b211ee25fa18f715739c3d08a9c5723e74d168e226e8"
+        },
+        "signed/ui-hierarchy-31.json": {
+          "size": 10728,
+          "sha256": "ee1c1b8a521f98af8d6c809267eeb061f9e164ba7a4ecefd3c06caf9949b3a3b"
+        },
+        "signed/ui-hierarchy-32.json": {
+          "size": 10728,
+          "sha256": "e065b90a1f6f1b0dc6763e19814d556f1b94c55117c71292917a66e578a9444f"
+        },
+        "signed/ui-hierarchy-33.json": {
+          "size": 14242,
+          "sha256": "f5acb8835a0740c6835703488163ff84e9851eddfbe4055561c3574752529bc4"
+        },
+        "signed/ui-hierarchy-34.json": {
+          "size": 14243,
+          "sha256": "3444214a74752ef1a57a81c074e7d21a99d92f3278c4b33058307d8c2977b85a"
+        },
+        "signed/ui-hierarchy-35.json": {
+          "size": 47933,
+          "sha256": "68cdd2d4945c678d9c002b2f4497903a047bb51ccdd393af3716e241aeec7175"
+        },
+        "signed/ui-hierarchy-36.json": {
+          "size": 47931,
+          "sha256": "0c48c349897415f78647a04e063624182c9f1181c8eb6b12968b0248c1c6ac28"
+        },
+        "signed/ui-hierarchy-37.json": {
+          "size": 47933,
+          "sha256": "8b0c1ca20fce173233a8e3d6f12c3ef83021c644f09e730f10fc5b76f88a9fc3"
+        },
+        "signed/ui-hierarchy-38.json": {
+          "size": 47933,
+          "sha256": "a05ecc647a0d12916f0ebab386969647baae739c5e8424e8d193bc528423a112"
+        },
+        "signed/ui-hierarchy-39.json": {
+          "size": 47933,
+          "sha256": "46e61bee9e7d7686f3f8033de8b3a6cfb145f682d5e8d9d290f40bcfa3cbd35c"
+        },
+        "signed/ui-hierarchy-4.json": {
+          "size": 11531,
+          "sha256": "fa486895af26846aba06f334ec0c5ca3616c5321acf4c7d195c98183bf11db3a"
+        },
+        "signed/ui-hierarchy-40.json": {
+          "size": 47933,
+          "sha256": "607c633c59f284718ebefbd075257fd1844d15e7eebbbbaf4505b8b525a5a680"
+        },
+        "signed/ui-hierarchy-41.json": {
+          "size": 47933,
+          "sha256": "6baaad1644adacd2a2c06f420b9511ff573c6f3bed33b3a079186103d46ec9f7"
+        },
+        "signed/ui-hierarchy-42.json": {
+          "size": 49093,
+          "sha256": "b58758f00b6e21ee1c4ff32edb2f9252cb4a2f44396202d3c3742e7b1cc4f062"
+        },
+        "signed/ui-hierarchy-43.json": {
+          "size": 25023,
+          "sha256": "42c2a2903e54ab7223f540a4825f1843b8b2b01f544dd6a6fde812ed8a248090"
+        },
+        "signed/ui-hierarchy-44.json": {
+          "size": 25023,
+          "sha256": "58812bd01968210642eb8a7c52912d8cb0df1895b7b7cef26409688e48bfcbd8"
+        },
+        "signed/ui-hierarchy-45.json": {
+          "size": 25024,
+          "sha256": "8f712c447d1c958973687323580417b804ab94aa4af543c72fda341b715d9563"
+        },
+        "signed/ui-hierarchy-46.json": {
+          "size": 47931,
+          "sha256": "542ddb4f943e8491dfc42e2e59c1c27d3901e1d28bb7eef251d9372eee3f8507"
+        },
+        "signed/ui-hierarchy-47.json": {
+          "size": 47927,
+          "sha256": "38b95081b981b63bf557057cddcf1e02ebe908efb669b4a9f4ddcb32be1e1b9a"
+        },
+        "signed/ui-hierarchy-48.json": {
+          "size": 47932,
+          "sha256": "f142bec84cbe6bf8e221849467bda43e1a67d082c48d37275d43e167f97507d6"
+        },
+        "signed/ui-hierarchy-49.json": {
+          "size": 47931,
+          "sha256": "54618d2cbd6b57e4c83b414a3229b6daed959c67cd2261ea14404784192b6e0a"
+        },
+        "signed/ui-hierarchy-5.json": {
+          "size": 11530,
+          "sha256": "c1eb98b625c72d81dfbcce21318bb6291377fe26784715fe8386bd64cf573c8c"
+        },
+        "signed/ui-hierarchy-50.json": {
+          "size": 47932,
+          "sha256": "7ee1d8923acf1d481b21a59398765013164d8ab04e8f953fa6ee7351526e757d"
+        },
+        "signed/ui-hierarchy-51.json": {
+          "size": 47933,
+          "sha256": "91fdd6780eac0393eb7f1175c90e7e9d026e030ac08c3939f4daa84314956cd1"
+        },
+        "signed/ui-hierarchy-52.json": {
+          "size": 18137,
+          "sha256": "0fb59503265f8c1249deaabefbebbf3e8b474f5973856ca24474b3f680d93827"
+        },
+        "signed/ui-hierarchy-53.json": {
+          "size": 48527,
+          "sha256": "62561cf99555fd0c84c5bbc2e9bc8d39d514ebbf96dd7b763e84c9f6ccde1cdf"
+        },
+        "signed/ui-hierarchy-54.json": {
+          "size": 48527,
+          "sha256": "8943df9f889b5228da2cedf60682d4b7436e683a71bfd320b6d205e65d106b97"
+        },
+        "signed/ui-hierarchy-55.json": {
+          "size": 48528,
+          "sha256": "0dad2297802a1ded0382294645392b19419fb156ca63f23c75e6f45b8628da27"
+        },
+        "signed/ui-hierarchy-56.json": {
+          "size": 48527,
+          "sha256": "f75f534774977e980121465ee982b3d5deea063b9a41162fa444a1597ea18826"
+        },
+        "signed/ui-hierarchy-57.json": {
+          "size": 48527,
+          "sha256": "ff8dce8ef290d30090a427913f5a67ad9020afbfb4dee41ae9921bdfa09b8533"
+        },
+        "signed/ui-hierarchy-58.json": {
+          "size": 48528,
+          "sha256": "5757d630eea5ec0c954e407c7622c923cd2e91da4153a1a0f1949dbae56115ba"
+        },
+        "signed/ui-hierarchy-59.json": {
+          "size": 48543,
+          "sha256": "5f198948a791c0538543f8ee9e60968d8c5c4ec1d69ffb57aedf8163a6dd3d14"
+        },
+        "signed/ui-hierarchy-6.json": {
+          "size": 11530,
+          "sha256": "6ad8b9d28c786c0e1f55785b8989dcaa6aedef187a5715ac86dc5fbdf9521ec6"
+        },
+        "signed/ui-hierarchy-60.json": {
+          "size": 48544,
+          "sha256": "de72ee38f865a5e827253cfdf22102eb98bd87b2a29f71a00cbdd6c828612f9a"
+        },
+        "signed/ui-hierarchy-61.json": {
+          "size": 48544,
+          "sha256": "aeb067e4894404fc90e75f40c0b83d4b3beb5d642c50a928b4828afeb7cf4d10"
+        },
+        "signed/ui-hierarchy-62.json": {
+          "size": 48543,
+          "sha256": "a41b3dd9da6084a19714f2d64d8e73f0e5b01c0d6b0e78008c4c0346d236c1e4"
+        },
+        "signed/ui-hierarchy-63.json": {
+          "size": 18137,
+          "sha256": "6c2c1f8af185261924051f42ecf77b8562e26cbc2a9d5c56f06e83d5cc7616fe"
+        },
+        "signed/ui-hierarchy-64.json": {
+          "size": 18138,
+          "sha256": "54e480be2d1e8786d3eb1ac80244ce25d12fdc222c3caffcd5921bd353371e1f"
+        },
+        "signed/ui-hierarchy-65.json": {
+          "size": 18137,
+          "sha256": "1d91d8ce0f8bd09372854e1a300138fb253421048d3f30782fb885cf9b833a74"
+        },
+        "signed/ui-hierarchy-66.json": {
+          "size": 47931,
+          "sha256": "eec0952b715c274ca5b4d2a295c64640b074d2516fb6aa4cda8f368223f6ad8b"
+        },
+        "signed/ui-hierarchy-67.json": {
+          "size": 47933,
+          "sha256": "ede147056ab4e79f517ccbae37c96e26cb14eb09744b69c1873c68effa35a418"
+        },
+        "signed/ui-hierarchy-68.json": {
+          "size": 47927,
+          "sha256": "e804cbda7a123050f10e37daaa06c115e4013ae489feffd35c0f82ec41d852b5"
+        },
+        "signed/ui-hierarchy-69.json": {
+          "size": 18137,
+          "sha256": "5ad1e665196b34d59652eb7526945e67330132a8b71b47d80619bf0fa16c4b2f"
+        },
+        "signed/ui-hierarchy-7.json": {
+          "size": 49298,
+          "sha256": "399c6d5278ca757bd5e6934c167858262bd26da5b219e873bbe73ba78c651d80"
+        },
+        "signed/ui-hierarchy-70.json": {
+          "size": 48528,
+          "sha256": "3a5eb82cc5d4f4795ce6f727c69311cc0e4be9f93112aeeccd0fbf6b80bbec83"
+        },
+        "signed/ui-hierarchy-71.json": {
+          "size": 48527,
+          "sha256": "eb6a50475d83e6095622def7ea19bdae56b131bf2f27e8695dcf4b6876ab87bb"
+        },
+        "signed/ui-hierarchy-72.json": {
+          "size": 48527,
+          "sha256": "ef973cad5003687a1a0b9f850f6c7ac5f1f62c2a155c44efb1b2654d146d8821"
+        },
+        "signed/ui-hierarchy-73.json": {
+          "size": 48527,
+          "sha256": "d4ca8d805af859203f0dcd882c9b7d2ce1777625f376334a925bdd2b522ab199"
+        },
+        "signed/ui-hierarchy-74.json": {
+          "size": 48527,
+          "sha256": "f83d67253c6ba92e143ce318e665704c76486886bf1cb0f01bc65c785c0ea620"
+        },
+        "signed/ui-hierarchy-75.json": {
+          "size": 18138,
+          "sha256": "64e0f8d1c1cd8d352468d556202f16e6657b13d0ba3f941a0b338d053d944771"
+        },
+        "signed/ui-hierarchy-76.json": {
+          "size": 18137,
+          "sha256": "a7a4c6402617ec8ea36405ffaf5734cd358427ce036753a0f03d648d03dd921b"
+        },
+        "signed/ui-hierarchy-78.json": {
+          "size": 47933,
+          "sha256": "bfd69c23a4792f0f64151a746a31d39d6d601902bde0de65809951f09cf4beda"
+        },
+        "signed/ui-hierarchy-77.json": {
+          "size": 18137,
+          "sha256": "b6e909e1a625ebbbef2732b60629b829bb91efd9655900d5684ce750f2943ad8"
+        },
+        "signed/ui-hierarchy-8.json": {
+          "size": 49298,
+          "sha256": "845ae5032bef994746cd1900e09d9c205afdcce54ac29854ef1c407314aa9ce9"
+        },
+        "signed/ui-hierarchy-9.json": {
+          "size": 49298,
+          "sha256": "aa6afe46be2b6cd208e53ad0fbf02e9f5792b2bf5e216fc75897fe8e7de2677b"
+        },
+        "signed/upgrade63/after-package.txt": {
+          "size": 10281,
+          "sha256": "9cd7020f4a535a555e9ca1fa63c5b970bc251fe5d2636bf3739d603e596e444f"
+        },
+        "signed/upgrade63/baseline-avatar-skip.json": {
+          "size": 602,
+          "sha256": "0090a4cde6400e70c895fe98563909cd90edb21c7713e07ab825c20161519096"
+        },
+        "signed/upgrade63/baseline-badging.txt": {
+          "size": 6540,
+          "sha256": "56ce739a700265a722fe39b1374c4dec6621612c3f9f8715183190847924fcf9"
+        },
+        "signed/upgrade63/baseline-public.json": {
+          "size": 434,
+          "sha256": "cf967adf21f4a155164c7935fb881a98d49f1c911e2693af91582c90b436fc96"
+        },
+        "signed/upgrade63/baseline-signature.txt": {
+          "size": 974,
+          "sha256": "b1aeca5b04406b6d7b76a1825f7cb2be19f97d9b922faa579b92d72ab7cd01a0"
+        },
+        "signed/upgrade63/before-package.txt": {
+          "size": 9217,
+          "sha256": "3a2a2d5108bd2d7762d031787b5cf4e66222810d11e76c83aba23162cdc7a9be"
+        },
+        "signed/upgrade63/bookmark-opened-address-closed.xml": {
+          "size": 8669,
+          "sha256": "baf3a1e8b656f1eaab9ea193be0ecc51b14e0d007a9bab492d286fcb51e2cd55"
+        },
+        "signed/upgrade63/bookmark-opened-address-focus.xml": {
+          "size": 10877,
+          "sha256": "c71bbc539b614cfaad36ec32b7f869e7babc3d4e6b775ce292ad3ee11b3c6f1d"
+        },
+        "signed/upgrade63/bookmark-opened.png": {
+          "size": 155564,
+          "sha256": "959ff2396c9c83d29f8a841f5eeb8735294d06204e9671458019c27cd7bf99ea"
+        },
+        "signed/upgrade63/bookmark-opened.xml": {
+          "size": 10877,
+          "sha256": "c71bbc539b614cfaad36ec32b7f869e7babc3d4e6b775ce292ad3ee11b3c6f1d"
+        },
+        "signed/upgrade63/boot-dump-1.json": {
+          "size": 95,
+          "sha256": "da7d9df7a29546ef2d7d4759199c98ee3bd010642e2380548110b0774f5097b0"
+        },
+        "signed/upgrade63/boot-dump-2.json": {
+          "size": 95,
+          "sha256": "da5471b34c0c7d1398efea0739071c04547cefed56827f2874d78daf8b491f09"
+        },
+        "signed/upgrade63/boot-dump-3.json": {
+          "size": 95,
+          "sha256": "0e83fbee1c86a73b9b131c697e9a458d00c7a6311975435a27b64c2f800db406"
+        },
+        "signed/upgrade63/boot-home-readiness.json": {
+          "size": 374,
+          "sha256": "83afafe448ed0bc184f7e223613f06c0837e8e948e7ee445d0b416ff69cdbb6f"
+        },
+        "signed/upgrade63/boot-home-restart.txt": {
+          "size": 374,
+          "sha256": "6dcc1ff55a6dcce77a54ac466d7f380ac1f0f8b9378328855087b79419eb57dd"
+        },
+        "signed/upgrade63/boot-last-anr.txt": {
+          "size": 10230,
+          "sha256": "e5ca5fe554c4015576ed09516163a7e256feb402d8280620f8babe8272895e8f"
+        },
+        "signed/upgrade63/boot-launcher-anr.png": {
+          "size": 490156,
+          "sha256": "312b48651f3574923882c6f024de32b79f26277dcbcdcd044df308aeb423eb0f"
+        },
+        "signed/upgrade63/boot-logcat.txt": {
+          "size": 4386706,
+          "sha256": "01ad93d03ba0bc62d168a4cef7dd245f826955f751515e418554d57f617ed930"
+        },
+        "signed/upgrade63/boot-read-1.json": {
+          "size": 4954,
+          "sha256": "cf891d5cb81434c1e4a80d5415cf0018fbf078d1afe941c02459211d4bae4f4e"
+        },
+        "signed/upgrade63/boot-read-2.json": {
+          "size": 11050,
+          "sha256": "2c3af2f719c80a0844f94aed35a8cd29d7e684f3a7e26ef49d164e4497736843"
+        },
+        "signed/upgrade63/boot-read-3.json": {
+          "size": 11050,
+          "sha256": "2c3af2f719c80a0844f94aed35a8cd29d7e684f3a7e26ef49d164e4497736843"
+        },
+        "signed/upgrade63/boot-window-1.xml": {
+          "size": 4458,
+          "sha256": "a69b3f5419a8082cbef21be30aa7fefccb8bc6a203c62ebc0cd57850f37e936d"
+        },
+        "signed/upgrade63/boot-window-2.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "signed/upgrade63/boot-window-3.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "signed/upgrade63/current-window.xml": {
+          "size": 10877,
+          "sha256": "c71bbc539b614cfaad36ec32b7f869e7babc3d4e6b775ce292ad3ee11b3c6f1d"
+        },
+        "signed/upgrade63/device-display.txt": {
+          "size": 47,
+          "sha256": "925449c6b316d88de96b075ab0f867bebf11df5c6e89e79b3b03ed55eb04b1a9"
+        },
+        "signed/upgrade63/emulator-ready.json": {
+          "size": 60,
+          "sha256": "640120990b495f38849b25209c2c4c017f01c8098a101ea8aabc7a4a05367d56"
+        },
+        "signed/upgrade63/expectation.json": {
+          "size": 716,
+          "sha256": "f6c6a9d7453ca3fef7251af30e1b2a1f22713e65ea2dca6b68acb9a320202401"
+        },
+        "signed/upgrade63/http.json": {
+          "size": 5329,
+          "sha256": "9fcd5777176bd4fd404af02359c214c43d1c8b90b1189dc947d088b4fa31310d"
+        },
+        "signed/upgrade63/initial-packages.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "signed/upgrade63/install63.txt": {
+          "size": 189,
+          "sha256": "49ce4d445a2424c58d2e01b0a0fd51f1a5dc4149b2095b648857948f09b47cb1"
+        },
+        "signed/upgrade63/install64-over63.txt": {
+          "size": 183,
+          "sha256": "5f5c497448a1e5d0926db237406c92b646b42b09b401118e604b1a194fc079f6"
+        },
+        "signed/upgrade63/installed63-apk.json": {
+          "size": 104,
+          "sha256": "895d9c99888c6fdec7891d557c10509a70ba1aa296212c1a69182950b2bad1cd"
+        },
+        "signed/upgrade63/installed64-apk.json": {
+          "size": 104,
+          "sha256": "4016f7d689fe0257c6fc38fe8799b9f734ef9b38016b8bc5f4050e1c9bc9c28f"
+        },
+        "signed/upgrade63/keyboard/after.json": {
+          "size": 178,
+          "sha256": "6d3c71e0ddc1c936e5a5d8df2993f4cbaff1eeab6403bdbf98d7e67c6396babb"
+        },
+        "signed/upgrade63/keyboard/avd-name.txt": {
+          "size": 26,
+          "sha256": "00bb71d5a3762584e9d432641831fbdccf2fd90620cf3ef4696c553ea3d47eb7"
+        },
+        "signed/upgrade63/keyboard/before.json": {
+          "size": 178,
+          "sha256": "02010ca800a1999f4a3981caf4db0aa1afb19067862a1162eb492b93c5b4df71"
+        },
+        "signed/upgrade63/keyboard/input-method-after.txt": {
+          "size": 43873,
+          "sha256": "d4060cab4922709fd5a46034ce923710e16a620815d255d14dc75267a7ad715e"
+        },
+        "signed/upgrade63/keyboard/input-method-before.txt": {
+          "size": 43873,
+          "sha256": "d4060cab4922709fd5a46034ce923710e16a620815d255d14dc75267a7ad715e"
+        },
+        "signed/upgrade63/keyboard/keyboard-precondition.json": {
+          "size": 1424,
+          "sha256": "7d321f6ef3641444971848a62e3cfbf02fb68e10d81bab73d4d2744458daa36a"
+        },
+        "signed/upgrade63/keyboard/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "signed/upgrade63/launch64.txt": {
+          "size": 166,
+          "sha256": "9e58bf5728ee87bd701116e1863a3e7b9d51fef3e77280a2b5f72aeb8b77630b"
+        },
+        "signed/upgrade63/launch60.txt": {
+          "size": 166,
+          "sha256": "018a3f7e1d43534eb0940e0d7b74ef5c4a43bb48a80b534720ed3806336f12df"
+        },
+        "signed/upgrade63/menu-source.xml": {
+          "size": 10536,
+          "sha256": "987e86d355f52506db06cb2bc221ed64a858fba0a48339f60828284a31f611e5"
+        },
+        "signed/upgrade63/new-appearance.png": {
+          "size": 146988,
+          "sha256": "b79d8d74a3716476b46b3b2ad8fceaa461b3fa8ecd3c215a021cc9cf24852c7d"
+        },
+        "signed/upgrade63/new-appearance.xml": {
+          "size": 18433,
+          "sha256": "605b5acf20309d9d1efd88763f27ed412f0849b825c02193aab02fbfcd100401"
+        },
+        "signed/upgrade63/new-bookmarks.png": {
+          "size": 122401,
+          "sha256": "82ebcabe09ae750c00b9c59e8f48043dabc33a025df3643be52954f638545b9a"
+        },
+        "signed/upgrade63/new-bookmarks.xml": {
+          "size": 9958,
+          "sha256": "e5cbbf0719b13aeb17c7194722c89d2f535c93a61a264a4b14bbd3b779b2b0a4"
+        },
+        "signed/upgrade63/new-home-address-closed.xml": {
+          "size": 10494,
+          "sha256": "7cc939caff5bfa2e44240bb43526e4a7b8dc42ecdb22540cd06dce1746ab5192"
+        },
+        "signed/upgrade63/new-home-address-focus.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/new-home.png": {
+          "size": 152322,
+          "sha256": "60651017b7be683278beb627e94f7eb067bd74f738c20c31e6e156d22d25a14b"
+        },
+        "signed/upgrade63/new-restored-home-address-closed.xml": {
+          "size": 10494,
+          "sha256": "7cc939caff5bfa2e44240bb43526e4a7b8dc42ecdb22540cd06dce1746ab5192"
+        },
+        "signed/upgrade63/new-home.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/new-restored-home-address-focus.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/new-restored-home.png": {
+          "size": 152222,
+          "sha256": "1b671b87bf3789abc86c37ffa4cde2a634ebd01254940f8ab96cb6547a7c7c78"
+        },
+        "signed/upgrade63/new-restored-home.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/new-windows.png": {
+          "size": 128828,
+          "sha256": "ca792b0599678221bc6ea4c0a030989f643101c496f8af75c7a6c73ddf127bea"
+        },
+        "signed/upgrade63/new-windows.xml": {
+          "size": 46801,
+          "sha256": "c6e1cd7f591850a2d6de6050fab2ed036ce6beb9d9f463493a403fb67222ebdd"
+        },
+        "signed/upgrade63/old-appearance.png": {
+          "size": 421227,
+          "sha256": "fafb034f541c86eb6dce1c55b89a8ecb06ce361f9b345049043ed4703ce6a227"
+        },
+        "signed/upgrade63/old-appearance.xml": {
+          "size": 18110,
+          "sha256": "253b696c56ef225aee3bfb800c0101fdb6212c6ef97cdf7f88c716ec4b7beac1"
+        },
+        "signed/upgrade63/old-avatar-offer.png": {
+          "size": 793293,
+          "sha256": "2e5151f3746ca6719356c66a0ef50522ce057c9be5d39b70eeb168d511ef84b2"
+        },
+        "signed/upgrade63/old-avatar-offer.xml": {
+          "size": 38581,
+          "sha256": "1e1d087ae5255d29af9dd2c87cbbc7f49cf200669a16836ddcd794a23f51d0e3"
+        },
+        "signed/upgrade63/old-bookmarks.png": {
+          "size": 378792,
+          "sha256": "99d3e9f3a690b25090082e57d0f380ccedcf02f7a62232f2dd353487bc84159d"
+        },
+        "signed/upgrade63/old-bookmarks.xml": {
+          "size": 8899,
+          "sha256": "afd6c60b5c3599f224fa9250cbe2b4380f836e16554d991a76d95bc502374ff9"
+        },
+        "signed/upgrade63/old-language-choice.xml": {
+          "size": 18110,
+          "sha256": "253b696c56ef225aee3bfb800c0101fdb6212c6ef97cdf7f88c716ec4b7beac1"
+        },
+        "signed/upgrade63/old-onboarded-home.png": {
+          "size": 124562,
+          "sha256": "ace5dba4694e94b62b1cc88586770d362fe9ec4a2f622b295272d4762d295b60"
+        },
+        "signed/upgrade63/old-onboarded-home.xml": {
+          "size": 43438,
+          "sha256": "8524309c1af7cc1fea0e78836364bb86721f2854e305c8fe4b80ffec31844dab"
+        },
+        "signed/upgrade63/old-welcome-choice.png": {
+          "size": 139210,
+          "sha256": "312367f8a7c6ee152030931c6598469493c47fe774dad346525cfea64215124d"
+        },
+        "signed/upgrade63/old-welcome-choice.xml": {
+          "size": 9774,
+          "sha256": "2bf5e19fe6ebada1baecbc5005124f6e0e4f25f74476125ba7b76176a9f33c5f"
+        },
+        "signed/upgrade63/old-welcome.png": {
+          "size": 139210,
+          "sha256": "312367f8a7c6ee152030931c6598469493c47fe774dad346525cfea64215124d"
+        },
+        "signed/upgrade63/old-welcome.xml": {
+          "size": 9774,
+          "sha256": "2bf5e19fe6ebada1baecbc5005124f6e0e4f25f74476125ba7b76176a9f33c5f"
+        },
+        "signed/upgrade63/old-windows.png": {
+          "size": 314070,
+          "sha256": "80e2a2bff83c278184fecc1ccdf1c869d64defcac391c4f63fb4efb22ce330c7"
+        },
+        "signed/upgrade63/old-windows.xml": {
+          "size": 26055,
+          "sha256": "827206e0dfeea2fa01c9379ac49c8811d613d9e7646862642e7c4ddae8d9e2ad"
+        },
+        "signed/upgrade63/platform/avd-config.ini": {
+          "size": 3816,
+          "sha256": "c40b8b0dae699998182121c2af9e9bf3689a35480de042e3225fbd5e849caa81"
+        },
+        "signed/upgrade63/platform/avd-name.txt": {
+          "size": 26,
+          "sha256": "00bb71d5a3762584e9d432641831fbdccf2fd90620cf3ef4696c553ea3d47eb7"
+        },
+        "signed/upgrade63/platform/build.prop": {
+          "size": 5281,
+          "sha256": "565447ab254aa5f2b974186471c28d10cfcab25c346470673d9f7b4d3ac0ac0b"
+        },
+        "signed/upgrade63/platform/image-provenance.json": {
+          "size": 1922,
+          "sha256": "581464a636f7fd7b950c8dbc55873fafaaf4b7c3fbe395f4d51b11c0db80c1a0"
+        },
+        "signed/upgrade63/platform/context.json": {
+          "size": 129,
+          "sha256": "3404ec45c4b873290e82e2981064726cfa722872c3bc73cde0754b3cf0178754"
+        },
+        "signed/upgrade63/platform/package.xml": {
+          "size": 18683,
+          "sha256": "02f7acac4d02d5a2379dac7ec6e5ac52c7a390891782070f822bb6eb803cc58e"
+        },
+        "signed/upgrade63/platform/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "signed/upgrade63/platform/source.properties": {
+          "size": 319,
+          "sha256": "1a6e7c0b326c24c28ba501aa5ada247dd9fb0f087b662865f7bc649991fe74d1"
+        },
+        "signed/upgrade63/process-stop.json": {
+          "size": 101,
+          "sha256": "1a711e668be1460a5db9b6e13f22b35baa0035950867c68e53b2277feb81ba15"
+        },
+        "signed/upgrade63/receipt.json": {
+          "size": 1978,
+          "sha256": "fcba2a9150aed89da2e7e0e7ff5897524de7af16da115eb79f82816a0c95b1fe"
+        },
+        "signed/upgrade63/restored-a-address-closed.xml": {
+          "size": 10494,
+          "sha256": "b5e24530a3766fa2783ecb433af7b691f72446f63bbb63743eb0c9eb574e3e1c"
+        },
+        "signed/upgrade63/restored-a-address-focus.xml": {
+          "size": 10877,
+          "sha256": "c71bbc539b614cfaad36ec32b7f869e7babc3d4e6b775ce292ad3ee11b3c6f1d"
+        },
+        "signed/upgrade63/restored-a.png": {
+          "size": 155351,
+          "sha256": "1db2fa745ba6fc6bc6b9625af90dc66d344b4e8d18ae1a0397135c1cfd176bae"
+        },
+        "signed/upgrade63/restored-b-address-closed.xml": {
+          "size": 10494,
+          "sha256": "7cc939caff5bfa2e44240bb43526e4a7b8dc42ecdb22540cd06dce1746ab5192"
+        },
+        "signed/upgrade63/restored-a.xml": {
+          "size": 10877,
+          "sha256": "c71bbc539b614cfaad36ec32b7f869e7babc3d4e6b775ce292ad3ee11b3c6f1d"
+        },
+        "signed/upgrade63/restored-b-address-focus.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/restored-b.png": {
+          "size": 152912,
+          "sha256": "e8b2c228f94850ffb1fbadfdff5ab3f818c5debf6030a1669d43ec7800c99045"
+        },
+        "signed/upgrade63/restored-b.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/runtime-errors.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "signed/upgrade63/seed-a.png": {
+          "size": 107440,
+          "sha256": "57cced2ddd3726b3ee6118d271fa136a506497f3d5f38eda5831e3ac2f093507"
+        },
+        "signed/upgrade63/seed-a.xml": {
+          "size": 10536,
+          "sha256": "a615715fd23cb0c6311de7ec9c3f5d38275a604e7acaef959f7635266a73a791"
+        },
+        "signed/upgrade63/seed-b.png": {
+          "size": 105262,
+          "sha256": "fbf8a8cec252fb2d44bd69343fa70a182bdd8097ef1f445c679926305a0890f3"
+        },
+        "signed/upgrade63/seed-b.xml": {
+          "size": 10536,
+          "sha256": "987e86d355f52506db06cb2bc221ed64a858fba0a48339f60828284a31f611e5"
+        },
+        "signed/upgrade63/seed-input-a-1.xml": {
+          "size": 43438,
+          "sha256": "8524309c1af7cc1fea0e78836364bb86721f2854e305c8fe4b80ffec31844dab"
+        },
+        "signed/upgrade63/seed-input-a-10.xml": {
+          "size": 19463,
+          "sha256": "17a93925912fb23856ea81f8d542bffac2fa59f3631987aa02ca19412d7937da"
+        },
+        "signed/upgrade63/seed-input-a-11.xml": {
+          "size": 19467,
+          "sha256": "2f4da1ae9d4393cd005ffc102a85cea7d8c8c35887d60766f21bc2214ccd4e83"
+        },
+        "signed/upgrade63/seed-input-a-12.xml": {
+          "size": 19471,
+          "sha256": "312425e401f1523e84391549ee52d0b363f2185846ef85f64749dd687d91d6be"
+        },
+        "signed/upgrade63/seed-input-a-13.xml": {
+          "size": 19475,
+          "sha256": "25e09907a3a2ac198d61f89740520781b9554fc69a3308586d12285ac6951900"
+        },
+        "signed/upgrade63/seed-input-a-14.xml": {
+          "size": 19479,
+          "sha256": "d8a304c520730ce0fde3610ad3c357f4b3b6b84e9782431fdcbb15ed4e7422dc"
+        },
+        "signed/upgrade63/seed-input-a-15.xml": {
+          "size": 19483,
+          "sha256": "a87ce9b497ff6590ab219ee19e0b334c346d2e9eec6f31fe971b818c9e704c82"
+        },
+        "signed/upgrade63/seed-input-a-16.xml": {
+          "size": 19487,
+          "sha256": "da5ea831c9511c0c7bfefb60db5e97d3aebdfa4193bd874a03123f30d4789917"
+        },
+        "signed/upgrade63/seed-input-a-17.xml": {
+          "size": 19491,
+          "sha256": "2ee73c41efb08a35ffa0e39f69577e42b2fafc99d18384b91c0d9d3b70faf63a"
+        },
+        "signed/upgrade63/seed-input-a-18.xml": {
+          "size": 19492,
+          "sha256": "25a28490a0606a7d08c3f07ebb6590afb5a94d65def5a095653d660ff6bf5cc6"
+        },
+        "signed/upgrade63/seed-input-a-19.xml": {
+          "size": 19492,
+          "sha256": "25a28490a0606a7d08c3f07ebb6590afb5a94d65def5a095653d660ff6bf5cc6"
+        },
+        "signed/upgrade63/seed-input-a-2.xml": {
+          "size": 43426,
+          "sha256": "192f26a8a7224769c97248701c08632e55729826663c0d50b670ac232cbfed69"
+        },
+        "signed/upgrade63/seed-input-a-20.xml": {
+          "size": 19492,
+          "sha256": "25a28490a0606a7d08c3f07ebb6590afb5a94d65def5a095653d660ff6bf5cc6"
+        },
+        "signed/upgrade63/seed-input-a-3.xml": {
+          "size": 19801,
+          "sha256": "19d5ec212ea0bb5a905affe198a04629894fb992017baca311d512eee4232d41"
+        },
+        "signed/upgrade63/seed-input-a-5.xml": {
+          "size": 19443,
+          "sha256": "2b5921ffbc5896eca3a46cc1dd72b60053520ff6c8c736c6b8a4192a2d818648"
+        },
+        "signed/upgrade63/seed-input-a-4.xml": {
+          "size": 24716,
+          "sha256": "e3d928ce837c26675cc83a1780d28cfeb75f242836bd26ba62a098963373a89a"
+        },
+        "signed/upgrade63/seed-input-a-6.xml": {
+          "size": 19447,
+          "sha256": "a75c3feef23fb71ff9da26b0d6d65664826152eccd9c318fd19a52f824dfa4e6"
+        },
+        "signed/upgrade63/seed-input-a-7.xml": {
+          "size": 19451,
+          "sha256": "21b26e26c5315cf52cf52a3c11426a2d8a579c343953845cd2f0cc620bbc886f"
+        },
+        "signed/upgrade63/seed-input-a-8.xml": {
+          "size": 19455,
+          "sha256": "6d3691d1252d513c2e8d7af94ed0c02f62e592a68414468c76b59802d0092d23"
+        },
+        "signed/upgrade63/seed-input-a-9.xml": {
+          "size": 19459,
+          "sha256": "85b03234de9ca87006841013828d36385a9b35708d9f50e49fa8c8ca86667300"
+        },
+        "signed/upgrade63/seed-input-a.json": {
+          "size": 17378,
+          "sha256": "2eac75658312de00878bbf6785cef83c558803592b09d7302954d9a366865024"
+        },
+        "signed/upgrade63/seed-input-b-1.xml": {
+          "size": 45675,
+          "sha256": "bdfe8ba672919f666f0a930e0cabf13031bbd634c46dedc56f669c3a87f9f490"
+        },
+        "signed/upgrade63/seed-input-b-10.xml": {
+          "size": 21700,
+          "sha256": "00639caa49126652f9375238f7f7b62f699d2b5dd8a951c4ad1f8392959981bb"
+        },
+        "signed/upgrade63/seed-input-b-11.xml": {
+          "size": 21704,
+          "sha256": "c083420bc67c00620643ff3a9b6bc82f2d371751f55f2ae8db9fea38711810f8"
+        },
+        "signed/upgrade63/seed-input-b-12.xml": {
+          "size": 21708,
+          "sha256": "56c6ebf275cdf7a6b44f21bbb4e49029807a61d99424192358922c4cf86baf21"
+        },
+        "signed/upgrade63/seed-input-b-13.xml": {
+          "size": 21712,
+          "sha256": "3afe2726837250822441b64ef606d13fef9b3cf4191790bae8c7dc24142021b5"
+        },
+        "signed/upgrade63/seed-input-b-14.xml": {
+          "size": 21716,
+          "sha256": "aa0c8050dc87c0b10d4b79319c4590a32688b9b79446e5a5764aaab0301ed639"
+        },
+        "signed/upgrade63/seed-input-b-15.xml": {
+          "size": 21720,
+          "sha256": "57f96fcf5d7cdb8373050cc53dc7746276b610a737632ba8a1fa157f9bf98f13"
+        },
+        "signed/upgrade63/seed-input-b-16.xml": {
+          "size": 21724,
+          "sha256": "58bb3b59e9047c68d67cc24d308d5526423e00331f1de3e837b0518244820d11"
+        },
+        "signed/upgrade63/seed-input-b-17.xml": {
+          "size": 21728,
+          "sha256": "4b613eecc4d0e1288e2f5234f8c22b10872b366a67ca5e2983df87e8ac5d0959"
+        },
+        "signed/upgrade63/seed-input-b-18.xml": {
+          "size": 21729,
+          "sha256": "5a51b523c208019f3a2e9db9bafad728a2701f5ff3c971ba51de766fbfe748ca"
+        },
+        "signed/upgrade63/seed-input-b-19.xml": {
+          "size": 21729,
+          "sha256": "5a51b523c208019f3a2e9db9bafad728a2701f5ff3c971ba51de766fbfe748ca"
+        },
+        "signed/upgrade63/seed-input-b-2.xml": {
+          "size": 22038,
+          "sha256": "b012986b94cc2662068874497146db404e03e9d51cb1380634a2d6cf511e1fc9"
+        },
+        "signed/upgrade63/seed-input-b-20.xml": {
+          "size": 21729,
+          "sha256": "5a51b523c208019f3a2e9db9bafad728a2701f5ff3c971ba51de766fbfe748ca"
+        },
+        "signed/upgrade63/seed-input-b-3.xml": {
+          "size": 22038,
+          "sha256": "b012986b94cc2662068874497146db404e03e9d51cb1380634a2d6cf511e1fc9"
+        },
+        "signed/upgrade63/seed-input-b-4.xml": {
+          "size": 26953,
+          "sha256": "db5e9dff894ed4bee50b0731f2c443840ab692d714757ca85490c63a2eccfbaa"
+        },
+        "signed/upgrade63/seed-input-b-6.xml": {
+          "size": 21684,
+          "sha256": "a24a3a39085d35c2856cc1bda2f52ed2afd7ab10c7a484b9eb596d8fd6f9e7c7"
+        },
+        "signed/upgrade63/seed-input-b-5.xml": {
+          "size": 21680,
+          "sha256": "79925ec40de21eded6d9fd12b678fa9e8073d821a2cbfce01089f7ae66fb7cd7"
+        },
+        "signed/upgrade63/seed-input-b-7.xml": {
+          "size": 21688,
+          "sha256": "dea86b408425c0e67325a5ac85d4d0a1424dbb1cf37af023ecaa5c95cc32f764"
+        },
+        "signed/upgrade63/seed-input-b-8.xml": {
+          "size": 21692,
+          "sha256": "93ffe26884b467ef157eab9cd404914b3c1c601ccf5d53da74dbf463971a36fe"
+        },
+        "signed/upgrade63/seed-input-b-9.xml": {
+          "size": 21696,
+          "sha256": "ed925288ed5be9ca021d1e6521203e82c9493941e1d36b64e168831098f00269"
+        },
+        "signed/upgrade63/seed-input-b.json": {
+          "size": 17417,
+          "sha256": "4e5075c5ca3609f179f4c7e52bf19fb19f3a9e1744ce91b48f207a307e8026b1"
+        },
+        "signed/upgrade63/selected-b-address-focus.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/selected-b-address-closed.xml": {
+          "size": 10494,
+          "sha256": "7cc939caff5bfa2e44240bb43526e4a7b8dc42ecdb22540cd06dce1746ab5192"
+        },
+        "signed/upgrade63/selected-b.xml": {
+          "size": 10877,
+          "sha256": "ecd8a3628a5a3bb73dc39a58e0333c98d6a578bd70e080d69c447734f7f2e062"
+        },
+        "signed/upgrade63/served/1.html": {
+          "size": 1162,
+          "sha256": "2b3e325747ba22d2d62ba4ddb1d93ea113f90b9db319a656bad8293374b4590e"
+        },
+        "signed/upgrade63/served/10.html": {
+          "size": 1091,
+          "sha256": "675e74230c470b9bcf1595b3f8dc92717fcf42e57c0b6ff3be751ee0d01dfdb3"
+        },
+        "signed/upgrade63/served/3.html": {
+          "size": 1162,
+          "sha256": "4e55c1128470e482257b9097cf14b29f90ac7940b0a1070931ef0c6dd394590d"
+        },
+        "signed/upgrade63/served/6.html": {
+          "size": 1091,
+          "sha256": "a2704bf1110cec53ad8833ab1d804c0671b254e29c3ae9f9127652a2a385741b"
+        },
+        "signed/upgrade63/served/12.html": {
+          "size": 1091,
+          "sha256": "0f208ae22be50a63d26c80d83b97cabee936fcde131e2a60ed5f8e39f146ec44"
+        },
+        "signed/upgrade63/served/8.html": {
+          "size": 1091,
+          "sha256": "6a5c5d55f103766f6e79dff47b7d229ceee726fa72fd7c1730f3f893d557d59d"
+        },
+        "signed/upgrade63/ui-hierarchy-1.json": {
+          "size": 11515,
+          "sha256": "70cf4bd70b177f6f68900247fb7b0c6a8b36247664da55e40038f64e3266a1ff"
+        },
+        "signed/upgrade63/ui-hierarchy-10.json": {
+          "size": 48753,
+          "sha256": "e485235e536290e3b5c0f734f0613e7ee9cae4d7b24571bc09d79da13e445f1e"
+        },
+        "signed/upgrade63/ui-hierarchy-100.json": {
+          "size": 12315,
+          "sha256": "ab007c3d32335a839ae6d53f478a93e9bf98321bbd27709bb428e1f2e3c09680"
+        },
+        "signed/upgrade63/ui-hierarchy-102.json": {
+          "size": 12736,
+          "sha256": "3d51be946895532f3686e84cd1c16ee54766f24ca77d35deedaf202944952d02"
+        },
+        "signed/upgrade63/ui-hierarchy-101.json": {
+          "size": 12736,
+          "sha256": "59a63ca14eca43ff786fb1b073b11948f395dc98163c886a189f8bd9263288f9"
+        },
+        "signed/upgrade63/ui-hierarchy-103.json": {
+          "size": 12736,
+          "sha256": "a055f41b1c9dc37cae47be9184cc28741405fa586fd554a065eefc92929f3bc1"
+        },
+        "signed/upgrade63/ui-hierarchy-104.json": {
+          "size": 12315,
+          "sha256": "0984b92324ad5e24cd77f6d6fef00318d2ca05910495d3efe75e41e8364f222b"
+        },
+        "signed/upgrade63/ui-hierarchy-105.json": {
+          "size": 12315,
+          "sha256": "b58fbc0035263f711a8c79546edaf59d60440cfbab73aebf8b1a497883ed40b0"
+        },
+        "signed/upgrade63/ui-hierarchy-106.json": {
+          "size": 52460,
+          "sha256": "c6b5d8b7edf4726cff4e1f7c32372979e64135dbf992de717609cd4761d260a0"
+        },
+        "signed/upgrade63/ui-hierarchy-107.json": {
+          "size": 12315,
+          "sha256": "cf2683dca5cbb5b64a9e51f47f0db48584e80daeab890852d727c1a223394899"
+        },
+        "signed/upgrade63/ui-hierarchy-108.json": {
+          "size": 12736,
+          "sha256": "a0b0f72b0913dd3fc99c3816084011c1b96eb4dff95545f2461633c1a6b9d170"
+        },
+        "signed/upgrade63/ui-hierarchy-109.json": {
+          "size": 12736,
+          "sha256": "05a187b80736a73ecb5501467e2ed744e995c201de1bde298b9454509f16afd4"
+        },
+        "signed/upgrade63/ui-hierarchy-110.json": {
+          "size": 12736,
+          "sha256": "5b71016917509b82904b1cc43f44dbf1b90e24503b33efce2904fc7f90e35697"
+        },
+        "signed/upgrade63/ui-hierarchy-11.json": {
+          "size": 48753,
+          "sha256": "d9f258ac73dca50e7fcce16885d76b0feb96dff8c15d776a70b70eac52375d33"
+        },
+        "signed/upgrade63/ui-hierarchy-111.json": {
+          "size": 12315,
+          "sha256": "0fad19a6ca8f56186f4333f57f7f4481d13c6006cbfa75dfd3f7a144ad2e8ccb"
+        },
+        "signed/upgrade63/ui-hierarchy-112.json": {
+          "size": 12315,
+          "sha256": "05ce7b7eec84474723729227881b4f273d0a0f170c97a6dc881ef9e96b297cdc"
+        },
+        "signed/upgrade63/ui-hierarchy-113.json": {
+          "size": 18072,
+          "sha256": "4156b731aad04ada9892e0797f9d7045bddd09b2eb226e0b36460f3a26ad9bbe"
+        },
+        "signed/upgrade63/ui-hierarchy-114.json": {
+          "size": 12315,
+          "sha256": "d95f1cc24d2987869fb4edc0df172f2c2302e0efd48c19c47a823f9f26b24b49"
+        },
+        "signed/upgrade63/ui-hierarchy-115.json": {
+          "size": 12315,
+          "sha256": "e0b56eb7865e25cb0e97238b875164b660e34e0ea7016ce610c10d9df68e472e"
+        },
+        "signed/upgrade63/ui-hierarchy-116.json": {
+          "size": 12736,
+          "sha256": "d07bc2cd233a89dcb5582f0c08b057d578a6d702607671981c7df3a257fd8ba0"
+        },
+        "signed/upgrade63/ui-hierarchy-117.json": {
+          "size": 12736,
+          "sha256": "6888cce2e846abf4499a203f84a45b89e43301e317e086520e1d08d0575d65fd"
+        },
+        "signed/upgrade63/ui-hierarchy-118.json": {
+          "size": 12736,
+          "sha256": "7892da8a64079cbe1bf6503ca09641e9665fbc276117f76c3e430a3267c14e95"
+        },
+        "signed/upgrade63/ui-hierarchy-119.json": {
+          "size": 12315,
+          "sha256": "77bfc980487e8cb85ada00c523affd6d6273c5e477ad9f3eda237f7f1cbdb3a2"
+        },
+        "signed/upgrade63/ui-hierarchy-12.json": {
+          "size": 48753,
+          "sha256": "14b6648ef6125db1d1c426500b42c3c73583f66ec677f139bae6cde05c08cbf3"
+        },
+        "signed/upgrade63/ui-hierarchy-120.json": {
+          "size": 12315,
+          "sha256": "ae58e9979fda0a33e205102eaf3e5e8ffd36922f03d8203e58e8da1612606a6d"
+        },
+        "signed/upgrade63/ui-hierarchy-121.json": {
+          "size": 52460,
+          "sha256": "b6fe65c59ae191d626d5d7ad1c88b30462cc378c23a512a3d8e784a7cec5d5f6"
+        },
+        "signed/upgrade63/ui-hierarchy-122.json": {
+          "size": 14229,
+          "sha256": "0e940d29561443399aeaa7e711d9530e498f4a2b96b795f52ab3c9658cfc186c"
+        },
+        "signed/upgrade63/ui-hierarchy-123.json": {
+          "size": 21136,
+          "sha256": "62200b4e24246215e4e9ac974c49b5d04ebcb8811271354365598125fcdef9db"
+        },
+        "signed/upgrade63/ui-hierarchy-124.json": {
+          "size": 21136,
+          "sha256": "5cb78de594450e167e37b9d2609a0d3b41a48bd6a497d1cfb7f24c64f7fc0839"
+        },
+        "signed/upgrade63/ui-hierarchy-125.json": {
+          "size": 52460,
+          "sha256": "01950617c5809f745a3f5ac1028e31d66d3a4f2572264b790cd9a76232932bdc"
+        },
+        "signed/upgrade63/ui-hierarchy-126.json": {
+          "size": 14987,
+          "sha256": "fe0bf3fa3ccbe30cc1237928613402425b70b26586adeac611c3f4eb755dfe78"
+        },
+        "signed/upgrade63/ui-hierarchy-127.json": {
+          "size": 11778,
+          "sha256": "4769cb67e5985fab6a0f4e1e4801535fd5cbe48f959ff9c8341011994712f69a"
+        },
+        "signed/upgrade63/ui-hierarchy-128.json": {
+          "size": 11743,
+          "sha256": "14e6fa1b16c92abe5a2b9cb951dcee92046ed1c5b18c17ce7941d57fc17c7375"
+        },
+        "signed/upgrade63/ui-hierarchy-129.json": {
+          "size": 12315,
+          "sha256": "87febd40d15f9f02c169e150aca2fe5d043bb94b04e409e422aa0f37dbdf6747"
+        },
+        "signed/upgrade63/ui-hierarchy-13.json": {
+          "size": 23910,
+          "sha256": "0a17cd5442a94863620fad2a43168099b8f05dffecb1db056492566bb245f12e"
+        },
+        "signed/upgrade63/ui-hierarchy-130.json": {
+          "size": 12315,
+          "sha256": "a8f02dfc136e31034d5748a5d1dec8432b3039ff86f56f82549e2e6e686d92cb"
+        },
+        "signed/upgrade63/ui-hierarchy-131.json": {
+          "size": 12736,
+          "sha256": "6d8e9552ac8fa5dea72237d4fa2a5021a40e941a7fca64231e15ab8d6a457458"
+        },
+        "signed/upgrade63/ui-hierarchy-132.json": {
+          "size": 12736,
+          "sha256": "a8826b2d76b217586ae48e97c79fbf3898e58f880ba4b93b9ae7229d7a194cdd"
+        },
+        "signed/upgrade63/ui-hierarchy-133.json": {
+          "size": 12736,
+          "sha256": "dbedb619782d5de139e596184fb95e05dc29cde42948571a4c5ea0c91831598b"
+        },
+        "signed/upgrade63/ui-hierarchy-134.json": {
+          "size": 10300,
+          "sha256": "16e60b322448aea393ad7b7d45dfd72293008ab1f51d58594a2694c17b369617"
+        },
+        "signed/upgrade63/ui-hierarchy-14.json": {
+          "size": 20731,
+          "sha256": "0a2d0b9ceb6507b0c977d4240bf1315b0b28a9271b0760dccf678dec6753374a"
+        },
+        "signed/upgrade63/ui-hierarchy-15.json": {
+          "size": 20731,
+          "sha256": "bf6b05d18c5f18d009bc67acba1189633039f8cbe27daf0b2647878d3480bbff"
+        },
+        "signed/upgrade63/ui-hierarchy-17.json": {
+          "size": 20731,
+          "sha256": "007d5782390773f967d27d76c76de2e0c4d9aba9582de5cebfb88ef9ad9e9fd7"
+        },
+        "signed/upgrade63/ui-hierarchy-16.json": {
+          "size": 20731,
+          "sha256": "1adb8a8d129b45d666dff8031e34dee46726f15fec725fef6001e20a4b7d52a9"
+        },
+        "signed/upgrade63/ui-hierarchy-18.json": {
+          "size": 48753,
+          "sha256": "8593e53532f221b8749cf87d3de12c1b21e7e6bc11d15f9b01094a93d59549fd"
+        },
+        "signed/upgrade63/ui-hierarchy-19.json": {
+          "size": 48741,
+          "sha256": "a02b34f88d50e2ffd677db69113e19b9e3d67d0d696819e110fe532340cdfaa6"
+        },
+        "signed/upgrade63/ui-hierarchy-2.json": {
+          "size": 11515,
+          "sha256": "38a179d96726f1f5b51b3557fcb1c910542c757cdf8977228132b9e92096b243"
+        },
+        "signed/upgrade63/ui-hierarchy-20.json": {
+          "size": 22608,
+          "sha256": "72aeff5f2f0a869fea1730118fe00ea7fd661b9caee8ed153293d7ed158bf451"
+        },
+        "signed/upgrade63/ui-hierarchy-21.json": {
+          "size": 28055,
+          "sha256": "d750322c84974ee6f3fb3c8a3086dae48e9791063912cdf9fac5d42cc50353ca"
+        },
+        "signed/upgrade63/ui-hierarchy-22.json": {
+          "size": 22212,
+          "sha256": "15a82349c8bbd0f1cfa1278cdfe1ac7469be0e4b0f363a1188971466090b1ccd"
+        },
+        "signed/upgrade63/ui-hierarchy-23.json": {
+          "size": 22216,
+          "sha256": "ac5f2b8ac9f3bcab0b2969faddfd575390f39cb930847e633f34c81821b0ff88"
+        },
+        "signed/upgrade63/ui-hierarchy-25.json": {
+          "size": 22224,
+          "sha256": "99a68a9da2c441112a926e244052deb68ea75a945f2b25fd7716714a2d96c61b"
+        },
+        "signed/upgrade63/ui-hierarchy-24.json": {
+          "size": 22220,
+          "sha256": "a88ef8c7ca1a18144b873417f50767e3d09dab019ace7e0b877ff8f40a54995c"
+        },
+        "signed/upgrade63/ui-hierarchy-26.json": {
+          "size": 22228,
+          "sha256": "41b887bc5b04cef1fc182b79f451f28ee99616b6a916eb111aa53a034fc865c6"
+        },
+        "signed/upgrade63/ui-hierarchy-27.json": {
+          "size": 22232,
+          "sha256": "dc9af6ad9f6e96aa59b0b8c0a9d21a236d12f60741a06f4522fe4436588ba662"
+        },
+        "signed/upgrade63/ui-hierarchy-28.json": {
+          "size": 22252,
+          "sha256": "1f1b8eedca99aba1ed7af3061d2e01777b5010bd020e3d4c18ce49baf6830c66"
+        },
+        "signed/upgrade63/ui-hierarchy-29.json": {
+          "size": 22255,
+          "sha256": "66b2bad81ad1d7706b1e522c2806397983d8fbf25b3f30d03e1ea08a8150dcb6"
+        },
+        "signed/upgrade63/ui-hierarchy-3.json": {
+          "size": 11515,
+          "sha256": "def8854f65183ce51db9c219953e1d0fd7b05b4ad6cc83c492017abbd79e2d9d"
+        },
+        "signed/upgrade63/ui-hierarchy-30.json": {
+          "size": 22260,
+          "sha256": "3e455c2b58b75d7a7f7623384aa1050947c3178faad73a1a06f1d8240040a31b"
+        },
+        "signed/upgrade63/ui-hierarchy-31.json": {
+          "size": 22264,
+          "sha256": "6028affff4306d8850121f97db962fe0fb49a0530f2a895739cc2c2ef93c91f5"
+        },
+        "signed/upgrade63/ui-hierarchy-32.json": {
+          "size": 22268,
+          "sha256": "c504ca922f21275715a570ed26d3df3a888c8ad71aa734e65b0e661e230a94e1"
+        },
+        "signed/upgrade63/ui-hierarchy-33.json": {
+          "size": 22271,
+          "sha256": "2e64bed7e40dc3452a2b55cd126c0ab662b606a3d473bff58904d16ff1efee21"
+        },
+        "signed/upgrade63/ui-hierarchy-34.json": {
+          "size": 22276,
+          "sha256": "5c5618dc3ead6bac4c7e5a9096b703f6923d6aeb40cf44c9c1674af749b80273"
+        },
+        "signed/upgrade63/ui-hierarchy-35.json": {
+          "size": 22277,
+          "sha256": "81f1c190fba5ec4e790c6cb21080acb94f46918a279fa373aaf242517a0c0e6f"
+        },
+        "signed/upgrade63/ui-hierarchy-36.json": {
+          "size": 22277,
+          "sha256": "5fc3e5d93b36aebab22c0c2970a35707bfd8489c7c8c4a0edf27c16acab2aae6"
+        },
+        "signed/upgrade63/ui-hierarchy-37.json": {
+          "size": 22291,
+          "sha256": "83e83e55b2fb7cb3390deaa56360a5c36a721661f68aa0e093d2aa827422087d"
+        },
+        "signed/upgrade63/ui-hierarchy-38.json": {
+          "size": 12355,
+          "sha256": "61a251eee62a3a42f8f89d7cf828ee082bbb68dc215a78f6c2f0d336ac0b8681"
+        },
+        "signed/upgrade63/ui-hierarchy-39.json": {
+          "size": 12355,
+          "sha256": "a2678be9ef3d7a22fb4b51989756e16a004ba2276cb9dd943f45101f7dfbc1be"
+        },
+        "signed/upgrade63/ui-hierarchy-4.json": {
+          "size": 11515,
+          "sha256": "17e753e9fb4d54f0fcd7501fff18cbf1b929735658c86779ba66897aa2bc912b"
+        },
+        "signed/upgrade63/ui-hierarchy-40.json": {
+          "size": 12355,
+          "sha256": "26abedc3d7e411149c9bb69493a5080715e0d987cf54d16c7051ed30341851a5"
+        },
+        "signed/upgrade63/ui-hierarchy-41.json": {
+          "size": 11441,
+          "sha256": "41e91af1715a505beb16db1aef4162da016a245f4ac821d405186226feaa382a"
+        },
+        "signed/upgrade63/ui-hierarchy-42.json": {
+          "size": 12355,
+          "sha256": "f39d47410e6c87fb8be9886bfca6f1030835e11e12b38c4e6441532b3132d525"
+        },
+        "signed/upgrade63/ui-hierarchy-43.json": {
+          "size": 12355,
+          "sha256": "8758bc66ceb4013fb170a46f890b617f1c2edd103d1f1b875db63f6bd0a82e70"
+        },
+        "signed/upgrade63/ui-hierarchy-44.json": {
+          "size": 12355,
+          "sha256": "6db88fe2e10939f8850e3187c83656a8605477d794d6a69239d15b257fb37de3"
+        },
+        "signed/upgrade63/ui-hierarchy-45.json": {
+          "size": 26743,
+          "sha256": "566f4205e53ddabac5c1139410aea287e363369f6402b0258f098c4b3ead87a3"
+        },
+        "signed/upgrade63/ui-hierarchy-46.json": {
+          "size": 23908,
+          "sha256": "0e21081c546e809de63fe13518d1629d2e9bf79cea5e747692521a7707203e1c"
+        },
+        "signed/upgrade63/ui-hierarchy-47.json": {
+          "size": 26743,
+          "sha256": "a6e49e56126dd8207f906995e49213ddbb4ee9f60d6d04be71d5f103ef59eea4"
+        },
+        "signed/upgrade63/ui-hierarchy-48.json": {
+          "size": 51218,
+          "sha256": "c7bc585b96063dcf89bb00ccba17ca0caaa0ec57ef0860a11189f981f81e55c4"
+        },
+        "signed/upgrade63/ui-hierarchy-49.json": {
+          "size": 25073,
+          "sha256": "04368fc0d2a5fe0028d5484e3bb3d94227872613803a558c4fa5ce99f557a937"
+        },
+        "signed/upgrade63/ui-hierarchy-5.json": {
+          "size": 11515,
+          "sha256": "f727f221999b35e0d31e932d7729b41b04ded56430e87785cf3e05875d610e73"
+        },
+        "signed/upgrade63/ui-hierarchy-50.json": {
+          "size": 25073,
+          "sha256": "bb82c573908c190cd89a90da697621b71822ed1ff9dd7e10e0b89eea7852ecd3"
+        },
+        "signed/upgrade63/ui-hierarchy-51.json": {
+          "size": 30520,
+          "sha256": "2195928ed95fafffa3187139ddc1b1d9949b12362219a32db176318a2a79d9e9"
+        },
+        "signed/upgrade63/ui-hierarchy-52.json": {
+          "size": 24677,
+          "sha256": "1d5f26d50726d8862727b4b0d8c8dc1a5e722a40faaa4a0dbb548ba4401e887d"
+        },
+        "signed/upgrade63/ui-hierarchy-53.json": {
+          "size": 24681,
+          "sha256": "db99b9321a86a2ed8d67e5e9e7534524bbc6775bf238b9a42a6a9ec2e4f00342"
+        },
+        "signed/upgrade63/ui-hierarchy-54.json": {
+          "size": 24685,
+          "sha256": "7067c823b1d12adcf2e56ee0478076b38ba0212c595df5dcc7a5f9597760e05b"
+        },
+        "signed/upgrade63/ui-hierarchy-55.json": {
+          "size": 24689,
+          "sha256": "612e931c6320c3e7ac0f68914b0639697069c2947e657c763587fe78d6a27943"
+        },
+        "signed/upgrade63/ui-hierarchy-56.json": {
+          "size": 24693,
+          "sha256": "b45cd01b4be3752f4b0c42844950b0db1bd61eac0a355eeea136501f41e25bac"
+        },
+        "signed/upgrade63/ui-hierarchy-57.json": {
+          "size": 24697,
+          "sha256": "976c18bc82956196ab4304fb17fc7924f0008e37bf450331f03c4270b1ce2f48"
+        },
+        "signed/upgrade63/ui-hierarchy-58.json": {
+          "size": 24716,
+          "sha256": "5a4e0227918cf72d37b2032bac317343fa00a650cd50079661b27d83a85fc803"
+        },
+        "signed/upgrade63/ui-hierarchy-6.json": {
+          "size": 11515,
+          "sha256": "15a960caaa45578144c8da09cb610fea54a71e01061fdaaa43a26b2ef8640d03"
+        },
+        "signed/upgrade63/ui-hierarchy-59.json": {
+          "size": 24721,
+          "sha256": "cd4c7e6f0be66af969a950231b44d653bbbe02d04f9bfe0cd42d862dde8c3b5a"
+        },
+        "signed/upgrade63/ui-hierarchy-60.json": {
+          "size": 24725,
+          "sha256": "9039c445758afd3c4a465e916dd403f2ddf654611f7efb7b3178f4d3ced92b5e"
+        },
+        "signed/upgrade63/ui-hierarchy-61.json": {
+          "size": 24729,
+          "sha256": "26f38cbd2980c3a4a98c54dd04dfd2c55469a5a94af7904461f0a9823d342c67"
+        },
+        "signed/upgrade63/ui-hierarchy-62.json": {
+          "size": 24733,
+          "sha256": "62e253db50769c9a0d00688c90c1e8b736fb957b8c8cae69e8c37a195ad63932"
+        },
+        "signed/upgrade63/ui-hierarchy-63.json": {
+          "size": 24737,
+          "sha256": "f965312cc1891a28d0e86d0b0a0073850ce2bf9ede6ded261a433a39984ed7f3"
+        },
+        "signed/upgrade63/ui-hierarchy-64.json": {
+          "size": 24740,
+          "sha256": "d0691009b770f44d5f051cee5ec2f0277597f6af91fae8c29a4c1fa0c1c9e6fe"
+        },
+        "signed/upgrade63/ui-hierarchy-65.json": {
+          "size": 24742,
+          "sha256": "fd16910c2bb0323724afcfb82802bef743303742e228881bada631af9eff2366"
+        },
+        "signed/upgrade63/ui-hierarchy-66.json": {
+          "size": 24742,
+          "sha256": "c2ba51ca9d12bfe5d6e641cd23c2e86dce923d27f1ffaf7504ac896c730f003e"
+        },
+        "signed/upgrade63/ui-hierarchy-67.json": {
+          "size": 24742,
+          "sha256": "f1954a8689805918b664c228a87ee1c99969a7689ee4c588a807e799d7b7e833"
+        },
+        "signed/upgrade63/ui-hierarchy-68.json": {
+          "size": 12355,
+          "sha256": "e24b242a0d25e2f80c22691854ec08c1a0b38b6b9bc36e6dfc52a5f24f29f46b"
+        },
+        "signed/upgrade63/ui-hierarchy-69.json": {
+          "size": 12355,
+          "sha256": "bfade4522fc0c4e5a0ce5921de4a1d79155bccdd905c823f5085442683dab429"
+        },
+        "signed/upgrade63/ui-hierarchy-7.json": {
+          "size": 44194,
+          "sha256": "8cd5ce81e039a3dffa3595c2993f588109f2c55b91ae7762757c0361a8beb6b1"
+        },
+        "signed/upgrade63/ui-hierarchy-70.json": {
+          "size": 12355,
+          "sha256": "a850ea79d89fcc1322d101ff27b6e9dec1364dd0e3ed604d604d4f78b8a58bac"
+        },
+        "signed/upgrade63/ui-hierarchy-71.json": {
+          "size": 12355,
+          "sha256": "890d36dfb186a355d14e96687107f50f1953a1fc00ef39a47eb0cc5bad27784b"
+        },
+        "signed/upgrade63/ui-hierarchy-72.json": {
+          "size": 29548,
+          "sha256": "cb53c30d80aa95dd3ca8129d47fcc8b37359bdbd7d8efcfb7ba0c6e27e5c07d4"
+        },
+        "signed/upgrade63/ui-hierarchy-73.json": {
+          "size": 23908,
+          "sha256": "44fe8a702eb9a2b03a2eab2c72c71b4348608b71988fd1855da6a0b1d70bbd97"
+        },
+        "signed/upgrade63/ui-hierarchy-74.json": {
+          "size": 29548,
+          "sha256": "3b824105a1ae20164cdb444a54c8df48136d0639ff6027d4102846fa177ee377"
+        },
+        "signed/upgrade63/ui-hierarchy-75.json": {
+          "size": 29548,
+          "sha256": "8e6967e09ff45b49f96ef5655f6c5e8f9ae2fa5a6c76b42ec321c989996162a5"
+        },
+        "signed/upgrade63/ui-hierarchy-76.json": {
+          "size": 29548,
+          "sha256": "b797360cde57173e5bd7c795525108ca13fd7c95d5eedfdac7b41fd3547b3410"
+        },
+        "signed/upgrade63/ui-hierarchy-77.json": {
+          "size": 12355,
+          "sha256": "495c81e372d357261663fa94a2a8e4a863685f20a8007dd6a6a744618ffce3af"
+        },
+        "signed/upgrade63/ui-hierarchy-78.json": {
+          "size": 12355,
+          "sha256": "c9fd2c6fe6cc7fea01a34b432c1415210067fa8fa6a618f963cd6fca342df8d5"
+        },
+        "signed/upgrade63/ui-hierarchy-79.json": {
+          "size": 30304,
+          "sha256": "aecd6dfc318e2eba52385a2a5ffc177cd7169d856456d1000e634e133fb6e90f"
+        },
+        "signed/upgrade63/ui-hierarchy-8.json": {
+          "size": 43440,
+          "sha256": "ce6db6cc7f5e436f2dadc6a64856418328f4c345f89cef65db01bdfeb55f319d"
+        },
+        "signed/upgrade63/ui-hierarchy-80.json": {
+          "size": 23908,
+          "sha256": "46218884797d857d7b45879a7b4ed756f8a2ebaa3bb545d4785658c5b70e9c09"
+        },
+        "signed/upgrade63/ui-hierarchy-81.json": {
+          "size": 10568,
+          "sha256": "665ed5e9e94fff747a71363ad459c7f1e4d3adaf863dfc044a68c2566f897270"
+        },
+        "signed/upgrade63/ui-hierarchy-82.json": {
+          "size": 10568,
+          "sha256": "9da6cc197754c49afcf6469e976db47b202e2b1374329587d70fd771367434d1"
+        },
+        "signed/upgrade63/ui-hierarchy-83.json": {
+          "size": 12313,
+          "sha256": "c655653e4d2ac6377660fa40de4998a43ed341fc25b079bfe11c014aa24b994f"
+        },
+        "signed/upgrade63/ui-hierarchy-84.json": {
+          "size": 12313,
+          "sha256": "6fbe68ac2a09b4253709442c4b7f0d36049dfdc5e0bc45d776621239e715d077"
+        },
+        "signed/upgrade63/ui-hierarchy-85.json": {
+          "size": 12734,
+          "sha256": "85fa078632874feadf96501d183b5d45de09866ba0f7319e19c8ed051b4893a9"
+        },
+        "signed/upgrade63/ui-hierarchy-86.json": {
+          "size": 12734,
+          "sha256": "4246589dd1d3e76beac2e4c37b7e998aef85cbb69438178ebb9a896c13c6946c"
+        },
+        "signed/upgrade63/ui-hierarchy-87.json": {
+          "size": 12734,
+          "sha256": "c360661c7ffe8cdf30fd64f2a117da3615b721d804c679ef2a437e6d7e900226"
+        },
+        "signed/upgrade63/ui-hierarchy-88.json": {
+          "size": 12313,
+          "sha256": "b00fd4ec9fbe9be696b59181b597fe0d063679f570c6a5cb80d568d515bda914"
+        },
+        "signed/upgrade63/ui-hierarchy-90.json": {
+          "size": 12734,
+          "sha256": "f377297550340be5f45e30b2abda23c59ab7f1f237d3597db863d103243e0d9e"
+        },
+        "signed/upgrade63/ui-hierarchy-9.json": {
+          "size": 48751,
+          "sha256": "01e96bd32f528f376bcdda7e1a79f980502b4b3cd9775d96d18e7efa79fa5b22"
+        },
+        "signed/upgrade63/ui-hierarchy-89.json": {
+          "size": 12313,
+          "sha256": "b12bf5f9cfe1f7621c21edda6fe3515594ba6e8c05b09ff9e3546f6cdc7a9dd8"
+        },
+        "signed/upgrade63/ui-hierarchy-91.json": {
+          "size": 12734,
+          "sha256": "2bb272bfc18c05b342383dcad7fb2484b5de761c9bd85f7a61d0d2fedfc739fc"
+        },
+        "signed/upgrade63/ui-hierarchy-92.json": {
+          "size": 12734,
+          "sha256": "eaa2e42c6b686c9f5ce055b59ba6dfae30a7f6bc52ee36ae1a3d5dc35dc9f999"
+        },
+        "signed/upgrade63/ui-hierarchy-93.json": {
+          "size": 12313,
+          "sha256": "d2f9c27010df8686af234d836b81b114b2ca48a93182f68cd3b3cdb8a58c6ffb"
+        },
+        "signed/upgrade63/ui-hierarchy-94.json": {
+          "size": 12313,
+          "sha256": "e5b48de76a21bcb2e6a2e31d6dc6fa5ab8a47d1775791288450db76ae6eb6e8c"
+        },
+        "signed/upgrade63/ui-hierarchy-95.json": {
+          "size": 52458,
+          "sha256": "ab8b710aca66fb747b5d3c8f10ce0ad6dee3a2605aab637f36c2b5cc8423cb3f"
+        },
+        "signed/upgrade63/ui-hierarchy-96.json": {
+          "size": 52458,
+          "sha256": "ba969e040107a386226e2f116fdddd8d55727fc8c77f7eda742052d86f2afb40"
+        },
+        "signed/upgrade63/ui-hierarchy-97.json": {
+          "size": 52458,
+          "sha256": "9c6760fdb34de12cf58371da0245d7f5101d91ee219df9ae5fec61eea18db842"
+        },
+        "signed/upgrade63/ui-hierarchy-98.json": {
+          "size": 52458,
+          "sha256": "1addeada111100114c1401cd69da47a81a0d428735d80e358fc35792310a79ca"
+        },
+        "signed/upgrade63/ui-hierarchy-99.json": {
+          "size": 12313,
+          "sha256": "fbdba8085c6a592268274e7e0d3ea1db55752a400eff7de4e282407bfd34917f"
+        },
+        "input/native/app-debug-androidTest.apk-badging.txt": {
+          "size": 1119,
+          "sha256": "f9384d6f6cc35f596643054c85f828c1082d62bab12a43bd6e14e8c7ecdccad8"
+        },
+        "input/native/app-debug-androidTest.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "input/native/app-debug.apk-badging.txt": {
+          "size": 6897,
+          "sha256": "f2c348cf03bd9965e655fd2a8c3cf072c15bca22488508f64c8623249af13430"
+        },
+        "input/native/app-debug.apk-install.txt": {
+          "size": 36,
+          "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+        },
+        "input/native/boot-before-app.png": {
+          "size": 982406,
+          "sha256": "210e2732d202056ea5ebfd61e5de102ac50c24cb88575326e9011c9526f7b8b1"
+        },
+        "input/native/boot-display-windows.txt": {
+          "size": 18193,
+          "sha256": "fb60ae328c4e910c2efe710c1218209a72feb91d5d50e9adb065fc0614ae2ab0"
+        },
+        "input/native/boot-dump-0.txt": {
+          "size": 51,
+          "sha256": "5f2c86917348ec07cc17d18a29b2926e8232872b8fab6ba778419c0ecb9b3270"
+        },
+        "input/native/boot-dump-1.txt": {
+          "size": 51,
+          "sha256": "7acaf42407eade078a60c1a20c1b309698e04db5612f2c751031fed757558f16"
+        },
+        "input/native/boot-home-readiness.json": {
+          "size": 374,
+          "sha256": "98295e001b0268cdc6dd93bc42aabdff0b7f16a037d4a2d3c231f5a32836d84c"
+        },
+        "input/native/boot-last-anr.txt": {
+          "size": 10386,
+          "sha256": "14ba0198f5ed0ceb464c568d1986b8a5cd64a0221bb231c91ed8b78ffa6e2e48"
+        },
+        "input/native/boot-logcat.txt": {
+          "size": 3926691,
+          "sha256": "ddc8fb601202aa1b05e7d07e0bd584975d47b27bc9a1027d3ace0e4a0e6f6732"
+        },
+        "input/native/boot-window-0.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "input/native/boot-window-1.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "input/native/diagnostic-collection.json": {
+          "size": 778,
+          "sha256": "f49e89a692a96386871e3a80c925340ca5747a55a7342530646650abc1004f79"
+        },
+        "input/native/emulator-ready.json": {
+          "size": 55,
+          "sha256": "c55accbbaf86d3276184fce2804d50581dd2a060acb9f8dbd475e0f1e65733a2"
+        },
+        "input/native/final-display-windows.txt": {
+          "size": 18960,
+          "sha256": "b4181d6fadef718cdfa440c51b8221e56ba46e6339dfcbe3455502f1cd2060b8"
+        },
+        "input/native/final-window.png": {
+          "size": 980934,
+          "sha256": "79ac8b6b933c6965ab70b4a0d77e409084b29328bf62919f2cd3437c9c2f1835"
+        },
+        "input/native/final-window.xml": {
+          "size": 10018,
+          "sha256": "9b925e795915b241fd407b28b0f91b6456b7401150244bd355806bc8ecf46353"
+        },
+        "input/native/home63-pull-refresh-horizontal.json": {
+          "size": 85297,
+          "sha256": "0f6b1b6d32c568aee07938690ef102549642ca802a7e7478c70f8bd51a68a485"
+        },
+        "input/native/home63-pull-refresh-inner-scroll.json": {
+          "size": 86166,
+          "sha256": "31b3aa35bf2cf62a48c414273fd9c4df9ade2063b52253cb5ff5bffde07bfb0a"
+        },
+        "input/native/home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "13f28b8103488ec7d3a2fc3ceb35f53e0086c357f19a9511b6e7b41288cec264"
+        },
+        "input/native/home63-pull-refresh-overscroll-none.json": {
+          "size": 85450,
+          "sha256": "ea2ce1bc6dc4d4670d51591b71b6675859bb36cacae948c0d746ccd136521ebb"
+        },
+        "input/native/home63-pull-refresh-prevent-default.json": {
+          "size": 91110,
+          "sha256": "b776c75f4500ee9f1ff138da49e52407fe2a109b3106335aef32e4d410f7f84b"
+        },
+        "input/native/home63-pull-refresh-server.json": {
+          "size": 2368,
+          "sha256": "0c02668c0b7cc8a34227fbf32ff65421751812e0412d2152ba7fe150dba8d16e"
+        },
+        "input/native/home63-pull-refresh-short-indicator.png": {
+          "size": 39442,
+          "sha256": "60654217727a23c55020a1f0d59c1b6e5c93de3cb5e61d19122a5dad81ffc1a7"
+        },
+        "input/native/home63-pull-refresh-short-indicator.xml": {
+          "size": 29605,
+          "sha256": "ffad2a0fde9d4add851434c5b581e1c1afb1d7536be37ee527aa4bf9ca8e0b40"
+        },
+        "input/native/home63-pull-refresh-short.json": {
+          "size": 23144,
+          "sha256": "3416d767553ade748b03dfda06b8d1f465ff30cd923dbb7b47328902209e653b"
+        },
+        "input/native/home63-pull-refresh-top-indicator.png": {
+          "size": 44513,
+          "sha256": "c9f84b610f2db9641bb883e99fcaf1e9c6ca47b07a5dcd35c183f9d4afe66c9b"
+        },
+        "input/native/home63-pull-refresh-top-indicator.xml": {
+          "size": 29612,
+          "sha256": "48ed18a1348ee88b800c4f041df54da9a5ad48ab7aa7f5efca2b6cf7b8ace282"
+        },
+        "input/native/home63-pull-refresh-top.json": {
+          "size": 20411,
+          "sha256": "31ed2bf7da29db5a6757bf08daee18f10510d6fd47c6d702144139778924682d"
+        },
+        "input/native/home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "1c93026090001ec4436daa8a0af6419e15444634464789d332d6fd50b407db7a"
+        },
+        "input/native/home64-appearance-dark.png": {
+          "size": 116030,
+          "sha256": "e7023b10c61cb3bbc3fec6035a05f5383f564dc10d7650e3b32201c300e79a31"
+        },
+        "input/native/home64-filter-instrumentation.txt": {
+          "size": 762,
+          "sha256": "ec995182cd58b3df6e09deb902956a46eae675429d9178d85a59280de6ceb740"
+        },
+        "input/native/home64-filter.json": {
+          "size": 19817,
+          "sha256": "973e2d7f7ae21899b8b5504a9197e95d2a07dee95c5bf0ed2f69aceb090e941f"
+        },
+        "input/native/home64-home-dark.png": {
+          "size": 116268,
+          "sha256": "e643f46ff2c9e6617c2edada2667a4527ff6ea5e541c985467747641e82f3fc4"
+        },
+        "input/native/home64-home-light.png": {
+          "size": 142527,
+          "sha256": "ffd4026002f6c2b8d4db5398fc7964190e836f224fb18555474e8439b411e7b4"
+        },
+        "input/native/home64-home-more-windows.png": {
+          "size": 142704,
+          "sha256": "d43a89cad7102363f8c2052172cb9eb9cf767f0d08b06e967b8c9d3004de5911"
+        },
+        "input/native/home64-interface-instrumentation.txt": {
+          "size": 757,
+          "sha256": "c31f2ff8ef35be1acae407bcfeb825e9ab192ec123a618ca034271bd107af342"
+        },
+        "input/native/home64-page-dark.png": {
+          "size": 89633,
+          "sha256": "1bbf83f4714cc35bf7b90618e080b094ce5db53168c5c8c50b71f2359d8e3163"
+        },
+        "input/native/home64-page-light.png": {
+          "size": 74624,
+          "sha256": "931a677e5574f1b2eb61e3d52efa6dde73d7a2c104078eeb1d104069b44ffb7d"
+        },
+        "input/native/home64-page-menu.png": {
+          "size": 106617,
+          "sha256": "bcfbbb3d1ea33a63d14752aa3a9c48c413092186ddd1752eb9b5c7cf3d1d8eee"
+        },
+        "input/native/home64-page-reading.png": {
+          "size": 38335,
+          "sha256": "5db2ab9a4d241de181d9884e1b071d2b46d1b1003be26e460b8b682e9be02ee6"
+        },
+        "input/native/home64-private-storage-instrumentation.txt": {
+          "size": 831,
+          "sha256": "4b10df026843b0760d6feb8119b00ce0a1a18bbf6bb341f6ffc53cd55202fcf4"
+        },
+        "input/native/home64-settings.png": {
+          "size": 127732,
+          "sha256": "677dcaac4ab32df08e901c6fd36fc2b1f759f17e65fcec335977f16614e71b9a"
+        },
+        "input/native/keyboard/after.json": {
+          "size": 178,
+          "sha256": "6d3c71e0ddc1c936e5a5d8df2993f4cbaff1eeab6403bdbf98d7e67c6396babb"
+        },
+        "input/native/home64-simplify.json": {
+          "size": 5382,
+          "sha256": "f92c2dd037ca4d08238b1af1609b1ff6b477649236a09287911fdec3fd1a73f3"
+        },
+        "input/native/keyboard/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "input/native/keyboard/before.json": {
+          "size": 178,
+          "sha256": "02010ca800a1999f4a3981caf4db0aa1afb19067862a1162eb492b93c5b4df71"
+        },
+        "input/native/keyboard/input-method-after.txt": {
+          "size": 45080,
+          "sha256": "9178b74aa80814771e2201b3b17ef2c0812d2d1946b1f62f63985abdb4dd7408"
+        },
+        "input/native/keyboard/input-method-before.txt": {
+          "size": 45080,
+          "sha256": "9178b74aa80814771e2201b3b17ef2c0812d2d1946b1f62f63985abdb4dd7408"
+        },
+        "input/native/keyboard/keyboard-precondition.json": {
+          "size": 1423,
+          "sha256": "9b23a644c54e35c9d89795ec082b7992ecaade3ee5e97bbc622b67909d2500ff"
+        },
+        "input/native/keyboard/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "input/native/platform/avd-config.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "input/native/platform/avd-name.txt": {
+          "size": 25,
+          "sha256": "acffdda8ffb75fedf47d6e0d4d86a54dcf19b2828db9f22400fef7fe626294b0"
+        },
+        "input/native/platform/build.prop": {
+          "size": 5281,
+          "sha256": "565447ab254aa5f2b974186471c28d10cfcab25c346470673d9f7b4d3ac0ac0b"
+        },
+        "input/native/platform/context.json": {
+          "size": 128,
+          "sha256": "1a68e7247cdcf40d836fb3757cf33a7f405af47a8ecffe3ce93104c1d20565ad"
+        },
+        "input/native/platform/image-provenance.json": {
+          "size": 1921,
+          "sha256": "0c3890ad294b017666c463d48a016c1e40ceb0b11d60ccefcc512a0c3c20feae"
+        },
+        "input/native/platform/package.xml": {
+          "size": 18683,
+          "sha256": "02f7acac4d02d5a2379dac7ec6e5ac52c7a390891782070f822bb6eb803cc58e"
+        },
+        "input/native/platform/runtime-properties.txt": {
+          "size": 263,
+          "sha256": "97df8e99621d98e0d52719e852b77616664f08db23feb1fc316c21e9d16eec0c"
+        },
+        "input/native/platform/source.properties": {
+          "size": 319,
+          "sha256": "1a6e7c0b326c24c28ba501aa5ada247dd9fb0f087b662865f7bc649991fe74d1"
+        },
+        "input/native/pull-refresh63-instrumentation.txt": {
+          "size": 775,
+          "sha256": "8dcf93ec308a794cdd483bf9a97e52ed97729087dd28dfea9916e499fc6ef833"
+        },
+        "input/native/renderer/asg/asg-address-space-device.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "input/native/renderer/asg/asg-avd-after.ini": {
+          "size": 3548,
+          "sha256": "be07f29fda55c41efab9e4b96bc8c6864176344a3d0a751c1c8b13965a8cc37c"
+        },
+        "input/native/renderer/asg/asg-avd-before-native.ini": {
+          "size": 3815,
+          "sha256": "453fe1b190f9c9a88453eae0eab6d2a78c5d05044a88d32d9ba4d939528e1175"
+        },
+        "input/native/renderer/asg/asg-avd-before.ini": {
+          "size": 3549,
+          "sha256": "a5bf0ae046c54dacea4d15bd68b7bb43d575084c10fb89bce2469644b9c452c9"
+        },
+        "input/native/renderer/asg/asg-avd-diff.txt": {
+          "size": 318,
+          "sha256": "2dc4b39c3517c35df8e7e52a282d1a2f46375e7721f564d3c6f6e3e4441133b2"
+        },
+        "input/native/renderer/asg/asg-avd-change.json": {
+          "size": 610,
+          "sha256": "1c2c1256415bca4cb2873dabeaecbcb3e646f5c5ed7ea444a44fb07f93eac3c2"
+        },
+        "input/native/renderer/asg/asg-avd-name.txt": {
+          "size": 23,
+          "sha256": "9730b546bb53d94221693196431256ef27827d36c145f349c90973cfb834633f"
+        },
+        "input/native/renderer/asg/asg-boot-bootconfig.json": {
+          "size": 151,
+          "sha256": "06b20213e6f4cde3084b33fb294462bde306fa5db5cd22cd2c5c17d7e18d896e"
+        },
+        "input/native/renderer/asg/asg-boot-cmdline.json": {
+          "size": 145,
+          "sha256": "361dfa454bb4c0d7836659c374c32cc35afadde800b84e05ad11305c690d6305"
+        },
+        "input/native/renderer/asg/asg-property-before-native.txt": {
+          "size": 4,
+          "sha256": "ae1866b2461c2a925de5dc4ace83f151f6791b18b4e642c87e6106ca094cef8c"
+        },
+        "input/native/renderer/asg/asg-runtime-before-native.json": {
+          "size": 788,
+          "sha256": "5e1bf5f68db8d1c6bc41922cad0d89ea01d3acc937f59ae31b6f7ca1a5f65c48"
+        },
+        "input/native/renderer/asg/mesa-runtime-before-native.json": {
+          "size": 3614,
+          "sha256": "6bb2f77e55f7454dfe0cba270951d1b61982ccb8c0053b7297e69825e99eeb31"
+        },
+        "input/native/renderer/asg/source-context.json": {
+          "size": 249,
+          "sha256": "d547d321ba5369b1cca73ebd00a1720c92af70823bf663d8ef1810b894cdcd3b"
+        },
+        "input/native/renderer/asg/source-preflight.json": {
+          "size": 507,
+          "sha256": "be82ab28fc22b33dad9fd44d88d5c433fb28f8b57a5513ed55bb76cee0ae16c9"
+        },
+        "input/native/renderer/asg/surfaceflinger-before-native.txt": {
+          "size": 43730,
+          "sha256": "a165340174683d78b7eb0564ea7f315ce7a561b6a6f75074abc7cd402de65ab3"
+        },
+        "input/native/renderer/display.txt": {
+          "size": 96779,
+          "sha256": "a8f174a89a108fa994898eec8785be7f6ae54d2a88e3e7bd6d006e5ec7522e34"
+        },
+        "input/native/renderer/guest-cpu-online.txt": {
+          "size": 4,
+          "sha256": "b2f03f42d35e331b1b8f8b03648dab495a27d703b10d8df4fe5c3346f34de4cc"
+        },
+        "input/native/renderer/host-cpu.json": {
+          "size": 4331,
+          "sha256": "244d338703b572bff2acdf7c04638f09a101a6f94e795abd8ecd539661b0e874"
+        },
+        "input/native/renderer/host-glxinfo.txt": {
+          "size": 1751,
+          "sha256": "7e25b093914a4640cf011b9fd41cda3e0649132138869221f58d29e2fdddf366"
+        },
+        "input/native/renderer/tools-after.json": {
+          "size": 98,
+          "sha256": "3d190bd495a7948d6783f4a724a8ec1b29000ea0ae4c9dd2399ebfacc95dd414"
+        },
+        "input/native/renderer/tools-before.json": {
+          "size": 61,
+          "sha256": "13cd2170073927d87a8852caa9774571880cb7e40c52151eff196e356ccd000b"
+        },
+        "input/native/renderer/xvfb-owner.json": {
+          "size": 34,
+          "sha256": "e85412755cc213451e7383d6e4897799b0c46b2ffd04f13fbc756f1186d64eaf"
+        },
+        "input/native/renderer/xvfb-readiness.json": {
+          "size": 311,
+          "sha256": "788758fbc5af3702a6efb770c09c47bb1563b2977e97979704e1630bef5e564f"
+        },
+        "input/native/renderer/xvfb.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "input/native/runtime-errors.txt": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-horizontal.json": {
+          "size": 85297,
+          "sha256": "0f6b1b6d32c568aee07938690ef102549642ca802a7e7478c70f8bd51a68a485"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-inner-scroll.json": {
+          "size": 86166,
+          "sha256": "31b3aa35bf2cf62a48c414273fd9c4df9ade2063b52253cb5ff5bffde07bfb0a"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-midpage.json": {
+          "size": 72877,
+          "sha256": "13f28b8103488ec7d3a2fc3ceb35f53e0086c357f19a9511b6e7b41288cec264"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-overscroll-none.json": {
+          "size": 85450,
+          "sha256": "ea2ce1bc6dc4d4670d51591b71b6675859bb36cacae948c0d746ccd136521ebb"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-prevent-default.json": {
+          "size": 91110,
+          "sha256": "b776c75f4500ee9f1ff138da49e52407fe2a109b3106335aef32e4d410f7f84b"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-server.json": {
+          "size": 2368,
+          "sha256": "0c02668c0b7cc8a34227fbf32ff65421751812e0412d2152ba7fe150dba8d16e"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-short-indicator.png": {
+          "size": 39442,
+          "sha256": "60654217727a23c55020a1f0d59c1b6e5c93de3cb5e61d19122a5dad81ffc1a7"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-short-indicator.xml": {
+          "size": 29605,
+          "sha256": "ffad2a0fde9d4add851434c5b581e1c1afb1d7536be37ee527aa4bf9ca8e0b40"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-short.json": {
+          "size": 23144,
+          "sha256": "3416d767553ade748b03dfda06b8d1f465ff30cd923dbb7b47328902209e653b"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-top-indicator.png": {
+          "size": 44513,
+          "sha256": "c9f84b610f2db9641bb883e99fcaf1e9c6ca47b07a5dcd35c183f9d4afe66c9b"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-top-indicator.xml": {
+          "size": 29612,
+          "sha256": "48ed18a1348ee88b800c4f041df54da9a5ad48ab7aa7f5efca2b6cf7b8ace282"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh-top.json": {
+          "size": 20411,
+          "sha256": "31ed2bf7da29db5a6757bf08daee18f10510d6fd47c6d702144139778924682d"
+        },
+        "input/native/screens/home54-evidence/home63-pull-refresh.json": {
+          "size": 2003,
+          "sha256": "1c93026090001ec4436daa8a0af6419e15444634464789d332d6fd50b407db7a"
+        },
+        "input/native/screens/home54-evidence/home64-appearance-dark.png": {
+          "size": 116030,
+          "sha256": "e7023b10c61cb3bbc3fec6035a05f5383f564dc10d7650e3b32201c300e79a31"
+        },
+        "input/native/screens/home54-evidence/home64-filter-diagnostic.json": {
+          "size": 55817,
+          "sha256": "a863003480bf54215196cbc1fb520fb8f8bdbac297231b5b884bcd004210a8fd"
+        },
+        "input/native/screens/home54-evidence/home64-filter.json": {
+          "size": 19817,
+          "sha256": "973e2d7f7ae21899b8b5504a9197e95d2a07dee95c5bf0ed2f69aceb090e941f"
+        },
+        "input/native/screens/home54-evidence/home64-home-dark.png": {
+          "size": 116268,
+          "sha256": "e643f46ff2c9e6617c2edada2667a4527ff6ea5e541c985467747641e82f3fc4"
+        },
+        "input/native/screens/home54-evidence/home64-home-light.png": {
+          "size": 142527,
+          "sha256": "ffd4026002f6c2b8d4db5398fc7964190e836f224fb18555474e8439b411e7b4"
+        },
+        "input/native/screens/home54-evidence/home64-home-more-windows.png": {
+          "size": 142704,
+          "sha256": "d43a89cad7102363f8c2052172cb9eb9cf767f0d08b06e967b8c9d3004de5911"
+        },
+        "input/native/screens/home54-evidence/home64-page-dark.png": {
+          "size": 89633,
+          "sha256": "1bbf83f4714cc35bf7b90618e080b094ce5db53168c5c8c50b71f2359d8e3163"
+        },
+        "input/native/screens/home54-evidence/home64-page-light.png": {
+          "size": 74624,
+          "sha256": "931a677e5574f1b2eb61e3d52efa6dde73d7a2c104078eeb1d104069b44ffb7d"
+        },
+        "input/native/screens/home54-evidence/home64-page-menu.png": {
+          "size": 106617,
+          "sha256": "bcfbbb3d1ea33a63d14752aa3a9c48c413092186ddd1752eb9b5c7cf3d1d8eee"
+        },
+        "input/native/screens/home54-evidence/home64-page-reading.png": {
+          "size": 38335,
+          "sha256": "5db2ab9a4d241de181d9884e1b071d2b46d1b1003be26e460b8b682e9be02ee6"
+        },
+        "input/native/screens/home54-evidence/home64-settings.png": {
+          "size": 127732,
+          "sha256": "677dcaac4ab32df08e901c6fd36fc2b1f759f17e65fcec335977f16614e71b9a"
+        },
+        "input/native/screens/home54-evidence/home64-simplify.json": {
+          "size": 5382,
+          "sha256": "f92c2dd037ca4d08238b1af1609b1ff6b477649236a09287911fdec3fd1a73f3"
+        },
+        "input/native/source-check-receipt.json": {
+          "size": 19287,
+          "sha256": "d7dbb7f5ba7f16d8df7163d7bb86038485f134456f1b86362d2eccfe13d8e904"
+        },
+        "input/unsigned/SHA256SUMS.txt": {
+          "size": 105,
+          "sha256": "332c70aee64216ca481379821fe20462b540e8c34719243eb79675b40a1e5055"
+        },
+        "input/unsigned/badging.txt": {
+          "size": 6540,
+          "sha256": "ea05484688c775db5592d7dda5df52bc1b518977b590cf103f72339802de279c"
+        },
+        "input/unsigned/build.json": {
+          "size": 1205,
+          "sha256": "72440227e9c4a3952b43360f6392b3aa0bcd3eeada7f290e8e19eb9ab3563cb0"
+        },
+        "input/unsigned/manifest.txt": {
+          "size": 80393,
+          "sha256": "9755a217056a857911d49558167de43471bc291803650683c9b2118c1a9ddb1a"
+        },
+        "input/unsigned/test-scope.json": {
+          "size": 11588,
+          "sha256": "bdded159075daee02be9308821df14fe228c79174b65393f1499a50018288ade"
+        },
+        "prepared.json": {
+          "size": 131,
+          "sha256": "5c51c2fcb00aa8558e12ddf161fee526a46de780e17b9618bd73fe9cd8d2f6ea"
+        },
+        "reviewed-pin.json": {
+          "size": 23864,
+          "sha256": "fd078175bb6d958c21b5dad7f630c47e6af38289296a98f455a5e0d21447d6c6"
+        },
+        "source-provenance.json": {
+          "size": 46372,
+          "sha256": "8be4ee81ea707fc167e6da5129ca1f0c6fef79b25ebeade0a8b7eca4232a67e5"
+        },
+        "unsigned-entry-sha256.json": {
+          "size": 95425,
+          "sha256": "5ffd55753cffe50e75be5581a9df55f49cbdfb8334789cea16cb4e3b941b721b"
+        },
+        "signed-preflight.json": {
+          "size": 87621,
+          "sha256": "4f537705ed3ee5300122f705a5892d0874218ae815b8ca7ab859e6ef95765d88"
+        }
+      }
+    }
+  },
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
   "changes": [
@@ -37,7 +2729,8 @@
     "Настройки собраны в одном месте, аккаунт открывается отдельно, комнаты и окна остаются в центральной панели Дома.",
     "Панели сайта скрываются при чтении, показываются при прокрутке вверх и подстраиваются под цвет сайта. Свет меняет оформление открытых сайтов.",
     "Инкогнито не сохраняет просмотренные страницы; закрытие последнего приватного окна завершает отдельную сессию.",
-    "Флэш и Пульт оформлены в общем стиле, убраны лишние и неработавшие пункты меню."
+    "Флэш и Пульт оформлены в общем стиле, убраны лишние и неработавшие пункты меню.",
+    "Исправлено противоречие между индикатором AD, общей блокировкой рекламы и исключением для текущего сайта."
   ],
   "releaseMode": "test",
   "engine": {
