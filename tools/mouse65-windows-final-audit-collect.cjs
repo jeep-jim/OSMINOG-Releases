@@ -4,11 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const REPO='jeep-jim/OSMINOG-Releases',BRANCH='mouse/read-only-windows65-final-audit';
 const WORKFLOW='.github/workflows/mouse65-windows-final-audit-collect.yml';
 const SPEC='tools/mouse65-windows-final-audit-collect.json';
-const AUDIT='21c3f0fb04983574ed540259545ac7d9178c8bce',EMITTER='1330c9e882a566a165348a75bb90c9aab1ca7ce7';
+const AUDIT='af143227e6c9c392db3539755e2693358152645e',EMITTER='4691c396d7abc74b9ee35ab16c8f337509dc9376';
 const FILES={
-  assembler:{name:'tools/mouse665-windows-final-audit.cjs',size:63491,blob:'bfdb3c63982c191d001208498362e3e78c8bf227'},
-  decoder:{name:'tools/mouse665-review-transport.cjs',size:23552,blob:'f1c423ba1b75b52870abdbadb652194e62147968'},
-  contract:{name:'tools/mouse665-windows-final-report-contract.json',size:36409,blob:'a6659e930ae01c56db363c5c161fd7fa7f9f43ec'}
+  assembler:{name:'tools/mouse665-windows-final-audit.cjs',size:63748,blob:'3f268abc5a121d364aa3ba03af50676909663cb4'},
+  decoder:{name:'tools/mouse665-review-transport.cjs',size:25799,blob:'86abbebbc412d07e00d22e9114f6021c7bee8838'},
+  contract:{name:'tools/mouse665-windows-final-report-contract.json',size:36817,blob:'2d55da53db45f6d2112b957564174f7e704ca4a7'}
 };
 function need(ok,message){if(!ok)throw Error('Read-only final audit transport: '+message);}
 function hash(raw){return crypto.createHash('sha256').update(raw).digest('hex');}
@@ -40,14 +40,30 @@ function operation(root){
   need(Number.isSafeInteger(runId)&&runId>0&&Number.isSafeInteger(attemptId)&&attemptId>0,'safe operator identity required');
   immutable(root,sha);return{repository:REPO,workflow:WORKFLOW,branch:BRANCH,sha,runId,attempt:attemptId};
 }
+function reportBlocks(final,d){
+  const width=16*1024*1024;
+  need(final.length>0&&final.length<=4*width,'exact report outside bounded transport');
+  const blocks=[];
+  for(let start=0;start<final.length;start+=width){
+    const raw=final.subarray(start,start+width);
+    const coded=raw.length>=1024?require('node:zlib').deflateSync(raw,{level:9}):raw;
+    const compressed=coded.length<raw.length;
+    const block={...identity(raw),encoding:compressed?'zlib+base64':'base64',
+      data:(compressed?coded:raw).toString('base64')};
+    need(Buffer.from(d.decodeRawRecord(block,'report block '+blocks.length)).equals(raw),'report block differs from original');
+    blocks.push(block);
+  }
+  return blocks;
+}
 function main(){
   need(process.argv.length===6,'expected operator root, frozen audit, frozen emitter and fresh result paths');
   const [root,auditTree,emitterTree,output]=process.argv.slice(2).map(x=>path.resolve(x));
   const execution=operation(root);immutable(auditTree,AUDIT);immutable(emitterTree,EMITTER);
   const builder=pinned(auditTree,FILES.assembler),decoderSource=pinned(auditTree,FILES.decoder),contractText=pinned(auditTree,FILES.contract);
   const create=new Function(builder+'\nreturn createMouse65WindowsFinalAudit;')();
-  const assembler=create({decoderSource,contractText});
-  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder();')();
+  const inflateSync=require('node:zlib').inflateSync;
+  const assembler=create({decoderSource,contractText,inflateSync});
+  const d=new Function(decoderSource+'\nreturn createMouse65ReviewDecoder;')()({inflateSync});
   const contract=d.parseStrictJson(contractText).value;
   const spec=d.parseStrictJson(d.utf8Decode(ordinary(path.join(root,SPEC),16384))).value;
   keys(spec,['schema','sourceReview','publicationReview'],'spec');need(spec.schema===1,'spec schema');
@@ -133,8 +149,8 @@ function main(){
   console.log('MOUSE65_FINAL_AUDIT_SAVED '+JSON.stringify(receipt));
   // Preserve the assembler's exact lossless JSON as bytes. Do not JSON.parse / stringify that report.
   // Existing emit_chunks carries a base64 envelope and a small receipt; its existing 16MiB limit is unchanged.
-  const envelope={'final-audit-bytes.json':{schema:1,kind:'mouse65-final-audit-original-bytes',
-    file:receipt.report,encoding:'base64',data:final.toString('base64')},'audit-transport-receipt.json':receipt};
+  const envelope={'final-audit-bytes.json':{schema:2,kind:'mouse65-final-audit-original-bytes',
+    file:receipt.report,encoding:'bounded-blocks',blocks:reportBlocks(final,d)},'audit-transport-receipt.json':receipt};
   const emission=path.join(output,'transport-input.json');
   fs.writeFileSync(emission,JSON.stringify(envelope)+'\n',{flag:'wx'});
   const python=[
