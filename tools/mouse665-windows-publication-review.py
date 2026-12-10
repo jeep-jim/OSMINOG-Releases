@@ -21,20 +21,20 @@ import sys
 import types
 
 REPO = 'jeep-jim/OSMINOG-Releases'
-READER_COMMIT = '7797a1eefdf693ff06edc2ff018c7efc873eb3c5'
-REVIEWER_COMMIT = '1330c9e882a566a165348a75bb90c9aab1ca7ce7'
+READER_COMMIT = '8b8467450129def4ae97a74d0a8785140d309e70'
+REVIEWER_COMMIT = '4691c396d7abc74b9ee35ab16c8f337509dc9376'
 BRANCH = 'mouse/review65-windows-publication'
 WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
 SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
 SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
 SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
-SOURCE_REVIEW_HELPER_SHA = 'cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd'
-SOURCE_REVIEW_WORKFLOW_SHA = '1723028aaf7ec57d2baeabad46781cc0d8d3d424e995bdfc228dfb2719052784'
+SOURCE_REVIEW_HELPER_SHA = 'ec1c6c77e0790cc33d1427c51f3594804007b78be18852db5878b98a0a4148bd'
+SOURCE_REVIEW_WORKFLOW_SHA = '2085d85f6c0babaf062526827e7ee473337ec7cd7637d2d42ecbcc35ab23c971'
 PUBLISHER_SHA = '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5'
 SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
 PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
-INVENTORY_SHA = 'cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd'
-WRAPPER_SHA = '39c6758619cab7dd43f4ce4e4ddbc619a0b60b1797fbb60e46097fb439381027'
+INVENTORY_SHA = 'ec1c6c77e0790cc33d1427c51f3594804007b78be18852db5878b98a0a4148bd'
+WRAPPER_SHA = '340154231201de4972d86b7ee8de1c1d980f3d0772e7f7b2be0e3164b4aaa5f8'
 SOURCE_RESULTS = {
     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
