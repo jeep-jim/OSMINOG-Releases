@@ -69,7 +69,12 @@ The published663 baseline is fixed at:
 Baseline663 setup uses its original UI. Candidate64 observations use the
 central Home grid and nested Settings. Raw evidence must preserve both window
 IDs and URLs, bookmark, selected theme and language, origin cookie,
-localStorage, application UID, completed onboarding and process replacement. Full URLs are observed by focusing the existing address editor, reading its actual value and closing search without navigation; the hostname displayed at rest is insufficient to distinguish the preserved documents.
+localStorage, application UID, completed onboarding and process replacement.
+Published663 already displays the full URL at rest: its seed captures require
+fresh XML/PNG, an unfocused address, no search-cancel control and the visible
+page controls. Every updated664 address capture still focuses the existing
+editor, reads the exact full URL and closes search without navigation. The
+hostname displayed at rest in664 cannot distinguish the preserved documents.
 
 The signed smoke checks the new account/settings header, nested TV entry,
 native new-window entry, avatar selection, rare-avatar refusal and persistence
@@ -89,6 +94,31 @@ python3 -B tools/mouse664-android-freeze-pin.py --phase preparation \
 This binds the completed run, immutable signed candidate, all source and
 profile evidence. The redundant unsigned APK is the sole omitted archive
 member; publication restores its exact original source ZIP before reverifying.
+
+### Preparation1 observation failure
+
+[Run48486916914/1](https://github.com/jeep-jim/OSMINOG-Releases/actions/runs/48486916914),
+release commit `d24171b21512eefbabcb66c496c94c2eaebde656`, failed before the
+signed664-over663 installation. Baseline page B had loaded, and its seed
+cookie/localStorage/dark-theme report was accepted. Fresh hierarchy72/73
+already showed the exact `/b/token` URL with an unfocused editor and no cancel
+control. A redundant address tap was followed by three null-root observations
+from UiTestAutomationBridge in hierarchy74; failure diagnostic75 then read
+the exact focused URL successfully without another owner action. Runtime
+errors were empty. This was not accepted as a completed upgrade.
+
+Original signed-preflight ZIP: `272597019` bytes, SHA256
+`d29809a44559cb9d9ed11c98b2d1014bf9bfd4b018b92a20951bd275068b90eb`.
+`ui-hierarchy-74.json`: `2272` bytes, SHA256
+`f9fc8e4b08c15093f47a96afb73f688c07cc14d4c9e7ebb96e959fe86a4c7cca`.
+`http.json`: `2045` bytes, SHA256
+`bd5cca93ec6586933b1220deb65062056dfb1ff7dbaa9d50caf10937d46318e1`.
+
+The correction removes only that redundant focus action for baseline seed
+observations and requires their actual unfocused page state. Updated664 keeps
+the focused full-URL/cancel/closed-search observations. Exact URL checks,
+fresh-hierarchy refusal, retry counts and deadlines are unchanged; the source
+APK and frozen source pin are unchanged. A new complete preparation is needed.
 
 ## Publication and the actual Update button
 

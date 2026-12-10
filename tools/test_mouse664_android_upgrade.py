@@ -86,6 +86,38 @@ class ProfileNavigation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 UPGRADE.address(wrong, url, require_focused=True)
 
+    def test_baseline_address_requires_exact_url_at_rest_in_the_visible_page(self):
+        url = 'http://127.0.0.1:4567/b/fixture-token'
+        def baseline_tree():
+            value = ET.Element('hierarchy')
+            for tag in ('home_content', 'home_site', 'home_windows', 'home_address'):
+                ET.SubElement(value, 'node', {'package': UPGRADE.PACKAGE, 'resource-id': tag,
+                    'enabled': 'true', 'bounds': '[10,100][400,150]', 'focused': 'false',
+                    'text': url if tag == 'home_address' else ''})
+            return value
+
+        UPGRADE.address(baseline_tree(), url, require_focused=False)
+        with self.assertRaises(ValueError):
+            UPGRADE.address(baseline_tree(), url, require_focused=True)
+        for wrong in ('127.0.0.1', 'http://127.0.0.1:4567', url.replace('/b/', '/a/'),
+                      url.replace(':4567', ':4568'), url + '/extra'):
+            value = baseline_tree()
+            UPGRADE.control(value, 'home_address').set('text', wrong)
+            with self.subTest(text=wrong), self.assertRaises(ValueError):
+                UPGRADE.address(value, url, require_focused=False)
+        for mutation in ('focused', 'home_close_search', 'home_sheet', 'home_grid',
+                         'missing-home_content', 'missing-home_site', 'missing-home_windows'):
+            value = baseline_tree()
+            if mutation == 'focused':
+                UPGRADE.control(value, 'home_address').set('focused', 'true')
+            elif mutation.startswith('missing-'):
+                value.remove(UPGRADE.control(value, mutation[len('missing-'):]))
+            else:
+                ET.SubElement(value, 'node', {'package': UPGRADE.PACKAGE, 'resource-id': mutation,
+                    'enabled': 'true', 'bounds': '[10,100][400,150]'})
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                UPGRADE.address(value, url, require_focused=False)
+
     def test_candidate_badging_does_not_accept_baseline_or_debug_package(self):
         report = """package: name='black.mouse.home' versionCode='664' versionName='6.0.64'
 sdkVersion:'26'

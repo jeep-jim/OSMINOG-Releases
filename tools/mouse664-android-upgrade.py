@@ -478,6 +478,12 @@ def address(tree, url, require_focused=False):
     if require_focused:
         need(node.get('focused') == 'true' and control(tree, 'home_close_search') is not None,
              'Full URL readback requires the actual focused address editor and its cancel action')
+    else:
+        need(node.get('focused') == 'false' and control(tree, 'home_close_search') is None,
+             'Baseline63 full URL must be read at rest without opening search')
+        need(all(control(tree, tag) is not None for tag in ('home_content', 'home_site', 'home_windows'))
+             and all(control(tree, tag) is None for tag in ('home_sheet', 'home_grid')),
+             'Baseline63 address observation requires the visible page, not Home or an open panel')
 
 
 def bookmark(tree, title):
@@ -747,9 +753,9 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         return int(value)
 
     def observe_address(name, url, image=True):
-        # Home64 shows just the hostname at rest. Both63 and64 expose the full
-        # URL after a real address tap; do not substitute that hostname for the
-        # distinct /a/ and /b/ document URLs in the preservation proof.
+        # Home64 shows just the hostname at rest. Reveal the complete URL with
+        # a real address tap; never substitute the hostname for the distinct
+        # /a/ and /b/ document URLs in the preservation proof.
         click('home_address')
         end = min(deadline, time.monotonic() + 60)
         while time.monotonic() < end:
@@ -786,7 +792,12 @@ def run_upgrade(pin, out, sdk, publisher, meta):
             time.sleep(.2)
         need(fixture.has_report(page, phase, after), 'Actual browser did not report preserved origin state: ' + page)
         wait_tag('home_address')
-        observe_address(capture, fixture.urls[page])
+        if phase == 'seed':
+            # Published63 already exposes the complete URL without focus.
+            # Read fresh XML/PNG directly; there is no owner action to retry.
+            address(hierarchy(capture, image=True), fixture.urls[page], require_focused=False)
+        else:
+            observe_address(capture, fixture.urls[page])
 
     def open_url(page):
         submit_fixture_url(hierarchy, command, folder, deadline, fixture.urls[page], page)
@@ -1020,7 +1031,7 @@ def verify_upgrade_evidence(pin, folder, meta, read):
         bookmark(read_tree(folder, name), http['titles']['a'])
     for name, page in (('seed-a', 'a'), ('seed-b', 'b'), ('new-restored-home', 'b'), ('new-home', 'b'),
                        ('restored-a', 'a'), ('restored-b', 'b'), ('bookmark-opened', 'a')):
-        address(read_tree(folder, name), http['urls'][page], require_focused=True)
+        address(read_tree(folder, name), http['urls'][page], require_focused=name not in ('seed-a', 'seed-b'))
     for name in ('old-welcome', 'old-welcome-choice'):
         tree = read_tree(folder, name)
         need(control(tree, 'welcome_screen') is not None and control(tree, 'welcome_continue') is not None,
