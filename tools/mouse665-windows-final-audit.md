@@ -11,13 +11,13 @@ Load these exact files before using the factory:
 | Input | Bytes | SHA256 |
 | --- | ---: | --- |
 | tools/mouse665-review-transport.cjs | 23552 | 365e5d1361f932b6bead037b8162c340999b4b99f3945536b9e301116e9cbf92 |
-| tools/mouse665-windows-final-report-contract.json | 36409 | 8c2353406baafc271576b2ad28908c71a32186d18b79d44d9d708bfb0c29e4ff |
+| tools/mouse665-windows-final-report-contract.json | 36409 | 152e3e2c478d0ba7e4cfb238e5223a300af78a966c8c75f6437f13cd267287fe |
 
 The factory independently checks these byte identities before compiling the decoder. The decoder and contract are ASCII. The builder itself is ordinary JavaScript and works in functions.exec V8 without Node, filesystem or network.
 
 The review execution commits are **not** the preparation commit. Source and publication spec children receive their actual later SHA/run/attempt, taken from accepted review status and bound to actual API observations. No candidate or review run ID is compiled into this module.
 
-This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `7797a1eefdf693ff06edc2ff018c7efc873eb3c5`, source/native reviewer `1330c9e882a566a165348a75bb90c9aab1ca7ce7`, and publication reviewer `0128e38490cedac9c48f3379f035b4a77dd0e5c0`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
+This Windows65 preparation has not accepted or published a source. Its fixed implementation authorities are publisher `8b8467450129def4ae97a74d0a8785140d309e70`, source/native reviewer `4691c396d7abc74b9ee35ab16c8f337509dc9376`, and publication reviewer `d612e0c9116c06c9780dd50fa6d2eb261850ddc3`. Their exact workflow/helper bytes are listed in the contract. The Windows65 source workflow is bound to the later accepted source pin and the original Contents API at that source SHA, because the accepted native source does not exist yet. Mac65 publication with owner continuity, actual64 upgrade and signed-in64 upgrade is a prerequisite for activating Windows65 publication.
 
 ## Actual inputs
 
