@@ -8,6 +8,7 @@ the unchanged site reader and anonymous_asset stream the real public bytes.
 """
 import argparse
 import base64
+import zlib
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -21,20 +22,20 @@ import sys
 import types
 
 REPO = 'jeep-jim/OSMINOG-Releases'
-READER_COMMIT = '7797a1eefdf693ff06edc2ff018c7efc873eb3c5'
-REVIEWER_COMMIT = '1330c9e882a566a165348a75bb90c9aab1ca7ce7'
+READER_COMMIT = '8b8467450129def4ae97a74d0a8785140d309e70'
+REVIEWER_COMMIT = '8a8bf52045cd1a38d7e6c4f3481de0b408ff5557'
 BRANCH = 'mouse/review65-windows-publication'
 WORKFLOW = '.github/workflows/review-mouse665-windows-publication.yml'
 SPEC_PATH = 'tools/mouse665-windows-publication-review.json'
 SOURCE_REVIEW_BRANCH = 'mouse/review65-windows-source'
 SOURCE_REVIEW_WORKFLOW = '.github/workflows/review-mouse665-windows-source.yml'
-SOURCE_REVIEW_HELPER_SHA = 'cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd'
-SOURCE_REVIEW_WORKFLOW_SHA = '1723028aaf7ec57d2baeabad46781cc0d8d3d424e995bdfc228dfb2719052784'
+SOURCE_REVIEW_HELPER_SHA = 'f011d07f55340cd2dcd850af28e979fd14146303f53517282be045303b98517a'
+SOURCE_REVIEW_WORKFLOW_SHA = '2085d85f6c0babaf062526827e7ee473337ec7cd7637d2d42ecbcc35ab23c971'
 PUBLISHER_SHA = '14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5'
 SITE_SHA = 'e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e'
 PUBLISHER_WORKFLOW_SHA = '0a33aafceb3c1cb57dc42841f6aa68044b407d8e736e238ea5557accfe747d0d'
-INVENTORY_SHA = 'cfd9ec914e94ae3bc2b9ae792d108a40bf38e98b31b1c8f85a2f99c080d725cd'
-WRAPPER_SHA = '39c6758619cab7dd43f4ce4e4ddbc619a0b60b1797fbb60e46097fb439381027'
+INVENTORY_SHA = 'f011d07f55340cd2dcd850af28e979fd14146303f53517282be045303b98517a'
+WRAPPER_SHA = 'd9531b72971cb9247db8c27dac54e431c7da0f79ed7b7332a13b6e26917b9768'
 SOURCE_RESULTS = {
     'accepted-pin.json', 'accepted-source.json', 'source-provenance.json',
     'api-final.json', 'macosPublished.json', 'protected-feeds.json',
@@ -85,6 +86,39 @@ MAX_BYTES = 16 * 1024**2
 def need(value, message):
     if not value:
         raise ValueError(message)
+
+
+def compressed_record(raw):
+    # Preserve the original bytes, size and digest. Never parse/reserialize a source report.
+    packed = zlib.compress(raw, level=9) if len(raw) >= 1024 else raw
+    use_packed = len(packed) < len(raw)
+    return {**digest(raw), 'encoding': 'zlib+base64' if use_packed else 'base64',
+            'data': base64.b64encode(packed if use_packed else raw).decode('ascii')}
+
+
+def charge_part(totals, name, size, prefixes):
+    # Separate the primary installation, modern installation and common records.
+    part = next((prefix for prefix in prefixes if name.startswith(prefix)), 'shared')
+    totals[part] = totals.get(part, 0) + size
+    need(totals[part] <= MAX_BYTES, 'Raw installation or shared reports exceed bound: ' + part)
+
+
+def original_record(item):
+    size = item['size']
+    need(type(size) is int and 0 < size <= MAX_BYTES and type(item['data']) is str,
+         'Invalid raw size or data')
+    coded = base64.b64decode(item['data'], validate=True)
+    need(base64.b64encode(coded).decode('ascii') == item['data'], 'Non-canonical base64')
+    if item['encoding'] == 'base64':
+        need(len(coded) == size, 'Raw byte length differs')
+        return coded
+    need(item['encoding'] == 'zlib+base64' and size >= 1024 and 0 < len(coded) < size,
+         'Invalid compressed record or size')
+    inflater = zlib.decompressobj()
+    raw = inflater.decompress(coded, size + 1)
+    need(inflater.eof and not inflater.unused_data and not inflater.unconsumed_tail
+         and len(raw) == size, 'Unexpected stream, tail or length')
+    return raw
 
 
 def digest(raw):
@@ -282,11 +316,13 @@ def verify_source_bundle(p, bundle, pin, accepted):
     need(isinstance(bundle['files'], dict) and set(bundle['files']) == set(expected),
          'Closed complete source raw readback file list required')
     decoded = {}
+    totals = {}
     for name, item in bundle['files'].items():
         p.safe_name(name)
         need(isinstance(item, dict) and set(item) == {'size', 'sha256', 'encoding', 'data'}
-             and item['encoding'] == 'base64', 'Exact byte-preserving source export required')
-        raw = base64.b64decode(item['data'], validate=True)
+             and type(item['size']) is int and 0 < item['size'] <= MAX_BYTES, 'Exact byte-preserving source export required')
+        charge_part(totals, name, item['size'], ('proofs/windows/', 'proofs/windows-modern/'))
+        raw = original_record(item)
         identity = digest(raw)
         need(identity == {key: item[key] for key in ('size', 'sha256')}
              and (expected[name] is None or identity == expected[name]), 'Source raw export hash differs: ' + name)
@@ -359,7 +395,7 @@ def raw_record(path):
     need(0 < info.st_size <= MAX_BYTES, 'Bounded raw review output required: ' + str(path))
     raw = path.read_bytes()
     need(len(raw) == info.st_size, 'Raw output size changed')
-    return {**digest(raw), 'encoding': 'base64', 'data': base64.b64encode(raw).decode('ascii')}
+    return compressed_record(raw)
 
 
 def run_review(args):
@@ -528,6 +564,9 @@ def run_review(args):
     for path in sorted(site_output.rglob('*')):
         if path.is_file():
             raw_files['independent-public-readback/' + path.relative_to(site_output).as_posix()] = raw_record(path)
+    totals = {}
+    for relative, item in raw_files.items():
+        charge_part(totals, relative, item['size'], ('fresh-windows/',))
     readbacks = {'schema': 1, 'kind': 'publication-readback-files', 'source': p.binding(pin),
                  'publisher': value['publisher'], 'publisherRun': value['run'],
                  'publisherAttempt': value['attempt'], 'files': raw_files}
