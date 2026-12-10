@@ -69,7 +69,7 @@ The published663 baseline is fixed at:
 Baseline663 setup uses its original UI. Candidate64 observations use the
 central Home grid and nested Settings. Raw evidence must preserve both window
 IDs and URLs, bookmark, selected theme and language, origin cookie,
-localStorage, application UID, completed onboarding and process replacement.
+localStorage, application UID, completed onboarding and process replacement. Full URLs are observed by focusing the existing address editor, reading its actual value and closing search without navigation; the hostname displayed at rest is insufficient to distinguish the preserved documents.
 
 The signed smoke checks the new account/settings header, nested TV entry,
 native new-window entry, avatar selection, rare-avatar refusal and persistence

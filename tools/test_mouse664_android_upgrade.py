@@ -66,6 +66,26 @@ class ProfileNavigation(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 UPGRADE.overview_rows(value, self.titles)
 
+    def test_focused_address_requires_the_exact_document_not_its_host(self):
+        url = 'http://127.0.0.1:4567/a/fixture-token'
+        def address_tree(text=url, focused='true', cancel=True):
+            value = ET.Element('hierarchy')
+            ET.SubElement(value, 'node', {'package': UPGRADE.PACKAGE, 'resource-id': 'home_address',
+                'enabled': 'true', 'bounds': '[10,100][400,150]', 'text': text, 'focused': focused})
+            if cancel:
+                ET.SubElement(value, 'node', {'package': UPGRADE.PACKAGE, 'resource-id': 'home_close_search',
+                    'enabled': 'true', 'bounds': '[400,100][450,150]'})
+            return value
+
+        UPGRADE.address(address_tree(), url, require_focused=True)
+        for wrong in ('127.0.0.1', 'http://127.0.0.1:4567', url.replace('/a/', '/b/'),
+                      url.replace(':4567', ':4568'), url + '/extra'):
+            with self.subTest(text=wrong), self.assertRaises(ValueError):
+                UPGRADE.address(address_tree(text=wrong), url, require_focused=True)
+        for wrong in (address_tree(focused='false'), address_tree(cancel=False)):
+            with self.assertRaises(ValueError):
+                UPGRADE.address(wrong, url, require_focused=True)
+
     def test_candidate_badging_does_not_accept_baseline_or_debug_package(self):
         report = """package: name='black.mouse.home' versionCode='664' versionName='6.0.64'
 sdkVersion:'26'

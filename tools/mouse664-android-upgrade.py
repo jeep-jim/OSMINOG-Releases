@@ -471,10 +471,13 @@ def overview_rows(tree, titles):
     return result
 
 
-def address(tree, url):
+def address(tree, url, require_focused=False):
     node = control(tree, 'home_address')
     need(node is not None and contains_text(node, url), 'Actual address field did not restore the exact fixture URL')
     need(upgrade_home_visible(tree), 'Browser interaction requires completed welcome and avatar introduction')
+    if require_focused:
+        need(node.get('focused') == 'true' and control(tree, 'home_close_search') is not None,
+             'Full URL readback requires the actual focused address editor and its cancel action')
 
 
 def bookmark(tree, title):
@@ -743,6 +746,36 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         need(re.fullmatch(r'[1-9][0-9]*', value), 'One actual production main process required')
         return int(value)
 
+    def observe_address(name, url, image=True):
+        # Home64 shows just the hostname at rest. Both63 and64 expose the full
+        # URL after a real address tap; do not substitute that hostname for the
+        # distinct /a/ and /b/ document URLs in the preservation proof.
+        click('home_address')
+        end = min(deadline, time.monotonic() + 60)
+        while time.monotonic() < end:
+            snapshot = hierarchy(name + '-address-focus', end=end)
+            editor = control(snapshot, 'home_address')
+            if (editor is not None and editor.get('focused') == 'true'
+                    and contains_text(editor, url) and control(snapshot, 'home_close_search') is not None):
+                break
+            time.sleep(min(.2, max(0, end - time.monotonic())))
+        need(time.monotonic() < end, 'The focused address did not reveal the exact restored URL')
+        snapshot = hierarchy(name, image=image, end=end)
+        address(snapshot, url, require_focused=True)
+        # This dedicated cancel button clears focus and hides the keyboard.
+        # Never press Go, edit the URL, reload, or close the document to observe it.
+        click('home_close_search')
+        end = min(deadline, time.monotonic() + 60)
+        while time.monotonic() < end:
+            closed = hierarchy(name + '-address-closed', end=end)
+            editor = control(closed, 'home_address')
+            if (editor is not None and editor.get('focused') == 'false'
+                    and control(closed, 'home_close_search') is None):
+                need(upgrade_home_visible(closed), 'Closing address inspection must leave the current page open')
+                return snapshot
+            time.sleep(min(.2, max(0, end - time.monotonic())))
+        raise ValueError('The address inspection did not close without navigation')
+
     def check_page(page, phase, capture, after=0):
         end = min(deadline, time.monotonic() + 60)
         while time.monotonic() < end and not fixture.has_report(page, phase, after):
@@ -753,7 +786,7 @@ def run_upgrade(pin, out, sdk, publisher, meta):
             time.sleep(.2)
         need(fixture.has_report(page, phase, after), 'Actual browser did not report preserved origin state: ' + page)
         wait_tag('home_address')
-        address(hierarchy(capture, image=True), fixture.urls[page])
+        observe_address(capture, fixture.urls[page])
 
     def open_url(page):
         submit_fixture_url(hierarchy, command, folder, deadline, fixture.urls[page], page)
@@ -834,8 +867,7 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         # Home63 already completed its optional avatar offer before seeding.
         # A repeated offer or welcome is a preservation failure, never dismissed.
         check_page('b', 'restored', 'new-home', fixture.sealed_at)
-        restored = hierarchy('new-restored-home', image=True)
-        address(restored, fixture.urls['b'])
+        observe_address('new-restored-home', fixture.urls['b'])
         process_after = pid()
         need(process_after != process_before, 'The new production binary must run in a replacement process')
         click('home_windows'); wait_tag('home_grid'); wait_tag('home_private_toggle')
@@ -845,7 +877,7 @@ def run_upgrade(pin, out, sdk, publisher, meta):
         click('home_grid_' + windows['a']['tag'])
         check_page('a', 'restored', 'restored-a', before_a)
         click('home_windows'); click('home_grid_' + windows['b']['tag'])
-        address(hierarchy('selected-b'), fixture.urls['b'])
+        observe_address('selected-b', fixture.urls['b'], image=False)
         with fixture.lock:
             before_b = len(fixture.events)
         click('home_page_menu'); click('menu_reload')
@@ -988,7 +1020,7 @@ def verify_upgrade_evidence(pin, folder, meta, read):
         bookmark(read_tree(folder, name), http['titles']['a'])
     for name, page in (('seed-a', 'a'), ('seed-b', 'b'), ('new-restored-home', 'b'), ('new-home', 'b'),
                        ('restored-a', 'a'), ('restored-b', 'b'), ('bookmark-opened', 'a')):
-        address(read_tree(folder, name), http['urls'][page])
+        address(read_tree(folder, name), http['urls'][page], require_focused=True)
     for name in ('old-welcome', 'old-welcome-choice'):
         tree = read_tree(folder, name)
         need(control(tree, 'welcome_screen') is not None and control(tree, 'welcome_continue') is not None,
