@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16547852125,
+      "job": "mac-candidate",
+      "name": "mouse69-editor-1",
+      "sha256": "6f2fe91fa9dc37c211da673cac6941b6378a2cd02f53e6111116418de3731994",
+      "size": 198264
+    },
+    "macos": {
+      "id": 16549296222,
+      "job": "mac-candidate",
+      "name": "mouse69-macos-arm64-verification-1",
+      "sha256": "23303fb10945f6473ece5056f20980cff1fb22034dd2fcfbfca0c83cbd2fafc2",
+      "size": 849792
+    },
+    "macos-candidate": {
+      "id": 16547637342,
+      "job": "mac-candidate",
+      "name": "mouse69-macos-arm64-candidate-1",
+      "sha256": "b21a20630910bf78d0175c7803717c708b807de8534500b51631cbb3162d3bed",
+      "size": 272600619
+    },
+    "public-readiness": {
+      "id": 16546159055,
+      "job": "public-readiness",
+      "name": "mouse69-public-readiness-1",
+      "sha256": "847ffede272214de9fad7b8b56974befc0499ea5e37780273b2e8dd5ee0d5af3",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos69-live-home",
+  "changes": [
+    "В панели ИИ список доступных окон и счётчик обновляются при переходах и перезагрузке страниц. В выбранной комнате или во всём Доме учитываются и новые окна, включая другие ИИ-чаты.",
+    "Добавили отдельный чат с вашим ключом API для OpenAI, Claude, Gemini, DeepSeek и Алисы. Запросы могут быть платными по тарифам сервиса.",
+    "По умолчанию ИИ доступно только чтение после подключения. Управление включается отдельно, каждое действие требует подтверждения в Mouse."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.69-mac-arm64.dmg": {
+        "sha256": "6c011b9f62fa260cc849782f11b4e6eda99cd94c5c07400344a0ba3201e24792",
+        "size": 136277755
+      },
+      "Mouse-Browser-6.0.69-mac-arm64.zip": {
+        "sha256": "4e4bb39137aba7f1869beb165014b6a7aa8a8ba7b697a45afe2cfcdcccffba3d",
+        "size": 136320567
+      },
+      "SHA256SUMS": {
+        "sha256": "18d3a1cb10bef21ea8dc3b96791901c83f839cd3e008f53a1999761e51a4bd29",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "87b7a38bc6fc91faad386d2880ab5581f8f9aeba90a4e07a2f419b929a3a16da",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150147140799,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150146881926,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48831514528,
+  "schema": 1,
+  "scope": "macos",
+  "source": "ca65db648fdf020970b1eb3fed2ac47c20eab07c",
+  "template": false,
+  "version": "6.0.69",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui69.yml",
+  "workflowSha256": "bf5a8bc261621341e4a142e04a481346903ba782babf82fbf4d384d5815aebd6"
+}
