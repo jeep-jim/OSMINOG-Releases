@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.66",
+  "version": "6.0.68",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.66-arm64/Mouse-Browser-6.0.66-mac-arm64.dmg",
-  "size": 136215193,
-  "digest": "sha256:87d2b94c28ca4392711fbf8283a5e03b8d633a78c8fa56ce32cb358887c6ad5b",
-  "publishedAt": "2026-12-11T06:31:33Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.68-arm64/Mouse-Browser-6.0.68-mac-arm64.dmg",
+  "size": 136250791,
+  "digest": "sha256:8d8166b67b07808a44db055eafbee626b118bb3ac24ede6b30c78984b98b6dc4",
+  "publishedAt": "2026-12-11T10:27:58Z",
   "prerelease": true,
-  "source": "2540c8ce049dd92de0f59e3849a3f77136e17967",
-  "sourceRun": 48726479158,
+  "source": "a9292e4f40a7a1e5f4c79239ae9a582c6d1c6839",
+  "sourceRun": 48761106138,
   "sourceAttempt": 1,
-  "publisher": "f5edde8b36b68a4cb113546eb11abb393c62ea19",
+  "publisher": "09e8ae8a71cc547a9399f7cc1db3abe0d8449b85",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Вернули прежнюю прокрутку комнат в Доме. Фон активной вкладки больше не зависит от сайта и плавно исчезает от середины к нижнему краю.\nВ меню ссылки появилась команда «Открыть ссылку в окне рядом». Прицел показывает место для нового окна. Если в комнате уже 12 окон, ссылка откроется в отдельной вкладке.\nКнопка скриншота доступна при открытом меню ссылки. Меню остаётся на снимке.\nВ редакторе снимков кончик пипетки указывает на выбранный пиксель. Нажмите Esc, чтобы вернуться к инструменту без смены цвета.\nЦвет текста на новой вкладке сохраняется при изменении цветовой температуры.\nОбновлены системные значки Mouse для основного приложения и вспомогательных процессов macOS. Изображение мыши сохранено."
+  "notes": "Вернули прямое перелистывание комнат как в 6.0.64. Превью больше не перехватывает свайп, а включение жестов в настройках действует сразу.\nВ тестовой панели ИИ упростили выбор окон возле переключателя доступа к Дому."
 }
