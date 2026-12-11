@@ -1,0 +1,273 @@
+name: Publish verified Mouse66 macOS room, tab and screenshot update
+# Retry transient read-only GitHub responses; every publication write remains single-attempt.
+permissions:
+  contents: read
+concurrency:
+  group: mouse66-macos-publication
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish66-macos-room-scroll' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+      scope: ${{ steps.pin.outputs.scope }}
+      source: ${{ steps.pin.outputs.source }}
+      source_run: ${{ steps.pin.outputs.source_run }}
+      source_attempt: ${{ steps.pin.outputs.source_attempt }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify refusal cases before any publication mutation
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse666_macos_*.py' -v
+    - name: Require exact reviewed source and artifact pins
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse666-macos-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('desktop66', 'tools/mouse666-macos-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # Missing reviewed pins fail explicitly; a green template-only run
+        # must never resemble a successful publication.
+        pin = module.configure(path)
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('reviewed=true\n')
+            for key, value in {'scope': pin['scope'], 'source': pin['source'], 'source_run': pin['run'], 'source_attempt': pin['attempt']}.items():
+                output.write(key + '=' + str(value) + '\n')
+        print('Reviewed source accepted for ' + pin['scope'] + '; publication still requires native and public gates.')
+        PY
+  prepare:
+    needs: preflight
+    if: needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Revalidate successful native jobs, exact packages and every raw proof
+      run: python3 -B tools/mouse666-macos-publish.py prepare --output "$RUNNER_TEMP/mouse66-prepared" --source-tree "$GITHUB_WORKSPACE/source"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      with:
+        name: mouse66-publisher-prepared-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse66-prepared/
+        if-no-files-found: error
+        retention-days: 14
+  fresh-macos:
+    needs:
+    - preflight
+    - prepare
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      CI: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.prepare.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse66-prepared
+        merge-multiple: true
+    - name: Recheck source installation, both packages and original archive members on the fresh Mac
+      run: >-
+        python3 -B tools/mouse666-macos-publish.py verify-prepared
+        --output "$RUNNER_TEMP/mouse66-prepared"
+        --source-tree "$GITHUB_WORKSPACE/source"
+    - name: Install locked verifier dependencies only
+      working-directory: source/desktop
+      run: npm ci --ignore-scripts --no-audit --no-fund
+    - name: Verify the mounted DMG, arm64 signature and all changed packaged code
+      working-directory: source/desktop
+      run: |
+        set -euo pipefail
+        test "$(uname -m)" = arm64
+        dmg="$RUNNER_TEMP/mouse66-prepared/candidates/macos/Mouse-Browser-6.0.66-mac-arm64.dmg"
+        mount="$RUNNER_TEMP/mouse66-mounted"
+        mkdir -p "$mount"
+        hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount"
+        trap 'hdiutil detach "$mount"' EXIT
+        app="$mount/Mouse Browser.app"
+        codesign --verify --strict --deep "$app"
+        test "$(lipo -archs "$app/Contents/MacOS/Mouse Browser")" = arm64
+        test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = 6.0.66
+        export ASAR="$app/Contents/Resources/app.asar"
+        node <<'JS'
+        const fs = require('node:fs'), assert = require('node:assert/strict'), asar = require('@electron/asar');
+        const names = [
+          'mouse-main.cjs', 'mouse-gesture.cjs', 'mouse-gesture-feedback.cjs', 'mouse/desktop-gesture.js',
+          'mouse/index.html', 'mouse/browser.js', 'mouse/mac-workspace-polish.css', 'mouse/icon-contrast.js',
+          'mouse/capture.js', 'mouse/capture-editor.css', 'mouse/capture-eyedropper.svg', 'mouse-665-workspace-restore.cjs',
+          'mouse-context-menu.cjs', 'mouse/appearance.css', 'mouse/capture-priority.js', 'mouse/context-menu.js',
+          'mouse/overlays.js', 'mouse/settings-overlay.css', 'mouse/settings-overlay.js'
+        ];
+        for (const name of names) {
+          assert.deepEqual(asar.extractFile(process.env.ASAR, name), fs.readFileSync(name), name);
+        }
+        console.log('Verified app.asar resources:', names.length);
+        JS
+    - name: Repeat both real published 6.0.65 replacement and Settings update on the same DMG
+      run: |
+        set -euo pipefail
+        dmg="$RUNNER_TEMP/mouse66-prepared/candidates/macos/Mouse-Browser-6.0.66-mac-arm64.dmg"
+        tools="$GITHUB_WORKSPACE/source/tools"
+        mkdir -p "$RUNNER_TEMP/mouse66-publisher-macos/upgrades/mac65"
+        cd "$RUNNER_TEMP/mouse66-publisher-macos/upgrades/mac65"
+        python3 -B "$tools/mouse666-upgrade.py" "$dmg" --from-version 6.0.65
+        python3 -B "$tools/mouse666-update-button.py" "$dmg" --from-version 6.0.65
+        python3 -B "$tools/mouse666-upgrade-evidence.py" --directory "$PWD" --platform darwin --previous 6.0.65 --package "$dmg" --output "$PWD/upgrade-acceptance.json"
+    - name: Migrate a signed-in 6.0.65 profile, rooms, pages and encrypted passwords
+      working-directory: source/desktop
+      run: >-
+        python3 -B ../tools/mouse666-account-upgrade.py
+        "$RUNNER_TEMP/mouse66-prepared/candidates/macos/Mouse-Browser-6.0.66-mac-arm64.dmg"
+        --output "$RUNNER_TEMP/mouse66-publisher-macos/upgrades/account65"
+        --source-tree "$GITHUB_WORKSPACE/source"
+        --source '${{ needs.preflight.outputs.source }}'
+        --run '${{ needs.preflight.outputs.source_run }}'
+        --attempt '${{ needs.preflight.outputs.source_attempt }}'
+    - name: Read the fresh native evidence with distinct publisher identity and unchanged source manifest
+      run: >-
+        python3 -B source/tools/mouse666-install-acceptance.py --verify-only
+        --package "$RUNNER_TEMP/mouse66-prepared/candidates/macos/Mouse-Browser-6.0.66-mac-arm64.dmg"
+        --proof "$RUNNER_TEMP/mouse66-publisher-macos"
+        --source-tree "$GITHUB_WORKSPACE/source"
+        --source '${{ needs.preflight.outputs.source }}'
+        --run '${{ needs.preflight.outputs.source_run }}'
+        --attempt '${{ needs.preflight.outputs.source_attempt }}'
+        --execution-source "$GITHUB_SHA" --execution-run "$GITHUB_RUN_ID" --execution-attempt "$GITHUB_RUN_ATTEMPT"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse66-publisher-macos-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse66-publisher-macos/
+        if-no-files-found: error
+        retention-days: 14
+  publish:
+    needs:
+    - preflight
+    - prepare
+    - fresh-macos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Publish exact verified assets and advance only the selected platform
+      run: |
+        python3 -B tools/mouse666-macos-publish.py publish --output "$RUNNER_TEMP/mouse66-publication" --source-tree "$GITHUB_WORKSPACE/source" --prepared-artifact '${{ needs.prepare.outputs.artifact }}' --macos-artifact '${{ needs.fresh-macos.outputs.artifact }}'
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse66-publication-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse66-publication/receipt.json
+          ${{ runner.temp }}/mouse66-publication/public-services.json
+        if-no-files-found: error
+        retention-days: 14
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.publish.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse66-publication
+        merge-multiple: true
+    - name: Independently verify selected public feed and installer, preserving all other platforms
+      run: |
+        python3 -B tools/mouse666-macos-site.py \
+          --receipt "$RUNNER_TEMP/mouse66-publication/receipt.json" \
+          --output "$RUNNER_TEMP/mouse66-website" \
+          --publisher "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: mouse66-website-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse66-website/
+        if-no-files-found: error
+        retention-days: 14
+'on':
+  push:
+    branches:
+    - mouse/publish66-macos-room-scroll
+    paths:
+    - .github/workflows/publish-mouse666-macos.yml
+    - tools/mouse666-macos-pin.json
+    - tools/mouse666-macos-publish.py
+    - tools/test_mouse666_macos_publish.py
+    - tools/mouse666-macos-site.py
+    - tools/test_mouse666_macos_site.py

@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16474683794,
+      "job": "mac-candidate",
+      "name": "mouse66-editor-1",
+      "sha256": "1811f82d707bd2876829a8b535ffd49aa7383341cdad2f28d9ed738720aa3072",
+      "size": 198254
+    },
+    "macos": {
+      "id": 16474139646,
+      "job": "mac-candidate",
+      "name": "mouse66-macos-arm64-verification-1",
+      "sha256": "6511624e9efca755b8212778bb7394c7da6c8ed69ce0a3c0af01e84de954cf6d",
+      "size": 293330
+    },
+    "macos-candidate": {
+      "id": 16475317400,
+      "job": "mac-candidate",
+      "name": "mouse66-macos-arm64-candidate-1",
+      "sha256": "33f650cfc57661e89c2c6949125d08df49d49845f73f2526094e14de04f70ece",
+      "size": 271946598
+    },
+    "public-readiness": {
+      "id": 16476150499,
+      "job": "public-readiness",
+      "name": "mouse66-public-readiness-1",
+      "sha256": "9fa22c918f54ba4127a8c5074252331e40e5ffcf6cf026f3d5a60b1282e1b62c",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos66-room-scroll",
+  "changes": [
+    "Вернули прежнюю прокрутку комнат в Доме. Фон активной вкладки больше не зависит от сайта и плавно исчезает от середины к нижнему краю.",
+    "В меню ссылки появилась команда «Открыть ссылку в окне рядом». Прицел показывает место для нового окна. Если в комнате уже 12 окон, ссылка откроется в отдельной вкладке.",
+    "Кнопка скриншота доступна при открытом меню ссылки. Меню остаётся на снимке.",
+    "В редакторе снимков кончик пипетки указывает на выбранный пиксель. Нажмите Esc, чтобы вернуться к инструменту без смены цвета.",
+    "Цвет текста на новой вкладке сохраняется при изменении цветовой температуры."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.66-mac-arm64.dmg": {
+        "sha256": "7cd4c9a475103bc81f61adc5d3277c8cb27b7242e28818a87b9f71b8686fee1e",
+        "size": 135942877
+      },
+      "Mouse-Browser-6.0.66-mac-arm64.zip": {
+        "sha256": "055800f516f2e2e3cc30b9bec486a689069fb11efb14d4b0729d330713c655ad",
+        "size": 136001425
+      },
+      "SHA256SUMS": {
+        "sha256": "2fd95b1462f271f67ee4190d02dcddd3fb76aed6544a08808992cff096852d99",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "de87c103bf69300bc75f0ddc26ffc73402a2795ed0a71e9f86eace7eecb8c6c3",
+        "size": 1516
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 149658230436,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 149658120647,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {},
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "NOT_READY",
+  "run": 48688685774,
+  "schema": 1,
+  "scope": "macos",
+  "source": "a85d3ead74ba27abfdf2064fa2f388b0b785db11",
+  "template": true,
+  "version": "6.0.66",
+  "windowsPublisher": null,
+  "workflow": ".github/workflows/mouse-macos-ui66.yml",
+  "workflowSha256": "ce9310d4c89874279ffd357f45f538a88f2aaf5e1402a393888e6b26f76bce91"
+}
