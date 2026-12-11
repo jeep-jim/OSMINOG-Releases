@@ -1,7 +1,74 @@
 {
+  "macosPublished": {
+    "feedBlob": "fc14c05ebad2d692e121ec5f3928a1668c636ebd",
+    "package": {
+      "sha256": "794c79a5598dd57498999b792a2a481df50eef53640aaf52e27831d25abb3366",
+      "size": 135941254
+    },
+    "publication": {
+      "artifacts": {
+        "publication": {
+          "id": 16394180404,
+          "job": "publish",
+          "name": "mouse65-publication-1",
+          "sha256": "f258c3c15eda7aa590e9eed8e14ce67b02dfcf36e085746aa91b507915b189db",
+          "size": 670132
+        },
+        "website": {
+          "id": 16391748895,
+          "job": "website",
+          "name": "mouse65-website-1",
+          "sha256": "14a3515807d73bfe7ddef53d7efb3d892d3733330c7dc2ce97b861c2871d996e",
+          "size": 58357
+        }
+      },
+      "attempt": 1,
+      "jobs": {
+        "fresh-macos": {
+          "id": 149052408883,
+          "name": "fresh-macos",
+          "runner": "macos-26"
+        },
+        "preflight": {
+          "id": 149046615470,
+          "name": "preflight",
+          "runner": "ubuntu-24.04"
+        },
+        "prepare": {
+          "id": 149046845523,
+          "name": "prepare",
+          "runner": "ubuntu-24.04"
+        },
+        "publish": {
+          "id": 149065448756,
+          "name": "publish",
+          "runner": "ubuntu-24.04"
+        },
+        "website": {
+          "id": 149072168741,
+          "name": "website",
+          "runner": "ubuntu-24.04"
+        }
+      },
+      "run": 48516148711
+    },
+    "publicationReceiptSHA256": "ac276057175233ab9f433d057664ef6892ab2e6cd59aa2b2ce374ec55dc0254d",
+    "publisher": "dffd837fe40929a03cee00facf19df9620278395",
+    "releaseId": 476485682,
+    "releaseSnapshotSHA256": "b612f8f4f9584206f41b0602eac1133fcee4f2cd3f979c916fec9aecc407d893",
+    "source": "765d3559bb87c34a2361830540ea8ae70b2fb8f1",
+    "sourceAttempt": 1,
+    "sourceRun": 48507388767,
+    "websiteResultSHA256": "13ee7d786f554bfdd8b1d5096131df58ff5d307edcffd398f20ccc4290ec663b"
+  },
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "channels/mouse/macos-arm64.json": "7e87400861912444bf60694df515a6d788808513",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "readiness": "READY",
   "schema": 1,
-  "version": "6.0.65",
-  "readiness": "NOT_READY",
-  "macosPublished": null,
-  "protectedFeeds": {}
+  "version": "6.0.65"
 }
