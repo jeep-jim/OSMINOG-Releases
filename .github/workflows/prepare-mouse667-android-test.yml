@@ -1,0 +1,161 @@
+name: Prepare signed Mouse67 Android test for the existing updater
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: [mouse/publish67-test-android]
+    paths:
+    - .github/workflows/prepare-mouse667-android-test.yml
+    - tools/mouse667-android-test-prepare-pin.json
+    - tools/mouse667-android-upgrade.py
+permissions:
+  contents: read
+concurrency:
+  group: mouse67-android-test-signed-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify immutable-artifact and feed refusal cases
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse667_android_*.py' -v
+    - name: Require reviewed exact source and preparation phase
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse667-android-test-prepare-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('home61', 'tools/mouse667-android-test-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        approved = False
+        if pin.get('template') is True or pin.get('enabled') is not True or pin.get('readiness') is not True:
+            print('Unreviewed template: signing and publication remain disabled.')
+        elif pin.get('signedPreflight') is not None:
+            print('The completed sealed candidate will not be signed again.')
+        else:
+            module.configure(path, publication=False)
+            approved = True
+            print('Exact reviewed source accepted for Android signing preparation only.')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write('reviewed=' + str(approved).lower() + '\n')
+        PY
+  signed-preflight:
+    needs: preflight
+    outputs:
+      artifact: ${{ steps.publisher_evidence.outputs.artifact-id }}
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish67-test-android' &&
+      needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Allocate the private publisher stage
+      id: publisher_identity
+      run: |
+        echo "HOME67_STAGE=$RUNNER_TEMP/mouse-home67-publisher" >> "$GITHUB_ENV"
+        echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Install exact Android build-tools 36.0.0 for package verification
+      run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+    - name: Verify exact test source, retained gestures and interface and private-state observations
+      run: python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json --phase prepare
+        --output "$HOME67_STAGE"
+    - name: Sign the frozen unsigned APK without rebuilding it
+      env:
+        SIGNING_BUNDLE_B64: ${{ secrets.OSMINOG_ANDROID_SIGNING_BUNDLE_B64 }}
+      run: python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json --phase sign
+        --output "$HOME67_STAGE"
+    - name: Verify the immutable public signed Home66 upgrade baseline
+      timeout-minutes: 8
+      run: python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json --phase upgrade-prepare
+        --output "$HOME67_STAGE"
+    - name: Enable emulator acceleration
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+      with:
+        api-level: 36
+        system-image-api-level: 36
+        target: default
+        arch: x86_64
+        profile: pixel_6
+        avd-name: mouse-home60-signed
+        force-avd-creation: true
+        emulator-options: -no-window -no-snapshot -wipe-data -gpu software -noaudio -no-boot-anim -camera-back
+          emulated -camera-front emulated
+        script: python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json --phase
+          smoke --output "$HOME67_STAGE"
+    - name: Preserve real production Home66 browser state through the signed Mouse67 APK update
+      uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+      timeout-minutes: 25
+      with:
+        api-level: 36
+        system-image-api-level: 36
+        target: default
+        arch: x86_64
+        profile: pixel_6
+        avd-name: mouse-home60-upgrade
+        force-avd-creation: true
+        emulator-boot-timeout: 240
+        emulator-options: -no-window -no-snapshot -wipe-data -gpu software -noaudio -no-boot-anim -camera-back
+          emulated -camera-front emulated
+        script: timeout --signal=TERM 20m python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json
+          --phase upgrade --output "$HOME67_STAGE"
+    - name: Seal the exact test APK and signed66 to67 preservation without publication
+      run: python3 -B tools/mouse667-android-test-publish.py --pin tools/mouse667-android-test-prepare-pin.json --phase preflight-seal
+        --output "$HOME67_STAGE"
+    - name: Preserve exact signed candidate and raw preparation evidence
+      id: publisher_evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mouse-home67-signed-preflight-${{ github.run_attempt }}
+        path: |
+          ${{ env.HOME67_STAGE }}/release/
+          ${{ env.HOME67_STAGE }}/signed/
+          ${{ env.HOME67_STAGE }}/input/
+          !${{ env.HOME67_STAGE }}/input/unsigned/Mouse-Home-6.0.67-Android-unsigned.apk
+          ${{ env.HOME67_STAGE }}/prepared.json
+          ${{ env.HOME67_STAGE }}/reviewed-pin.json
+          ${{ env.HOME67_STAGE }}/source-provenance.json
+          ${{ env.HOME67_STAGE }}/unsigned-entry-sha256.json
+          ${{ env.HOME67_STAGE }}/signed-preflight.json
+        if-no-files-found: warn
+        retention-days: 14
+    - name: Require the uploaded complete artifact to fit the review download bound
+      env:
+        SIGNED_PREFLIGHT_ARTIFACT: ${{ steps.publisher_evidence.outputs.artifact-id }}
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location('mouse60_upload_bound', 'tools/mouse667-android-test-publish.py')
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        ident = int(os.environ['SIGNED_PREFLIGHT_ARTIFACT'])
+        size = publisher.preflight_helper().verify_uploaded_artifact(
+            ident, int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT']), os.environ['GITHUB_SHA'])
+        print('MOUSE_HOME67_FULL_PREFLIGHT_ARCHIVE_REVIEWABLE bytes=' + str(size))
+        PY
+    name: Sign and verify the exact Android67 test update
