@@ -139,7 +139,7 @@ jobs:
         node <<'JS'
         const fs = require('node:fs'), assert = require('node:assert/strict'), asar = require('@electron/asar');
         const names = [
-          'mouse-main.cjs', 'mouse-gesture.cjs', 'mouse-gesture-feedback.cjs', 'mouse/desktop-gesture.js',
+          'mouse-main.cjs', 'mouse-macos-system-icon.cjs', 'mouse-gesture.cjs', 'mouse-gesture-feedback.cjs', 'mouse/desktop-gesture.js',
           'mouse/index.html', 'mouse/browser.js', 'mouse/mac-workspace-polish.css', 'mouse/icon-contrast.js',
           'mouse/capture.js', 'mouse/capture-editor.css', 'mouse/capture-eyedropper.svg', 'mouse-665-workspace-restore.cjs',
           'mouse-context-menu.cjs', 'mouse/appearance.css', 'mouse/capture-priority.js', 'mouse/context-menu.js',

@@ -80,7 +80,7 @@ WINDOWS_PUBLISHER = '4a2124bff14e0545bd1dd94a50027cc014919a80'
 WINDOWS_PACKAGE = {'name': 'Mouse-Browser-6.0.56-Windows-x64.exe', 'size': 123386906,
                    'sha256': 'baa29c268f0dbe51eea00318dfb4e0529e042a2eae4e6173e0d4f88013fafb3a'}
 PROTECTED_BASELINE = {
-    'channels/mouse/home-android.json': '62cef3f31f2b42c2c41821fcaf23af70febbce29',
+    'channels/mouse/home-android.json': '5c32be7398e8d8d6dd360633aac2574a97bab6be',
     'platforms/linux/mouse-x64/latest.json': 'a2785eb072ab4e564d063e5618c2f5fb8c516da6',
     TV_FEED: TV_FEED_BLOB,
     'registry.json': '559af7cf5589dbbd7ef5d700341a93ac7e7caea8',
@@ -124,6 +124,7 @@ PREDECESSOR_TAG_COMMITS.update({
     'mouse-home-android-v6.0.65': 'd75978250047c9a231f6f536c9f986d677e3df4c',
     'mouse-home-android-v6.0.66': '619166adfa7d0f8693d2e9fe54553d01d33d127b',
     'mouse-home-android-v6.0.67': 'd1c4ddf1a7ffe8d4fd50840c235f577fa5f21211',
+    'mouse-home-android-v6.0.68': 'aa4db75cb1fea1c3fec2df40aea86d22f07448dd',
 })
 
 

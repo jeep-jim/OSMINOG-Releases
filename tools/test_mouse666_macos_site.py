@@ -28,8 +28,8 @@ def catalog():
         name = 'Mouse-Browser-' + version + '-' + suffix
         result['files'].append({'platform': platform, 'version': version, 'filename': name,
                                 'url': '/downloads/' + name, 'size': 123456, 'sha256': '1' * 64})
-    result['android'] = {'platform': 'android', 'version': '6.0.67', 'filename': 'Mouse-Home-6.0.67-Android.apk',
-                         'url': '/downloads/Mouse-Home-6.0.67-Android.apk', 'size': 234567, 'sha256': '2' * 64}
+    result['android'] = {'platform': 'android', 'version': '6.0.68', 'filename': 'Mouse-Home-6.0.68-Android.apk',
+                         'url': '/downloads/Mouse-Home-6.0.68-Android.apk', 'size': 234567, 'sha256': '2' * 64}
     return result
 
 
@@ -201,14 +201,14 @@ class OptionalWebsiteMetadata(unittest.TestCase):
                      for kind, name, version, size, digest in [
                          ('windows', 'Mouse-Browser-6.0.56-Windows-x64.exe', '6.0.56', 20, 'b' * 64),
                          ('linux', 'Mouse-Browser-6.0.42-Linux-x64.AppImage', '6.0.42', 30, 'c' * 64),
-                         ('android', 'Mouse-Home-6.0.67-Android.apk', '6.0.67', 261250226,
-                          'd413fcfba9e102fc1ce1b908e3c2a8d9f3993f76922d14577f52b0e36b296e5c'),
+                         ('android', 'Mouse-Home-6.0.68-Android.apk', '6.0.68', 261250226,
+                          '09e35cbf6bd66bcf7d5d49fd0e99bd0bd3eaefd4045f486b93e685517ec6dddd'),
                          ('androidTv', M.publisher.TV_DOWNLOAD['filename'], '1.0.1', M.publisher.TV_DOWNLOAD['size'], M.publisher.TV_DOWNLOAD['sha256'])]}
         expected = M.expected_catalog(receipt, unchanged)
         self.assertEqual(set(expected), {'macos', 'windows', 'linux', 'android'})
-        self.assertEqual(expected['android']['version'], '6.0.67')
+        self.assertEqual(expected['android']['version'], '6.0.68')
         self.assertEqual(expected['android']['size'], 261250226)
-        self.assertEqual(expected['android']['sha256'], 'd413fcfba9e102fc1ce1b908e3c2a8d9f3993f76922d14577f52b0e36b296e5c')
+        self.assertEqual(expected['android']['sha256'], '09e35cbf6bd66bcf7d5d49fd0e99bd0bd3eaefd4045f486b93e685517ec6dddd')
         self.assertEqual(list(M.publisher.scoped_kinds(receipt['pin'])), ['macos'])
         current = {'schema': 1, 'version': '6.0.66', 'files': [expected[key] for key in ('macos', 'windows', 'linux')],
                    'android': expected['android'], 'androidTv': M.publisher.TV_DOWNLOAD}

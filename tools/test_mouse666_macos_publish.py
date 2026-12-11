@@ -109,8 +109,9 @@ class Publisher(unittest.TestCase):
         self.assertEqual(observed[pub.WINDOWS_TAG], (pub.WINDOWS_TAG, pub.WINDOWS_PUBLISHER))
         self.assertNotIn('mouse-windows-v6.0.65-x64', observed)
         self.assertIn('mouse-home-android-v6.0.67', observed)
+        self.assertIn('mouse-home-android-v6.0.68', observed)
         self.assertEqual(self.doc['protectedFeeds']['channels/mouse/home-android.json'],
-                         '62cef3f31f2b42c2c41821fcaf23af70febbce29')
+                         '5c32be7398e8d8d6dd360633aac2574a97bab6be')
 
     def test_unpublished_windows_source_or_channel_cannot_be_substituted(self):
         for changed in ({**self.doc, 'windowsPublisher': 'a' * 40},
