@@ -136,8 +136,13 @@ def expected_catalog(receipt, unchanged):
 
 def validate_catalog(data, expected):
     optional_downloads(data)
+    versions = [expected[kind]['version'] for kind in ('macos', 'windows', 'linux')]
+    require(all(isinstance(version, str) and len(version) <= 32
+                and re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', version)
+                for version in versions), 'Expected desktop version is invalid')
+    catalog_version = max(versions, key=lambda version: tuple(map(int, version.split('.'))))
     require({'schema', 'version', 'files', 'android'} <= set(data)
-            and data['schema'] == 1 and data['version'] == publisher.VERSION, 'Public catalog schema/version differs')
+            and data['schema'] == 1 and data['version'] == catalog_version, 'Public catalog schema/version differs')
     require(isinstance(data['files'], list) and len(data['files']) == 3, 'Three desktop records required')
     items = data['files'] + [data['android']]
     require(all(isinstance(item, dict) for item in items), 'Public installer record malformed')

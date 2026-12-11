@@ -124,7 +124,7 @@ class PublisherRefusals(unittest.TestCase):
                    lambda p:p['artifacts']['windows']['members'].pop('mouse65-native/tools/tools64-controls.json'),
                    lambda p:p['macosPublished']['publication']['jobs'].pop('website'), lambda p:p.update(macosPublished=None),
                    lambda p:p['macosPublished']['publication']['artifacts']['website'].update(job='publish'),
-                   lambda p:p['protectedFeeds'].update({P.MAC['feed']:'a'*40}), lambda p:p.update(unreviewed=True),
+                   lambda p:p['protectedFeeds'].update({P.MAC['feed']:'invalid'}), lambda p:p.update(unreviewed=True),
                    lambda p:p['files']['windows'].update({'unexpected.exe':file_pin()})]
         for change in changes:
             invalid=copy.deepcopy(pin);change(invalid)

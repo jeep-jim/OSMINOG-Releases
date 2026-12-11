@@ -560,8 +560,7 @@ def configure(path):
     validate_macos_publication_pin(pin['macosPublished'])
     protected = pin['protectedFeeds']
     require(isinstance(protected, dict) and set(protected) == set(PROTECTED_FEEDS)
-            and all(exact_sha(value, 40) for value in protected.values())
-            and protected[MAC['feed']] == pin['macosPublished']['feedBlob'],
+            and all(exact_sha(value, 40) for value in protected.values()),
             'Every current protected channel and registry blob must be pinned')
     artifacts = pin['artifacts']
     require(isinstance(artifacts, dict) and set(artifacts) == {'windows-candidate', *PLATFORM_PROOFS['windows']},
@@ -738,6 +737,45 @@ def read_feed(state, path):
     return json.loads(raw)
 
 
+def read_historical_feed(blob):
+    """The verified Mac65 source anchor remains available after a later Mac release."""
+    require(exact_sha(blob, 40), 'Exact historical feed blob required')
+    record = api(f'repos/{RELEASE_REPO}/git/blobs/{blob}')
+    require(record.get('sha') == blob and record.get('encoding') == 'base64'
+            and type(record.get('size')) is int and 0 < record['size'] <= 65536,
+            'Historical canonical feed identity differs')
+    raw = base64.b64decode(''.join(record['content'].split()), validate=True)
+    require(len(raw) == record['size']
+            and hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == blob,
+            'Historical canonical feed bytes differ')
+    return json.loads(raw)
+
+
+def preserved_macos_identity(feed):
+    """Validate the independently pinned current Mac without coupling its version to Windows."""
+    version = feed.get('version')
+    require(isinstance(version, str) and len(version) <= 32
+            and re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', version)
+            and tuple(map(int, version.split('.'))) >= (6, 0, 65), 'Current Mac version is invalid or regressed')
+    name = 'Mouse-Browser-' + version + '-mac-arm64.dmg'
+    tag = 'quadro-macos-v' + version + '-arm64'
+    url = f'https://github.com/{RELEASE_REPO}/releases/download/{tag}/{name}'
+    require(type(feed.get('schema')) is int and feed['schema'] == 1
+            and feed.get('platform') == 'darwin' and feed.get('arch') == 'arm64'
+            and feed.get('url') == url and exact_sha(feed.get('source'), 40) and exact_sha(feed.get('publisher'), 40)
+            and type(feed.get('sourceRun')) is int and feed['sourceRun'] > 0
+            and type(feed.get('sourceAttempt')) is int and feed['sourceAttempt'] > 0
+            and feed.get('freshPublisherInstallVerified') is True and feed.get('prerelease') is True
+            and feed.get('physicalPhoneVerified') is False and feed.get('fullAcceptance') is False,
+            'Current preserved Mac feed lacks exact published installation provenance')
+    digest = feed.get('digest')
+    require(isinstance(digest, str) and digest.startswith('sha256:') and exact_sha(digest[7:]),
+            'Current preserved Mac package digest is invalid')
+    package = {'size': feed.get('size'), 'sha256': digest[7:]}
+    validate_file_pin(package)
+    return {'platform': 'macos', 'version': version, 'filename': name, 'url': '/downloads/' + name, **package}
+
+
 def validate_mac_receipts(anchor, directory, snapshot, feed):
     directory = Path(directory)
     for purpose, item in anchor['publication']['artifacts'].items():
@@ -797,8 +835,21 @@ def verify_current_macos_website(state, anchor):
         filename = feed['url'].rsplit('/', 1)[-1]
         expected[kind] = {'platform': kind, 'version': feed['version'], 'filename': filename, 'url': '/downloads/' + filename,
                           'size': feed['size'], 'sha256': feed['digest'].removeprefix('sha256:')}
-    require(expected['macos'] == {'platform': 'macos', 'version': VERSION, 'filename': MAC['package'],
-                                 'url': '/downloads/' + MAC['package'], **anchor['package']}, 'Current Mac65 download identity differs')
+    current = feeds['macos']
+    require(expected['macos'] == preserved_macos_identity(current), 'Current preserved Mac download identity differs')
+    if current['version'] == VERSION:
+        require(expected['macos'] == {'platform': 'macos', 'version': VERSION, 'filename': MAC['package'],
+                                     'url': '/downloads/' + MAC['package'], **anchor['package']},
+                'Current Mac65 download identity differs')
+    tag = 'quadro-macos-v' + current['version'] + '-arm64'
+    snapshot = release_snapshot(tag, current['publisher'])
+    require(snapshot.get('prerelease') is True and snapshot.get('published_at') == current.get('publishedAt'),
+            'Preserved current Mac release differs from its feed')
+    assets = [row for row in snapshot['assets'] if row['name'] == expected['macos']['filename']]
+    require(len(assets) == 1 and assets[0]['state'] == 'uploaded' and assets[0]['size'] == current['size']
+            and assets[0]['digest'] == current['digest'] and assets[0]['browser_download_url'] == current['url'],
+            'Preserved current Mac release package differs')
+    github = anonymous_asset(current['url'], {key: expected['macos'][key] for key in ('size', 'sha256')})
     before = json.loads(site.get_small(site.ORIGIN + '/downloads.json', cache_control=True))
     site.validate_catalog(before, expected)
     site.validate_television_catalog(before, feeds['androidTv'])
@@ -807,18 +858,21 @@ def verify_current_macos_website(state, anchor):
     site.validate_script(site.get_small(site.ORIGIN + '/downloads-current.js'), before)
     installer = site.full_package(expected['macos'])
     after = json.loads(site.get_small(site.ORIGIN + '/downloads.json', cache_control=True))
-    require(before == after, 'Catalog changed during the current Mac65 full download')
+    require(before == after, 'Catalog changed during the current Mac full download')
     site.validate_script(site.get_small(site.ORIGIN + '/downloads-current.js'), after)
-    require(registry_state() == state, 'Canonical channels changed during Mac65 prerequisite check')
-    return installer
+    require(registry_state() == state, 'Canonical channels changed during Mac preservation check')
+    return {'feedBlob': state['blobs'][MAC['feed']], 'feed': current, 'releaseSnapshot': snapshot,
+            'githubInstaller': github, 'websiteInstaller': installer}
 
 
 def verify_published_macos(pin, state, output, source_tree):
     anchor = pin['macosPublished']
     validate_macos_publication_pin(anchor)
     verify_checkout(source_tree, pin)
-    require(state['blobs'].get(MAC['feed']) == anchor['feedBlob'], 'Final published Mac65 channel is not current')
-    feed = read_feed(state, MAC['feed'])
+    require(state['blobs'].get(MAC['feed']) == pin['protectedFeeds'][MAC['feed']],
+            'Current protected Mac channel changed')
+    feed = (read_feed(state, MAC['feed']) if state['blobs'][MAC['feed']] == anchor['feedBlob']
+            else read_historical_feed(anchor['feedBlob']))
     required = {'schema': 1, 'version': VERSION, 'platform': 'darwin', 'arch': 'arm64',
                 'source': anchor['source'], 'sourceRun': anchor['sourceRun'], 'sourceAttempt': anchor['sourceAttempt'],
                 'publisher': anchor['publisher'], **{'size': anchor['package']['size'], 'digest': 'sha256:' + anchor['package']['sha256']},
@@ -872,7 +926,8 @@ def verify_published_macos(pin, state, output, source_tree):
     github = anonymous_asset(required['url'], anchor['package'])
     website = verify_current_macos_website(state, anchor)
     result = {'anchor': anchor, 'releaseSnapshot': snapshot, 'feed': feed, 'run': run, 'jobs': jobs,
-              'receipts': receipts, 'currentPublicInstaller': github, 'currentWebsiteInstaller': website}
+              'receipts': receipts, 'currentPublicInstaller': github,
+              'currentWebsiteInstaller': website['websiteInstaller'], 'preservedMacos': website}
     write(output / 'verified-macos.json', result)
     return result
 
@@ -943,6 +998,10 @@ def prepare(output, source_tree, pin):
 def predecessor_state(pin):
     value = {tag: release_snapshot(tag) for tag in PREDECESSOR_TAGS}
     value[MAC['tag']] = release_snapshot(MAC['tag'], pin['macosPublished']['publisher'])
+    current = read_historical_feed(pin['protectedFeeds'][MAC['feed']])
+    preserved_macos_identity(current)
+    tag = 'quadro-macos-v' + current['version'] + '-arm64'
+    value[tag] = release_snapshot(tag, current['publisher'])
     return value
 
 
@@ -1020,7 +1079,7 @@ def publish(output, source_tree, pin, prepared_artifact, windows_artifact):
         signed = native['authenticode']['installer']['status'] == 'Valid'
         notes += ('Подпись Authenticode проверена для конкретного установщика.\n' if signed
                   else 'Предварительная сборка без Authenticode.\n')
-        notes += 'Проверки выполнены в CI; физический компьютер владельца отдельно не проверялся.\n'
+        notes += 'Проверки выполнены в CI. Физический компьютер владельца отдельно не проверялся.\n'
         (release_dir / 'README-Mouse-6.0.65-Windows.txt').write_text(notes, encoding='utf-8')
         (release_dir / 'SHA256SUMS.txt').write_text(''.join(sha(file) + '  ' + file.name + '\n'
             for file in sorted(release_dir.iterdir())), encoding='utf-8')
@@ -1072,7 +1131,7 @@ def publish(output, source_tree, pin, prepared_artifact, windows_artifact):
         after = registry_state()
         require(after['commit'] == commit['sha'], 'Activated main commit readback differs')
         check_registry_change(before, after, expected_blobs, 'windows')
-        require(predecessor_state(pin) == predecessors, 'A historical or Mac65 release was changed')
+        require(predecessor_state(pin) == predecessors, 'A historical or current preserved Mac release was changed')
         receipt.update({'registryAfter': after, 'channelsActivated': True, 'protectedFeedsAndPredecessorsPreserved': True,
                         'freshPublisherInstallVerified': True, 'actual56UpgradeVerified': True, 'actualSignedIn56UpgradeVerified': True,
                         'ownerContinuityVerified': True, 'windowsOnlyPublication': True,

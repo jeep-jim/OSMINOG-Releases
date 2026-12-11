@@ -69,7 +69,7 @@ class SourceReviewRefusals(unittest.TestCase):
                      lambda r:r['macosPublished']['publication']['jobs']['publish'].update(id=True),
                      lambda r:r['macosPublished']['publication']['artifacts']['publication'].update(name='mouse64-publication-1'),
                      lambda r:r['macosPublished']['publication']['artifacts']['publication'].update(members={}),
-                     lambda r:r['protectedFeeds'].update({'channels/mouse/macos-arm64.json':'f'*40}),
+                     lambda r:r['protectedFeeds'].update({'channels/mouse/macos-arm64.json':'invalid'}),
                      lambda r:r['macosPublished'].update(sourceRun=True),lambda r:r['macosPublished']['package'].update(size=0)]
             for change in changes:
                 altered=copy.deepcopy(value);change(altered);P.write(path,altered)

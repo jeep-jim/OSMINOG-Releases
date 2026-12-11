@@ -21,8 +21,8 @@ P,H=T.P,T.H
 class PublicationReviewRefusals(unittest.TestCase):
     def test_exact_frozen65_readers_are_bound_not_historical64(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertEqual(R.READER_COMMIT,'8b8467450129def4ae97a74d0a8785140d309e70')
-        self.assertEqual(R.REVIEWER_COMMIT,'8a8bf52045cd1a38d7e6c4f3481de0b408ff5557')
+        self.assertEqual(R.READER_COMMIT,'1da963916358e818b740129afaefd1516491d1f5')
+        self.assertEqual(R.REVIEWER_COMMIT,'7fe87250594a5e3369c649c7271f736c444855e0')
         workflow=(root/'.github/workflows/review-mouse665-windows-publication.yml').read_text()
         self.assertIn('ref: '+R.READER_COMMIT,workflow)
         self.assertIn('ref: '+R.REVIEWER_COMMIT,workflow)
