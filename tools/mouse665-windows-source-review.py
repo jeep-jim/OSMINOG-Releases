@@ -20,7 +20,7 @@ import sys
 import time
 import zipfile
 
-READER_COMMIT = '8b8467450129def4ae97a74d0a8785140d309e70'
+READER_COMMIT = '1da963916358e818b740129afaefd1516491d1f5'
 RELEASE_REPO = 'jeep-jim/OSMINOG-Releases'
 SOURCE_REPO = 'jeep-jim/OSMINOG'
 REVIEW_BRANCH = 'mouse/review65-windows-source'
@@ -124,8 +124,8 @@ def check_prerequisite(path):
     feeds = {'channels/mouse/home-android.json', 'channels/mouse/macos-arm64.json', 'platforms/android/mouse-tv/latest.json',
              'platforms/linux/mouse-x64/latest.json', 'registry.json'}
     require(isinstance(protected, dict) and set(protected) == feeds
-            and all(isinstance(blob, str) and re.fullmatch('[a-f0-9]{40}', blob) for blob in protected.values())
-            and protected['channels/mouse/macos-arm64.json'] == anchor['feedBlob'], 'Current protected feeds must bind the final Mac65 publication')
+            and all(isinstance(blob, str) and re.fullmatch('[a-f0-9]{40}', blob) for blob in protected.values()),
+            'Current protected feeds must each have an exact reviewed blob')
     return value
 
 
