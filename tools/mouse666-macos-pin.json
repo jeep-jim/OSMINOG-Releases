@@ -1,31 +1,31 @@
 {
   "artifacts": {
     "editor": {
-      "id": 16474683794,
+      "id": 16493315552,
       "job": "mac-candidate",
       "name": "mouse66-editor-1",
-      "sha256": "1811f82d707bd2876829a8b535ffd49aa7383341cdad2f28d9ed738720aa3072",
-      "size": 198254
+      "sha256": "b20c72bf160ab66eb9d935213116ac020fd65ca4185bad19d7539bfe25c6feae",
+      "size": 197958
     },
     "macos": {
-      "id": 16474139646,
+      "id": 16492813252,
       "job": "mac-candidate",
       "name": "mouse66-macos-arm64-verification-1",
-      "sha256": "6511624e9efca755b8212778bb7394c7da6c8ed69ce0a3c0af01e84de954cf6d",
-      "size": 293330
+      "sha256": "ba758b476636317172d1bd550710d8e56ba288ab2572650002b545f8ed540f04",
+      "size": 839724
     },
     "macos-candidate": {
-      "id": 16475317400,
+      "id": 16493077361,
       "job": "mac-candidate",
       "name": "mouse66-macos-arm64-candidate-1",
-      "sha256": "33f650cfc57661e89c2c6949125d08df49d49845f73f2526094e14de04f70ece",
-      "size": 271946598
+      "sha256": "735b2886d8adb12ec6c8a490bff58ed48ac65a508ac68a9fd63b5023637a7ec3",
+      "size": 272500970
     },
     "public-readiness": {
-      "id": 16476150499,
+      "id": 16492347902,
       "job": "public-readiness",
       "name": "mouse66-public-readiness-1",
-      "sha256": "9fa22c918f54ba4127a8c5074252331e40e5ffcf6cf026f3d5a60b1282e1b62c",
+      "sha256": "75266b12c41d393ad5cfa23432e325def9ffb967efc2a2ec0f7af5a4483a4ca1",
       "size": 686
     }
   },
@@ -42,32 +42,32 @@
   "files": {
     "macos": {
       "Mouse-Browser-6.0.66-mac-arm64.dmg": {
-        "sha256": "7cd4c9a475103bc81f61adc5d3277c8cb27b7242e28818a87b9f71b8686fee1e",
-        "size": 135942877
+        "sha256": "87d2b94c28ca4392711fbf8283a5e03b8d633a78c8fa56ce32cb358887c6ad5b",
+        "size": 136215193
       },
       "Mouse-Browser-6.0.66-mac-arm64.zip": {
-        "sha256": "055800f516f2e2e3cc30b9bec486a689069fb11efb14d4b0729d330713c655ad",
-        "size": 136001425
+        "sha256": "7a79ff40674419527cb6908482281ce14e12846fae0ace9ee6b26b02edab210b",
+        "size": 136283480
       },
       "SHA256SUMS": {
-        "sha256": "2fd95b1462f271f67ee4190d02dcddd3fb76aed6544a08808992cff096852d99",
+        "sha256": "f85d5e3cd39aa9524cc05b3e5f3661b4339f679917a88ea92a04e0c5739d19fe",
         "size": 202
       },
       "mouse-build.json": {
-        "sha256": "de87c103bf69300bc75f0ddc26ffc73402a2795ed0a71e9f86eace7eecb8c6c3",
-        "size": 1516
+        "sha256": "daae230ddff556e4bacc6a09c9a072728ee70ec0c962a229432389e2765680c5",
+        "size": 1517
       }
     }
   },
   "fullAcceptance": false,
   "jobs": {
     "mac-candidate": {
-      "id": 149658230436,
+      "id": 149785286389,
       "name": "mac-candidate",
       "runner": "macos-26"
     },
     "public-readiness": {
-      "id": 149658120647,
+      "id": 149785098208,
       "name": "public-readiness",
       "runner": "ubuntu-24.04"
     }
@@ -75,20 +75,20 @@
   "physicalPhoneVerified": false,
   "protectedFeeds": {
     "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
-    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
     "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
-    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8",
-    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703"
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
   },
   "publicationMode": "desktop-channels-and-website",
-  "readiness": "NOT_READY",
-  "run": 48688685774,
+  "readiness": "READY",
+  "run": 48726479158,
   "schema": 1,
   "scope": "macos",
-  "source": "a85d3ead74ba27abfdf2064fa2f388b0b785db11",
-  "template": true,
+  "source": "2540c8ce049dd92de0f59e3849a3f77136e17967",
+  "template": false,
   "version": "6.0.66",
   "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
   "workflow": ".github/workflows/mouse-macos-ui66.yml",
-  "workflowSha256": "ce9310d4c89874279ffd357f45f538a88f2aaf5e1402a393888e6b26f76bce91"
+  "workflowSha256": "25229b7e30340158d485f62d47815aa9f0cd438c2cb6bed5f7c40ad2876b0b3c"
 }

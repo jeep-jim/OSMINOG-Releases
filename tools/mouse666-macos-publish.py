@@ -26,9 +26,9 @@ WORKFLOW = '.github/workflows/publish-mouse666-macos.yml'
 SOURCE_WORKFLOW = '.github/workflows/mouse-macos-ui66.yml'
 SOURCE_BRANCH = 'mouse/macos66-room-scroll'
 PIN_PATH = 'tools/mouse666-macos-pin.json'
-SOURCE = 'a85d3ead74ba27abfdf2064fa2f388b0b785db11'
-SOURCE_EXECUTION = (SOURCE, 48688685774, 1)
-SOURCE_WORKFLOW_SHA256 = 'ce9310d4c89874279ffd357f45f538a88f2aaf5e1402a393888e6b26f76bce91'
+SOURCE = '2540c8ce049dd92de0f59e3849a3f77136e17967'
+SOURCE_EXECUTION = (SOURCE, 48726479158, 1)
+SOURCE_WORKFLOW_SHA256 = '25229b7e30340158d485f62d47815aa9f0cd438c2cb6bed5f7c40ad2876b0b3c'
 KINDS = {
     'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
               'package': 'Mouse-Browser-6.0.66-mac-arm64.dmg',
@@ -40,22 +40,23 @@ COMMON_JOBS = {'public-readiness'}
 PLATFORM_JOBS = {'macos': {'mac-candidate'}}
 PLATFORM_PROOFS = {'macos': ('macos', 'editor', 'public-readiness')}
 JOB_NAMES = {'public-readiness': 'public-readiness', 'mac-candidate': 'mac-candidate'}
-JOB_IDS = {'public-readiness': 149658120647, 'mac-candidate': 149658230436}
+JOB_IDS = {'public-readiness': 149785098208, 'mac-candidate': 149785286389}
 PROOF_NAMES = {'macos': 'mouse66-macos-arm64-verification-',
                'editor': 'mouse66-editor-', 'public-readiness': 'mouse66-public-readiness-'}
 ARTIFACT_JOBS = {'macos': 'mac-candidate', 'editor': 'mac-candidate', 'public-readiness': 'public-readiness'}
-ARCHIVES = {
-    'macos-candidate': (16475317400, 271946598, '33f650cfc57661e89c2c6949125d08df49d49845f73f2526094e14de04f70ece'),
-    'macos': (16474139646, 293330, '6511624e9efca755b8212778bb7394c7da6c8ed69ce0a3c0af01e84de954cf6d'),
-    'editor': (16474683794, 198254, '1811f82d707bd2876829a8b535ffd49aa7383341cdad2f28d9ed738720aa3072'),
-    'public-readiness': (16476150499, 686, '9fa22c918f54ba4127a8c5074252331e40e5ffcf6cf026f3d5a60b1282e1b62c'),
-}
-CANDIDATE_FILES = {
-    'Mouse-Browser-6.0.66-mac-arm64.dmg': {'size': 135942877, 'sha256': '7cd4c9a475103bc81f61adc5d3277c8cb27b7242e28818a87b9f71b8686fee1e'},
-    'Mouse-Browser-6.0.66-mac-arm64.zip': {'size': 136001425, 'sha256': '055800f516f2e2e3cc30b9bec486a689069fb11efb14d4b0729d330713c655ad'},
-    'SHA256SUMS': {'size': 202, 'sha256': '2fd95b1462f271f67ee4190d02dcddd3fb76aed6544a08808992cff096852d99'},
-    'mouse-build.json': {'size': 1516, 'sha256': 'de87c103bf69300bc75f0ddc26ffc73402a2795ed0a71e9f86eace7eecb8c6c3'},
-}
+ARCHIVES = {'macos-candidate': (16493077361,
+                     272500970,
+                     '735b2886d8adb12ec6c8a490bff58ed48ac65a508ac68a9fd63b5023637a7ec3'),
+ 'macos': (16492813252, 839724, 'ba758b476636317172d1bd550710d8e56ba288ab2572650002b545f8ed540f04'),
+ 'editor': (16493315552, 197958, 'b20c72bf160ab66eb9d935213116ac020fd65ca4185bad19d7539bfe25c6feae'),
+ 'public-readiness': (16492347902, 686, '75266b12c41d393ad5cfa23432e325def9ffb967efc2a2ec0f7af5a4483a4ca1')}
+CANDIDATE_FILES = {'Mouse-Browser-6.0.66-mac-arm64.dmg': {'size': 136215193,
+                                        'sha256': '87d2b94c28ca4392711fbf8283a5e03b8d633a78c8fa56ce32cb358887c6ad5b'},
+ 'Mouse-Browser-6.0.66-mac-arm64.zip': {'size': 136283480,
+                                        'sha256': '7a79ff40674419527cb6908482281ce14e12846fae0ace9ee6b26b02edab210b'},
+ 'SHA256SUMS': {'size': 202, 'sha256': 'f85d5e3cd39aa9524cc05b3e5f3661b4339f679917a88ea92a04e0c5739d19fe'},
+ 'mouse-build.json': {'size': 1517,
+                      'sha256': 'daae230ddff556e4bacc6a09c9a072728ee70ec0c962a229432389e2765680c5'}}
 REQUIRED_PROOF_MEMBERS = {
     'macos': {'upgrades/mac65/upgrade-acceptance.json', 'upgrades/mac65/mouse-637-update-button.json',
               'upgrades/mac65/mouse-637-upgrade.json', 'upgrades/account65/account666-upgrade.json',
@@ -299,7 +300,7 @@ def configure(path):
                         'jobs', 'artifacts', 'files', 'changes', 'protectedFeeds', 'windowsPublisher'},
             'Closed reviewed Mac66 pin required')
     require((pin['source'], pin['run'], pin['attempt']) == SOURCE_EXECUTION
-            and pin['workflowSha256'] == SOURCE_WORKFLOW_SHA256, 'Only successful Mac66 source 6 is authorized')
+            and pin['workflowSha256'] == SOURCE_WORKFLOW_SHA256, 'Only the reviewed successful Mac66 source is authorized')
     require(pin['windowsPublisher'] == WINDOWS_PUBLISHER and set(pin['protectedFeeds']) == set(PROTECTED_FEEDS)
             and all(exact_sha(v, 40) for v in pin['protectedFeeds'].values())
             and all(pin['protectedFeeds'][path] == blob for path, blob in PROTECTED_BASELINE.items())
