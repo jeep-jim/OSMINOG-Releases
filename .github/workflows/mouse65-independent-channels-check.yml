@@ -1,0 +1,20 @@
+name: Check independent desktop publication controls
+'on':
+  push:
+    branches: [mouse/prepare65-independent-desktop-channels]
+permissions:
+  contents: read
+jobs:
+  publication-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Check original Windows gates and independent Mac preservation
+        run: |
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_publish.py' -v
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_site.py' -v
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_mac_preservation.py' -v
