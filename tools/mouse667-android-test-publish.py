@@ -65,6 +65,8 @@ NATIVE_FILES |= {'screens/home54-evidence/' + name for name in PULL.FILES | {'ho
 NATIVE_FILES |= {'home64-interface-instrumentation.txt', 'home64-private-storage-instrumentation.txt'} | {prefix + name for prefix in ('', 'screens/home54-evidence/')
     for name in INTERFACE.UI_SCREENSHOTS | {'home64-simplify.json'}}
 NATIVE_FILES |= {FILTER.LOG, FILTER.PROOF, 'screens/home54-evidence/' + FILTER.PROOF}
+NATIVE_FILES |= {'home67-media-instrumentation.txt', 'home67-system-media.json',
+                 'home67-media-home.png', 'home67-media-home.xml'}
 LIMIT = 768 * 1024**2
 ARCHIVE_LIMIT = 512 * 1024**2
 require, read_json, write_json = BASE.require, BASE.read_json, BASE.write_json
@@ -294,6 +296,34 @@ def validate_filter_native(directory, receipt, unsigned_apk):
     return review
 
 
+def validate_music(directory, receipt):
+    selector = 'black.mouse.home.HomeMediaPlaybackNativeTest#systemMediaControlsOnly'
+    log = (directory / 'home67-media-instrumentation.txt').read_text()
+    require(receipt.get('mediaShortcut', {}).get('selector') == selector
+            and re.findall(r'(?m)^OK \((\d+) tests?\)\s*$', log) == ['1']
+            and not re.search('FAILURES!!!|Process crashed|INSTRUMENTATION_ABORTED', log),
+            'Installed system media instrumentation must pass')
+    proof = read_json(directory / 'home67-system-media.json')
+    require(proof.get('schema') == 'mouse-home67-system-media/v1'
+            and all(proof.get(k) is True for k in ('passed', 'sameDocument', 'notification', 'noOverlay',
+                       'noteReturnedToSource', 'screenOffPauseResume', 'localHttpFixture'))
+            and proof['physicalPhoneVerified'] is False and proof['systemUiTapVerified'] is False
+            and proof['windowId'] != proof['readerWindowId'] and proof['pageLoads'] == 1,
+            'Real source window, notification and display-off media proof required')
+    for ext in ('png', 'xml'):
+        path = directory / ('home67-media-home.' + ext)
+        require(proof['capture'][ext]['sha256'] == digest(path), 'Media capture hash differs')
+    x, y, right, bottom = proof['fieldBounds']
+    a, b, c, d = proof['noteBounds']
+    require(x <= proof['addressBounds'][2] <= a < c <= right and y <= b < d <= bottom
+            and proof['gridBounds'][3] <= b, 'Music note must be inside the field after the address')
+    frames = [proof[k] for k in ('start', 'beforeTap', 'afterTap', 'locked', 'beforePause', 'paused', 'resumed')]
+    require(len({row['loadId'] for row in frames}) == 1 and frames[5]['paused'] is True
+            and all(frames[i]['paused'] is False for i in (0, 1, 2, 3, 4, 6))
+            and all(frames[i+1]['timeSeconds'] > frames[i]['timeSeconds'] + 1 for i in (0, 1, 3, 5)),
+            'The same HTML audio clock must advance across Home, return, screen off and resume')
+
+
 def validate_native(pin, directory, scope, unsigned_apk):
     receipt = read_json(directory / 'source-check-receipt.json')
     require(receipt.get('schema') == 'mouse-home67-test-native/v1' and receipt.get('source') == pin['source']
@@ -306,6 +336,7 @@ def validate_native(pin, directory, scope, unsigned_apk):
     require(receipt.get('testScope') == {'file': 'test-scope.json', **pin['artifacts']['unsigned']['files']['test-scope.json']}
             and receipt.get('unsignedTestApk') == scope['unsigned'], 'Native receipt must bind the exact original unsigned test scope')
     validate_filter_native(directory, receipt, unsigned_apk)
+    validate_music(directory, receipt)
     selector = 'black.mouse.home.HomePullRefresh63NativeTest#nativePullRefreshRespectsPageOwnership'
     require(receipt.get('instrumentationSelector') == selector, 'Exact installed gesture method required')
     raw = (directory / 'pull-refresh63-instrumentation.txt').read_bytes()

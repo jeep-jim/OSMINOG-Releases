@@ -191,16 +191,18 @@ def wait_control(hierarchy, tag, deadline):
 
 
 def submit_fixture_url(hierarchy, command, folder, global_deadline, url, page):
-    """Acknowledge each planned input chunk before one native Go, within 60 seconds."""
+    """Acknowledge every chunk and two stable Go samples within the overall upgrade deadline."""
     need(page in ('a', 'b') and isinstance(url, str) and url.isascii() and 0 < len(url) <= 128,
          'A bounded ASCII fixture URL and page are required')
     started = time.monotonic()
-    end = min(global_deadline, started + 60)
+    # A 57-character URL requires 20 separate hierarchy dumps. Each may take
+    # 3-7 seconds on a busy AVD. Keep every prefix check and the one-Go rule.
+    end = min(global_deadline, started + 150)
     prefix = 'seed-input-' + page
     path = folder / (prefix + '.json')
     need(not path.exists(), 'URL input observations must be fresh')
     ledger = {'schema': 'mouse-home60-fixture-url-input/v1', 'package': PACKAGE, 'page': page,
-              'expectedUrl': url, 'chunkSize': 4, 'budgetSeconds': min(60.0, end - started),
+              'expectedUrl': url, 'chunkSize': 4, 'budgetSeconds': end - started,
               'actions': [], 'observations': [], 'goAttempted': False, 'submitted': False}
 
     def save():
