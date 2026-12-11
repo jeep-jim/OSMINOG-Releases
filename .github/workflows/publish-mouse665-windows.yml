@@ -1,4 +1,4 @@
-name: Publish verified Mouse65 Windows after Mac65
+name: Publish verified Mouse65 Windows preserving current Mac
 'on':
   push:
     branches: [mouse/publish65-windows-session]
@@ -26,8 +26,12 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - name: Run publication refusal tests before any mutation
-        run: python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_*.py' -v
-      - name: Require complete reviewed Windows and published Mac65 pins
+        # Review-chain byte identities are checked by the separately pinned R/Q readers.
+        run: |
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_publish.py' -v
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_site.py' -v
+          python3 -B -m unittest discover -s tools -p 'test_mouse665_windows_mac_preservation.py' -v
+      - name: Require reviewed Windows and verified Mac source history
         id: pin
         run: |
           python3 -B - <<'PY'
