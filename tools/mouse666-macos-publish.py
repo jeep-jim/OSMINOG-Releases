@@ -75,7 +75,7 @@ PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/windows/mouse-
 WINDOWS_TAG = 'mouse-windows-v6.0.65-x64'
 WINDOWS_FEED = 'platforms/windows/mouse-x64/latest.json'
 PROTECTED_BASELINE = {
-    'channels/mouse/home-android.json': 'fbb876077e70b41bd05739f7bf581b65db82583a',
+    'channels/mouse/home-android.json': '62cef3f31f2b42c2c41821fcaf23af70febbce29',
     'platforms/linux/mouse-x64/latest.json': 'a2785eb072ab4e564d063e5618c2f5fb8c516da6',
     TV_FEED: TV_FEED_BLOB,
     'registry.json': '559af7cf5589dbbd7ef5d700341a93ac7e7caea8',
@@ -118,6 +118,7 @@ PREDECESSOR_TAG_COMMITS.update({
     'quadro-macos-v6.0.65-arm64': 'dffd837fe40929a03cee00facf19df9620278395',
     'mouse-home-android-v6.0.65': 'd75978250047c9a231f6f536c9f986d677e3df4c',
     'mouse-home-android-v6.0.66': '619166adfa7d0f8693d2e9fe54553d01d33d127b',
+    'mouse-home-android-v6.0.67': 'd1c4ddf1a7ffe8d4fd50840c235f577fa5f21211',
 })
 
 
