@@ -4,11 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const REPO='jeep-jim/OSMINOG-Releases',BRANCH='mouse/read-only-windows65-final-audit';
 const WORKFLOW='.github/workflows/mouse65-windows-final-audit-collect.yml';
 const SPEC='tools/mouse65-windows-final-audit-collect.json';
-const AUDIT='af143227e6c9c392db3539755e2693358152645e',EMITTER='4691c396d7abc74b9ee35ab16c8f337509dc9376';
+const AUDIT='a11173748712e0d8e0d11cab2e4b9585093a1115',EMITTER='4691c396d7abc74b9ee35ab16c8f337509dc9376';
 const FILES={
-  assembler:{name:'tools/mouse665-windows-final-audit.cjs',size:63748,blob:'3f268abc5a121d364aa3ba03af50676909663cb4'},
+  assembler:{name:'tools/mouse665-windows-final-audit.cjs',size:63748,blob:'0c78aa0689eec5cc503970d16ad8b2ee9b361327'},
   decoder:{name:'tools/mouse665-review-transport.cjs',size:25799,blob:'86abbebbc412d07e00d22e9114f6021c7bee8838'},
-  contract:{name:'tools/mouse665-windows-final-report-contract.json',size:36817,blob:'2d55da53db45f6d2112b957564174f7e704ca4a7'}
+  contract:{name:'tools/mouse665-windows-final-report-contract.json',size:37262,blob:'1a800e9c92ed3d2b3c380dca8adaf4fe9008c89d'}
 };
 function need(ok,message){if(!ok)throw Error('Read-only final audit transport: '+message);}
 function hash(raw){return crypto.createHash('sha256').update(raw).digest('hex');}

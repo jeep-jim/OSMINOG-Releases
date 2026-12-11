@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jeep-jim/OSMINOG-Releases
-          ref: af143227e6c9c392db3539755e2693358152645e
+          ref: a11173748712e0d8e0d11cab2e4b9585093a1115
           path: frozen-audit
           persist-credentials: false
           sparse-checkout-cone-mode: false
