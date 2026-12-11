@@ -123,14 +123,7 @@ def validate_receipt(receipt, source, run, attempt):
 
 
 def check_windows(feed, pin):
-    expected_publisher = pin.get('windowsPublisher')
-    require(isinstance(expected_publisher, str) and re.fullmatch('[0-9a-f]{40}', expected_publisher)
-            and feed.get('publisher') == expected_publisher and feed.get('version') == '6.0.65'
-            and feed.get('platform') == 'win32' and feed.get('arch') == 'x64'
-            and feed.get('freshPublisherInstallVerified') is True
-            and feed.get('url') == 'https://github.com/' + publisher.RELEASE_REPO +
-                '/releases/download/mouse-windows-v6.0.65-x64/Mouse-Browser-6.0.65-Windows-x64.exe',
-            'Published Windows 6.0.65 installation or publisher differs')
+    publisher.require_preserved_windows(feed, pin)
 
 
 def expected_catalog(receipt, unchanged):

@@ -2,6 +2,7 @@
 import base64
 from copy import deepcopy
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,8 +23,8 @@ class Publisher(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.temp = Path(temp.name)
         self.doc = pub.read(ROOT / pub.PIN_PATH)
-        self.doc.update(readiness='READY', template=False, windowsPublisher='a' * 40,
-                        protectedFeeds={**pub.PROTECTED_BASELINE, pub.WINDOWS_FEED: 'b' * 40})
+        self.doc.update(readiness='READY', template=False, windowsPublisher=pub.WINDOWS_PUBLISHER,
+                        protectedFeeds={**pub.PROTECTED_BASELINE, pub.WINDOWS_FEED: pub.WINDOWS_FEED_BLOB})
         self.path = self.temp / 'fixture.json'
 
     def load(self, value):
@@ -61,33 +62,61 @@ class Publisher(unittest.TestCase):
     def test_stale_or_replaced_channel(self):
         for path in pub.PROTECTED_FEEDS:
             doc = deepcopy(self.doc)
-            doc['protectedFeeds'][path] = '073bdd823fab4dc37dcac312c6b11f9859506703'
+            doc['protectedFeeds'][path] = '0' * 40
             with self.subTest(path=path), self.assertRaises(ValueError):
                 self.load(doc)
 
     def test_predecessors(self):
         definition = pub.KINDS['macos']
-        state = {'commit': 'f' * 40,
-                 'blobs': {**self.doc['protectedFeeds'], definition['feed']: definition['previousBlob']}}
-        feed = {'platform': 'win32', 'arch': 'x64', 'version': '6.0.65', 'url': 'https://example.com/fixture.exe',
-                'size': 123, 'digest': 'sha256:' + '3' * 64, 'publisher': 'a' * 40,
+        feed = {'platform': 'win32', 'arch': 'x64', 'version': pub.WINDOWS_VERSION,
+                'url': f'https://github.com/{pub.RELEASE_REPO}/releases/download/{pub.WINDOWS_TAG}/{pub.WINDOWS_PACKAGE["name"]}',
+                'size': pub.WINDOWS_PACKAGE['size'], 'digest': 'sha256:' + pub.WINDOWS_PACKAGE['sha256'], 'publisher': pub.WINDOWS_PUBLISHER,
                 'freshPublisherInstallVerified': True}
-        remote = {'sha': 'b' * 40, 'encoding': 'base64',
-                  'content': base64.b64encode(json.dumps(feed).encode()).decode()}
-        snapshot = {'assets': [{'browser_download_url': feed['url'], 'size': 123,
+        raw = json.dumps(feed).encode()
+        blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        pin = deepcopy(self.doc)
+        pin['protectedFeeds'][pub.WINDOWS_FEED] = blob
+        state = {'commit': 'f' * 40,
+                 'blobs': {**pin['protectedFeeds'], definition['feed']: definition['previousBlob']}}
+        remote = {'sha': blob, 'encoding': 'base64',
+                  'content': base64.b64encode(raw).decode()}
+        snapshot = {'assets': [{'browser_download_url': feed['url'], 'size': pub.WINDOWS_PACKAGE['size'],
                                 'digest': feed['digest'], 'state': 'uploaded'}]}
         with patch.object(pub, 'api', return_value=remote), patch.object(pub, 'release_snapshot', return_value=snapshot):
-            pub.validate_previous_registry(state, self.doc)
+            pub.validate_previous_registry(state, pin)
             for key in state['blobs']:
                 changed = deepcopy(state)
                 changed['blobs'][key] = '1' * 40
                 with self.subTest(key=key), self.assertRaises(ValueError):
-                    pub.validate_previous_registry(changed, self.doc)
+                    pub.validate_previous_registry(changed, pin)
             with self.assertRaises(ValueError):
-                pub.validate_previous_registry(state, {**self.doc, 'windowsPublisher': 'e' * 40})
+                pub.validate_previous_registry(state, {**pin, 'windowsPublisher': 'e' * 40})
+            original = remote['content']
+            remote['content'] = base64.b64encode(raw + b' ').decode()
+            with self.assertRaisesRegex(ValueError, 'feed bytes differ'):
+                pub.validate_previous_registry(state, pin)
+            remote['content'] = original
             snapshot['assets'][0]['size'] += 1
             with self.assertRaises(ValueError):
-                pub.validate_previous_registry(state, self.doc)
+                pub.validate_previous_registry(state, pin)
+
+    def test_windows56_preserved_without_waiting_for_windows65(self):
+        self.assertEqual(pub.WINDOWS_VERSION, '6.0.56')
+        self.assertEqual(self.load(self.doc)['protectedFeeds'][pub.WINDOWS_FEED], pub.WINDOWS_FEED_BLOB)
+        self.assertEqual(pub.PREDECESSOR_TAG_COMMITS[pub.WINDOWS_TAG], self.doc['windowsPublisher'])
+        with patch.object(pub, 'release_snapshot', side_effect=lambda tag, commit: (tag, commit)) as snapshot:
+            observed = pub.predecessor_state(self.doc)
+        self.assertEqual(observed[pub.WINDOWS_TAG], (pub.WINDOWS_TAG, pub.WINDOWS_PUBLISHER))
+        self.assertNotIn('mouse-windows-v6.0.65-x64', observed)
+        self.assertIn('mouse-home-android-v6.0.67', observed)
+        self.assertEqual(self.doc['protectedFeeds']['channels/mouse/home-android.json'],
+                         '62cef3f31f2b42c2c41821fcaf23af70febbce29')
+
+    def test_unpublished_windows_source_or_channel_cannot_be_substituted(self):
+        for changed in ({**self.doc, 'windowsPublisher': 'a' * 40},
+                        {**self.doc, 'protectedFeeds': {**self.doc['protectedFeeds'], pub.WINDOWS_FEED: 'b' * 40}}):
+            with self.assertRaises(ValueError):
+                self.load(changed)
 
     def test_proof_archive_rechecked_for_every_downstream_job(self):
         key = 'public-readiness'

@@ -72,8 +72,13 @@ TV_DOWNLOAD = {'platform': 'androidTv', 'version': '1.0.1', 'filename': 'Mouse-T
                'sha256': '66e2fd71ff35bb66b7326b554471146fbcaaca8c6d9b3038cff43347f3277407'}
 PROTECTED_FEEDS = ('channels/mouse/home-android.json', 'platforms/windows/mouse-x64/latest.json',
                    'platforms/linux/mouse-x64/latest.json', TV_FEED, 'registry.json')
-WINDOWS_TAG = 'mouse-windows-v6.0.65-x64'
+WINDOWS_VERSION = '6.0.56'
+WINDOWS_TAG = 'mouse-windows-v6.0.56-x64'
 WINDOWS_FEED = 'platforms/windows/mouse-x64/latest.json'
+WINDOWS_FEED_BLOB = '073bdd823fab4dc37dcac312c6b11f9859506703'
+WINDOWS_PUBLISHER = '4a2124bff14e0545bd1dd94a50027cc014919a80'
+WINDOWS_PACKAGE = {'name': 'Mouse-Browser-6.0.56-Windows-x64.exe', 'size': 123386906,
+                   'sha256': 'baa29c268f0dbe51eea00318dfb4e0529e042a2eae4e6173e0d4f88013fafb3a'}
 PROTECTED_BASELINE = {
     'channels/mouse/home-android.json': '62cef3f31f2b42c2c41821fcaf23af70febbce29',
     'platforms/linux/mouse-x64/latest.json': 'a2785eb072ab4e564d063e5618c2f5fb8c516da6',
@@ -294,11 +299,11 @@ def configure(path):
             'Closed reviewed Mac66 pin required')
     require((pin['source'], pin['run'], pin['attempt']) == SOURCE_EXECUTION
             and pin['workflowSha256'] == SOURCE_WORKFLOW_SHA256, 'Only successful Mac66 source 6 is authorized')
-    require(exact_sha(pin['windowsPublisher'], 40) and set(pin['protectedFeeds']) == set(PROTECTED_FEEDS)
+    require(pin['windowsPublisher'] == WINDOWS_PUBLISHER and set(pin['protectedFeeds']) == set(PROTECTED_FEEDS)
             and all(exact_sha(v, 40) for v in pin['protectedFeeds'].values())
             and all(pin['protectedFeeds'][path] == blob for path, blob in PROTECTED_BASELINE.items())
-            and pin['protectedFeeds'][WINDOWS_FEED] != '073bdd823fab4dc37dcac312c6b11f9859506703',
-            'Exact protected feeds and completed Windows65 publication required')
+            and pin['protectedFeeds'][WINDOWS_FEED] == WINDOWS_FEED_BLOB,
+            'Exact protected feeds and published Windows56 identity required')
     require(pin.get('schema') == 1 and pin.get('version') == VERSION and pin.get('template') is False,
             'Unreviewed desktop66 template cannot publish')
     require(pin.get('publicationMode') == 'desktop-channels-and-website'
@@ -593,15 +598,27 @@ def validate_previous_registry(state, pin):
     path = WINDOWS_FEED
     feed = api(f'repos/{RELEASE_REPO}/contents/{path}?ref={state["commit"]}')
     require(feed['sha'] == pin['protectedFeeds'][path] and feed['encoding'] == 'base64',
-            'Published Windows65 feed identity changed')
-    win = json.loads(base64.b64decode(''.join(feed['content'].split()), validate=True))
-    require(win.get('platform') == 'win32' and win.get('arch') == 'x64' and win.get('version') == '6.0.65'
-            and win.get('publisher') == pin['windowsPublisher'] and win.get('freshPublisherInstallVerified') is True,
-            'Windows65 must be installed and published before Mac66')
+            'Published Windows56 feed identity changed')
+    raw = base64.b64decode(''.join(feed['content'].split()), validate=True)
+    require(hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == feed['sha'],
+            'Preserved Windows56 feed bytes differ')
+    win = json.loads(raw)
+    require_preserved_windows(win, pin)
     release = release_snapshot(WINDOWS_TAG, pin['windowsPublisher'])
     linked = [a for a in release['assets'] if a['browser_download_url'] == win['url']]
     require(len(linked) == 1 and linked[0]['size'] == win['size'] and linked[0]['digest'] == win['digest']
-            and linked[0]['state'] == 'uploaded', 'Windows65 release asset and feed differ')
+            and linked[0]['state'] == 'uploaded', 'Windows56 release asset and feed differ')
+
+
+def require_preserved_windows(feed, pin):
+    expected_url = f'https://github.com/{RELEASE_REPO}/releases/download/{WINDOWS_TAG}/{WINDOWS_PACKAGE["name"]}'
+    require(pin.get('windowsPublisher') == WINDOWS_PUBLISHER
+            and feed.get('publisher') == WINDOWS_PUBLISHER and feed.get('version') == WINDOWS_VERSION
+            and feed.get('platform') == 'win32' and feed.get('arch') == 'x64'
+            and feed.get('freshPublisherInstallVerified') is True and feed.get('url') == expected_url
+            and feed.get('size') == WINDOWS_PACKAGE['size']
+            and feed.get('digest') == 'sha256:' + WINDOWS_PACKAGE['sha256'],
+            'Published Windows56 feed, release identity or package bytes changed')
 
 
 def predecessor_state(pin):

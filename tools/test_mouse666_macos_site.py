@@ -23,13 +23,13 @@ M = load('mac66_optional_site', 'mouse666-macos-site.py')
 def catalog():
     result = {'schema': 1, 'version': '6.0.66', 'files': []}
     for platform, version, suffix in [('macos', '6.0.66', 'mac-arm64.dmg'),
-                                      ('windows', '6.0.65', 'Windows-x64.exe'),
+                                      ('windows', '6.0.56', 'Windows-x64.exe'),
                                       ('linux', '6.0.42', 'Linux-x64.AppImage')]:
         name = 'Mouse-Browser-' + version + '-' + suffix
         result['files'].append({'platform': platform, 'version': version, 'filename': name,
                                 'url': '/downloads/' + name, 'size': 123456, 'sha256': '1' * 64})
-    result['android'] = {'platform': 'android', 'version': '6.0.66', 'filename': 'Mouse-Home-6.0.66-Android.apk',
-                         'url': '/downloads/Mouse-Home-6.0.66-Android.apk', 'size': 234567, 'sha256': '2' * 64}
+    result['android'] = {'platform': 'android', 'version': '6.0.67', 'filename': 'Mouse-Home-6.0.67-Android.apk',
+                         'url': '/downloads/Mouse-Home-6.0.67-Android.apk', 'size': 234567, 'sha256': '2' * 64}
     return result
 
 
@@ -74,14 +74,16 @@ class OptionalWebsiteMetadata(unittest.TestCase):
                     with self.subTest(path=path, stage=stage), self.assertRaises(ValueError):
                         M.validate_receipt(altered, 'a' * 40, 123, 1)
 
-    def test_windows_65_publisher_is_bound(self):
-        pin = {'windowsPublisher': 'b' * 40}
-        feed = {'version': '6.0.65', 'publisher': pin['windowsPublisher'], 'platform': 'win32', 'arch': 'x64',
+    def test_windows_56_publisher_and_package_are_preserved(self):
+        pin = {'windowsPublisher': M.publisher.WINDOWS_PUBLISHER}
+        feed = {'version': '6.0.56', 'publisher': pin['windowsPublisher'], 'platform': 'win32', 'arch': 'x64',
+                'size': M.publisher.WINDOWS_PACKAGE['size'], 'digest': 'sha256:' + M.publisher.WINDOWS_PACKAGE['sha256'],
                 'freshPublisherInstallVerified': True, 'url': 'https://github.com/jeep-jim/OSMINOG-Releases/'
-                'releases/download/mouse-windows-v6.0.65-x64/Mouse-Browser-6.0.65-Windows-x64.exe'}
+                'releases/download/mouse-windows-v6.0.56-x64/Mouse-Browser-6.0.56-Windows-x64.exe'}
         M.check_windows(feed, pin)
-        for field, value in [('publisher', 'a' * 40), ('version', '6.0.56'), ('platform', 'windows'),
-                             ('arch', 'arm64'), ('freshPublisherInstallVerified', 1), ('url', 'https://example.test')]:
+        for field, value in [('publisher', 'a' * 40), ('version', '6.0.65'), ('platform', 'windows'),
+                             ('arch', 'arm64'), ('freshPublisherInstallVerified', 1), ('url', 'https://example.test'),
+                             ('size', feed['size'] + 1), ('digest', 'sha256:' + '0' * 64)]:
             with self.subTest(field=field), self.assertRaises(ValueError):
                 M.check_windows({**feed, field: value}, pin)
         with self.assertRaises(ValueError):
@@ -95,7 +97,7 @@ class OptionalWebsiteMetadata(unittest.TestCase):
         for path, lang in [('/', 'ru'), ('/ru/', 'ru'), ('/en/', 'en')]:
             page = f'<html lang="{lang}">{links}{mobile}</html>'.encode()
             M.validate_page(page, self.expected, path)
-            for changed in (page.replace(b'6.0.66', b'6.0.65'), page.replace(b'v6.0.65', b'v6.0.56'),
+            for changed in (page.replace(b'6.0.66', b'6.0.65'), page.replace(b'v6.0.56', b'v6.0.65'),
                             page.replace(b'/downloads/', b'https://github.com/'), page + links.encode()):
                 with self.subTest(path=path), self.assertRaises(ValueError):
                     M.validate_page(changed, self.expected, path)
@@ -191,29 +193,29 @@ class OptionalWebsiteMetadata(unittest.TestCase):
             with self.assertRaises(M.OptionalCatalogError):
                 M.validate_television_catalog(catalog, {**feed, key: value})
 
-    def test_mac_expected_catalog_keeps_published_android66_and_refuses_android65_rollback(self):
+    def test_mac_expected_catalog_keeps_published_android67_and_refuses_android66_rollback(self):
         package = M.publisher.KINDS['macos']['package']
         receipt = {'pin': {'scope': 'macos', 'files': {'macos': {package: {'size': 10, 'sha256': 'a' * 64}}}},
                    'feedIntent': {'feeds': {'macos': {'version': '6.0.66', 'size': 10, 'digest': 'sha256:' + 'a' * 64}}}}
         unchanged = {kind: {'url': 'https://example.test/' + name, 'version': version, 'size': size, 'digest': 'sha256:' + digest}
                      for kind, name, version, size, digest in [
-                         ('windows', 'Mouse-Browser-6.0.65-Windows-x64.exe', '6.0.65', 20, 'b' * 64),
+                         ('windows', 'Mouse-Browser-6.0.56-Windows-x64.exe', '6.0.56', 20, 'b' * 64),
                          ('linux', 'Mouse-Browser-6.0.42-Linux-x64.AppImage', '6.0.42', 30, 'c' * 64),
-                         ('android', 'Mouse-Home-6.0.66-Android.apk', '6.0.66', 261245890,
-                          '39c186121adeff93a96d5cb80e2da9b2163b9047fd8543a7c0b47b80a64f17e4'),
+                         ('android', 'Mouse-Home-6.0.67-Android.apk', '6.0.67', 261250226,
+                          'd413fcfba9e102fc1ce1b908e3c2a8d9f3993f76922d14577f52b0e36b296e5c'),
                          ('androidTv', M.publisher.TV_DOWNLOAD['filename'], '1.0.1', M.publisher.TV_DOWNLOAD['size'], M.publisher.TV_DOWNLOAD['sha256'])]}
         expected = M.expected_catalog(receipt, unchanged)
         self.assertEqual(set(expected), {'macos', 'windows', 'linux', 'android'})
-        self.assertEqual(expected['android']['version'], '6.0.66')
-        self.assertEqual(expected['android']['size'], 261245890)
-        self.assertEqual(expected['android']['sha256'], '39c186121adeff93a96d5cb80e2da9b2163b9047fd8543a7c0b47b80a64f17e4')
+        self.assertEqual(expected['android']['version'], '6.0.67')
+        self.assertEqual(expected['android']['size'], 261250226)
+        self.assertEqual(expected['android']['sha256'], 'd413fcfba9e102fc1ce1b908e3c2a8d9f3993f76922d14577f52b0e36b296e5c')
         self.assertEqual(list(M.publisher.scoped_kinds(receipt['pin'])), ['macos'])
         current = {'schema': 1, 'version': '6.0.66', 'files': [expected[key] for key in ('macos', 'windows', 'linux')],
                    'android': expected['android'], 'androidTv': M.publisher.TV_DOWNLOAD}
         M.validate_catalog(current, expected)
         M.validate_television_catalog(current, unchanged['androidTv'])
-        for field, value in [('version', '6.0.65'), ('filename', 'Mouse-Home-6.0.65-Android.apk'),
-                             ('url', '/downloads/Mouse-Home-6.0.65-Android.apk'), ('size', 261245889),
+        for field, value in [('version', '6.0.66'), ('filename', 'Mouse-Home-6.0.66-Android.apk'),
+                             ('url', '/downloads/Mouse-Home-6.0.66-Android.apk'), ('size', 261245890),
                              ('sha256', '0' * 64)]:
             with self.subTest(field=field), self.assertRaises(ValueError):
                 M.validate_catalog({**current, 'android': {**expected['android'], field: value}}, expected)

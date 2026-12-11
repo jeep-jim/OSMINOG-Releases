@@ -72,7 +72,13 @@
     }
   },
   "physicalPhoneVerified": false,
-  "protectedFeeds": {},
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "62cef3f31f2b42c2c41821fcaf23af70febbce29",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703"
+  },
   "publicationMode": "desktop-channels-and-website",
   "readiness": "NOT_READY",
   "run": 48688685774,
@@ -81,7 +87,7 @@
   "source": "a85d3ead74ba27abfdf2064fa2f388b0b785db11",
   "template": true,
   "version": "6.0.66",
-  "windowsPublisher": null,
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
   "workflow": ".github/workflows/mouse-macos-ui66.yml",
   "workflowSha256": "ce9310d4c89874279ffd357f45f538a88f2aaf5e1402a393888e6b26f76bce91"
 }
