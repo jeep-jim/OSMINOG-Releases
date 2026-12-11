@@ -10,36 +10,36 @@
   "authorities": {
     "sourceRepository": "jeep-jim/OSMINOG",
     "releaseRepository": "jeep-jim/OSMINOG-Releases",
-    "frozenPublisherCommit": "8b8467450129def4ae97a74d0a8785140d309e70",
-    "frozenReviewerCommit": "8a8bf52045cd1a38d7e6c4f3481de0b408ff5557",
+    "frozenPublisherCommit": "1da963916358e818b740129afaefd1516491d1f5",
+    "frozenReviewerCommit": "7fe87250594a5e3369c649c7271f736c444855e0",
     "publisher": {
       "path": "tools/mouse665-windows-publish.py",
-      "size": 74190,
-      "sha256": "14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5"
+      "size": 78193,
+      "sha256": "ed429637eb077adfec0de86f36c3458449f2ec65ae020a43c3eba5778ee4c530"
     },
     "site": {
       "path": "tools/mouse665-windows-site.py",
-      "size": 19300,
-      "sha256": "e6921917e7cd248ec1ca905dfa83e5eb7534c94f0487e375c3ff35f2b85b2a3e"
+      "size": 19723,
+      "sha256": "f13885631ba7c70dc51a36aa3bfc9881e78bf2d719f490716b2206bed3852848"
     },
     "publisherRawReviewer": {
       "path": "verify-mouse665-windows-publisher-proofs.py",
       "size": 12810,
-      "sha256": "d9531b72971cb9247db8c27dac54e431c7da0f79ed7b7332a13b6e26917b9768"
+      "sha256": "cc8d2c8fab65beab192d7bff860c2b8a078039f5aad39b3a92947ab30d629da8"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "bc3823f512814e114e9597f6ecd64397ab5e4fb5",
+    "frozenPublicationReviewerCommit": "31922b6a6bb1ddb5694428e5edbc07b8dcf775e1",
     "sourceReviewer": {
-      "commit": "8a8bf52045cd1a38d7e6c4f3481de0b408ff5557",
+      "commit": "7fe87250594a5e3369c649c7271f736c444855e0",
       "path": "tools/mouse665-windows-source-review.py",
-      "size": 32869,
-      "sha256": "f011d07f55340cd2dcd850af28e979fd14146303f53517282be045303b98517a"
+      "size": 32798,
+      "sha256": "9d72a891724d236a93c9c149b75a1a48f33c1f6638acded70a95a5b3f9737e43"
     },
     "publicationReviewer": {
-      "commit": "bc3823f512814e114e9597f6ecd64397ab5e4fb5",
+      "commit": "31922b6a6bb1ddb5694428e5edbc07b8dcf775e1",
       "path": "tools/mouse665-windows-publication-review.py",
       "size": 39615,
-      "sha256": "72a3ba6404a8fd7b694d757ff521ff8834dc59714bac09686cb04993bbf02ac7"
+      "sha256": "082e8eee8680b6a2416d9724c8ac82ee1e90757cef8521f935a27a7803b0ca46"
     }
   },
   "sourceExecution": {
@@ -207,7 +207,10 @@
       "encoding",
       "data"
     ],
-    "encoding": ["base64", "zlib+base64"],
+    "encoding": [
+      "base64",
+      "zlib+base64"
+    ],
     "maxOriginalBytesPerInstallationOrSharedPart": 16777216,
     "partition": "Use proofs/windows/ and proofs/windows-modern/ for source, fresh-windows/ for publication, and one shared bucket per kind for all other paths. Exact name sets remain mandatory.",
     "memberBinding": "For proofs/{purpose}/{member}, decoded identity must exactly equal accepted-pin.artifacts[purpose].members[member].",
@@ -505,7 +508,7 @@
     "All three native summaries require ownerContinuityVerified=true. Original owner-summary.json bytes equal the separately replayed owner identity; parsed summary equals the native summary owner report. Source/execution/package and actual installed executable/ASAR/addon hashes all agree.",
     "The complete owner JSON inventory is exported without reconstruction, including actual process lifetimes, signup/login/no-reload, cold denial/restart/logout guest, protected local passwords, HTML fullscreen, header tabs, previews and Windows wheel-quiet gesture evidence. The unchanged source-owned readers retain semantic authority; this assembler binds their original raw bytes and outcomes.",
     "Original source public-services, source readiness and publisher public-services each require persistentDeviceSessionsRequired=true, identity.persistentDeviceSessionsReady=true, exact integer persistentDeviceSessionsVersion=1, and ready=true. Boolean true is not capability version 1.",
-    "Accepted final Mac65 anchor requires ownerContinuityVerified, actual64UpgradeVerified and actualSignedIn64UpgradeVerified before Windows publication, together with whole Mac publisher success, final feed/tag/package and public site checks.",
+    "The historical accepted Mac65 anchor retains ownerContinuityVerified, actual64UpgradeVerified and actualSignedIn64UpgradeVerified, whole Mac publisher success and exact original feed/tag/package/publication/site receipts. The frozen publisher separately verifies the independently pinned current Mac channel, current release/tag/package and public website, preserving both historical and current release snapshots.",
     "Accepted source, source contract fields, final publication-review status, independent native replay and publication receipt all require actualSignedIn56UpgradeVerified=true. A diagnostic source without this standalone gate cannot be accepted.",
     "Primary, modern and fresh native summary.accountUpgrade is the exact parsed original account-upgrade-acceptance.json; its separately replayed signedIn56Upgrade identity, source/execution/package and installed executable/ASAR/addon all agree. Source candidate accountUpgradeProof binds the original primary acceptance path, byte size and SHA256 under the frozen publisher.",
     "Every standalone signed56 inventory member matches the original ZIP membership and byte identity. All original JSON, including the published56 register/relaunch/signed-write and65 cold signed-read process entry/observed/termination chains, is exported. The unchanged source-owned signed56 reader retains semantic authority for signed owner, rooms, cookies, v1 vault and actual kernel lifetimes.",
@@ -551,8 +554,8 @@
     "requireCompleteUntruncatedRegistryBeforeAfter": true,
     "requireOnlyExpectedWindowsLeafChange": true,
     "requirePriorReleaseAndTagSnapshotsUnchanged": true,
-    "macos": "Preserve the complete accepted Mac65 anchor, release asset identities, publication/site receipt hashes and feed blob; no Mac rebuild or activation.",
-    "catalog": "Preserve unrelated platform/optional metadata and Mouse TV; no optional installer requests."
+    "macos": "Preserve the complete accepted historical Mac65 anchor, original feed blob, release asset identities and publication/site receipt hashes. Independently preserve the exact current Mac channel blob and its current release/tag/package, which may have a later version. No Mac rebuild or activation.",
+    "catalog": "Preserve unrelated platform/optional metadata and Mouse TV. No optional installer requests. The catalog version is the numeric maximum of Mac, Windows and Linux versions, excluding Android and TV."
   },
   "finalReport": {
     "stateBeforeAllEvidence": "PENDING_EVIDENCE",

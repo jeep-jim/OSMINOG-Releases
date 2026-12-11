@@ -29,6 +29,28 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   }
   const read=(value,names=['sample.json'])=>api.preflight.verifyTransport(value,names,'fixture',{});
   test('Pinned decoder and contract initialize without network',()=>same(api.dependencies.decoder,id(decoderSource),'dependency'));
+  test('Publisher site and review authorities match actual frozen executable bytes',()=>{
+    const authorities=d.parseStrictJson(contractText).value.authorities;
+    for(const key of ['publisher','site','sourceReviewer','publicationReviewer']){
+      const pin=authorities[key],original=actualFiles[pin.path];
+      check(original&&typeof original.content==='string','actual authority source absent: '+key);
+      same(id(original.content),{size:pin.size,sha256:pin.sha256},'actual frozen authority '+key);
+    }
+  });
+  test('Source and publication review helpers and checkout workflows use the same P and R commits',()=>{
+    const authorities=d.parseStrictJson(contractText).value.authorities;
+    const source=actualFiles[authorities.sourceReviewer.path].content;
+    const publication=actualFiles[authorities.publicationReviewer.path].content;
+    for(const raw of [source,publication]){
+      check(raw.includes("READER_COMMIT = '"+authorities.frozenPublisherCommit+"'"),'publisher commit differs');
+    }
+    check(publication.includes("REVIEWER_COMMIT = '"+authorities.frozenReviewerCommit+"'"),'reviewer commit differs');
+    for(const path of ['.github/workflows/review-mouse665-windows-source.yml','.github/workflows/review-mouse665-windows-publication.yml'])
+      check(actualFiles[path].content.includes('ref: '+authorities.frozenPublisherCommit),'publisher checkout differs');
+    check(actualFiles['.github/workflows/review-mouse665-windows-publication.yml'].content.includes('ref: '+authorities.frozenReviewerCommit),'reviewer checkout differs');
+    check(authorities.sourceReviewer.commit===authorities.frozenReviewerCommit,'source reviewer authority differs');
+    check(authorities.publicationReviewer.commit===authorities.frozenPublicationReviewerCommit,'publication reviewer authority differs');
+  });
   test('Modified decoder refused before it can execute',()=>refuse(()=>factory({decoderSource:decoderSource+'\nthrow Error("must never run");',contractText}),/decoder frozen bytes/));
   test('Modified contract refused',()=>refuse(()=>factory({decoderSource,contractText:contractText+' '}),/contract frozen bytes/));
   test('Original Python float lexemes and unsafe integer survive transport/report serialization',()=>{
@@ -371,7 +393,7 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
   test('Original native receipt cannot claim a public-channel download',()=>{const f=upgradeFixture();f.aggregate.publicChannelDownloadVerified=true;refuse(()=>upgrade(f),/unchanged upgrade verdict/);});
   test('Source archive names equal the actual frozen publisher PROOF_NAMES',()=>{
     const producer=actualFiles['tools/mouse665-windows-publish.py']?.content;check(typeof producer==='string','actual frozen publisher required');
-    check(id(producer).sha256==='14f6e10b8d7dcf5e9b59511db6f29ab31e764b028857553f8a3e2025fd5a1dc5','publisher byte identity');
+    check(id(producer).sha256==='ed429637eb077adfec0de86f36c3458449f2ec65ae020a43c3eba5778ee4c530','publisher byte identity');
     const block=/PROOF_NAMES = \{([^}]+)\}/.exec(producer);check(block,'actual PROOF_NAMES');
     const prefixes=Object.fromEntries([...block[1].matchAll(/'([^']+)':\s*'([^']+)'/g)].map(m=>[m[1],m[2]]));
     check(Object.keys(prefixes).length===4,'full original prefix set');
