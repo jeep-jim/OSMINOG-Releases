@@ -1,0 +1,90 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16511585514,
+      "job": "mac-candidate",
+      "name": "mouse68-editor-1",
+      "sha256": "cbff0c3b29e360896ecf298e3ee02a5a9900580a26de04b9b016b87823c08b4e",
+      "size": 197640
+    },
+    "macos": {
+      "id": 16511655387,
+      "job": "mac-candidate",
+      "name": "mouse68-macos-arm64-verification-1",
+      "sha256": "79a5b1392a2a5d8dab4ffb437e8ba0d0845ad54b3c80d731772b0756236ee91d",
+      "size": 916055
+    },
+    "macos-candidate": {
+      "id": 16509458774,
+      "job": "mac-candidate",
+      "name": "mouse68-macos-arm64-candidate-1",
+      "sha256": "1c9936a194ad4300352b16c73e18c9acf460ab6514fe92887bf1b4df6949ab4a",
+      "size": 272556895
+    },
+    "public-readiness": {
+      "id": 16511176693,
+      "job": "public-readiness",
+      "name": "mouse68-public-readiness-1",
+      "sha256": "e72ddb4a1758fc25773921deccd354909785bae1d301260de8953ec950c31c43",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos68-room-swipe",
+  "changes": [
+    "Вернули прямое перелистывание комнат как в 6.0.64. Превью больше не перехватывает свайп, а включение жестов в настройках действует сразу.",
+    "В тестовой панели ИИ упростили выбор окон возле переключателя доступа к Дому."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.68-mac-arm64.dmg": {
+        "sha256": "8d8166b67b07808a44db055eafbee626b118bb3ac24ede6b30c78984b98b6dc4",
+        "size": 136250791
+      },
+      "Mouse-Browser-6.0.68-mac-arm64.zip": {
+        "sha256": "035894c5997e750c955189f8f7f6e167f86bee399c7a1f510d511aa65a4dbc34",
+        "size": 136303807
+      },
+      "SHA256SUMS": {
+        "sha256": "dd337c1701d50b35656a282e797506a90c8066273388b18c236c1c958c565906",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "ea76c5fdcc85001e18b3606bb29ad42a812afd66bedb7d27fb800129302ca309",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 149901121036,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 149900963570,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48761106138,
+  "schema": 1,
+  "scope": "macos",
+  "source": "a9292e4f40a7a1e5f4c79239ae9a582c6d1c6839",
+  "template": false,
+  "version": "6.0.68",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui68.yml",
+  "workflowSha256": "c87107aab02bb55a9cd99061570c189ad63d82786d0ac3ec3c03a6c094bbecd1"
+}
