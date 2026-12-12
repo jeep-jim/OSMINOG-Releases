@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16585253335,
+      "job": "mac-candidate",
+      "name": "mouse70-editor-1",
+      "sha256": "60ec0c0f5c2bc826b100097cd0ad38d1458199a0c4e33dc4846164072bfb7017",
+      "size": 198554
+    },
+    "macos": {
+      "id": 16585248213,
+      "job": "mac-candidate",
+      "name": "mouse70-macos-arm64-verification-1",
+      "sha256": "f6315e79efee894acc97f014521aff4275a25be5205c261990b63babf777b88a",
+      "size": 897184
+    },
+    "macos-candidate": {
+      "id": 16586087578,
+      "job": "mac-candidate",
+      "name": "mouse70-macos-arm64-candidate-1",
+      "sha256": "446386bf556a1da15f2207a40ac34bed7ffdafee4d86f3faed9a4b77b6138982",
+      "size": 272617644
+    },
+    "public-readiness": {
+      "id": 16585427133,
+      "job": "public-readiness",
+      "name": "mouse70-public-readiness-1",
+      "sha256": "3e998396ba049c6a8ec85e6856162bd1f7edaa98f68a5dd69433c81c67148af2",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos70-chat-continuity",
+  "changes": [
+    "13-е окно остаётся открытым при смене комнаты. Вместе с ним переходят текущий чат, черновик, история навигации и нижний предпросмотр.",
+    "В адресной строке рядом с выбором сервиса можно скопировать ссылку на чат или вставить новый адрес. В чате нажмите ⌘L для перехода к строке.",
+    "Подключение при смене комнаты сохраняет исходный выбор окон. В длинных чатах Mouse сначала читает конец переписки, в том числе в DeepSeek.",
+    "В веб-чатах появилась кнопка «Показать окно в этом чате». Выберите окно, обновите текстовый снимок и проверьте его перед вставкой. API-ключ не нужен. Для действий на сайте Mouse запрашивает отдельное подтверждение.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.70-mac-arm64.dmg": {
+        "sha256": "775900b2de4521314d8ea468c3edbfd4ddbc5b68a9143ae3e8cae42715f31ab3",
+        "size": 136282091
+      },
+      "Mouse-Browser-6.0.70-mac-arm64.zip": {
+        "sha256": "5257e4d229076550abda213b7c063e7754f08d9d2cadcecd87806f564ae0019d",
+        "size": 136333256
+      },
+      "SHA256SUMS": {
+        "sha256": "b482b35e88ca0154eb7d0918310b29a2d5cb5e3f17327886aa3a58b8e8ac105d",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "7e95041593313c2c71a8a6c5792e3e03115ccead70e49b85c860ec6641284cc1",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150406834852,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150406738976,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48905355384,
+  "schema": 1,
+  "scope": "macos",
+  "source": "93215a079fb6b6ae37d6500171c3b271b465cd61",
+  "template": false,
+  "version": "6.0.70",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui70.yml",
+  "workflowSha256": "147f86a446d28653e0e5ec1390f6643aff550a9910548a24bd57e7df5247b3b0"
+}
