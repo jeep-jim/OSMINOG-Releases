@@ -19,6 +19,25 @@ P,H=T.P,T.H
 
 
 class PublicationReviewRefusals(unittest.TestCase):
+    def test_lossless_bounded_publication_metadata(self):
+        reports = {name: {'path': name, 'proof': 'документ' * 512} for name in R.PACKED_REPORTS}
+        reports['accepted-pin.json'] = {'identity': 'unchanged'}
+        output = R.pack_reports(reports, H.canonical)
+        self.assertEqual(set(output), set(reports))
+        self.assertIs(output['accepted-pin.json'], reports['accepted-pin.json'])
+        for name in R.PACKED_REPORTS:
+            self.assertEqual(output[name]['encoding'], 'zlib+base64')
+            raw = H.canonical(reports[name])
+            self.assertEqual(R.original_record(output[name]), raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), output[name]['sha256'])
+            encoded = output[name]['data']
+            with self.assertRaises(ValueError):
+                R.original_record(dict(output[name], data=encoded[:-4]))
+        with self.assertRaisesRegex(ValueError, 'metadata exceeds bound'):
+            R.pack_reports(reports, lambda obj: b'x' * (R.MAX_BYTES // 4 + 1))
+        with self.assertRaises(KeyError):
+            R.pack_reports({}, H.canonical)
+
     def test_exact_frozen65_readers_are_bound_not_historical64(self):
         root=Path(__file__).resolve().parents[1]
         self.assertEqual(R.READER_COMMIT,'1da963916358e818b740129afaefd1516491d1f5')

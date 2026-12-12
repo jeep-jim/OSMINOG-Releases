@@ -96,6 +96,23 @@ def compressed_record(raw):
             'data': base64.b64encode(packed if use_packed else raw).decode('ascii')}
 
 
+PACKED_REPORTS = ('publication-receipt.json', 'public-provenance.json',
+                  'publisher-archive-pins.json', 'independent-native-acceptance.json')
+
+
+def pack_reports(files, canonical):
+    """Lossless transport only. Bound both the group of originals and the wire output."""
+    originals = {name: canonical(files[name]) for name in PACKED_REPORTS}
+    need(sum(map(len, originals.values())) <= MAX_BYTES, 'Publication metadata exceeds bound')
+    packed = {}
+    for name, raw in originals.items():
+        record = compressed_record(raw)
+        need(original_record(record) == raw and record['sha256'] == digest(raw)['sha256'],
+             'Publication metadata round trip failed: ' + name)
+        packed[name] = record
+    return {**files, **packed}
+
+
 def charge_part(totals, name, size, prefixes):
     # Separate the primary installation, modern installation and common records.
     part = next((prefix for prefix in prefixes if name.startswith(prefix)), 'shared')
@@ -593,6 +610,7 @@ def run_review(args):
                                    'releaseSnapshot': snapshot, 'predecessors': predecessors_after},
         'publication-review-status.json': status,
     }
+    files = pack_reports(files, h.canonical)
     need(sum(len(h.canonical(value)) for value in files.values()) <= MAX_BYTES,
          'Complete result exceeds bounded transport; no partial accepted output permitted')
     for name, value in files.items():
