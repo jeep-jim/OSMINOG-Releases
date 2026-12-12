@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16595217631,
+      "job": "mac-candidate",
+      "name": "mouse72-editor-1",
+      "sha256": "9448377241525c13ff843ddb7560e8c1131720aa879105dd8b18d854b514647b",
+      "size": 198092
+    },
+    "macos": {
+      "id": 16595012628,
+      "job": "mac-candidate",
+      "name": "mouse72-macos-arm64-verification-1",
+      "sha256": "e3cf4a31f0e5ec7bd25c53a868c047ab2814204b3fbed9fabc19140307d03046",
+      "size": 898760
+    },
+    "macos-candidate": {
+      "id": 16595767626,
+      "job": "mac-candidate",
+      "name": "mouse72-macos-arm64-candidate-1",
+      "sha256": "99fb2ccf2e9e47489cad02bfd6838fa3d37c50b0b8f05f8aec299c77690f6b3b",
+      "size": 272634513
+    },
+    "public-readiness": {
+      "id": 16594019575,
+      "job": "public-readiness",
+      "name": "mouse72-public-readiness-1",
+      "sha256": "fcb366dd8735cf3b96d4d20f990576d22868412138732f7dbb3d42fbcd32d3a0",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos72-ai-panel",
+  "changes": [
+    "Панель «Показать мой Дом ИИ» стала проще. Для работы с окнами не нужно выбирать второй чат.",
+    "Отдельный режим «Диалог ИИ» убран. Отправка сообщения в указанный чат по вашей команде остаётся доступна при разрешённом управлении.",
+    "В ChatGPT убраны ручной снимок и ссылка на API. Микрофон и настройки доступны по стрелке рядом с переключателем Дома.",
+    "Вход в коннектор появится, если потребуется авторизация. Окно входа можно свернуть (⌘M) или закрыть (Esc или ⌘W).",
+    "Выпадающие списки панели ИИ получили больше места между стрелкой и краем поля.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.72-mac-arm64.dmg": {
+        "sha256": "56d4c51fbba8ead32e845d0768ad6bf14fd3159633688a023387f0b1f2a6f9eb",
+        "size": 136282883
+      },
+      "Mouse-Browser-6.0.72-mac-arm64.zip": {
+        "sha256": "ee38e1af49a86a6616a01a6ef38a468b6079917ef1d7457f9811ccee028135f4",
+        "size": 136349333
+      },
+      "SHA256SUMS": {
+        "sha256": "a3d5a2f80cd8f618ff127abef2ac29ec4d1b20f8e486fd24b55c9d6c331ddd01",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "5715ed29803ff0ba54477bb9b67d1d573fc042ec52806dab0bdc5d8fd576bd1e",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150472121698,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150472037932,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48924648201,
+  "schema": 1,
+  "scope": "macos",
+  "source": "565ad29f4c3d840c67263f9c7cb220f14ec5303b",
+  "template": false,
+  "version": "6.0.72",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui72.yml",
+  "workflowSha256": "78af6d7f8b06f5b22c9179116950f703f152d5f02313e13e067e0da8552a416f"
+}
