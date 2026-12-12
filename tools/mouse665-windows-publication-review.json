@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "source": null,
-  "publisher": null,
-  "run": null,
-  "attempt": null,
+  "source": "bc84f63d98a1e0b6ec5458cb792f2a2cfeaf53d3",
+  "publisher": "ee09405e61a0d76772f59bffea05a055461134e0",
+  "run": 49017721561,
+  "attempt": 1,
   "sourceReview": {
-    "sha": null,
-    "run": null,
-    "attempt": null,
+    "sha": "4f034066cac85b5d9bca6d4f6f33115adbe3e097",
+    "run": 49011729717,
+    "attempt": 1,
     "artifact": {
-      "id": null,
-      "name": null,
+      "id": 16632738930,
+      "name": "mouse65-windows-source-review-1",
       "job": "review-source",
-      "size": null,
-      "sha256": null
+      "size": 4465445,
+      "sha256": "74f109579eb6f4bf90c7df28955a78da2f03d31287441eddc578fbd0d1be6ba7"
     }
   }
 }
