@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.83",
+  "version": "6.0.84",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.83-arm64/Mouse-Browser-6.0.83-mac-arm64.dmg",
-  "size": 136375730,
-  "digest": "sha256:775e60da3c631652bbf8b6035707b63de0c4c7ccc938920a7adb9bf0eb0e9799",
-  "publishedAt": "2026-12-12T15:56:23Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.84-arm64/Mouse-Browser-6.0.84-mac-arm64.dmg",
+  "size": 136419115,
+  "digest": "sha256:b91643e0726c42fb3ae36d17d759e171d68bc58d1aa28f6079ed077be53088d9",
+  "publishedAt": "2026-12-12T18:22:11Z",
   "prerelease": true,
-  "source": "c3941f2cf62c8f790611815fe828fec11216267e",
-  "sourceRun": 48992113532,
+  "source": "ae5909f5c833692935475f5368928f171288e8b8",
+  "sourceRun": 49007158547,
   "sourceAttempt": 1,
-  "publisher": "596a0002061892abc99cdef2765f6737a0b3bdc3",
+  "publisher": "19e0a865491c1713a72884c2ca110ca80c733fc2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В меню общедоступной страницы выберите «Перевести страницу на русский». Перевод откроется в новой вкладке через Google Переводчик.\nMouse определяет язык на устройстве и предлагает перевод, если язык страницы отличается от языка интерфейса. Google Переводчик получает адрес страницы только после того, как вы выберете перевод.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "В поддерживаемых веб-чатах ИИ появился переключатель доступа к Дому. Выберите окна, комнату или весь Дом и задайте режим управления.\nЩёлкните правой кнопкой в окне чата и выберите «Доступ коннектора ИИ». Если доступ уже открыт, повторное нажатие отключит его.\nВ «Оркестрации» можно добавить ИИ по адресу HTTPS, проверить активные беседы и отключить доступ одному ИИ или всем сразу.\nУправление в веб-чате зависит от совместимости сайта. Для работы Mouse отправляет задание и данные разрешённых окон выбранному сервису ИИ.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
