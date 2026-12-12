@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.82",
+  "version": "6.0.83",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.82-arm64/Mouse-Browser-6.0.82-mac-arm64.dmg",
-  "size": 136354857,
-  "digest": "sha256:1b62541154b73dce6c8f9079a642646868aac539eff61d8a61b6022182cc4ee2",
-  "publishedAt": "2026-12-12T15:28:59Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.83-arm64/Mouse-Browser-6.0.83-mac-arm64.dmg",
+  "size": 136375730,
+  "digest": "sha256:775e60da3c631652bbf8b6035707b63de0c4c7ccc938920a7adb9bf0eb0e9799",
+  "publishedAt": "2026-12-12T15:56:23Z",
   "prerelease": true,
-  "source": "94bfb01b0f909f592e1bd68646dd3541efe16525",
-  "sourceRun": 48989597922,
+  "source": "c3941f2cf62c8f790611815fe828fec11216267e",
+  "sourceRun": 48992113532,
   "sourceAttempt": 1,
-  "publisher": "440edc235eb1212993404d841ee7f801dcb28e6b",
+  "publisher": "596a0002061892abc99cdef2765f6737a0b3bdc3",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Если OpenAI отклоняет одноразовый код, Mouse больше не открывает страницу входа в ChatGPT повторно без вашего нажатия.\nПосле подтверждения входа Mouse возвращает фокус в своё открытое окно. Если список моделей временно недоступен, Mouse проверяет, сохранился ли доступ к вашему тарифу.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "В меню общедоступной страницы выберите «Перевести страницу на русский». Перевод откроется в новой вкладке через Google Переводчик.\nMouse определяет язык на устройстве и предлагает перевод, если язык страницы отличается от языка интерфейса. Google Переводчик получает адрес страницы только после того, как вы выберете перевод.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
