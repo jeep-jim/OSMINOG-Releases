@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16600263282,
+      "job": "mac-candidate",
+      "name": "mouse75-editor-1",
+      "sha256": "3eb084c8c63b927a0dcd3c7d47b93be635464924f2787570b6514e06b1e65762",
+      "size": 199175
+    },
+    "macos": {
+      "id": 16600078510,
+      "job": "mac-candidate",
+      "name": "mouse75-macos-arm64-verification-1",
+      "sha256": "b2047faf0a79da701ab18d75085b4468150e523d5f01c70a5c99a95ac29a91e8",
+      "size": 898730
+    },
+    "macos-candidate": {
+      "id": 16600607744,
+      "job": "mac-candidate",
+      "name": "mouse75-macos-arm64-candidate-1",
+      "sha256": "9ca0660de0024c4875acedf388f8ee20ad1f2261f5cdcf2881e38d97bc10e361",
+      "size": 272669481
+    },
+    "public-readiness": {
+      "id": 16601070119,
+      "job": "public-readiness",
+      "name": "mouse75-public-readiness-1",
+      "sha256": "70a1e92b2ddc77dc11b4ae5a5eb5d3c6ce011eab552f345464dfd342b2254ec9",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos75-home-switch",
+  "changes": [
+    "В профиле с настроенным коннектором «Показать мой Дом ИИ» возвращается под адрес ChatGPT после выхода из инкогнито.",
+    "В настройках рядом с блокировкой рекламы появился раздел «Доступ ИИ к Дому». Подключение можно открыть в любом обычном профиле. Выключение завершает сеанс. Доступ к окнам выдаётся отдельно.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.75-mac-arm64.dmg": {
+        "sha256": "6304c1a99abe77344fc61404b77fab6cf07045c7fd2c10e68b61257644ea711f",
+        "size": 136303947
+      },
+      "Mouse-Browser-6.0.75-mac-arm64.zip": {
+        "sha256": "78f1bd878fa0814b054ad9251a93ca58304022bbbc24b37cb61db6255ab59691",
+        "size": 136363237
+      },
+      "SHA256SUMS": {
+        "sha256": "d12496af650430b50f8630c1fa678b8b98763d143e8f4a33ce1f439879fe868f",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "61996db75b24d670dab24bb2101b66f822073e4baab0d5764040526ecc93ca07",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150509995806,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150509931737,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48936179239,
+  "schema": 1,
+  "scope": "macos",
+  "source": "8d60d8672baa5115d7494f87c480f43417c78987",
+  "template": false,
+  "version": "6.0.75",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui75.yml",
+  "workflowSha256": "b9390aacbb8c908376453202e87f0f70d989868acdf2dc476f24d7b9ac186c27"
+}
