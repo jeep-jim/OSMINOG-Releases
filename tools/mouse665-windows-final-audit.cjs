@@ -7,7 +7,7 @@
  */
 function createMouse65WindowsFinalAudit(options) {
   const DECODER = {size:25799,sha256:'cffe913d303510fe26268dc4d7807fb4782068cd2b8f6c53ebfdc1b0c4792b28'};
-  const CONTRACT = {size:37262,sha256:'d03e4b046a01ce74a27125c7bf4417b237920e6d61f80c4ce1429a545e840eac'};
+  const CONTRACT = {size:37262,sha256:'fbf824b90ccff40247fa4dba1f2f977c16e03b1d5de99dc290f654294a6e5f07'};
   function need(ok,message) { if (!ok) throw new Error('Mouse65 final audit: '+message); }
   function bytes(value) { need(value instanceof Uint8Array,'Uint8Array required'); return value; }
   function sha256(input) {
@@ -64,7 +64,7 @@ function createMouse65WindowsFinalAudit(options) {
     "sourceReviewWorkflow": "916923d745beb32be3ea26c09bd319e8bd25070f0097782305ad02d9a36c3a23",
     "publisherWorkflow": "7a5ad84be21037a867ddf772f53a03fc3dd8b2ae4662398e2c513cf9a5859ea9",
     "postWorkflow": "67779b3f39e55944efa003d4514f5c0612dd10f64069f159f7e38237a7a3aaf7",
-    "postHelper": "8a54f4f37b0f2ea36a79406d0e097f5871d129a937b8d2c79a6f682579c7a74a"
+    "postHelper": "dd648b4e2006aa9b3171408c38bdf639566282f732b0ff75fdc94335b5a91dfa"
 };
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const obj=o=>o!==null && typeof o==='object' && !Array.isArray(o) && !d.isLosslessInteger(o);
@@ -118,7 +118,9 @@ function createMouse65WindowsFinalAudit(options) {
     same(textIdentity(manifestFile.text),identity(manifestFile),label+' original manifest bytes');
     const manifest=d.parseStrictJson(manifestFile.text,{canonical:true,sorted:true,trailingLF:true,integersOnly:true}).value;
     same(manifest,value.manifest,label+' manifest values');
-    const parsed={};let total=0;
+    const parsed={};let total=0,metadataBytes=0;
+    const compressedReports=new Set(['publication-receipt.json','public-provenance.json',
+      'publisher-archive-pins.json','independent-native-acceptance.json']);
     for(const name of names){
       const row=value.files[name],meta=manifest[name];
       keys(meta,['size','sha256','parts','encoding'],label+'/'+name+' manifest');
@@ -126,6 +128,14 @@ function createMouse65WindowsFinalAudit(options) {
       same(identity(row),identity(meta),label+'/'+name+' manifest identity');
       need(meta.encoding==='canonical-ascii-json'&&row.encoding===meta.encoding&&meta.parts===Math.ceil(meta.size/4096)&&row.parts===meta.parts,label+'/'+name+' framing differs');
       parsed[name]=d.parseStrictJson(row.text,{canonical:true,sorted:true,trailingLF:true}).value;
+      if(label==='publication'&&compressedReports.has(name)){
+        const record=parsed[name],original=identity(record,name);
+        metadataBytes+=original.size;
+        need(metadataBytes<=d.limits.outputBytes,'publication metadata exceeds bound');
+        const raw=d.decodeRawRecord(record,name);
+        parsed[name]=d.parseStrictJson(d.utf8Decode(raw),{canonical:true,sorted:true,trailingLF:true}).value;
+        ledger['publication-metadata/'+name]=original;
+      }
       // Do not trust mutable .value or rawBundles caches returned by a caller.
       ledger[label+'/'+name]=identity(row);total+=row.size;
     }

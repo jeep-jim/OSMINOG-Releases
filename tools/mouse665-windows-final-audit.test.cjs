@@ -96,6 +96,33 @@ function runMouse65WindowsFinalAuditTests(factory,decoderSource,contractText,act
     refuse(()=>rawRead(f),/Duplicate/);
   });
   if(zlib){
+    function metadataFixture(){
+      const text='{"n":9007199254740993,"proof":"'+'a'.repeat(4096)+'"}\n';
+      const bytes=zlib.deflateSync(d.utf8Encode(text));
+      const row={...id(text),encoding:'zlib+base64',data:d.base64Encode(bytes)};
+      const names=['publication-receipt.json','public-provenance.json','publisher-archive-pins.json','independent-native-acceptance.json'];
+      const packet=()=>transport(Object.fromEntries(names.map(n=>[n,d.canonicalMetadata(row)+'\n'])));
+      return {row,text,names,bytes,packet};
+    }
+    test('All four publication metadata records retain their original and wire hashes on both passes',()=>{
+      const f=metadataFixture(),p=f.packet();
+      for(const name of f.names)p.files[name].value.data='unused';
+      for(let i=0;i<2;i++){
+        const ledger={},decoded=api.preflight.verifyTransport(p,f.names,'publication',ledger);
+        for(const name of f.names){
+          same(ledger['publication/'+name],id(p.files[name].text),'wire bytes');
+          same(ledger['publication-metadata/'+name],id(f.text),'metadata bytes');
+          check(decoded.values[name].n.lexeme==='9007199254740993','lossless integer');
+        }
+      }
+      check(read(p,f.names).values[f.names[0]].encoding==='zlib+base64','only publication reports are compressed');
+    });
+    test('A new outer hash cannot conceal changed original metadata or a trailing zlib stream',()=>{
+      const f=metadataFixture(),readMeta=()=>api.preflight.verifyTransport(f.packet(),f.names,'publication',{});
+      f.row.sha256='0'.repeat(64);refuse(readMeta,/SHA256/);
+      f.row.sha256=id(f.text).sha256;f.row.data=d.base64Encode(Uint8Array.of(...f.bytes,0));refuse(readMeta,/unconsumed/);
+      f.row.size=d.limits.outputBytes+1;refuse(readMeta,/metadata exceeds bound/);
+    });
     function compressed(kind='source-readback-files'){
       const text='{"name":"Мышь","n":9007199254740993,"value":31.0}'+' '.repeat(2048)+'\n',pin=id(text);
       const packed=zlib.deflateSync(d.utf8Encode(text),{level:9});

@@ -4,8 +4,8 @@
   "runtime": "Node built-in zlib",
   "synthetic": true,
   "pass": true,
-  "total": 100,
-  "passed": 100,
+  "total": 102,
+  "passed": 102,
   "failed": 0,
   "tests": [
     {
@@ -94,6 +94,14 @@
     },
     {
       "name": "Duplicate JSON keys refused in correctly hashed raw input",
+      "pass": true
+    },
+    {
+      "name": "All four publication metadata records retain their original and wire hashes on both passes",
+      "pass": true
+    },
+    {
+      "name": "A new outer hash cannot conceal changed original metadata or a trailing zlib stream",
       "pass": true
     },
     {
