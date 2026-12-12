@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sourceReview": {
-    "sha": null,
-    "run": null,
-    "attempt": null,
-    "job": null
+    "sha": "4f034066cac85b5d9bca6d4f6f33115adbe3e097",
+    "run": 49011729717,
+    "attempt": 1,
+    "job": 150752385993
   },
   "publicationReview": {
-    "sha": null,
-    "run": null,
-    "attempt": null,
-    "job": null
+    "sha": "0594f7898d4e618bb090dfcddeee272379de6807",
+    "run": 49033074874,
+    "attempt": 1,
+    "job": 150821428522
   }
 }
