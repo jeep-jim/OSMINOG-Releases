@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.69",
+  "version": "6.0.70",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.69-arm64/Mouse-Browser-6.0.69-mac-arm64.dmg",
-  "size": 136277755,
-  "digest": "sha256:6c011b9f62fa260cc849782f11b4e6eda99cd94c5c07400344a0ba3201e24792",
-  "publishedAt": "2026-12-11T17:19:50Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.70-arm64/Mouse-Browser-6.0.70-mac-arm64.dmg",
+  "size": 136282091,
+  "digest": "sha256:775900b2de4521314d8ea468c3edbfd4ddbc5b68a9143ae3e8cae42715f31ab3",
+  "publishedAt": "2026-12-12T00:42:02Z",
   "prerelease": true,
-  "source": "ca65db648fdf020970b1eb3fed2ac47c20eab07c",
-  "sourceRun": 48831514528,
+  "source": "93215a079fb6b6ae37d6500171c3b271b465cd61",
+  "sourceRun": 48905355384,
   "sourceAttempt": 1,
-  "publisher": "b18bebda573e353deee5f42e6e207b0f63279813",
+  "publisher": "04256aec0a9a3a8e91b6f7ae9256211f1906f38c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В панели ИИ список доступных окон и счётчик обновляются при переходах и перезагрузке страниц. В выбранной комнате или во всём Доме учитываются и новые окна, включая другие ИИ-чаты.\nДобавили отдельный чат с вашим ключом API для OpenAI, Claude, Gemini, DeepSeek и Алисы. Запросы могут быть платными по тарифам сервиса.\nПо умолчанию ИИ доступно только чтение после подключения. Управление включается отдельно, каждое действие требует подтверждения в Mouse."
+  "notes": "13-е окно остаётся открытым при смене комнаты. Вместе с ним переходят текущий чат, черновик, история навигации и нижний предпросмотр.\nВ адресной строке рядом с выбором сервиса можно скопировать ссылку на чат или вставить новый адрес. В чате нажмите ⌘L для перехода к строке.\nПодключение при смене комнаты сохраняет исходный выбор окон. В длинных чатах Mouse сначала читает конец переписки, в том числе в DeepSeek.\nВ веб-чатах появилась кнопка «Показать окно в этом чате». Выберите окно, обновите текстовый снимок и проверьте его перед вставкой. API-ключ не нужен. Для действий на сайте Mouse запрашивает отдельное подтверждение.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
