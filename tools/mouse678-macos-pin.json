@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16607131280,
+      "job": "mac-candidate",
+      "name": "mouse78-editor-1",
+      "sha256": "71454297279ab01483358956cd0756ceeb61afed9a47a603aa2664e82d2b97e4",
+      "size": 200787
+    },
+    "macos": {
+      "id": 16606657532,
+      "job": "mac-candidate",
+      "name": "mouse78-macos-arm64-verification-1",
+      "sha256": "3e3d39b8c5c315c5779c9f716757a8b8dd1645417e656c63c0be79e0fde37141",
+      "size": 910760
+    },
+    "macos-candidate": {
+      "id": 16606433823,
+      "job": "mac-candidate",
+      "name": "mouse78-macos-arm64-candidate-1",
+      "sha256": "4d464c2db5c2d91ac6360ccaf63956274607a8623c7e814633dcee64fc8cde33",
+      "size": 272739810
+    },
+    "public-readiness": {
+      "id": 16606591319,
+      "job": "public-readiness",
+      "name": "mouse78-public-readiness-1",
+      "sha256": "33a0c1c781d760fec489ab0f72111ebcb0dbe21ba05d8c8eb75807fdafacdc28",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos78-connection",
+  "changes": [
+    "В 13-м окне раскройте панель по стрелке. Теперь при включённом свитче видны область доступа, выбранные окна, режим управления, подтверждения и срок.",
+    "«Завершить диалог» останавливает разговор двух ИИ и сохраняет подключение в пределах исходных разрешений и срока. При остановке Mouse показывает причину и число отправленных сообщений. Выключатель по-прежнему закрывает доступ целиком.",
+    "При первом обращении ИИ к видимому окну за подключение из норки выходит мышка. Если в системе включено уменьшение движения, появится короткий статичный кадр.",
+    "В «Расширениях» кнопки «Страница в магазине» и «Убрать из Mouse» переехали в меню ⋮.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.78-mac-arm64.dmg": {
+        "sha256": "751d8fcc70bb94ded7bffc99fe8bb22e37656930fb32d0f500c68ee372e02dfd",
+        "size": 136348181
+      },
+      "Mouse-Browser-6.0.78-mac-arm64.zip": {
+        "sha256": "c6fd54324e7f2009e8f96fa86bd7affb382323f0c3de8273ebee8481bb52e26f",
+        "size": 136389332
+      },
+      "SHA256SUMS": {
+        "sha256": "5b32070bed092d27e6501182de2f612d9140b97562eca844d5d0487076e4959f",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "4985e605f2b3dd894823b85c6d699f27e67c55d646f5216910bbbe0204b7fac9",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150555722065,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150555615797,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48950289210,
+  "schema": 1,
+  "scope": "macos",
+  "source": "cb17a703a8ca7c1ec61ea635502ec3306bdb1df1",
+  "template": false,
+  "version": "6.0.78",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui78.yml",
+  "workflowSha256": "0948ab56f4eb456919d39bed020f6fc711e23d25c80d029167201f939cce3206"
+}
