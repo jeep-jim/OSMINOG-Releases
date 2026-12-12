@@ -100,6 +100,8 @@ jobs:
     steps:
       - name: Preserve exact source bytes on Windows
         run: git config --global core.autocrlf false
+      - name: Allow full source paths in the nested Windows checkout
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/checkout@v4
