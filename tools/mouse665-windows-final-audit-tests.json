@@ -4,12 +4,20 @@
   "runtime": "Node built-in zlib",
   "synthetic": true,
   "pass": true,
-  "total": 98,
-  "passed": 98,
+  "total": 100,
+  "passed": 100,
   "failed": 0,
   "tests": [
     {
       "name": "Pinned decoder and contract initialize without network",
+      "pass": true
+    },
+    {
+      "name": "Publisher site and review authorities match actual frozen executable bytes",
+      "pass": true
+    },
+    {
+      "name": "Source and publication review helpers and checkout workflows use the same P and R commits",
       "pass": true
     },
     {

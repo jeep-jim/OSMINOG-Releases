@@ -28,7 +28,7 @@
       "sha256": "cc8d2c8fab65beab192d7bff860c2b8a078039f5aad39b3a92947ab30d629da8"
     },
     "rule": "The report consumes completed unchanged reader verdicts. It cannot create, replace, relax or synthesize an acceptance verdict.",
-    "frozenPublicationReviewerCommit": "31922b6a6bb1ddb5694428e5edbc07b8dcf775e1",
+    "frozenPublicationReviewerCommit": "3d959b161787427ef115ac474c9527233836ccbd",
     "sourceReviewer": {
       "commit": "7fe87250594a5e3369c649c7271f736c444855e0",
       "path": "tools/mouse665-windows-source-review.py",
@@ -36,10 +36,10 @@
       "sha256": "9d72a891724d236a93c9c149b75a1a48f33c1f6638acded70a95a5b3f9737e43"
     },
     "publicationReviewer": {
-      "commit": "31922b6a6bb1ddb5694428e5edbc07b8dcf775e1",
+      "commit": "3d959b161787427ef115ac474c9527233836ccbd",
       "path": "tools/mouse665-windows-publication-review.py",
       "size": 39615,
-      "sha256": "082e8eee8680b6a2416d9724c8ac82ee1e90757cef8521f935a27a7803b0ca46"
+      "sha256": "8a54f4f37b0f2ea36a79406d0e097f5871d129a937b8d2c79a6f682579c7a74a"
     }
   },
   "sourceExecution": {
