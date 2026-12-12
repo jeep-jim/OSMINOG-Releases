@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16624787044,
+      "job": "mac-candidate",
+      "name": "mouse83-editor-1",
+      "sha256": "64ca4254ab35ccaff4358c467df4e50e0f31ebf8bc34ce947123203917d64d3b",
+      "size": 197956
+    },
+    "macos": {
+      "id": 16624732226,
+      "job": "mac-candidate",
+      "name": "mouse83-macos-arm64-verification-1",
+      "sha256": "99bfedb4c7cc895d42c74532ebe5e86b9f456986d17f5abc04129728ee901c64",
+      "size": 911126
+    },
+    "macos-candidate": {
+      "id": 16625330572,
+      "job": "mac-candidate",
+      "name": "mouse83-macos-arm64-candidate-1",
+      "sha256": "b4ed91fb680b261c50989b7a5acc4149c360340f09a1d0e39e6fa1fb5c697d5b",
+      "size": 272795696
+    },
+    "public-readiness": {
+      "id": 16623679860,
+      "job": "public-readiness",
+      "name": "mouse83-public-readiness-1",
+      "sha256": "2738e910d4cc78617fd983a111df4601c0b63674011b0e0bf99a3c142c2541e7",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos83-translate",
+  "changes": [
+    "В меню общедоступной страницы выберите «Перевести страницу на русский». Перевод откроется в новой вкладке через Google Переводчик.",
+    "Mouse определяет язык на устройстве и предлагает перевод, если язык страницы отличается от языка интерфейса. Google Переводчик получает адрес страницы только после того, как вы выберете перевод.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.83-mac-arm64.dmg": {
+        "sha256": "775e60da3c631652bbf8b6035707b63de0c4c7ccc938920a7adb9bf0eb0e9799",
+        "size": 136375730
+      },
+      "Mouse-Browser-6.0.83-mac-arm64.zip": {
+        "sha256": "96ab6c5beb6a774da32d973eb8fbd09284e24c0977c228277f263200d009bcc9",
+        "size": 136417669
+      },
+      "SHA256SUMS": {
+        "sha256": "e94e595999f2a116af7bfb3d23f9c7fde803802f14330266d7fe46676c69bad8",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "d66457a8e1242221e65ba690c37eb2e6b436d8ed2442ac7e7ffbfd9d56ea6920",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150688941520,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150688826412,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48992113532,
+  "schema": 1,
+  "scope": "macos",
+  "source": "c3941f2cf62c8f790611815fe828fec11216267e",
+  "template": false,
+  "version": "6.0.83",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui83.yml",
+  "workflowSha256": "ce120da8dbaa8f2669b150b1ef65d980732e4f8898358672467dc6a8c1befa83"
+}
