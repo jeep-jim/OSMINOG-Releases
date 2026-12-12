@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.79",
+  "version": "6.0.80",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.79-arm64/Mouse-Browser-6.0.79-mac-arm64.dmg",
-  "size": 136346648,
-  "digest": "sha256:9bb4cf0deb382def098594b04bb19c077a6b816878aa792c07ecc9fd4523bbf7",
-  "publishedAt": "2026-12-12T09:40:27Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.80-arm64/Mouse-Browser-6.0.80-mac-arm64.dmg",
+  "size": 136347500,
+  "digest": "sha256:b0c67732a5328bdd754ffd59822f3c5495fca2e4830c6c6782d334c963ca4ec6",
+  "publishedAt": "2026-12-12T10:24:36Z",
   "prerelease": true,
-  "source": "09b192acfaf6b72a281427b178ee8e4d6ca99f51",
-  "sourceRun": 48957215075,
+  "source": "8370aee08079c49dafbc08ca2d2605f6ddcf1614",
+  "sourceRun": 48961119954,
   "sourceAttempt": 1,
-  "publisher": "130561a4dc0070fad8d1101cda5d24ce339a8f07",
+  "publisher": "fa202c4131d2048a6a3d24cf69c93a9e79d7255c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлена отправка в Telegram Web. Повторное событие редактора при той же вставке больше не сбрасывает связь с черновиком, если получатель, поле и текст совпадают.\nMouse распознаёт кнопку отправки по режиму редактора, в том числе когда видна одна иконка. После правки текста, смены получателя или при неоднозначном выборе отправка блокируется.\nЕсли черновик нельзя отправить, коннектор сообщает причину без содержимого сообщения. Чужие и сохранённые ранее черновики автоматически не отправляются.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "При разрешённом управлении коннектор Mouse предлагает команду «Написать и отправить в этот чат» в Telegram Web. Она работает только в пустом поле. Простой ввод оставляет черновик.\nПеред отправкой Mouse проверяет текущий чат, редактор, полный текст, срок доступа и состояние кнопки. Если текст изменён или доступ отозван, действие прекращается. Повторного нажатия при неопределённом результате нет.\nИсправлена обработка нескольких последовательных обновлений редактора Telegram Web K после вставки.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
