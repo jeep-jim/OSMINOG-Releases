@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.76",
+  "version": "6.0.77",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.76-arm64/Mouse-Browser-6.0.76-mac-arm64.dmg",
-  "size": 136307050,
-  "digest": "sha256:f6f4011a721e0d4b652a07077347a310b5606f1ff85906854470d991cf84b2f3",
-  "publishedAt": "2026-12-12T06:28:55Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.77-arm64/Mouse-Browser-6.0.77-mac-arm64.dmg",
+  "size": 136321963,
+  "digest": "sha256:80c62a890f1293ed8567986873be444cca5e56b0e8e9d92f7c088a285c243801",
+  "publishedAt": "2026-12-12T07:34:00Z",
   "prerelease": true,
-  "source": "1f91cb47020924a22720d99abb058e3795e2b1ef",
-  "sourceRun": 48940338029,
+  "source": "690ff57ef4b47a05ed3c76c3056095171d21b0b2",
+  "sourceRun": 48946017016,
   "sourceAttempt": 1,
-  "publisher": "4354953258399bd10894ef0425d5b5554e8c3ee1",
+  "publisher": "c568c8184a9be4860f45ea6ddea6251801d3c65a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В панели доступа ИИ можно один раз разрешить управление на сеанс. В его пределах Mouse не спрашивает разрешения для каждого поддерживаемого действия. Сеанс можно остановить в панели.\nТребования подключённого сервиса к подтверждению отправки действуют отдельно.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "В 13-м окне Mac появился режим «ChatGPT напрямую». Каждый входит в свой аккаунт и, если OpenAI разрешает, использует его тариф. Это отдельная беседа без истории chatgpt.com. Ключ API и сервер Mouse для неё не требуются.\nПользователь выбирает окна, комнату или весь Дом. Управление включается отдельно. Доступ прекращается при отключении или блокировке Mac.\nОбычный ChatGPT и ранее настроенный личный @Mouse сохранены. Без личного коннектора можно просмотреть и вставить текст текущей комнаты в черновик обычной беседы.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
