@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16597605532,
+      "job": "mac-candidate",
+      "name": "mouse73-editor-1",
+      "sha256": "ab244e47d5347bf467e5f81679bb38ba588c096bbeb64864a4d0fc2e8ffbcc90",
+      "size": 197888
+    },
+    "macos": {
+      "id": 16596941546,
+      "job": "mac-candidate",
+      "name": "mouse73-macos-arm64-verification-1",
+      "sha256": "b9f25bb4747d30d9776a89b9909255dc337ce3195f2134ebd3ea20088c9b47ff",
+      "size": 899448
+    },
+    "macos-candidate": {
+      "id": 16597326059,
+      "job": "mac-candidate",
+      "name": "mouse73-macos-arm64-candidate-1",
+      "sha256": "02370637c523e7aea1c29e50734ab36f8e84d64d63b85aacd51478ddd72a3150",
+      "size": 272678804
+    },
+    "public-readiness": {
+      "id": 16596488451,
+      "job": "public-readiness",
+      "name": "mouse73-public-readiness-1",
+      "sha256": "97c90356ea7eeacab94635dd022d3bac6650604bd11da0a6b3c70dabb2e2d1c8",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos73-ai-conversation",
+  "changes": [
+    "Попросите ChatGPT поговорить с другим ИИ в открытом окне. Проверьте тему и оба чата в окне Mouse, затем разрешите разговор один раз.",
+    "В управлении есть переключатель «Без ограничения времени». При смене комнаты разговор продолжится в исходных чатах. Остановить его можно кнопкой «Стоп» или закрытием чата.",
+    "Пока идёт разговор, доступ ИИ к остальным окнам приостановлен. При блокировке Mac, смене чата или неподтверждённой отправке сеанс завершится.",
+    "Следующая реплика зависит от нового ответа собеседника. Предварительный список вопросов не нужен.",
+    "Обычная отправка вне согласованного разговора требует отдельного разрешения. Работа с веб-чатами зависит от интерфейса сайта.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.73-mac-arm64.dmg": {
+        "sha256": "4774d6979c911b51b38e651d450e74579c6798e1352db61dbe373cc72ca3ba38",
+        "size": 136318967
+      },
+      "Mouse-Browser-6.0.73-mac-arm64.zip": {
+        "sha256": "d7709dc4fb69ba029ba5177fb44ebb9c50c8c675f06a8a59ae9f99292b5a55ed",
+        "size": 136357540
+      },
+      "SHA256SUMS": {
+        "sha256": "b4c0513548aafb1a07fdd39343ab84cbf9c60a18e30d448de6a51de70a5534c5",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "5a9bb3e8442cee0dc93fdf4e49766263237b4b3b1a3fbda49b68e04e8949d1c5",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150484663853,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150484576260,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48928459543,
+  "schema": 1,
+  "scope": "macos",
+  "source": "a6fba5838b9e0619b755eb3364efe9a7289381e3",
+  "template": false,
+  "version": "6.0.73",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui73.yml",
+  "workflowSha256": "a0aba30bc559500e0c08b8432499065931a68c8373f29b2eacbd4b120ccd764c"
+}
