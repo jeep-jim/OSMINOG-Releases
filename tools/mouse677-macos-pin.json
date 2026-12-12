@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16605201853,
+      "job": "mac-candidate",
+      "name": "mouse77-editor-1",
+      "sha256": "6c70b5c1acc8a68606eaf91d98b7edf625c07ebf7f612f7fd603eb3127035fc3",
+      "size": 198310
+    },
+    "macos": {
+      "id": 16605546350,
+      "job": "mac-candidate",
+      "name": "mouse77-macos-arm64-verification-1",
+      "sha256": "45954dbc73637eced25813b3e6a9d180be38a6ea0d4820f9c6b4aef083bd78d5",
+      "size": 897250
+    },
+    "macos-candidate": {
+      "id": 16605087147,
+      "job": "mac-candidate",
+      "name": "mouse77-macos-arm64-candidate-1",
+      "sha256": "a194f0b4c56c43524845ea60e5d0bbf1564514768ca9465656448a28a676bcac",
+      "size": 272705627
+    },
+    "public-readiness": {
+      "id": 16603919421,
+      "job": "public-readiness",
+      "name": "mouse77-public-readiness-1",
+      "sha256": "da1791e5c29b3bc9b9a31a4df9b9302742bb4be82221fb7d8dca315e1975dbbe",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos77-connector",
+  "changes": [
+    "В 13-м окне Mac появился режим «ChatGPT напрямую». Каждый входит в свой аккаунт и, если OpenAI разрешает, использует его тариф. Это отдельная беседа без истории chatgpt.com. Ключ API и сервер Mouse для неё не требуются.",
+    "Пользователь выбирает окна, комнату или весь Дом. Управление включается отдельно. Доступ прекращается при отключении или блокировке Mac.",
+    "Обычный ChatGPT и ранее настроенный личный @Mouse сохранены. Без личного коннектора можно просмотреть и вставить текст текущей комнаты в черновик обычной беседы.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.77-mac-arm64.dmg": {
+        "sha256": "80c62a890f1293ed8567986873be444cca5e56b0e8e9d92f7c088a285c243801",
+        "size": 136321963
+      },
+      "Mouse-Browser-6.0.77-mac-arm64.zip": {
+        "sha256": "3bbbe0feac4f9aed70fb531da2810e8c652602338b75bcc56c6cb9c99fca93eb",
+        "size": 136381367
+      },
+      "SHA256SUMS": {
+        "sha256": "8fd121c7a6b979fae1e8e1b5f0695881cd0b35e35b821b7aabdf5bfb53007b98",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "de205f46be70dc86586cf4daab0c3a143b8880ffa19c88b96b004440b81e0a42",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150542013706,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150541900231,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48946017016,
+  "schema": 1,
+  "scope": "macos",
+  "source": "690ff57ef4b47a05ed3c76c3056095171d21b0b2",
+  "template": false,
+  "version": "6.0.77",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui77.yml",
+  "workflowSha256": "869be448513e6592875cc71c97d84401f63b2bdfada0204503a5717b937060f7"
+}

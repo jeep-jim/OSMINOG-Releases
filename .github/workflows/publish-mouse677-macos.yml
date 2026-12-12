@@ -1,0 +1,308 @@
+name: Publish verified Mouse77 macOS connector update
+# Retry transient read-only GitHub responses; every publication write remains single-attempt.
+permissions:
+  contents: read
+concurrency:
+  group: mouse77-macos-publication
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases' && github.ref == 'refs/heads/mouse/publish77-macos-connector' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      reviewed: ${{ steps.pin.outputs.reviewed }}
+      scope: ${{ steps.pin.outputs.scope }}
+      source: ${{ steps.pin.outputs.source }}
+      source_run: ${{ steps.pin.outputs.source_run }}
+      source_attempt: ${{ steps.pin.outputs.source_attempt }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Verify refusal cases before any publication mutation
+      run: python3 -B -m unittest discover -s tools -p 'test_mouse677_macos_*.py' -v
+    - name: Require exact reviewed source and artifact pins
+      id: pin
+      run: |
+        python3 -B - <<'PY'
+        import importlib.util, json, os
+        from pathlib import Path
+        path = Path('tools/mouse677-macos-pin.json')
+        pin = json.loads(path.read_text())
+        spec = importlib.util.spec_from_file_location('desktop77', 'tools/mouse677-macos-publish.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # Missing reviewed pins fail explicitly; a green template-only run
+        # must never resemble a successful publication.
+        pin = module.configure(path)
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('reviewed=true\n')
+            for key, value in {'scope': pin['scope'], 'source': pin['source'], 'source_run': pin['run'], 'source_attempt': pin['attempt']}.items():
+                output.write(key + '=' + str(value) + '\n')
+        print('Reviewed source accepted for ' + pin['scope'] + '; publication still requires native and public gates.')
+        PY
+  prepare:
+    needs: preflight
+    if: needs.preflight.outputs.reviewed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Generate verification tools from the exact reviewed source
+      working-directory: source
+      env:
+        GH_TOKEN: ''
+      run: python3 -B tools/mouse677-prepare.py
+    - name: Revalidate successful native jobs, exact packages and every raw proof
+      run: python3 -B tools/mouse677-macos-publish.py prepare --output "$RUNNER_TEMP/mouse77-prepared" --source-tree "$GITHUB_WORKSPACE/source"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      with:
+        name: mouse77-publisher-prepared-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse77-prepared/
+        if-no-files-found: error
+        retention-days: 14
+  fresh-macos:
+    needs:
+    - preflight
+    - prepare
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      CI: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Generate verification tools from the exact reviewed source
+      working-directory: source
+      env:
+        GH_TOKEN: ''
+      run: python3 -B tools/mouse677-prepare.py
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.prepare.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse77-prepared
+        merge-multiple: true
+    - name: Recheck source installation, both packages and original archive members on the fresh Mac
+      run: >-
+        python3 -B tools/mouse677-macos-publish.py verify-prepared
+        --output "$RUNNER_TEMP/mouse77-prepared"
+        --source-tree "$GITHUB_WORKSPACE/source"
+    - name: Install locked verifier dependencies only
+      working-directory: source/desktop
+      run: npm ci --ignore-scripts --no-audit --no-fund
+    - name: Verify the mounted DMG, arm64 signature and all changed packaged code
+      working-directory: source/desktop
+      run: |
+        set -euo pipefail
+        test "$(uname -m)" = arm64
+        dmg="$RUNNER_TEMP/mouse77-prepared/candidates/macos/Mouse-Browser-6.0.77-mac-arm64.dmg"
+        mount="$RUNNER_TEMP/mouse77-mounted"
+        mkdir -p "$mount"
+        hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount"
+        trap 'hdiutil detach "$mount"' EXIT
+        app="$mount/Mouse Browser.app"
+        codesign --verify --strict --deep "$app"
+        test "$(lipo -archs "$app/Contents/MacOS/Mouse Browser")" = arm64
+        test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = 6.0.77
+        test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" = com.osminog.desktop.preview
+        test "$(/usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Contents/Info.plist")" = 'Mouse использует микрофон для голосового ввода и звонков только на сайтах, которым вы дали разрешение.'
+        codesign --display --entitlements - --xml "$app" > "$RUNNER_TEMP/mouse77-signed.plist"
+        python3 - "$RUNNER_TEMP/mouse77-signed.plist" <<'PY'
+        import plistlib, sys
+        with open(sys.argv[1], 'rb') as stream:
+            permissions = plistlib.load(stream)
+        if permissions.get('com.apple.security.device.audio-input') is not True:
+            raise RuntimeError('No microphone entitlement in the signed app')
+        print('MOUSE_677_AUDIO_PERMISSION_OK')
+        PY
+        export ASAR="$app/Contents/Resources/app.asar"
+        node <<'JS'
+        const fs = require('node:fs'), assert = require('node:assert/strict'), asar = require('@electron/asar');
+        const metadata = JSON.parse(asar.extractFile(process.env.ASAR, 'package.json'));
+        assert.equal(metadata.version, '6.0.77');
+        assert.equal(metadata.main, 'mouse-main.cjs');
+        assert(!Object.hasOwn(metadata, 'mousePreview'));
+        assert(!asar.listPackage(process.env.ASAR).some(name => /^\/(mouse-home-share|mouse-home-preview|(?:mouse-home-.*|mouse-microphone|mouse-private|mouse-settings(?:-ui)?|mouse-ai-address)\.test\.cjs|mcp-host\.cjs)/.test(name)));
+        const names = [
+          'browser.cjs', 'mouse-microphone.cjs', 'mouse-home-session.cjs', 'mouse-home-dialogue.cjs', 'mouse-home-extras.cjs', 'mouse-home-rooms.cjs',
+          'mouse-preload.cjs', 'mouse-home-access.cjs', 'mouse-home-signin.cjs', 'mouse-home-reader.cjs', 'mouse-home-mcp.cjs', 'mouse-home-transport.cjs', 'mouse-home-provider.cjs', 'mouse-home-controls.cjs', 'mouse-home-web.cjs', 'mouse-desktops.cjs', 'mouse/mouse-634-ai.css',
+          'mouse/home-access.js', 'mouse/home-access.css', 'mouse-668-gesture-smoke.cjs', 'mouse/desktop-gesture.css',
+          'mouse-668-welcome-smoke.cjs', 'mouse/mouse-612-ui.js',
+          'mouse/start.css', 'mouse-private.cjs', 'mouse/settings-panel.js', 'mouse-main.cjs', 'mouse-macos-system-icon.cjs', 'mouse-gesture.cjs', 'mouse-gesture-feedback.cjs', 'mouse/desktop-gesture.js',
+          'mouse/index.html', 'mouse/browser.js', 'mouse/mac-workspace-polish.css', 'mouse/icon-contrast.js',
+          'mouse/capture.js', 'mouse/capture-editor.css', 'mouse/capture-eyedropper.svg', 'mouse-665-workspace-restore.cjs',
+          'mouse-context-menu.cjs', 'mouse/appearance.css', 'mouse/capture-priority.js', 'mouse/context-menu.js',
+          'mouse/overlays.js', 'mouse/settings-overlay.css', 'mouse/settings-overlay.js'
+        ];
+        for (const name of names) {
+          assert.deepEqual(asar.extractFile(process.env.ASAR, name), fs.readFileSync(name), name);
+        }
+        console.log('Verified app.asar resources:', names.length);
+        JS
+    - name: Repeat both real published 6.0.76 replacement and Settings update on the same DMG
+      run: |
+        set -euo pipefail
+        dmg="$RUNNER_TEMP/mouse77-prepared/candidates/macos/Mouse-Browser-6.0.77-mac-arm64.dmg"
+        tools="$GITHUB_WORKSPACE/source/tools"
+        mkdir -p "$RUNNER_TEMP/mouse77-publisher-macos/upgrades/mac76"
+        cd "$RUNNER_TEMP/mouse77-publisher-macos/upgrades/mac76"
+        python3 -B "$tools/mouse677-upgrade.py" "$dmg" --from-version 6.0.76
+        python3 -B "$tools/mouse677-update-button.py" "$dmg" --from-version 6.0.76
+        python3 -B "$tools/mouse677-upgrade-evidence.py" --directory "$PWD" --platform darwin --previous 6.0.76 --package "$dmg" --output "$PWD/upgrade-acceptance.json"
+    - name: Migrate a signed-in 6.0.76 profile, rooms, pages and encrypted passwords
+      working-directory: source/desktop
+      run: >-
+        python3 -B ../tools/mouse677-account-upgrade.py
+        "$RUNNER_TEMP/mouse77-prepared/candidates/macos/Mouse-Browser-6.0.77-mac-arm64.dmg"
+        --output "$RUNNER_TEMP/mouse77-publisher-macos/upgrades/account76"
+        --source-tree "$GITHUB_WORKSPACE/source"
+        --source '${{ needs.preflight.outputs.source }}'
+        --run '${{ needs.preflight.outputs.source_run }}'
+        --attempt '${{ needs.preflight.outputs.source_attempt }}'
+    - name: Read the fresh native evidence with distinct publisher identity and unchanged source manifest
+      run: >-
+        python3 -B source/tools/mouse677-install-acceptance.py --verify-only
+        --package "$RUNNER_TEMP/mouse77-prepared/candidates/macos/Mouse-Browser-6.0.77-mac-arm64.dmg"
+        --proof "$RUNNER_TEMP/mouse77-publisher-macos"
+        --source-tree "$GITHUB_WORKSPACE/source"
+        --source '${{ needs.preflight.outputs.source }}'
+        --run '${{ needs.preflight.outputs.source_run }}'
+        --attempt '${{ needs.preflight.outputs.source_attempt }}'
+        --execution-source "$GITHUB_SHA" --execution-run "$GITHUB_RUN_ID" --execution-attempt "$GITHUB_RUN_ATTEMPT"
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse77-publisher-macos-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse77-publisher-macos/
+        if-no-files-found: error
+        retention-days: 14
+  publish:
+    needs:
+    - preflight
+    - prepare
+    - fresh-macos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: jeep-jim/OSMINOG
+        ref: ${{ needs.preflight.outputs.source }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Generate verification tools from the exact reviewed source
+      working-directory: source
+      env:
+        GH_TOKEN: ''
+      run: python3 -B tools/mouse677-prepare.py
+    - name: Publish exact verified assets and advance only the selected platform
+      run: |
+        python3 -B tools/mouse677-macos-publish.py publish --output "$RUNNER_TEMP/mouse77-publication" --source-tree "$GITHUB_WORKSPACE/source" --prepared-artifact '${{ needs.prepare.outputs.artifact }}' --macos-artifact '${{ needs.fresh-macos.outputs.artifact }}'
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: always()
+      with:
+        name: mouse77-publication-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mouse77-publication/receipt.json
+          ${{ runner.temp }}/mouse77-publication/public-services.json
+        if-no-files-found: error
+        retention-days: 14
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        artifact-ids: ${{ needs.publish.outputs.artifact }}
+        path: ${{ runner.temp }}/mouse77-publication
+        merge-multiple: true
+    - name: Independently verify selected public feed and installer, preserving all other platforms
+      run: |
+        python3 -B tools/mouse677-macos-site.py \
+          --receipt "$RUNNER_TEMP/mouse77-publication/receipt.json" \
+          --output "$RUNNER_TEMP/mouse77-website" \
+          --publisher "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: mouse77-website-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mouse77-website/
+        if-no-files-found: error
+        retention-days: 14
+'on':
+  push:
+    branches:
+    - mouse/publish77-macos-connector
+    paths:
+    - .github/workflows/publish-mouse677-macos.yml
+    - tools/mouse677-macos-pin.json
+    - tools/mouse677-macos-publish.py
+    - tools/test_mouse677_macos_publish.py
+    - tools/mouse677-macos-site.py
+    - tools/test_mouse677_macos_site.py
