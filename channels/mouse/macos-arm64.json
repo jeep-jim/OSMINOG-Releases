@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.80",
+  "version": "6.0.81",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.80-arm64/Mouse-Browser-6.0.80-mac-arm64.dmg",
-  "size": 136347500,
-  "digest": "sha256:b0c67732a5328bdd754ffd59822f3c5495fca2e4830c6c6782d334c963ca4ec6",
-  "publishedAt": "2026-12-12T10:24:36Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.81-arm64/Mouse-Browser-6.0.81-mac-arm64.dmg",
+  "size": 136353369,
+  "digest": "sha256:10b7b8f9cb29240ab1b3845f80756ae2c1ef387f53f3c4d714c1f6971aceb95f",
+  "publishedAt": "2026-12-12T12:59:08Z",
   "prerelease": true,
-  "source": "8370aee08079c49dafbc08ca2d2605f6ddcf1614",
-  "sourceRun": 48961119954,
+  "source": "565360db9a454b3f3476915948da7ab9d71db5df",
+  "sourceRun": 48975268851,
   "sourceAttempt": 1,
-  "publisher": "fa202c4131d2048a6a3d24cf69c93a9e79d7255c",
+  "publisher": "0c090d45a1f8464c347842a3a001c4fa74eaebf5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "При разрешённом управлении коннектор Mouse предлагает команду «Написать и отправить в этот чат» в Telegram Web. Она работает только в пустом поле. Простой ввод оставляет черновик.\nПеред отправкой Mouse проверяет текущий чат, редактор, полный текст, срок доступа и состояние кнопки. Если текст изменён или доступ отозван, действие прекращается. Повторного нажатия при неопределённом результате нет.\nИсправлена обработка нескольких последовательных обновлений редактора Telegram Web K после вставки.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "На Mac в подключённой беседе ChatGPT появился режим «Автоответы в Telegram». Разрешите управление без повторных подтверждений Mouse, выберите окно Telegram Web и подтвердите имя собеседника.\nMouse ждёт на Mac, пока в открытом личном чате появится новый текст. Передаёт его в выбранную беседу ChatGPT и отправляет ответ от вашего имени. Срок управления можно выбрать до подключения, в том числе без ограничения времени.\nВо время автоответов коннектор приостанавливает доступ ИИ к другим окнам. Смена чата, ручной ввод, сон, блокировка Mac и отзыв доступа останавливают режим. Если отправку не удалось подтвердить, Mouse не повторяет её.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
