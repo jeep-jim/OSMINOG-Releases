@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16598816248,
+      "job": "mac-candidate",
+      "name": "mouse74-editor-1",
+      "sha256": "8a767d11a048331ea6a68d567dfd362cb9f1137a4d6bcc3f4b62a0ce6d309de1",
+      "size": 198297
+    },
+    "macos": {
+      "id": 16598985895,
+      "job": "mac-candidate",
+      "name": "mouse74-macos-arm64-verification-1",
+      "sha256": "c64df51c36e53a928d6b9585201f41a86f37fa6bff0a135143c5e167bcc70166",
+      "size": 899249
+    },
+    "macos-candidate": {
+      "id": 16597619855,
+      "job": "mac-candidate",
+      "name": "mouse74-macos-arm64-candidate-1",
+      "sha256": "4306d1c450ef43af06f09d43aa3ff1a9b9711e8b4430cde955f7e301bb69d983",
+      "size": 272665453
+    },
+    "public-readiness": {
+      "id": 16598283045,
+      "job": "public-readiness",
+      "name": "mouse74-public-readiness-1",
+      "sha256": "ff2969b6ea100d44658b7f2f91299d832abc1bc31c3b0e0758526c4f13c98772",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos74-incognito",
+  "changes": [
+    "Нажатие на вкладку и разворот сайта из комнаты теперь одинаково открывают одно окно. Кнопка «К окнам», стрелки у адреса, Esc и свайп возвращают прежнюю сетку.",
+    "В инкогнито логотип, пояснения, поиск и «Избранное» выровнены по одной центральной колонке.",
+    "Крестик в последнем окне инкогнито завершает приватный сеанс и возвращает в обычный Дом.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.74-mac-arm64.dmg": {
+        "sha256": "e7659f2302df85c3e527397ab2a112d5bd36929669ebc0fa0b6c67ec43c3c6ee",
+        "size": 136304415
+      },
+      "Mouse-Browser-6.0.74-mac-arm64.zip": {
+        "sha256": "b7ac13b3533e9dea6da6296e275d783abb34a179dbfcc5d9487a73fb8b631972",
+        "size": 136358741
+      },
+      "SHA256SUMS": {
+        "sha256": "db5547a3ac91737960d1b6dd89ba42ce68d03b1e1e95ee1adae14b822c1e78f3",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "124cc18f12c59140712fb0b55f9b3ef1b73468988d7e7add2acbf64e01afe7b6",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150494667715,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150494576761,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48931485305,
+  "schema": 1,
+  "scope": "macos",
+  "source": "5a1b429d9e53567d0867bf77d747ca46ea033388",
+  "template": false,
+  "version": "6.0.74",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui74.yml",
+  "workflowSha256": "2fb5e6c530548ed05b9129a8c82ecbddc547546ac8699fc46b5be8e2359079ab"
+}
