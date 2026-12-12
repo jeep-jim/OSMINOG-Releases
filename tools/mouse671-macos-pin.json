@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16592817997,
+      "job": "mac-candidate",
+      "name": "mouse71-editor-1",
+      "sha256": "b10ae0eeed5261fa2e78e5b311f559e0b44ec6e5246b3605ca8f634a29e30960",
+      "size": 198471
+    },
+    "macos": {
+      "id": 16592882825,
+      "job": "mac-candidate",
+      "name": "mouse71-macos-arm64-verification-1",
+      "sha256": "f28fa6b8befd9be3ca21de909d94a7ceda3b63a2d494f7c39805eccd8bf24153",
+      "size": 898733
+    },
+    "macos-candidate": {
+      "id": 16592668258,
+      "job": "mac-candidate",
+      "name": "mouse71-macos-arm64-candidate-1",
+      "sha256": "7a0454d3418a9a1940d50ade80b984104b612640e3d519471e9c82759213c444",
+      "size": 272656642
+    },
+    "public-readiness": {
+      "id": 16592551785,
+      "job": "public-readiness",
+      "name": "mouse71-public-readiness-1",
+      "sha256": "7ed1cdd989de5bd7bad561dffc319dc29f54163bbec991d89056ae8885b28666",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos71-ai-actions",
+  "changes": [
+    "Для управления комнатами и окнами выберите срок от 1 до 60 минут. Можно разрешить прокрутку и навигацию без повторных вопросов. Кнопка «Стоп» завершает сеанс.",
+    "При выключенном доступе к Дому откройте «Диалог ИИ». Выберите второй чат в той же комнате, задайте тему, длительность и лимит до 30 отправок. После подтверждения Mouse передаёт новые ответы между двумя поддерживаемыми чатами от вашего имени.",
+    "В управлении появились отдельные действия для отправки реплик, поиска, загрузки по ссылке, копирования текста и рисования на холсте. Mouse запрашивает подтверждение. Поддержка зависит от сайта.",
+    "Можно открыть сайт рядом с выбранным окном. Если для него нет места, Mouse предложит варианты расположения.",
+    "Откройте «Микрофон…» в меню Mouse или в боковой панели, чтобы проверить разрешение macOS и отдельно разрешить голосовой ввод на сайте.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.71-mac-arm64.dmg": {
+        "sha256": "b8d9b5165c7239060b40ce018c033ee74571e2c10edd64707c673df6b62ffb14",
+        "size": 136302749
+      },
+      "Mouse-Browser-6.0.71-mac-arm64.zip": {
+        "sha256": "1f5b722bb71719ed66f1c5ec6fb369c9a0cd1586ba69661d6633b3badb1f42a4",
+        "size": 136351596
+      },
+      "SHA256SUMS": {
+        "sha256": "45103efdb7b86d0165d0670d296e27de27442aae4c91a5003a7dee8fea000ed6",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "81ab516a294eeb5c144a650f989a03e0d2e6e5d53c8fe4957683ac25e4df3602",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150454338554,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150454252235,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48919326394,
+  "schema": 1,
+  "scope": "macos",
+  "source": "608d2890838eeb8c87c0b391da878b76c89034d2",
+  "template": false,
+  "version": "6.0.71",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui71.yml",
+  "workflowSha256": "00eadb93337b0a332a46c68f8b5d0c754a1186109215042b0ba9e4d3ef1ed684"
+}
