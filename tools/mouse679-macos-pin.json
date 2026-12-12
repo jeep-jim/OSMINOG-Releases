@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16609841888,
+      "job": "mac-candidate",
+      "name": "mouse79-editor-1",
+      "sha256": "8f1b6247ceb85a840d11f48e568851a9c94918d6fb2567105a755f6297f4138a",
+      "size": 200776
+    },
+    "macos": {
+      "id": 16609622210,
+      "job": "mac-candidate",
+      "name": "mouse79-macos-arm64-verification-1",
+      "sha256": "c29578b6ad1e5dda6ae81fc5af7189512a471fa6268c65e2ffbb535552271efa",
+      "size": 848428
+    },
+    "macos-candidate": {
+      "id": 16609218003,
+      "job": "mac-candidate",
+      "name": "mouse79-macos-arm64-candidate-1",
+      "sha256": "27f7bcc5a946339c001e555dbab2c51a120ca38035bcbb51cc5ec28ff13abf34",
+      "size": 272741280
+    },
+    "public-readiness": {
+      "id": 16609960528,
+      "job": "public-readiness",
+      "name": "mouse79-public-readiness-1",
+      "sha256": "bc1b0b3792f68271cb76f47bfdaa620b49be84dd9d08a2712c22f33f64ad471d",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos79-telegram",
+  "changes": [
+    "Исправлена отправка в Telegram Web. Повторное событие редактора при той же вставке больше не сбрасывает связь с черновиком, если получатель, поле и текст совпадают.",
+    "Mouse распознаёт кнопку отправки по режиму редактора, в том числе когда видна одна иконка. После правки текста, смены получателя или при неоднозначном выборе отправка блокируется.",
+    "Если черновик нельзя отправить, коннектор сообщает причину без содержимого сообщения. Чужие и сохранённые ранее черновики автоматически не отправляются.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.79-mac-arm64.dmg": {
+        "sha256": "9bb4cf0deb382def098594b04bb19c077a6b816878aa792c07ecc9fd4523bbf7",
+        "size": 136346648
+      },
+      "Mouse-Browser-6.0.79-mac-arm64.zip": {
+        "sha256": "ba148cb5bbaa028cd6211f7bc44ea88264423f6ae54dd90c767254960d14359f",
+        "size": 136392335
+      },
+      "SHA256SUMS": {
+        "sha256": "155030e498d0866ddaeb2dd5d937f0a55b8cd4ba1118236ba0f324a09e214a9f",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "1dfc3c91277e3ace9ee2326c21e2c84cc52512ccb34f84fd6ba67d5d43eeefbb",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150578017725,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150577906934,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48957215075,
+  "schema": 1,
+  "scope": "macos",
+  "source": "09b192acfaf6b72a281427b178ee8e4d6ca99f51",
+  "template": false,
+  "version": "6.0.79",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui79.yml",
+  "workflowSha256": "9f03f7c9c8db6585bb2bf11022ec050bb2c9dec3a2194bd2f4e7f958488e8e36"
+}
