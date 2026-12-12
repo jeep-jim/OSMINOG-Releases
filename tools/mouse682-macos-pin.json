@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16623366968,
+      "job": "mac-candidate",
+      "name": "mouse82-editor-1",
+      "sha256": "f19a4225608c37ea8152653b59a6a2d02c09d8415891356013cd0922b06735fa",
+      "size": 198796
+    },
+    "macos": {
+      "id": 16623396837,
+      "job": "mac-candidate",
+      "name": "mouse82-macos-arm64-verification-1",
+      "sha256": "c25429acde85f194715a471a8db04b5d535582a91dbaf12234193c501a6a59b3",
+      "size": 897759
+    },
+    "macos-candidate": {
+      "id": 16623531711,
+      "job": "mac-candidate",
+      "name": "mouse82-macos-arm64-candidate-1",
+      "sha256": "7339792f3fb33369297eca7d61c0841490d74112664c751ae0fa837aef5f5f33",
+      "size": 272764728
+    },
+    "public-readiness": {
+      "id": 16623455649,
+      "job": "public-readiness",
+      "name": "mouse82-public-readiness-1",
+      "sha256": "8959f5fa6bfb14f5eb133bf30ae5aa86cd2c883bb6908c91f1ab28d8f9d6f5c2",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos82-chatgpt",
+  "changes": [
+    "Если OpenAI отклоняет одноразовый код, Mouse больше не открывает страницу входа в ChatGPT повторно без вашего нажатия.",
+    "После подтверждения входа Mouse возвращает фокус в своё открытое окно. Если список моделей временно недоступен, Mouse проверяет, сохранился ли доступ к вашему тарифу.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.82-mac-arm64.dmg": {
+        "sha256": "1b62541154b73dce6c8f9079a642646868aac539eff61d8a61b6022182cc4ee2",
+        "size": 136354857
+      },
+      "Mouse-Browser-6.0.82-mac-arm64.zip": {
+        "sha256": "7dc00d6a2af700f3f0c1ce430de39802b4a11e28e23584c752036461e8e06c31",
+        "size": 136407574
+      },
+      "SHA256SUMS": {
+        "sha256": "2fec131327bc943e9c55f95afb99fbcd6f7f337b4dcbf63d69a4ff0f3aabe821",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "c3a8388d8ddcfb9567b28bc73b5caaaae31c9a69bfe7aad663d22162a31a5b63",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150680930839,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150680844613,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48989597922,
+  "schema": 1,
+  "scope": "macos",
+  "source": "94bfb01b0f909f592e1bd68646dd3541efe16525",
+  "template": false,
+  "version": "6.0.82",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui82.yml",
+  "workflowSha256": "24a18dcd33e5c256af5e227247d21c4f383ae6b00d4d798098ed5d47db192dbd"
+}
