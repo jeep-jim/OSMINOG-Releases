@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16601963019,
+      "job": "mac-candidate",
+      "name": "mouse76-editor-1",
+      "sha256": "2be1f2bd51c2cff438b2c26b2fbc4d53c72e652b833f8df7e9967e5162032e10",
+      "size": 201036
+    },
+    "macos": {
+      "id": 16602142799,
+      "job": "mac-candidate",
+      "name": "mouse76-macos-arm64-verification-1",
+      "sha256": "b2a94505a5e42c76951ab9a0cb004bc910bfbbcb09f1ed6cf0cf361116b2eda0",
+      "size": 847686
+    },
+    "macos-candidate": {
+      "id": 16601868300,
+      "job": "mac-candidate",
+      "name": "mouse76-macos-arm64-candidate-1",
+      "sha256": "6883ce50a414de891b306ae2ec678051f50d90d7eecd071eb44ae412eae98135",
+      "size": 272677738
+    },
+    "public-readiness": {
+      "id": 16602645857,
+      "job": "public-readiness",
+      "name": "mouse76-public-readiness-1",
+      "sha256": "5bcbfe30de18964469e204cc1135b74112e92f10ee619217200dd2860cb79716",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos76-session-consent",
+  "changes": [
+    "В панели доступа ИИ можно один раз разрешить управление на сеанс. В его пределах Mouse не спрашивает разрешения для каждого поддерживаемого действия. Сеанс можно остановить в панели.",
+    "Требования подключённого сервиса к подтверждению отправки действуют отдельно.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.76-mac-arm64.dmg": {
+        "sha256": "f6f4011a721e0d4b652a07077347a310b5606f1ff85906854470d991cf84b2f3",
+        "size": 136307050
+      },
+      "Mouse-Browser-6.0.76-mac-arm64.zip": {
+        "sha256": "514cac74b3748d326432830aed8c175587f1cb79d569e51e2be89101ff9865b4",
+        "size": 136368391
+      },
+      "SHA256SUMS": {
+        "sha256": "59d9766b1eb4ddfb06778edae444f7fcf9721aa657bebce27d13dd873d21b6f7",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "299beccd9cb2630485271fe0be1a1a58d3485fd7edfdd31b5e1540f6749ce9a2",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150523565664,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150523492296,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48940338029,
+  "schema": 1,
+  "scope": "macos",
+  "source": "1f91cb47020924a22720d99abb058e3795e2b1ef",
+  "template": false,
+  "version": "6.0.76",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui76.yml",
+  "workflowSha256": "a2838a9328abff2534967f60bbd5fe92ffb34784c4b9c0ec5b30cfc21e376136"
+}
