@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.81",
+  "version": "6.0.82",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.81-arm64/Mouse-Browser-6.0.81-mac-arm64.dmg",
-  "size": 136353369,
-  "digest": "sha256:10b7b8f9cb29240ab1b3845f80756ae2c1ef387f53f3c4d714c1f6971aceb95f",
-  "publishedAt": "2026-12-12T12:59:08Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.82-arm64/Mouse-Browser-6.0.82-mac-arm64.dmg",
+  "size": 136354857,
+  "digest": "sha256:1b62541154b73dce6c8f9079a642646868aac539eff61d8a61b6022182cc4ee2",
+  "publishedAt": "2026-12-12T15:28:59Z",
   "prerelease": true,
-  "source": "565360db9a454b3f3476915948da7ab9d71db5df",
-  "sourceRun": 48975268851,
+  "source": "94bfb01b0f909f592e1bd68646dd3541efe16525",
+  "sourceRun": 48989597922,
   "sourceAttempt": 1,
-  "publisher": "0c090d45a1f8464c347842a3a001c4fa74eaebf5",
+  "publisher": "440edc235eb1212993404d841ee7f801dcb28e6b",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "На Mac в подключённой беседе ChatGPT появился режим «Автоответы в Telegram». Разрешите управление без повторных подтверждений Mouse, выберите окно Telegram Web и подтвердите имя собеседника.\nMouse ждёт на Mac, пока в открытом личном чате появится новый текст. Передаёт его в выбранную беседу ChatGPT и отправляет ответ от вашего имени. Срок управления можно выбрать до подключения, в том числе без ограничения времени.\nВо время автоответов коннектор приостанавливает доступ ИИ к другим окнам. Смена чата, ручной ввод, сон, блокировка Mac и отзыв доступа останавливают режим. Если отправку не удалось подтвердить, Mouse не повторяет её.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  "notes": "Если OpenAI отклоняет одноразовый код, Mouse больше не открывает страницу входа в ChatGPT повторно без вашего нажатия.\nПосле подтверждения входа Mouse возвращает фокус в своё открытое окно. Если список моделей временно недоступен, Mouse проверяет, сохранился ли доступ к вашему тарифу.\nСборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
 }
