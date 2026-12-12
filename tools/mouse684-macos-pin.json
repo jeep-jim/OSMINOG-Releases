@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16631078311,
+      "job": "mac-candidate",
+      "name": "mouse84-editor-1",
+      "sha256": "8fa2d81159a0973b728d6f64afab0e89e473d5c42ae1044fa9118dc4c482a6e5",
+      "size": 198155
+    },
+    "macos": {
+      "id": 16631730045,
+      "job": "mac-candidate",
+      "name": "mouse84-macos-arm64-verification-1",
+      "sha256": "51e8a092384e96c03ec3498f8ce897413a383011a4ae5d97048261f3bac16e65",
+      "size": 835959
+    },
+    "macos-candidate": {
+      "id": 16631346469,
+      "job": "mac-candidate",
+      "name": "mouse84-macos-arm64-candidate-1",
+      "sha256": "914e083d97e1d08edc7aa848e75c014346aad6786470191f04e7c00ebde45ea3",
+      "size": 272864157
+    },
+    "public-readiness": {
+      "id": 16630996597,
+      "job": "public-readiness",
+      "name": "mouse84-public-readiness-1",
+      "sha256": "14c17218b7ecefe43318c2eed2a0471cd2a11e8bfb944838d8b23c5bc513c891",
+      "size": 685
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos84-ai-switches",
+  "changes": [
+    "В поддерживаемых веб-чатах ИИ появился переключатель доступа к Дому. Выберите окна, комнату или весь Дом и задайте режим управления.",
+    "Щёлкните правой кнопкой в окне чата и выберите «Доступ коннектора ИИ». Если доступ уже открыт, повторное нажатие отключит его.",
+    "В «Оркестрации» можно добавить ИИ по адресу HTTPS, проверить активные беседы и отключить доступ одному ИИ или всем сразу.",
+    "Управление в веб-чате зависит от совместимости сайта. Для работы Mouse отправляет задание и данные разрешённых окон выбранному сервису ИИ.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.84-mac-arm64.dmg": {
+        "sha256": "b91643e0726c42fb3ae36d17d759e171d68bc58d1aa28f6079ed077be53088d9",
+        "size": 136419115
+      },
+      "Mouse-Browser-6.0.84-mac-arm64.zip": {
+        "sha256": "b194a9a281a16295160a1c7cf9e34e7400d7d7a775846f6ba90cd83a95ef6a71",
+        "size": 136442745
+      },
+      "SHA256SUMS": {
+        "sha256": "ccdeae6a594df9995c439236a55e0a09c0cfb6cca07548c442e6f937351f8e2d",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "08136a97da851583b561eb2497f651f60d2bf8f335ec6e9773e1549697d19abb",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150737442814,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150737370032,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49007158547,
+  "schema": 1,
+  "scope": "macos",
+  "source": "ae5909f5c833692935475f5368928f171288e8b8",
+  "template": false,
+  "version": "6.0.84",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui84.yml",
+  "workflowSha256": "48460c8220055b201531f015318ec4d210d8c23c9e25b497e7d35d9a870315f0"
+}
