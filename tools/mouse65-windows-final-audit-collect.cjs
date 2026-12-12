@@ -81,11 +81,43 @@ function main(){
     need(endpoint.startsWith('repos/'+REPO+'/'),'fixed release repository GET required');
     fs.mkdirSync(path.dirname(file),{recursive:true});
     const startedAt=new Date().toISOString();
-    const result=cp.spawnSync('gh',['api','--method','GET',endpoint],{env,encoding:null,timeout:180000,maxBuffer:maximum});
+    const opts={env,encoding:null,timeout:180000,maxBuffer:maximum};
+    let result=cp.spawnSync('gh',['api','--method','GET',endpoint],opts);
+    if((result.error||result.status!==0)&&/^actions\/jobs\/[1-9][0-9]*\/logs$/.test(endpoint.slice(('repos/'+REPO+'/').length))){
+      // Retry the same job log via HTTPS. Never attach the API credential to a redirect.
+      const download=String.raw`
+import os,sys,urllib.request,urllib.error,urllib.parse
+class SecureRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if urllib.parse.urlsplit(newurl).scheme!='https':
+            raise ValueError('non-HTTPS redirect')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+try:
+    req=urllib.request.Request('https://api.github.com/'+sys.argv[1],headers={'User-Agent':'Mouse-Windows-audit'})
+    req.add_unredirected_header('Authorization','Bearer '+os.environ['GH_TOKEN'])
+    limit=int(sys.argv[2])
+    with urllib.request.build_opener(SecureRedirect()).open(req, timeout=120) as response:
+        raw=response.read(limit+1)
+        if response.status != 200 or not (0 < len(raw) <= limit): raise ValueError('invalid log response')
+        sys.stdout.buffer.write(raw)
+except urllib.error.HTTPError as err:
+    print('HTTP',err.code,file=sys.stderr)
+    sys.exit(1)
+except Exception as err:
+    print(type(err).__name__,file=sys.stderr)
+    sys.exit(1)
+`;
+      result=cp.spawnSync('python3',['-B','-c',download,endpoint,String(maximum)],opts);
+      if(result.error||result.status!==0){
+        const status=/^HTTP [0-9]{3}$/.exec((result.stderr||'').toString().trim());
+        throw Error('Job log read failed for '+endpoint+': '+(status?status[0]:'no complete response'));
+      }
+    }
     // stdout is the original body. Never print stderr or a signed redirect URL.
-    const raw=result.stdout||Buffer.alloc(0);fs.writeFileSync(file,raw,{flag:'wx'});
+    const raw=result.stdout||Buffer.alloc(0);
     need(!result.error&&result.status===0,'GitHub GET did not complete: '+endpoint);
     need(raw.length>0&&raw.length<=maximum,'original response exceeds unchanged transport bound');
+    fs.writeFileSync(file,raw,{flag:'wx'});
     const row={endpoint,file:path.relative(output,file).split(path.sep).join('/'),startedAt,completedAt:new Date().toISOString(),...identity(raw)};
     requests.push(row);fs.writeFileSync(path.join(output,'requests.json'),JSON.stringify(requests,null,2)+'\n');
     return{raw,text:d.utf8Decode(raw)};
