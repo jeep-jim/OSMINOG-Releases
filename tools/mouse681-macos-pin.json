@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16618050373,
+      "job": "mac-candidate",
+      "name": "mouse81-editor-1",
+      "sha256": "fc58958392d9ece49d7d990036fc8d066ce2e79c3448ecc6b30e921b48bfd09c",
+      "size": 200180
+    },
+    "macos": {
+      "id": 16618060332,
+      "job": "mac-candidate",
+      "name": "mouse81-macos-arm64-verification-1",
+      "sha256": "f9f1008acc3e476bf3fb6adc89fa64df8d32f95e670c3bb182576712b5b476c1",
+      "size": 834966
+    },
+    "macos-candidate": {
+      "id": 16617846593,
+      "job": "mac-candidate",
+      "name": "mouse81-macos-arm64-candidate-1",
+      "sha256": "7c5422f33254ae4f697856a5823dae9325c626cd4153c25d86ce0a2aabec3de4",
+      "size": 272762150
+    },
+    "public-readiness": {
+      "id": 16617775022,
+      "job": "public-readiness",
+      "name": "mouse81-public-readiness-1",
+      "sha256": "c0939202b5f116c9719952955f8c8f060ce0b2fb2e47b9ec1c993e4185620716",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos81-telegram",
+  "changes": [
+    "На Mac в подключённой беседе ChatGPT появился режим «Автоответы в Telegram». Разрешите управление без повторных подтверждений Mouse, выберите окно Telegram Web и подтвердите имя собеседника.",
+    "Mouse ждёт на Mac, пока в открытом личном чате появится новый текст. Передаёт его в выбранную беседу ChatGPT и отправляет ответ от вашего имени. Срок управления можно выбрать до подключения, в том числе без ограничения времени.",
+    "Во время автоответов коннектор приостанавливает доступ ИИ к другим окнам. Смена чата, ручной ввод, сон, блокировка Mac и отзыв доступа останавливают режим. Если отправку не удалось подтвердить, Mouse не повторяет её.",
+    "Сборка для Apple Silicon подписана ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.81-mac-arm64.dmg": {
+        "sha256": "10b7b8f9cb29240ab1b3845f80756ae2c1ef387f53f3c4d714c1f6971aceb95f",
+        "size": 136353369
+      },
+      "Mouse-Browser-6.0.81-mac-arm64.zip": {
+        "sha256": "d48d893f9e89aae0c7b43bd0b6d13803643a8f99e43a128d9f342f4b8b0abdce",
+        "size": 136406484
+      },
+      "SHA256SUMS": {
+        "sha256": "91e6ad76ef1d4cc4d29a2c743ce323f5fa057f6e88cbf2668e235effd47f577a",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "e6277003662253b1184e44275292b58f102c9c7b8d8090b028899660d94c3a97",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150635251524,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150635181357,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "073bdd823fab4dc37dcac312c6b11f9859506703",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 48975268851,
+  "schema": 1,
+  "scope": "macos",
+  "source": "565360db9a454b3f3476915948da7ab9d71db5df",
+  "template": false,
+  "version": "6.0.81",
+  "windowsPublisher": "4a2124bff14e0545bd1dd94a50027cc014919a80",
+  "workflow": ".github/workflows/mouse-macos-ui81.yml",
+  "workflowSha256": "c47669f2d7a72ceac72b06dd68f966e4c72b71ddb423d3f3bb0910cfd07c642e"
+}
