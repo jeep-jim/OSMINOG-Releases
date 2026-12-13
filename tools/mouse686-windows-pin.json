@@ -1,0 +1,40 @@
+{
+  "scope": "windows",
+  "branch": "mouse/windows86-inline-transfer",
+  "source": "16f8b219813355cb491e204096552d511412a847",
+  "run": 49064689693,
+  "attempt": 1,
+  "workflowSha256": "1e51fa8ecc259953d2a8d8d30d3987105d291a5aec0fdba6176a309f47014365",
+  "jobs": {
+    "ui": {
+      "id": 150924133170,
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04"
+    },
+    "native": {
+      "id": 150924132990,
+      "name": "Windows x64 NSIS, offline voice and Settings 85 to 86",
+      "runner": "windows-2022"
+    }
+  },
+  "artifacts": {
+    "proof": {
+      "id": 16655422761,
+      "name": "mouse86-windows-checks-1",
+      "job": "native",
+      "size": 275169,
+      "sha256": "21457e9a00f09ae0a5371f450ea51ffbaa8dec92ba5da589840be7efdedb81bb"
+    },
+    "installer": {
+      "id": 16655049926,
+      "name": "mouse86-windows-x64-candidate-1",
+      "job": "native",
+      "size": 168428064,
+      "sha256": "83ce38e00a1289b2c5f3502f0bc25191b509d14fd4f3bda8534928be8b953bd0"
+    }
+  },
+  "package": {
+    "sha256": "eaf001766f512bd6e8f81bbccabc09d8c2f0b8f598983c9777c12f65840faec0",
+    "size": 168427878
+  }
+}
