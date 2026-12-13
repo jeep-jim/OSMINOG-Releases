@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16636947900,
+      "job": "mac-candidate",
+      "name": "mouse85-editor-1",
+      "sha256": "86d321cad9be10fba73ab5628b777685bc6eec4c4de080a885e944dfc7ac7e90",
+      "size": 199013
+    },
+    "macos": {
+      "id": 16638070009,
+      "job": "mac-candidate",
+      "name": "mouse85-macos-arm64-verification-1",
+      "sha256": "a083f70af4c1c9a1fce068025e973161d69f97c6932d1f936a5a54988ffb05a2",
+      "size": 847543
+    },
+    "macos-candidate": {
+      "id": 16637880520,
+      "job": "mac-candidate",
+      "name": "mouse85-macos-arm64-candidate-1",
+      "sha256": "df367deeabcd410913d03c5753d4e9fd7a5cf2948cd7a4f4917bce943294c5f2",
+      "size": 369573513
+    },
+    "public-readiness": {
+      "id": 16637300300,
+      "job": "public-readiness",
+      "name": "mouse85-public-readiness-1",
+      "sha256": "d7429ab5b7931a52e70d4840c041f1f2e4a3006d00de7d1f2f7f998375039dde",
+      "size": 685
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos85-voice-home",
+  "changes": [
+    "«Маус, я дома!» открывает голосовое управление на Mac с Apple Silicon. В настройках можно выбрать имя для приветствия, добавить памятные даты и приложения.",
+    "Распознавание выключено по умолчанию. Чтобы включить его, откройте «Настройки» → «Маус, я дома!» и разрешите доступ к микрофону. Русская модель уже входит в установщик и работает локально.",
+    "После фразы «Маус, я дома!» дождитесь ответа «Я слушаю» и скажите, например, «Комната два» или «Запусти Дипсик». Команда «Выключи микрофон» отключает распознавание Mouse.",
+    "«Активируйся» отправляет приветствие в совместимый чат. Команда «Голос» передаёт управление сайту, который может использовать микрофон с вашего разрешения.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.85-mac-arm64.dmg": {
+        "sha256": "7a27c413b42b01bba2deb49ae6147f8013d2e446dd8598d36bcd890457d2504d",
+        "size": 184757314
+      },
+      "Mouse-Browser-6.0.85-mac-arm64.zip": {
+        "sha256": "842842204d1e18bf11d1b3f43cf8a12206b0c816ff4d64552ce73e9f8f4e24b9",
+        "size": 184813902
+      },
+      "SHA256SUMS": {
+        "sha256": "3c8554132cc647e159c4ec92bae23f46f6ab6e35708232f70d6c8319d7aacf5c",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "5bb650532348e3b005651989bed22daac544534ee8523e63c2ec977816bc9646",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150784376992,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150784299110,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "56cd74adac8061c951e2d55ddd7a8927749ab22d",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49021601403,
+  "schema": 1,
+  "scope": "macos",
+  "source": "ad9189affc5391968026d0dd65e219480e2182cb",
+  "template": false,
+  "version": "6.0.85",
+  "windowsPublisher": "ee09405e61a0d76772f59bffea05a055461134e0",
+  "workflow": ".github/workflows/mouse-macos-ui85.yml",
+  "workflowSha256": "2e6177453fc21e4a3f510cb4c8a5b4c417aae1fccd90595dffce8b146551d80c"
+}
