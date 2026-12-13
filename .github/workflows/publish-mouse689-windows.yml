@@ -1,0 +1,122 @@
+name: Mouse Windows 6.0.89 verified publication
+on:
+  push:
+    branches: [mouse/publish89-windows-ai-windows]
+    paths:
+      - .github/workflows/publish-mouse689-windows.yml
+      - tools/mouse689-windows-*
+      - tools/test_mouse689_windows_publish.py
+concurrency:
+  group: mouse-windows-publication
+  cancel-in-progress: false
+permissions: {contents: read, actions: read}
+jobs:
+  verify:
+    if: github.repository == 'jeep-jim/OSMINOG-Releases'
+    runs-on: windows-2022
+    timeout-minutes: 28
+    defaults:
+      run: {shell: pwsh}
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      CI: 'true'
+    outputs:
+      digest: ${{ steps.install.outputs.digest }}
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: d52fb202a92fb6e3dc848a726d921b9445308ce7
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22.23.5'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify reviewed pins, proof rejection and channel isolation offline
+        run: python -B tools/test_mouse689_windows_publish.py -v
+      - name: Verify checks, downloads and source identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ((git -C source rev-parse HEAD) -ne 'd52fb202a92fb6e3dc848a726d921b9445308ce7') { throw 'Checkout changed' }
+          python -B tools/mouse689-windows-publish.py prepare "$env:RUNNER_TEMP/checked"
+      - name: Install the locked ASAR reader for source comparisons
+        working-directory: source/desktop
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fresh install, verify x64 and Authenticode state, test installed speech and Home
+        id: install
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP 'checked/release/Mouse-Browser-6.0.89-Windows-x64.exe'
+          $dest = Join-Path $env:RUNNER_TEMP 'Новый Дом Mouse'
+          if (Test-Path $dest) { throw 'Fresh target required' }
+          $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne 'c31d16471534b9039903cbab3359fc8920d8ab4c7858f16e1d674de37b6a3596') { throw 'NSIS hash differs' }
+          $setup = Start-Process -FilePath $file -ArgumentList "/S /D=$dest" -PassThru
+          if (-not $setup.WaitForExit(240000) -or $setup.ExitCode -ne 0) { throw 'Installation failed' }
+          $exe = Join-Path $dest 'Mouse Browser.exe'
+          foreach ($item in @($file,$exe)) {
+            $sig = (Get-AuthenticodeSignature -LiteralPath $item).Status
+            Write-Host "Signature $sig"
+            if ($sig -ne 'NotSigned') { throw 'Review unexpected signature status' }
+          }
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $off = [BitConverter]::ToInt32($bytes,60)
+          if ([BitConverter]::ToInt32($bytes,$off) -ne 17744 -or [BitConverter]::ToUInt16($bytes,$off+4) -ne 0x8664) { throw 'Not x64' }
+          $env:MOUSE89_ASAR = Join-Path $dest 'resources/app.asar'
+          @'
+          const fs = require('node:fs'), assert = require('node:assert/strict'), path = require('node:path');
+          const root = path.resolve('source/desktop');
+          const asar = require(require.resolve('@electron/asar', {paths: [root]}));
+          assert(!asar.listPackage(process.env.MOUSE89_ASAR).some(name => /(?:^|[\\/])mouse-(?:home-.*|orchestration-ui|ai-switches)\.test\.cjs$/.test(name)));
+          const files = [
+            'mouse-home-chat-adapter.cjs', 'mouse-home-chat-runner.cjs', 'mouse-home-orchestra.cjs',
+            'mouse-home-access.cjs', 'mouse-home-reader.cjs', 'mouse-home-controls.cjs', 'mouse-home-web.cjs',
+            'mouse/ai-switches.js', 'mouse/ai-switches.css', 'mouse/orchestration.js', 'mouse/orchestration.css',
+            'mouse/home-access.js', 'mouse/home-access.css', 'mouse/index.html', 'mouse/browser.js',
+            'mouse-main.cjs', 'mouse-preload.cjs', 'mouse-home-capture.cjs',
+            'mouse-665-windows-owner-avatar.cjs', 'mouse-665-windows-welcome-smoke.cjs',
+            'mouse-689-windows-parity-smoke.cjs'
+          ];
+          for (const name of files) {
+            assert.deepEqual(asar.extractFile(process.env.MOUSE89_ASAR, name), fs.readFileSync(path.join(root, name)), name);
+          }
+          console.log('MOUSE_689_WINDOWS_HOME_ASAR_OK', files.length);
+          '@ | node
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node source/tools/mouse689-voice-check.cjs "$dest/resources/mouse-voice"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B source/tools/mouse689-windows-parity.py "$exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) { throw 'NSIS changed' }
+          "digest=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Recheck bytes, publish prerelease, verify anonymous download and activate Windows only
+        env:
+          FRESH_INSTALL_SHA256: ${{ needs.verify.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/mouse689-windows-publish.py publish "$RUNNER_TEMP/checked"
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify public feeds, website buttons, full and partial EXE and DMG downloads
+        run: python3 -B tools/mouse689-windows-site.py --sha256 c31d16471534b9039903cbab3359fc8920d8ab4c7858f16e1d674de37b6a3596 --size 168447507

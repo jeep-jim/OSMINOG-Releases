@@ -1,0 +1,41 @@
+{
+  "scope": "windows",
+  "branch": "mouse/windows89-ai-windows",
+  "source": "d52fb202a92fb6e3dc848a726d921b9445308ce7",
+  "run": 49112091182,
+  "attempt": 1,
+  "workflowSha256": "480d8e1ceaec8567ef90dd5a48ef57ffe44a5a682705f8f30e705680eb9fe5d4",
+  "jobs": {
+    "native": {
+      "name": "Windows x64 NSIS, offline voice and Settings 88 to 89",
+      "runner": "windows-2022",
+      "id": 151073990110
+    },
+    "ui": {
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04",
+      "id": 151073989992
+    }
+  },
+  "artifacts": {
+    "installer": {
+      "name": "mouse89-windows-x64-candidate-1",
+      "id": 16675955317,
+      "job": "native",
+      "size": 168447693,
+      "sha256": "8fe8bb8af8e9d6c33a804bcc2d0d3393bc2b3ad936b5a1bcf95b44963a7f40b9"
+    },
+    "proof": {
+      "name": "mouse89-windows-checks-1",
+      "id": 16674804138,
+      "job": "native",
+      "size": 275106,
+      "sha256": "af481f867480734218c95c10cb3a0141e25445ff45d374762c9511df1d886b20"
+    }
+  },
+  "package": {
+    "sha256": "c31d16471534b9039903cbab3359fc8920d8ab4c7858f16e1d674de37b6a3596",
+    "size": 168447507
+  },
+  "readiness": "READY"
+}
