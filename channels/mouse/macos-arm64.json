@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.88",
+  "version": "6.0.89",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.88-arm64/Mouse-Browser-6.0.88-mac-arm64.dmg",
-  "size": 185058923,
-  "digest": "sha256:f5da149caa1f6b50f46b077d7c9ae06cd1bc46e694204c8572ff4c78bd93a65b",
-  "publishedAt": "2026-12-13T09:46:24Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.89-arm64/Mouse-Browser-6.0.89-mac-arm64.dmg",
+  "size": 185073153,
+  "digest": "sha256:abd8ecfaf17ac606235aad1cb074154c76e1e72302c2862da093d8dc750943f2",
+  "publishedAt": "2026-12-13T13:18:32Z",
   "prerelease": true,
-  "source": "b329c0f3d4025e64e347e8ff0fd39f19a4acce32",
-  "sourceRun": 49092257991,
+  "source": "0f8bb8b3ac76c01704321526f91090804c31cd62",
+  "sourceRun": 49112089416,
   "sourceAttempt": 1,
-  "publisher": "5062c9281f7b46747026df21727ea4fe4113e518",
+  "publisher": "fa877096fe2fae9da220429c34a1a8fdc52229c5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "После включения голосового управления скажите «Маус, я дома!». Режим команд больше не выключается через 45 секунд. Каждую следующую команду начинайте с обращения «Маус».\n«Маус, сверни это» возвращает к сетке окон. «Маус, сверни Дом» сворачивает браузер в Dock.\nМожно назвать сервис и комнату в одной фразе или изменить громкость воспроизведения на странице.\nОбновлён системный значок Mouse для основного приложения и его вспомогательных процессов macOS.\nПодпись ad hoc, без нотариального заверения Apple."
+  "notes": "В обычном окне чата включите «Доступ к Дому» и нажмите «Показать окна». В беседу передаются названия и сайты разрешённых окон. Для чтения страницы нажмите «Поручить». В режиме «Только чтение» поручение сразу получает свежий список.\nПереключатель доступа появился и в режиме ИИ Google Поиска. На обычной странице поиска доступ остаётся закрыт.\nMouse распознаёт поле ввода Алисы и сообщает, если передаче мешает черновик. Для ответа на поручение Mouse просит обычный текст и отклоняет старые JSON-команды, в том числе в DeepSeek.\nПодпись ad hoc, без нотариального заверения Apple."
 }
