@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16666619889,
+      "job": "mac-candidate",
+      "name": "mouse88-editor-1",
+      "sha256": "337afbd57d0dc2e7d1a059c30bf039e542250d69b4d590821cda37cec780c2b2",
+      "size": 199097
+    },
+    "macos": {
+      "id": 16667726598,
+      "job": "mac-candidate",
+      "name": "mouse88-macos-arm64-verification-1",
+      "sha256": "62b380078425ceec598bcfd2910534e6c92d84c3bd6ad27801db523e3cf3b753",
+      "size": 897419
+    },
+    "macos-candidate": {
+      "id": 16667801098,
+      "job": "mac-candidate",
+      "name": "mouse88-macos-arm64-candidate-1",
+      "sha256": "adc16c9c1f928fe9aeaf0b7cb4d15c8341ab41464996165227391e49b9843fd5",
+      "size": 370203731
+    },
+    "public-readiness": {
+      "id": 16666728143,
+      "job": "public-readiness",
+      "name": "mouse88-public-readiness-1",
+      "sha256": "0f5be651c49ad8d760d4a2d5476c60ebabb0ef3b29dd65859b8df22c5e76f976",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos88-voice-icon",
+  "changes": [
+    "После включения голосового управления скажите «Маус, я дома!». Режим команд больше не выключается через 45 секунд. Каждую следующую команду начинайте с обращения «Маус».",
+    "«Маус, сверни это» возвращает к сетке окон. «Маус, сверни Дом» сворачивает браузер в Dock.",
+    "Можно назвать сервис и комнату в одной фразе или изменить громкость воспроизведения на странице.",
+    "Обновлён системный значок Mouse для основного приложения и его вспомогательных процессов macOS.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.88-mac-arm64.dmg": {
+        "sha256": "f5da149caa1f6b50f46b077d7c9ae06cd1bc46e694204c8572ff4c78bd93a65b",
+        "size": 185058923
+      },
+      "Mouse-Browser-6.0.88-mac-arm64.zip": {
+        "sha256": "4c40f6928074230aeb2c3747c531129bcf3c9ac3322d97562b646d8e1644a978",
+        "size": 185142511
+      },
+      "SHA256SUMS": {
+        "sha256": "294e515dd11fc7e58165929f783c8d6e3a527eda9168466a4c46949dbb4cd30e",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "750f44baf603eae3d0039df10fbeb7b6965a11d5355097aecfd11299f82cab10",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 151011301956,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 151011214467,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "a17dc818b03f92ad57e20deb307b213df9333aef",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49092257991,
+  "schema": 1,
+  "scope": "macos",
+  "source": "b329c0f3d4025e64e347e8ff0fd39f19a4acce32",
+  "template": false,
+  "version": "6.0.88",
+  "windowsPublisher": "8425739940bf158715a8a1ee2aae586545ccbe22",
+  "workflow": ".github/workflows/mouse-macos-ui88.yml",
+  "workflowSha256": "e55f8fd5f7d116a95bb923e3930590c952aca108defc07aa975988cb73716c67"
+}
