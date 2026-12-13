@@ -1,0 +1,40 @@
+{
+  "scope": "windows",
+  "branch": "mouse/windows85-voice-home",
+  "source": "c565249a7900a8d72a9d8f7a52d17d4d5e360fb4",
+  "run": 49054763601,
+  "attempt": 1,
+  "workflowSha256": "986c54c17dca83b6629459f6af42f7df19798096c44c9ff67fe1a9c5c5b90958",
+  "jobs": {
+    "ui": {
+      "id": 150892011763,
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04"
+    },
+    "native": {
+      "id": 150892011965,
+      "name": "Windows x64 NSIS, offline voice and Settings 65 to 85",
+      "runner": "windows-2022"
+    }
+  },
+  "artifacts": {
+    "proof": {
+      "id": 16651126834,
+      "name": "mouse85-windows-checks-1",
+      "job": "native",
+      "size": 275337,
+      "sha256": "e0a62a0085f6a5c7906717ff6708686af265828c374e227a656ef324bb562ac6"
+    },
+    "installer": {
+      "id": 16650368842,
+      "name": "mouse85-windows-x64-candidate-1",
+      "job": "native",
+      "size": 168362344,
+      "sha256": "7eed5f000f860760e59dc9db23a5e7030a7c80f99a9c9168526dbad8e611a2de"
+    }
+  },
+  "package": {
+    "size": 168362158,
+    "sha256": "18830c02d2d995034edf338488673ca0d36641a54f2d2c566f6a5f13fea19478"
+  }
+}
