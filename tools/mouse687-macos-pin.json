@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16657762830,
+      "job": "mac-candidate",
+      "name": "mouse87-editor-1",
+      "sha256": "ac5e47c92a8e083808374e343feb8f57e9708e8c9e46fe241e23c3e646e4da28",
+      "size": 198983
+    },
+    "macos": {
+      "id": 16658086711,
+      "job": "mac-candidate",
+      "name": "mouse87-macos-arm64-verification-1",
+      "sha256": "42bf0b2ef0db84e14c252a81860df7ecc60daa957105ee2c7f36c82bd57a66d3",
+      "size": 835752
+    },
+    "macos-candidate": {
+      "id": 16657957099,
+      "job": "mac-candidate",
+      "name": "mouse87-macos-arm64-candidate-1",
+      "sha256": "f8fae8fbf02a63eec21a5e31f3900e273e8efeab7cb886a07ba9cf6083377160",
+      "size": 369743334
+    },
+    "public-readiness": {
+      "id": 16657432565,
+      "job": "public-readiness",
+      "name": "mouse87-public-readiness-1",
+      "sha256": "90d0c855a5dbd1275d84782249a7517c3b686a302f50a6d6cf4756b8180b8e6e",
+      "size": 686
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos87-read-capture",
+  "changes": [
+    "ИИ может читать длинные страницы по частям и сразу запрашивать конец переписки. Если текст изменился, чтение по частям нужно начать заново.",
+    "По вашей команде Mouse может сделать снимок разрешённых окон комнаты и прикрепить PNG на совместимой странице. Снимок ограничен областью доступа текущего сеанса.",
+    "В Google AI прикрепление и отправка выполняются отдельно. Команда отправки доступна только при проверяемом предпросмотре вложения в том же чате.",
+    "Проверки чтения и вложений выполнены на тестовых страницах без входа в реальные аккаунты.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.87-mac-arm64.dmg": {
+        "sha256": "c22104d1aa4a16d38d5246fc9420d78b5d6d6770d33f1b91e410612f6ad60800",
+        "size": 184837903
+      },
+      "Mouse-Browser-6.0.87-mac-arm64.zip": {
+        "sha256": "bec10f141b715741945c5ba1a3913c34cb186a4f2f00a5c86bf182471261f666",
+        "size": 184903134
+      },
+      "SHA256SUMS": {
+        "sha256": "698b014eeec2adc391b2d8554ebc914cf2d9fcf83e4f69ae4852e925cb5a17f9",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "7eb962fd9ffcc1a999a77ba1e99a6bcb64a9d5f754d48e62f561f703e93ee74d",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150939425783,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150939355872,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "159c354743ca7d60b22d2a33d7eefa086ea59299",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49069448367,
+  "schema": 1,
+  "scope": "macos",
+  "source": "e8a42bdb0d55753b353fbe7a0da48e41adc98f5a",
+  "template": false,
+  "version": "6.0.87",
+  "windowsPublisher": "22bbdadd398ae01e8010205cb5e485e33938db90",
+  "workflow": ".github/workflows/mouse-macos-ui87.yml",
+  "workflowSha256": "71a3660f53132cea9df25fe5242f17e1610c506ef4449cd31cd5405d86c8431c"
+}
