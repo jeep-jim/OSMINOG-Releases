@@ -1,0 +1,40 @@
+{
+  "scope": "windows",
+  "branch": "mouse/windows87-read-capture",
+  "source": "8fa8108524c68016c157a817c0c71409debeb40c",
+  "run": 49069450260,
+  "attempt": 1,
+  "workflowSha256": "7702eb0cafaa5b522b51e15b4df8d01c54ca1ac41cefc0d09b2fb7d38646c400",
+  "jobs": {
+    "ui": {
+      "id": 150939361168,
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04"
+    },
+    "native": {
+      "id": 150939361405,
+      "name": "Windows x64 NSIS, offline voice and Settings 86 to 87",
+      "runner": "windows-2022"
+    }
+  },
+  "artifacts": {
+    "proof": {
+      "id": 16656743935,
+      "name": "mouse87-windows-checks-1",
+      "job": "native",
+      "size": 280759,
+      "sha256": "296783c6d828e160b0727794a76dc6108c5233fa9a18d8293c1dec5a1d709763"
+    },
+    "installer": {
+      "id": 16657079215,
+      "name": "mouse87-windows-x64-candidate-1",
+      "job": "native",
+      "size": 168435631,
+      "sha256": "240101d156fc1fa8c9fc166fbae034a33d09b6747915b9e9a8bfcb0e3b5f3b15"
+    }
+  },
+  "package": {
+    "sha256": "476a6892acb16be43d655854cf824126f196ce8b21ca2654180578a6b4003b1b",
+    "size": 168435445
+  }
+}
