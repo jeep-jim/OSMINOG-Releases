@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.87",
+  "version": "6.0.88",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.87-x64/Mouse-Browser-6.0.87-Windows-x64.exe",
-  "size": 168435445,
-  "digest": "sha256:476a6892acb16be43d655854cf824126f196ce8b21ca2654180578a6b4003b1b",
-  "publishedAt": "2026-12-13T05:31:30Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.88-x64/Mouse-Browser-6.0.88-Windows-x64.exe",
+  "size": 168441830,
+  "digest": "sha256:7c59e07ba79bb0654e31c79e73861496c74cc68acdb081b359e3e16a2c9288d1",
+  "publishedAt": "2026-12-13T09:50:50Z",
   "prerelease": true,
-  "source": "8fa8108524c68016c157a817c0c71409debeb40c",
-  "sourceRun": 49069450260,
+  "source": "5b1b51542fac39941728ba4e7e281f492301ef9b",
+  "sourceRun": 49089721455,
   "sourceAttempt": 1,
-  "publisher": "8425739940bf158715a8a1ee2aae586545ccbe22",
+  "publisher": "2ad5a4f863a9bbfad0b38971d0692181afbd5566",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "ИИ может читать длинные страницы по частям в пределах разрешённого доступа.\nКоманда «Снимок комнаты» собирает PNG из видимых областей разрешённых окон. Остальные участки остаются пустыми.\nСнимок можно прикрепить в совместимом чате. При прикреплении сайт получает изображение. В режиме ИИ Google отдельная отправка доступна только после проверки одного точного превью PNG, чата и пустого поля сообщения.\nДля обновления с версии 6.0.86 откройте раздел обновлений в настройках Mouse. Установщик Windows x64 без подписи Authenticode."
+  "notes": "После включения голосового управления скажите «Маус, я дома!». Режим команд остаётся активным без таймера. Перед каждой командой произносите «Маус».\n«Маус, сверни это» возвращает к сетке окон. «Маус, сверни Дом» сворачивает браузер.\nМожно назвать сервис и комнату в одной фразе или изменить громкость воспроизведения на странице.\nОбновление с версии 6.0.87 проверено через настройки на тестовом канале. Установщик Windows x64 без подписи Authenticode."
 }
