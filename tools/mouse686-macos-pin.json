@@ -1,0 +1,95 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16656066868,
+      "job": "mac-candidate",
+      "name": "mouse86-editor-1",
+      "sha256": "346976fd25227b35a9f66aefe8c007801365f47f4643342f5ea10d6d16faf7c6",
+      "size": 199704
+    },
+    "macos": {
+      "id": 16656121785,
+      "job": "mac-candidate",
+      "name": "mouse86-macos-arm64-verification-1",
+      "sha256": "ddfd5eae22087b16f99d1e576b616da3dd117da1e119f9b86b2151eb589ff68f",
+      "size": 835659
+    },
+    "macos-candidate": {
+      "id": 16655084988,
+      "job": "mac-candidate",
+      "name": "mouse86-macos-arm64-candidate-1",
+      "sha256": "7063840431537f9a9d5f091c7f4b8750ff5d47ec2c129c012940a3b88394463e",
+      "size": 369724046
+    },
+    "public-readiness": {
+      "id": 16654689719,
+      "job": "public-readiness",
+      "name": "mouse86-public-readiness-1",
+      "sha256": "c0a9cbe55e909167f404ef0a1f73b3b2236bcfd0f94010171716920c869a69a8",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos86-inline-transfer",
+  "changes": [
+    "Для каждого обычного окна ChatGPT можно подключить @Mouse своим кодом. В «Оркестрации» появились логотипы сервисов. Кнопка «Показать окна» передаёт в веб-чат список разрешённых окон.",
+    "Для автоответов можно выбрать окно веб-мессенджера. Mouse проверяет собеседника, редактор и новые входящие сообщения. Если сайт не позволяет их надёжно различить, автоответы недоступны.",
+    "Команда «Перевести страницу» показывает перевод в текущей вкладке. Доступен выбор из 73 языков. Для перевода Mouse передаёт текст страницы Google, при сбое использует виджет GTranslate. Кнопка «Показать оригинал» возвращает исходный текст.",
+    "В контекстном меню появились значки перевода и управления звуком вкладки.",
+    "ИИ с разрешённым доступом к окнам может переносить текст и изображения между страницами. Для Figma добавлено копирование в PNG. Вставка изображений зависит от поддержки на самом сайте.",
+    "Кнопка «ИИ» в нижней панели сворачивает панель с сохранением текущего сеанса.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.86-mac-arm64.dmg": {
+        "sha256": "180d2b1050ed2c941adee8d6db33f0bdc6c30e57d1c80272f80069396885fb1d",
+        "size": 184827746
+      },
+      "Mouse-Browser-6.0.86-mac-arm64.zip": {
+        "sha256": "0b74da675bf535d110582bba9aacec529d56e62b237fdfe3ed74c80ce9a3fdeb",
+        "size": 184894003
+      },
+      "SHA256SUMS": {
+        "sha256": "6529a2e9152f4a3a550d797e2e73c394f7998c268cc918073fedb7e31b52eff1",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "d58d957ec87d69963508d5abead9db8196c76c62c29e8773fb7298eb50f06972",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 150926491390,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 150926433664,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "6db1c77acf0d8920250d1936f41e8200821fd848",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49065407402,
+  "schema": 1,
+  "scope": "macos",
+  "source": "1a0257794647cd62c94c139936e199bca4243b25",
+  "template": false,
+  "version": "6.0.86",
+  "windowsPublisher": "f560ba529ac4e86242f1c2ad5f42734fe50256ea",
+  "workflow": ".github/workflows/mouse-macos-ui86.yml",
+  "workflowSha256": "2c25af867972a67ad2ce09ee4dac0527770b9f5d2a37307bb96300ac3d7bc7f8"
+}
