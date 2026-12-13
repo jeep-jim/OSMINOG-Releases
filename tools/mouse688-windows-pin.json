@@ -1,0 +1,41 @@
+{
+  "scope": "windows",
+  "branch": "mouse/windows88-voice",
+  "source": "5b1b51542fac39941728ba4e7e281f492301ef9b",
+  "run": 49089721455,
+  "attempt": 1,
+  "workflowSha256": "3611c966adde174caef272b15392e56753248b365238906f9d24af9772c73bb1",
+  "jobs": {
+    "native": {
+      "name": "Windows x64 NSIS, offline voice and Settings 87 to 88",
+      "runner": "windows-2022",
+      "id": 151003246634
+    },
+    "ui": {
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04",
+      "id": 151003246471
+    }
+  },
+  "artifacts": {
+    "installer": {
+      "name": "mouse88-windows-x64-candidate-1",
+      "id": 16665852198,
+      "job": "native",
+      "size": 168442016,
+      "sha256": "d78583fac5a864282f696e6ccb549231feec665cc45b5e1c19552eb7f2a4bb41"
+    },
+    "proof": {
+      "name": "mouse88-windows-checks-1",
+      "id": 16665084749,
+      "job": "native",
+      "size": 280790,
+      "sha256": "fd7a33251fdcb8e3d8e4428c4613b525ad65476a72251c1d9887df9f7cffbb9c"
+    }
+  },
+  "package": {
+    "sha256": "7c59e07ba79bb0654e31c79e73861496c74cc68acdb081b359e3e16a2c9288d1",
+    "size": 168441830
+  },
+  "readiness": "READY"
+}
