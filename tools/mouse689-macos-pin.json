@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16676205417,
+      "job": "mac-candidate",
+      "name": "mouse89-editor-1",
+      "sha256": "7bf2340278c5495b2e9a86c8454ae1829b2c41392074cdf106514ab11b863ff7",
+      "size": 198949
+    },
+    "macos": {
+      "id": 16675228804,
+      "job": "mac-candidate",
+      "name": "mouse89-macos-arm64-verification-1",
+      "sha256": "7f0ed149af2d19caab82c55d23403397ed26227ee80018f718493a9804e0c5a5",
+      "size": 848564
+    },
+    "macos-candidate": {
+      "id": 16675572793,
+      "job": "mac-candidate",
+      "name": "mouse89-macos-arm64-candidate-1",
+      "sha256": "1252ddf8cff4e1cb8d4a06b290e538aa04d7164e0b884a90a8a89b9bf330a552",
+      "size": 370225279
+    },
+    "public-readiness": {
+      "id": 16675741106,
+      "job": "public-readiness",
+      "name": "mouse89-public-readiness-1",
+      "sha256": "72488ae78530f301175f6544d0b4ef0f5b7ddd36528c776cc444e80e7ab83ad6",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos89-ai-windows",
+  "changes": [
+    "В обычном окне чата включите «Доступ к Дому» и нажмите «Показать окна». В беседу передаются названия и сайты разрешённых окон. Для чтения страницы нажмите «Поручить». В режиме «Только чтение» поручение сразу получает свежий список.",
+    "Переключатель доступа появился и в режиме ИИ Google Поиска. На обычной странице поиска доступ остаётся закрыт.",
+    "Mouse распознаёт поле ввода Алисы и сообщает, если передаче мешает черновик. Для ответа на поручение Mouse просит обычный текст и отклоняет старые JSON-команды, в том числе в DeepSeek.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.89-mac-arm64.dmg": {
+        "sha256": "abd8ecfaf17ac606235aad1cb074154c76e1e72302c2862da093d8dc750943f2",
+        "size": 185073153
+      },
+      "Mouse-Browser-6.0.89-mac-arm64.zip": {
+        "sha256": "25127b6037f316e46580a68571e03f808cac18c23b393dc8162af95cda05e0dc",
+        "size": 185149829
+      },
+      "SHA256SUMS": {
+        "sha256": "0146273ab55efb24f15d8baacd62056f70e00acae6c10cd4f38556d367c70063",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "835235af6aea0e9e0921c8be0e32dc5ac92ee9dde148609bb6e303c4a7431a5b",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 151074066480,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 151073985260,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "d903fbf048a206990ffb2a2c32c6974df5781415",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49112089416,
+  "schema": 1,
+  "scope": "macos",
+  "source": "0f8bb8b3ac76c01704321526f91090804c31cd62",
+  "template": false,
+  "version": "6.0.89",
+  "windowsPublisher": "2ad5a4f863a9bbfad0b38971d0692181afbd5566",
+  "workflow": ".github/workflows/mouse-macos-ui89.yml",
+  "workflowSha256": "bf4550012576da4c5af1eee1d6b1eefad207fb888e9633fb2628c01f1ee55c06"
+}
