@@ -12,11 +12,11 @@
 
 - Publisher повторно проверяет live source repository/ref/commit перед staging release, активацией и feed CAS; ошибка фиксируется в receipt и прекращает дальнейшие записи.
 - Независимая установленная проверка обязана получить пять editor-transfer файлов, marker, PID/profile/executable witness и неизменные executable/ASAR/addon bytes. Source и publisher execution проверяются отдельно; старый receipt не заменяет свежий.
-- Publisher/site tests:41/41 PASS. Дополнительный read-only review не выявил подтверждённых блокеров. Реальная свежая publisher-установка этого adapter ещё не выполнялась.
+- Publisher/site tests:44/44 PASS, включая exact macos-26 и отказ stale15/Intel/mixed labels. Дополнительный read-only review не выявил подтверждённых блокеров. Реальная свежая publisher-установка этого adapter ещё не выполнялась.
 
 ## Текущий кандидат и следующие обязательные шаги
 
-Source10: `ccce3a2083373764865ee6aedb438bd6488d2743`, [run49329611533/1](https://github.com/jeep-jim/OSMINOG/actions/runs/49329611533). Это полный повтор Source9 с неизменным desktop/workflow после инфраструктурного отказа назначения Mac runner. На момент этой записи текущего полного SUCCESS/DMG ещё нет.
+Source11: `47e44a94483647733c54261b042729d3e993d43b`, [run49331565636/1](https://github.com/jeep-jim/OSMINOG/actions/runs/49331565636). После инфраструктурного отказа Source9 и отмены Source10 до выделения runner полный gate перенесён на стандартный фиксированный `macos-26` ARM64. Desktop-код Source9 сохранён; изменены среда CI и BASE генератора. Source и fresh publisher теперь принимают только точный label `macos-26`, а не произвольный Mac runner. На момент этой записи обе Linux jobs успешны, Mac ещё queued; полного текущего SUCCESS/DMG нет. Будущий результат подтвердит установку на macOS26, а не новый установленный прогон macOS15.
 
 `tools/mouse694-macos-pin.json` пока содержит исторические Source4 значения. Они **не пригодны для нового выпуска** и оставлены до получения и независимой проверки всех четырёх архивов текущего полного attempt. Source-head guard блокирует их использование.
 

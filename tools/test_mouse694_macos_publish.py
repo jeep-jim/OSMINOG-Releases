@@ -43,7 +43,7 @@ class Publisher(unittest.TestCase):
         compiled.start()
         self.addCleanup(compiled.stop)
         self.doc.update(source=source, run=run, attempt=attempt, workflowSha256=workflow_hash,
-                        jobs={key: dict(id=value, name=key, runner='macos-15' if key == 'mac-candidate' else 'ubuntu-24.04')
+                        jobs={key: dict(id=value, name=key, runner='macos-26' if key == 'mac-candidate' else 'ubuntu-24.04')
                               for key, value in job_ids.items()}, files={'macos': files})
         self.doc['artifacts'] = {key: dict(id=value[0], size=value[1], sha256=value[2],
                                 job='public-readiness' if key == 'public-readiness' else 'mac-candidate',
@@ -271,6 +271,92 @@ class Publisher(unittest.TestCase):
 
     def test_expected_shape(self):
         self.assertEqual(self.load(self.doc), self.doc)
+
+    def test_reviewed_source_requires_exact_macos26_runner(self):
+        self.assertEqual(self.load(self.doc)['jobs']['mac-candidate']['runner'], 'macos-26')
+        for runner in ('macos-15', 'macos-26-intel', 'macos-latest'):
+            changed = deepcopy(self.doc)
+            changed['jobs']['mac-candidate']['runner'] = runner
+            with self.subTest(runner=runner), patch.object(pub, 'api') as api, \
+                    self.assertRaisesRegex(ValueError, 'Malformed native job pin: mac-candidate'):
+                self.load(changed)
+            api.assert_not_called()
+
+    def test_source_provenance_refuses_stale_or_intel_runner_before_artifacts(self):
+        pin = deepcopy(self.doc)
+        workflow = b'name: explicit offline source metadata fixture\n'
+        pin['workflowSha256'] = hashlib.sha256(workflow).hexdigest()
+        run = dict(id=pin['run'], run_attempt=pin['attempt'], head_sha=pin['source'],
+                   head_branch=pin['branch'], path=pub.SOURCE_WORKFLOW, event='push',
+                   repository=dict(id=71, full_name=pub.SOURCE_REPO),
+                   head_repository=dict(id=71, full_name=pub.SOURCE_REPO),
+                   status='completed', conclusion='success')
+        base = f'repos/{pub.SOURCE_REPO}/actions'
+        records = {f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}': run,
+                   f'repos/{pub.SOURCE_REPO}/contents/{pub.SOURCE_WORKFLOW}?ref={pin["source"]}':
+                   dict(type='file', encoding='base64', content=base64.b64encode(workflow).decode())}
+        for key, expected in pin['jobs'].items():
+            records[f'{base}/jobs/{expected["id"]}'] = dict(
+                id=expected['id'], name=expected['name'], labels=[expected['runner']],
+                run_id=pin['run'], run_attempt=pin['attempt'], head_sha=pin['source'],
+                status='completed', conclusion='success', started_at='2026-12-14T00:00:00Z',
+                completed_at='2026-12-14T00:05:00Z',
+                steps=[dict(name=name, status='completed', conclusion='success') for name in pub.REQUIRED_NATIVE_STEPS])
+        for expected in pin['artifacts'].values():
+            records[f'{base}/artifacts/{expected["id"]}'] = dict(
+                id=expected['id'], name=expected['name'], expired=False, size_in_bytes=expected['size'],
+                digest='sha256:' + expected['sha256'], created_at='2026-12-14T00:01:00Z',
+                updated_at='2026-12-14T00:02:00Z', workflow_run=dict(
+                    id=pin['run'], head_sha=pin['source'], repository_id=71, head_repository_id=71))
+        cases = ((['macos-26'], 'macos-26'), (['macos-15'], 'macos-26'),
+                 (['macos-26-intel'], 'macos-26'), (['macos-26', 'macos-26-intel'], 'macos-26'),
+                 (['macos-15'], 'macos-15'))
+        for labels, pinned_runner in cases:
+            with self.subTest(labels=labels, pinned_runner=pinned_runner):
+                changed = deepcopy(pin)
+                changed['jobs']['mac-candidate']['runner'] = pinned_runner
+                values = deepcopy(records)
+                values[f'{base}/jobs/{pin["jobs"]["mac-candidate"]["id"]}']['labels'] = labels
+                with patch.object(pub, 'api', side_effect=lambda endpoint: values[endpoint]) as api:
+                    if labels == ['macos-26']:
+                        self.assertEqual(pub.source_provenance(changed)['jobs']['mac-candidate']['labels'], labels)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Native source job mismatch: mac-candidate'):
+                            pub.source_provenance(changed)
+                        self.assertFalse(any('/artifacts/' in call.args[0] for call in api.call_args_list))
+
+    def test_fresh_artifact_requires_macos26_before_download(self):
+        publisher, run_id, attempt, artifact_id = 'e' * 40, 500, 2, 600
+        base = f'repos/{pub.RELEASE_REPO}/actions'
+        run = dict(id=run_id, head_sha=publisher, path=pub.WORKFLOW, head_branch=pub.BRANCH,
+                   repository=dict(id=72, full_name=pub.RELEASE_REPO),
+                   head_repository=dict(id=72, full_name=pub.RELEASE_REPO))
+        artifact = dict(id=artifact_id, name='mouse94-publisher-macos-2', expired=False,
+                        size_in_bytes=10, digest='sha256:' + '7' * 64,
+                        created_at='2026-12-14T00:01:00Z', updated_at='2026-12-14T00:02:00Z',
+                        workflow_run=dict(id=run_id, head_sha=publisher, repository_id=72, head_repository_id=72))
+        for labels in (['macos-26'], ['macos-15'], ['macos-26-intel'], ['macos-26', 'macos-26-intel']):
+            with self.subTest(labels=labels):
+                job = dict(id=700, name='fresh-macos', conclusion='success', status='completed',
+                           head_sha=publisher, run_attempt=attempt, labels=labels,
+                           started_at='2026-12-14T00:00:00Z', completed_at='2026-12-14T00:03:00Z')
+                records = {f'{base}/artifacts/{artifact_id}': artifact,
+                           f'{base}/runs/{run_id}/attempts/{attempt}': run,
+                           f'{base}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100': {'jobs': [job]}}
+                with patch.dict(os.environ, {'GITHUB_RUN_ID': str(run_id), 'GITHUB_RUN_ATTEMPT': str(attempt)}), \
+                        patch.object(pub, 'api', side_effect=lambda endpoint: records[endpoint]), \
+                        patch.object(pub, 'download_artifact', side_effect=lambda repo, expected, path: path.write_bytes(b'offline')) as download, \
+                        patch.object(pub, 'extract') as extract:
+                    if labels == ['macos-26']:
+                        result = pub.read_publisher_artifact(artifact_id, 'macos', self.temp / 'fresh', publisher)
+                        self.assertEqual(result['job']['labels'], labels)
+                        download.assert_called_once()
+                        extract.assert_called_once()
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Fresh publisher native job has not succeeded: macos'):
+                            pub.read_publisher_artifact(artifact_id, 'macos', self.temp / 'fresh', publisher)
+                        download.assert_not_called()
+                        extract.assert_not_called()
 
     def test_signed_icon_check_rejects_stale_helper_and_fallback(self):
         workflow = (ROOT / pub.WORKFLOW).read_text()
@@ -645,7 +731,7 @@ for marker in MARKERS:
 
     def test_workflow_matches_source_contract(self):
         workflow = (ROOT / pub.WORKFLOW).read_text()
-        self.assertIn('runs-on: macos-15', workflow)
+        self.assertIn('runs-on: macos-26', workflow)
         self.assertIn('    - ' + pub.BRANCH + '\n', workflow)
         self.assertEqual(workflow.count('contents: write'), 1)
         self.assertEqual(workflow.count('python3 -B tools/mouse694-prepare.py'), 3)

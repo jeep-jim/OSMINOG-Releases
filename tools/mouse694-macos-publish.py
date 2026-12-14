@@ -32,7 +32,7 @@ SOURCE = '46a6d7e7bf70103f2751190d89475e7787fcab40'
 SOURCE_EXECUTION = (SOURCE, 49298094462, 1)
 SOURCE_WORKFLOW_SHA256 = '9079c41edcbf42cfcf8a0058fa081e50cd788dfe10ffca48c4ac78f64db0976a'
 KINDS = {
-    'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-15',
+    'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
               'package': 'Mouse-Browser-6.0.94-mac-arm64.dmg',
               'manifest': 'mouse-build.json', 'candidate': 'mouse94-macos-arm64-candidate-' + str(SOURCE_EXECUTION[2]),
               'tag': 'quadro-macos-v6.0.94-arm64', 'feed': 'channels/mouse/macos-arm64.json',
@@ -408,7 +408,7 @@ def configure(path):
     require(isinstance(jobs, dict) and set(jobs) == required_jobs(pin), 'Every scoped desktop and retained native job is required')
     ids = []
     for key, job in jobs.items():
-        expected_runner = 'macos-15' if key == 'mac-candidate' else 'ubuntu-24.04'
+        expected_runner = KINDS['macos']['runner'] if key == 'mac-candidate' else 'ubuntu-24.04'
         require(set(job) == {'id', 'name', 'runner'} and type(job['id']) is int and job['id'] == JOB_IDS[key]
                 and job['name'] == JOB_NAMES[key]
                 and job['runner'] == expected_runner, 'Malformed native job pin: ' + key)
@@ -495,7 +495,9 @@ def source_provenance(pin):
     result = {'scope': pin['scope'], 'run': run, 'jobs': {}, 'artifacts': {}}
     for key, expected in pin['jobs'].items():
         job = api(f'{base}/jobs/{expected["id"]}')
-        require(job['id'] == expected['id'] and job['name'] == expected['name'] and job['labels'] == [expected['runner']]
+        runner = KINDS['macos']['runner'] if key == 'mac-candidate' else 'ubuntu-24.04'
+        require(expected['runner'] == runner and job['id'] == expected['id'] and job['name'] == expected['name']
+                and job['labels'] == [runner]
                 and job['run_id'] == pin['run'] and job['run_attempt'] == pin['attempt'] and job['head_sha'] == pin['source']
                 and job['status'] == 'completed' and job['conclusion'] == 'success', 'Native source job mismatch: ' + key)
         if key == 'mac-candidate':
@@ -894,7 +896,7 @@ def read_publisher_artifact(artifact_id, purpose, output, publisher):
             and run['repository']['full_name'] == RELEASE_REPO and run['head_repository']['full_name'] == RELEASE_REPO,
             'Publisher run binding differs')
     expected_name = 'mouse94-publisher-' + purpose + '-' + str(attempt)
-    names = {'prepared': ('prepare', 'ubuntu-24.04'), 'macos': ('fresh-macos', 'macos-15'), 'windows': ('fresh-windows', 'windows-latest')}
+    names = {'prepared': ('prepare', 'ubuntu-24.04'), 'macos': ('fresh-macos', KINDS['macos']['runner']), 'windows': ('fresh-windows', 'windows-latest')}
     expected_job, runner = names[purpose]
     jobs = api(f'{base}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100')['jobs']
     found = [job for job in jobs if job['name'] == expected_job]
