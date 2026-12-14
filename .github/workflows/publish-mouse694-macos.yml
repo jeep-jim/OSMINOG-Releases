@@ -1,4 +1,4 @@
-name: Publish verified Mouse94 macOS connection and control regressions
+name: Publish verified Mouse94 macOS commands and context continuity
 # Retry transient read-only GitHub responses; every publication write remains single-attempt.
 permissions:
   contents: read
@@ -105,7 +105,7 @@ jobs:
     needs:
     - preflight
     - prepare
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 120
     permissions:
       contents: read
@@ -204,8 +204,8 @@ jobs:
         const names = [
           'mouse-control-lifecycle.cjs', 'mouse-account-control.cjs', 'mouse-account-client.cjs', 'mouse-home-voice-pair.cjs',
           'mouse/account-ui.js', 'mouse/control-ops.js', 'mouse/control-tiles.js', 'mouse/mouse-control.css', 'mouse/control-tools.css',
-          'mouse/start.js', 'mouse-start.cjs', 'mouse/recommendation-cache.cjs', 'mouse/recommendation-countries.js', 'mouse/recommendations.js', 'mouse-settings-overlay.cjs', 'mouse-settings.cjs',
-          'mouse-messenger-watch.cjs', 'mouse-home-capture.cjs', 'native92.cjs', 'native93.cjs', 'native94.cjs', 'mouse-home-shell.cjs', 'mouse-home-composer.cjs', 'mouse-home-native-guard.cjs', 'mouse/home-shell.js', 'mouse/notebook.js', 'mouse/chrome-surface-settings.js', 'mouse/documents.js', 'mouse/input-language-ui.js', 'mouse-shell.cjs', 'mouse-notebook.cjs', 'mouse-documents.cjs', 'mouse-library.cjs', 'mouse-browsing.cjs', 'mouse-input-language.cjs', 'mouse-home-native-smoke.cjs', 'mouse-figma-copy.cjs', 'mouse-voice-home.cjs', 'mouse-voice-commands.cjs', 'mouse-voice-profile.cjs', 'mouse-voice-target.cjs',
+          'mouse/start.js', 'mouse-start.cjs', 'mouse/recommendation-cache.cjs', 'mouse/recommendation-countries.js', 'mouse/recommendations.js', 'mouse-settings-overlay.cjs',
+          'mouse-messenger-watch.cjs', 'mouse-home-capture.cjs', 'native92.cjs', 'native93.cjs', 'native94.cjs', 'mouse-home-native-smoke.cjs', 'mouse-figma-copy.cjs', 'mouse-voice-home.cjs', 'mouse-voice-commands.cjs', 'mouse-voice-profile.cjs', 'mouse-voice-target.cjs',
           'mouse/voice-home.js', 'mouse/voice-home.css', 'mouse/voice-route.js',
            'mouse-home-progress.cjs', 'mouse-home-chat-adapter.cjs', 'mouse-home-chat-runner.cjs',
 
@@ -218,95 +218,97 @@ jobs:
           'mouse/index.html', 'mouse/browser.js', 'mouse/mac-workspace-polish.css', 'mouse/icon-contrast.js',
           'mouse/capture.js', 'mouse/capture-editor.css', 'mouse/capture-eyedropper.svg', 'mouse-665-workspace-restore.cjs',
           'mouse-context-menu.cjs', 'mouse/appearance.css', 'mouse/capture-priority.js', 'mouse/context-menu.js',
-          'mouse/overlays.js', 'mouse/settings-overlay.css', 'mouse/settings-overlay.js'
+          'mouse/overlays.js', 'mouse/settings-overlay.css', 'mouse/settings-overlay.js',
+          'mouse-home-shell.cjs', 'mouse/home-shell.js', 'mouse-home-composer.cjs', 'mouse-home-native-guard.cjs',
+          'mouse-shell.cjs', 'mouse-settings.cjs', 'mouse-notebook.cjs', 'mouse/notebook.js', 'mouse-library.cjs',
+          'mouse-documents.cjs', 'mouse/documents.js', 'mouse-browsing.cjs', 'mouse-input-language.cjs',
+          'mouse/input-language-ui.js', 'mouse/chrome-surface-settings.js'
         ];
         for (const name of names) {
           assert.deepEqual(asar.extractFile(process.env.ASAR, name), fs.readFileSync(name), name);
         }
         console.log('Verified app.asar resources:', names.length);
         JS
-    - uses: actions/setup-node@v4
-      with: {node-version: '24'}
-    - name: Independently repeat installed context continuity, permissions and Mouse shell functions
+    - name: Independently repeat native screenshot editing, exact private PNG paste and explicit send
       working-directory: source/desktop
       env:
         MOUSE_694_SOURCE: ${{ needs.preflight.outputs.source }}
         MOUSE_694_SOURCE_RUN: ${{ needs.preflight.outputs.source_run }}
         MOUSE_694_SOURCE_ATTEMPT: ${{ needs.preflight.outputs.source_attempt }}
-        MOUSE_694_HOME_PROOF: ${{ runner.temp }}/mouse94-publisher-macos
       run: |
         set -euo pipefail
-        build="$RUNNER_TEMP/mouse94-prepared/candidates/macos/Mouse-Browser-6.0.94-mac-arm64.dmg"
-        mount="$(mktemp -d "$RUNNER_TEMP/mouse94-home-volume.XXXXXXXX")"
-        hdiutil attach "$build" -readonly -nobrowse -mountpoint "$mount"
+        dmg="$RUNNER_TEMP/mouse94-prepared/candidates/macos/Mouse-Browser-6.0.94-mac-arm64.dmg"
+        mount="$(mktemp -d "$RUNNER_TEMP/mouse94-editor-volume.XXXXXXXX")"
+        hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount"
         trap 'hdiutil detach "$mount"' EXIT
         export MOUSE_TEST_PROFILE="$(mktemp -d "$RUNNER_TEMP/mouse-gesture-profile.XXXXXXXX")"
         export MAC_EXE="$mount/Mouse Browser.app/Contents/MacOS/Mouse Browser"
-        python3 - "$build" <<'PY'
-        import hashlib, json, os, pathlib, subprocess, sys
-        result = subprocess.run([os.environ['MAC_EXE'], '--mouse-668-gesture-smoke'],
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, errors='replace', timeout=240)
+        python3 -B - <<'PY'
+        import hashlib, json, os, pathlib, shutil, subprocess
+        executable = pathlib.Path(os.environ['MAC_EXE']).resolve()
+        bundle = executable.parents[2]
+        members = {'executable': 'Contents/MacOS/Mouse Browser', 'asar': 'Contents/Resources/app.asar',
+                   'nativeAddon': 'Contents/Resources/app.asar.unpacked/mouse-native-menu.node'}
+        def identity(path):
+            if not path.is_file() or path.is_symlink():
+                raise RuntimeError('Expected a regular installed proof member: ' + str(path))
+            with path.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            return {'size': path.stat().st_size, 'sha256': digest}
+        installed = {name: identity(bundle / path) for name, path in members.items()}
+        child = subprocess.Popen([str(executable), '--mouse-668-gesture-smoke'],
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+        try:
+            stdout, _ = child.communicate(timeout=240)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            stdout, _ = child.communicate()
+            print(stdout, flush=True)
+            raise
+        result = subprocess.CompletedProcess(child.args, child.returncode, stdout)
         print(result.stdout, flush=True)
         result.check_returncode()
-        log = pathlib.Path(os.environ['MOUSE_TEST_PROFILE'], 'mouse-startup.log').read_text()
+        if installed != {name: identity(bundle / path) for name, path in members.items()}:
+            raise RuntimeError('Fresh native editor changed installed package bytes')
+        profile = pathlib.Path(os.environ['MOUSE_TEST_PROFILE']).resolve()
+        log = (profile / 'mouse-startup.log').read_text()
         if 'MOUSE_READY 6.0.94' not in log or 'STARTUP_FAILED' in log or 'PRELOAD_ERROR' in log:
-            raise RuntimeError('Gesture fixture startup failed')
-        if 'MOUSE_668_WELCOME_OK' not in result.stdout.splitlines():
-            raise RuntimeError('No first-run gesture fixture confirmation')
-        if result.stdout.splitlines().count('MOUSE_694_VOICE_OFF_OK') != 1:
-            raise RuntimeError('Fresh profile did not expose the opt-in voice controls in the OFF state')
-        if result.stdout.splitlines().count('MOUSE_694_WINDOW13_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed window 13 Home header receipt')
-        if not any(line.startswith('MOUSE_668_GESTURES_OK') for line in result.stdout.splitlines()):
-            raise RuntimeError('No packaged gesture acceptance')
-        if 'MOUSE_694_PANEL_OK' not in result.stdout.splitlines():
-            raise RuntimeError('No installed side panel continuity receipt')
-        if 'MOUSE_694_LOCAL_DIALOGUE_OK' not in result.stdout.splitlines():
-            raise RuntimeError('No installed local dialogue receipt')
-        if result.stdout.splitlines().count('MOUSE_694_GRID_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed grid receipt')
-        if result.stdout.splitlines().count('MOUSE_694_HOME_SWITCH_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed Home switch receipt')
-        if result.stdout.splitlines().count('MOUSE_694_CHATGPT_ONLY_OK') != 1:
-            raise RuntimeError('Missing or ambiguous ChatGPT-only controller and pairing receipt')
-        if result.stdout.splitlines().count('MOUSE_694_SESSION_CONSENT_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed session consent receipt')
-        if result.stdout.splitlines().count('MOUSE_694_MASCOT_OK') != 1:
-            raise RuntimeError('Missing or ambiguous first-access mascot receipt')
-        if result.stdout.splitlines().count('MOUSE_694_PERMISSIONS_OK') != 1:
-            raise RuntimeError('Missing or ambiguous permission sheet receipt')
-        if result.stdout.splitlines().count('MOUSE_694_SHELL_FUNCTIONS_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed shell, theme and revision-aware notebook receipt')
-        if result.stdout.splitlines().count('MOUSE_694_CONTEXT_CONTINUITY_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed two-context continuity receipt')
-        if result.stdout.splitlines().count('MOUSE_694_PERMISSION_EDIT_FIXTURE_OK') != 1:
-            raise RuntimeError('Missing installed permission reduction with explicitly fixture-supplied native dialog answers')
-        if result.stdout.splitlines().count('MOUSE_694_PRIVATE_OK') != 1:
-            raise RuntimeError('Missing or ambiguous installed incognito receipt')
-        with open(sys.argv[1], 'rb') as stream:
-            package_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
-        proof = pathlib.Path(os.environ['MOUSE_694_HOME_PROOF'])
+            raise RuntimeError('Fresh native editor startup failed')
+        lines = result.stdout.splitlines()
+        for marker in ('MOUSE_668_WELCOME_OK', 'MOUSE_694_VOICE_OFF_OK', 'MOUSE_694_WINDOW13_OK',
+                       'MOUSE_694_PANEL_OK', 'MOUSE_694_LOCAL_DIALOGUE_OK', 'MOUSE_694_GRID_OK',
+                       'MOUSE_694_HOME_SWITCH_OK', 'MOUSE_694_CHATGPT_ONLY_OK', 'MOUSE_694_SESSION_CONSENT_OK',
+                       'MOUSE_694_MASCOT_OK', 'MOUSE_694_PERMISSIONS_OK', 'MOUSE_694_SHELL_FUNCTIONS_OK',
+                       'MOUSE_694_EDITOR_TRANSFER_OK', 'MOUSE_694_CONTEXT_CONTINUITY_OK',
+                       'MOUSE_694_PERMISSION_EDIT_FIXTURE_OK', 'MOUSE_694_PRIVATE_OK'):
+            if lines.count(marker) != 1:
+                raise RuntimeError('Missing or ambiguous fresh native marker: ' + marker)
+        if sum(line.startswith('MOUSE_668_GESTURES_OK') for line in lines) != 1:
+            raise RuntimeError('Missing or ambiguous full packaged gesture acceptance')
+        proof = pathlib.Path(os.environ['RUNNER_TEMP']) / 'mouse94-publisher-macos'
         proof.mkdir(parents=True, exist_ok=True)
-        (proof / 'room-swipe.json').write_text(json.dumps({
-            'schema': 1, 'version': '6.0.94', 'source': os.environ['MOUSE_694_SOURCE'],
-            'runId': os.environ['MOUSE_694_SOURCE_RUN'], 'attempt': os.environ['MOUSE_694_SOURCE_ATTEMPT'],
-            'execution': {'sha': os.environ['GITHUB_SHA'], 'runId': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT']},
-            'packageSha256': package_hash, 'marker': 'MOUSE_668_GESTURES_OK', 'panelMarker': 'MOUSE_694_PANEL_OK',
-            'audioMarker': 'MOUSE_694_AUDIO_PERMISSION_OK', 'dialogueMarker': 'MOUSE_694_LOCAL_DIALOGUE_OK',
-            'privateMarker': 'MOUSE_694_PRIVATE_OK', 'gridMarker': 'MOUSE_694_GRID_OK',
-            'homeSwitchMarker': 'MOUSE_694_HOME_SWITCH_OK',
-            'sessionConsentMarker': 'MOUSE_694_SESSION_CONSENT_OK',
-            'chatGPTOnlyMarker': 'MOUSE_694_CHATGPT_ONLY_OK',
-            'permissionsMarker': 'MOUSE_694_PERMISSIONS_OK',
-            'shellFunctionsMarker': 'MOUSE_694_SHELL_FUNCTIONS_OK',
-            'contextContinuityMarker': 'MOUSE_694_CONTEXT_CONTINUITY_OK',
-            'permissionEditFixtureMarker': 'MOUSE_694_PERMISSION_EDIT_FIXTURE_OK',
-            'permissionDialogResponses': 'fixture-supplied, cancel then apply; physical consent click not verified',
-            'mascotMarker': 'MOUSE_694_MASCOT_OK',
-            'passed': True, 'physicalUserDeviceVerified': False,
-        }, indent=2) + '\n')
+        editor = proof / 'editor-transfer'
+        shutil.copytree(profile / 'editor-transfer', editor)
+        raw = json.loads((editor / 'editor-transfer-native.json').read_text())
+        native = raw.get('native', {})
+        if (raw.get('passed') is not True or native.get('pid') != child.pid
+                or native.get('executable') != str(executable) or native.get('profileName') != profile.name):
+            raise RuntimeError('Screenshot editor proof belongs to another installed process')
+        reports = {name: identity(editor / name) for name in
+                   ('editor-transfer-native.json', 'editor-transfer-before.png',
+                    'editor-transfer-preview.png', 'editor-transfer-pasted.png')}
+        witness = {'schema': 1, 'version': '6.0.94', 'source': os.environ['MOUSE_694_SOURCE'],
+                   'sourceRun': os.environ['MOUSE_694_SOURCE_RUN'], 'sourceAttempt': os.environ['MOUSE_694_SOURCE_ATTEMPT'],
+                   'execution': {'source': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
+                                 'attempt': os.environ['GITHUB_RUN_ATTEMPT']},
+                   'fixtureOnly': True, 'physicalUserDeviceVerified': False, 'passed': True,
+                   'installed': installed, 'files': reports,
+                   'native': {'pid': child.pid, 'executable': str(executable), 'profileName': profile.name,
+                              'sameOwnedExecutable': True, 'exit': {'code': child.returncode, 'signal': None}}}
+        (editor / 'editor-transfer-install.json').write_text(json.dumps(witness, indent=2) + '\n')
         PY
+    - uses: actions/setup-node@v4
+      with: {node-version: '24'}
     - name: Independently repeat installed Control owner, fullscreen, graphs and revoked viewer access
       working-directory: source/desktop
       env:

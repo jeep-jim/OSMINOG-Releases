@@ -56,18 +56,17 @@ class OptionalWebsiteMetadata(unittest.TestCase):
         protected[M.publisher.TV_FEED] = M.publisher.TV_FEED_BLOB
         row = {'schema': 1, 'version': '6.0.94', 'pass': True, 'publisher': 'a' * 40, 'publisherRun': 123, 'publisherAttempt': 1,
                'channelsActivated': True, 'freshPublisherInstallVerified': True, 'protectedFeedsAndPredecessorsPreserved': True,
-               'ownerContinuityVerified': True, 'actual92UpgradeVerified': True, 'actual91UpgradeVerified': True, 'actual90UpgradeVerified': True, 'actual93UpgradeVerified': True, 'actualSignedIn92UpgradeVerified': True,
+               'ownerContinuityVerified': True, 'actual93UpgradeVerified': True, 'actual92UpgradeVerified': True, 'actual91UpgradeVerified': True, 'actual90UpgradeVerified': True, 'actualSignedIn92UpgradeVerified': True,
                'roomCaptureVerified': True, 'relayImageContractVerified': True,
-               'nativeRegionPixelsVerified': True, 'nativeComposerFixtureVerified': True,
-               'shellFunctionsVerified': True, 'contextContinuityVerified': True, 'permissionsEditFixtureVerified': True,
+               'nativeStopCancellationVerified': True,
+               'nativeEditorTransferVerified': True,
                'macosOnlyPublication': True, 'mouseTvPreserved': True, 'physicalPhoneVerified': False, 'fullAcceptance': False,
                'scope': 'macos', 'pin': {'scope': 'macos', 'protectedFeeds': protected}, 'releases': {'macos': {}},
                'feedIntent': {'feeds': {'macos': {}}, 'blobs': {}},
                'registryBefore': {'blobs': protected.copy()}, 'registryAfter': {'blobs': protected.copy()}}
         with patch.object(M.publisher, 'check_registry_change'):
             M.validate_receipt(row, 'a' * 40, 123, 1)
-            for field in ('ownerContinuityVerified', 'actual92UpgradeVerified', 'actual91UpgradeVerified', 'actual90UpgradeVerified', 'actual93UpgradeVerified', 'actualSignedIn92UpgradeVerified', 'roomCaptureVerified', 'relayImageContractVerified',
-                          'nativeRegionPixelsVerified', 'nativeComposerFixtureVerified', 'shellFunctionsVerified', 'contextContinuityVerified', 'permissionsEditFixtureVerified'):
+            for field in ('ownerContinuityVerified', 'actual93UpgradeVerified', 'actual92UpgradeVerified', 'actual91UpgradeVerified', 'actual90UpgradeVerified', 'actualSignedIn92UpgradeVerified', 'roomCaptureVerified', 'relayImageContractVerified', 'nativeStopCancellationVerified', 'nativeEditorTransferVerified'):
                 for value in (None, False, 1):
                     with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                         M.validate_receipt({**row, field: value}, 'a' * 40, 123, 1)
