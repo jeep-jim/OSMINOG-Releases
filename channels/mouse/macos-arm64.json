@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.91",
+  "version": "6.0.92",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.91-arm64/Mouse-Browser-6.0.91-mac-arm64.dmg",
-  "size": 185098868,
-  "digest": "sha256:a0afed38f1a5ff6c12d609168d35905d455810833646f1cd601b2315f4c8105d",
-  "publishedAt": "2026-12-14T06:19:54Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.92-arm64/Mouse-Browser-6.0.92-mac-arm64.dmg",
+  "size": 186358914,
+  "digest": "sha256:0456360cf6a599076bb7a9fc5c7e77b6ba49cc94deb9c72d5819a02527475a8a",
+  "publishedAt": "2026-12-14T10:26:46Z",
   "prerelease": true,
-  "source": "1a23ba367a62e8ce5e03a1b6e80b10335a3606ab",
-  "sourceRun": 49221671329,
+  "source": "b4baa1637c06eee0fc47db5c9b9577e27e0de3cd",
+  "sourceRun": 49256997237,
   "sourceAttempt": 1,
-  "publisher": "850aaeb0d1f3df9b4c75df92f2e9c7a453072b19",
+  "publisher": "ae4ee86f80585cfcaa4fbb35cec4c36c99325b09",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse Control доступен через Mouse ID 1 в основном приложении с сохранением личного профиля.\nПолноэкранные переходы сохраняют сеанс панели и незавершённые изменения.\nВладелец может дать выбранному Mouse ID доступ к панели только для просмотра и отозвать его.\nВ 13-м окне упрощено управление; голосовой запуск и получение кода подключения работают до подключения коннектора.\nПодпись ad hoc, без нотариального заверения Apple."
+  "notes": "В 13-м окне возвращён прямой переключатель «Показать мой Дом ИИ» с раскрытием разрешений под шапкой.\nMouse Control, гостевой просмотр по Mouse ID и локальные голосовые команды сохранены.\nСнимок комнаты использует только разрешённые видимые окна; обновление проверяется на отдельных установленных приложениях.\nПроверка физического микрофона и голосового режима ChatGPT проводится отдельно.\nПодпись ad hoc, без нотариального заверения Apple."
 }
