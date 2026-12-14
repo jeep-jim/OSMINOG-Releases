@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.92",
+  "version": "6.0.93",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.92-arm64/Mouse-Browser-6.0.92-mac-arm64.dmg",
-  "size": 186358914,
-  "digest": "sha256:0456360cf6a599076bb7a9fc5c7e77b6ba49cc94deb9c72d5819a02527475a8a",
-  "publishedAt": "2026-12-14T10:26:46Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.93-arm64/Mouse-Browser-6.0.93-mac-arm64.dmg",
+  "size": 186352522,
+  "digest": "sha256:ac289f61d4de134cde7e0b30264418fd88efe69411ac402b0782b0bc365061b7",
+  "publishedAt": "2026-12-14T11:32:58Z",
   "prerelease": true,
-  "source": "b4baa1637c06eee0fc47db5c9b9577e27e0de3cd",
-  "sourceRun": 49256997237,
+  "source": "fbc709cce0b5cdb36bde690216b129381e90d3ed",
+  "sourceRun": 49268539429,
   "sourceAttempt": 1,
-  "publisher": "ae4ee86f80585cfcaa4fbb35cec4c36c99325b09",
+  "publisher": "99d4ef4ec50646962a35dd089d53adace3eb8f08",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В 13-м окне возвращён прямой переключатель «Показать мой Дом ИИ» с раскрытием разрешений под шапкой.\nMouse Control, гостевой просмотр по Mouse ID и локальные голосовые команды сохранены.\nСнимок комнаты использует только разрешённые видимые окна; обновление проверяется на отдельных установленных приложениях.\nПроверка физического микрофона и голосового режима ChatGPT проводится отдельно.\nПодпись ad hoc, без нотариального заверения Apple."
+  "notes": "Управление Домом возвращено к маршруту ChatGPT через Mouse MCP из 13-го окна, использовавшемуся в версии 6.0.87.\nВ шапке 13-го окна — «Показать мой Дом ИИ» с явным выбором окон и разрешением управления. Независимое управление через другие ИИ, API и оркестрацию удалено; обычные сайты остаются доступными окнами.\nMouse Control, гостевой просмотр по Mouse ID, снимки комнаты и локальные голосовые команды сохранены.\nОбновление сохраняет профиль, комнаты, открытые страницы и зашифрованные пароли; проверяется установка и обновление с опубликованных Mac 6.0.90, 6.0.91 и 6.0.92.\nПроверка голосового режима ChatGPT и действий в личных аккаунтах проводится отдельно от установленных тестовых сценариев.\nПодпись ad hoc, без нотариального заверения Apple."
 }
