@@ -56,6 +56,9 @@ REQUIRED_PROOF_MEMBERS = {
               'room-capture/room-capture-native.json', 'room-capture/room-capture-install.json',
               'room-capture/room-capture-keychain.json', 'room-capture/room-capture-preview.png',
               'room-capture/room-capture-local.png', 'room-capture/room-capture-region.png', 'room-capture/relay-image-contract.json',
+              'editor-transfer/editor-transfer-native.json', 'editor-transfer/editor-transfer-install.json',
+              'editor-transfer/editor-transfer-before.png', 'editor-transfer/editor-transfer-preview.png',
+              'editor-transfer/editor-transfer-pasted.png',
               'upgrades/mac91/upgrade-acceptance.json', 'upgrades/mac91/mouse-637-update-button.json',
               'upgrades/mac91/mouse-637-upgrade.json',
               'upgrades/mac93/upgrade-acceptance.json', 'upgrades/mac93/mouse-637-update-button.json',
@@ -309,6 +312,7 @@ def verify_room_swipe(proof, pin, execution=None):
                 'chatGPTOnlyMarker': 'MOUSE_694_CHATGPT_ONLY_OK',
                 'permissionsMarker': 'MOUSE_694_PERMISSIONS_OK',
                 'shellFunctionsMarker': 'MOUSE_694_SHELL_FUNCTIONS_OK',
+                'editorTransferMarker': 'MOUSE_694_EDITOR_TRANSFER_OK',
                 'contextContinuityMarker': 'MOUSE_694_CONTEXT_CONTINUITY_OK',
                 'permissionEditFixtureMarker': 'MOUSE_694_PERMISSION_EDIT_FIXTURE_OK',
                 'permissionDialogResponses': 'fixture-supplied, cancel then apply; physical consent click not verified',
@@ -516,6 +520,22 @@ def verify_artifact_record(item, expected, run, job):
             'Artifact was not created in its exact successful job')
 
 
+def current_source_head(pin):
+    expected_ref = 'refs/heads/' + SOURCE_BRANCH
+    base = 'https://api.github.com/repos/' + SOURCE_REPO
+    ref = api(f'repos/{SOURCE_REPO}/git/ref/heads/{SOURCE_BRANCH}')
+    target = ref.get('object') if isinstance(ref, dict) else None
+    observed = target.get('sha') if isinstance(target, dict) else None
+    require(isinstance(ref, dict) and ref.get('ref') == expected_ref
+            and ref.get('url') == base + '/git/' + expected_ref
+            and isinstance(target, dict) and target.get('type') == 'commit'
+            and exact_sha(observed, 40) and observed == pin['source']
+            and target.get('url') == base + '/git/commits/' + pin['source'],
+            'Publication blocked: live source repository/ref/head differs from the reviewed source; expected '
+            + pin['source'] + ', observed ' + (observed if exact_sha(observed, 40) else '<invalid>'))
+    return {'repository': SOURCE_REPO, 'ref': expected_ref, 'sha': observed}
+
+
 def download_artifact(repo, item, output):
     output = Path(output)
     require(not output.exists(), 'Download destination already exists')
@@ -631,6 +651,8 @@ def installed_verify(source_tree, proof, package, pin, execution=None):
             'homeControls': verify_room_swipe(proof / 'room-swipe.json', pin, execution),
             'previous90': identity(proof / 'upgrades/mac90/upgrade-acceptance.json'),
             'account': identity(proof / 'upgrades/account92/account694-upgrade.json'),
+            'editorTransfer': {name: identity(proof / 'editor-transfer' / ('editor-transfer-' + name))
+                               for name in ('native.json', 'install.json', 'before.png', 'preview.png', 'pasted.png')},
             'roomCapture': {'native': identity(proof / 'room-capture/room-capture-native.json'),
                             'install': identity(proof / 'room-capture/room-capture-install.json'),
                             'keychain': identity(proof / 'room-capture/room-capture-keychain.json'),
@@ -906,6 +928,15 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
                'physicalPhoneVerified': False, 'fullAcceptance': False, 'pass': False}
     record = lambda: write(output / 'receipt.json', receipt)
     record()
+
+    def check_source_head(stage):
+        check = {'stage': stage, 'expectedSource': pin['source'], 'passed': False}
+        receipt.setdefault('sourceHeadChecks', []).append(check)
+        record()
+        check['observed'] = current_source_head(pin)
+        check['passed'] = True
+        record()
+
     try:
         prepared = output / 'prepared'
         receipt['preparedProvenance'] = read_publisher_artifact(prepared_artifact, 'prepared', prepared, publisher)
@@ -919,7 +950,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             summary = installed_verify(source_tree, directory, prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
                                        {'sha': publisher, 'runId': os.environ['GITHUB_RUN_ID'],
                                         'attempt': os.environ['GITHUB_RUN_ATTEMPT']})
-            require(all(summary[key] != receipt['sourceVerified']['macos'][key] for key in ('account', 'updater', 'control', 'previous91', 'previous90', 'previous93', 'homeControls', 'roomCapture')),
+            require(all(summary[key] != receipt['sourceVerified']['macos'][key] for key in ('account', 'updater', 'control', 'previous91', 'previous90', 'previous93', 'homeControls', 'roomCapture', 'editorTransfer')),
                     'Reused source receipts cannot substitute for fresh publisher installation')
             receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
@@ -964,6 +995,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             checksum_files = sorted(file for file in release_dir.iterdir() if file.name != 'SHA256SUMS.txt')
             (release_dir / 'SHA256SUMS.txt').write_text(''.join(sha(file) + '  ' + file.name + '\n' for file in checksum_files))
             payload = {file.name: identity(file) for file in release_dir.iterdir()}
+            check_source_head('before-release-staging')
             release = api(f'{base}/releases', 'POST', {'tag_name': definition['tag'], 'target_commitish': publisher,
                           'name': f'Mouse {VERSION} — ' + ('macOS Apple Silicon' if kind == 'macos' else 'Windows x64'),
                           'body': notes, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
@@ -976,6 +1008,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         require(registry_state() == before and predecessor_state(pin) == predecessors,
                 'Official registry or predecessor release changed before activation')
         for kind, item in receipt['releases'].items():
+            check_source_head('before-release-activation')
             release = api(f'{base}/releases/{item["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
             verify_release(release, kind, publisher, item['payload'], False)
             tag_ref = api(f'{base}/git/ref/tags/{KINDS[kind]["tag"]}')
@@ -1010,6 +1043,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
         require(api(f'{base}/git/ref/heads/main')['object']['sha'] == before['commit'], 'Main lease changed before compare-and-swap')
         receipt['feedIntent'] = {'parent': before['commit'], 'commit': commit['sha'], 'blobs': expected_blobs, 'feeds': feeds}
         record()
+        check_source_head('before-feed-cas')
         api(f'{base}/git/refs/heads/main', 'PATCH', {'sha': commit['sha'], 'force': False})
         after = registry_state()
         require(after['commit'] == commit['sha'], 'Main readback differs from activated commit')

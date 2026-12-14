@@ -1,5 +1,6 @@
 """Offline refusal controls for the Mac94 publisher. No API mutations or native launches."""
 import base64
+from contextlib import ExitStack
 from copy import deepcopy
 import importlib.util
 import hashlib
@@ -56,6 +57,151 @@ class Publisher(unittest.TestCase):
         pub.write(self.path, value)
         return pub.configure(self.path)
 
+    def source_ref(self, source=None):
+        source = self.doc['source'] if source is None else source
+        base = 'https://api.github.com/repos/' + pub.SOURCE_REPO
+        ref = 'refs/heads/' + pub.SOURCE_BRANCH
+        return {'ref': ref, 'url': base + '/git/' + ref,
+                'object': {'type': 'commit', 'sha': source, 'url': base + '/git/commits/' + source}}
+
+    def test_live_source_head_requires_exact_repository_ref_type_and_commit(self):
+        valid = self.source_ref()
+        with patch.object(pub, 'api', return_value=valid) as api:
+            self.assertEqual(pub.current_source_head(self.doc),
+                             {'repository': pub.SOURCE_REPO, 'ref': valid['ref'], 'sha': self.doc['source']})
+        api.assert_called_once_with(f'repos/{pub.SOURCE_REPO}/git/ref/heads/{pub.SOURCE_BRANCH}')
+        invalid = [None, [], {}, self.source_ref('a' * 40)]
+        for path, value in ((('ref',), 'refs/heads/main'), (('url',), valid['url'].replace(pub.SOURCE_REPO, 'other/repo')),
+                            (('object', 'type'), 'tag'), (('object', 'sha'), None),
+                            (('object', 'url'), valid['object']['url'].replace(pub.SOURCE_REPO, 'other/repo'))):
+            changed = deepcopy(valid)
+            target = changed
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            invalid.append(changed)
+        for index, value in enumerate(invalid):
+            with self.subTest(case=index), patch.object(pub, 'api', return_value=value), \
+                    self.assertRaisesRegex(ValueError, 'Publication blocked: live source repository/ref/head'):
+                pub.current_source_head(self.doc)
+        with patch.object(pub, 'api', side_effect=OSError('source ref unavailable')), \
+                self.assertRaisesRegex(OSError, 'source ref unavailable'):
+            pub.current_source_head(self.doc)
+
+    def test_source_drift_blocks_each_publication_boundary_and_records_prior_effects(self):
+        stages = ('before-release-staging', 'before-release-activation', 'before-feed-cas')
+        summaries = ('account', 'updater', 'control', 'previous91', 'previous90', 'previous93', 'homeControls', 'roomCapture', 'editorTransfer')
+        publisher, parent, commit = 'f' * 40, '3' * 40, '2' * 40
+        base = 'repos/' + pub.RELEASE_REPO
+        source_endpoint = f'repos/{pub.SOURCE_REPO}/git/ref/heads/{pub.SOURCE_BRANCH}'
+        tag_endpoint = base + '/git/ref/tags/' + pub.KINDS['macos']['tag']
+        for failure, network_error in ((1, False), (2, False), (3, False), (1, True), (None, False)):
+            with self.subTest(failure=failure, network_error=network_error):
+                output = self.temp / ('publication-' + str(failure) + '-' + str(network_error))
+                writes, uploads, checks = [], [], []
+                state = {'commit': parent, 'tree': '4' * 40}
+                release = {'id': 77, 'assets': [], 'published_at': '2026-12-14T00:00:00Z'}
+
+                def artifact(artifact_id, purpose, directory, execution):
+                    self.assertEqual(execution, publisher)
+                    directory = Path(directory)
+                    directory.mkdir(parents=True)
+                    if purpose == 'prepared':
+                        candidate = directory / 'candidates/macos'
+                        candidate.mkdir(parents=True)
+                        for name in self.doc['files']['macos']:
+                            (candidate / name).write_bytes(b'offline publication ordering fixture')
+                        for proof in ('macos', 'editor', 'public-readiness'):
+                            pub.write(directory / 'proofs' / proof / 'fixture.json', {})
+                    else:
+                        pub.write(directory / 'fixture.json', {})
+                    return {'artifact': artifact_id}
+
+                def api(endpoint, method='GET', data=None, **kwargs):
+                    if endpoint == source_endpoint:
+                        self.assertEqual(method, 'GET')
+                        checks.append(endpoint)
+                        if len(checks) == failure:
+                            if network_error:
+                                raise OSError('source ref unavailable')
+                            return self.source_ref('a' * 40)
+                        return self.source_ref()
+                    if method != 'GET':
+                        writes.append((endpoint, method, deepcopy(data)))
+                    if kwargs.get('missing') is True:
+                        return None
+                    if endpoint == base + '/releases' and method == 'POST':
+                        return deepcopy(release)
+                    if endpoint == base + '/releases/77' and method in ('GET', 'PATCH'):
+                        return deepcopy(release)
+                    if endpoint == tag_endpoint:
+                        return {'object': {'sha': publisher}}
+                    if endpoint == base + '/git/trees' and method == 'POST':
+                        return {'sha': '1' * 40}
+                    if endpoint == base + '/git/commits' and method == 'POST':
+                        return {'sha': commit}
+                    if endpoint == base + '/git/ref/heads/main':
+                        return {'object': {'sha': state['commit']}}
+                    if endpoint == base + '/git/refs/heads/main' and method == 'PATCH':
+                        self.assertIsNone(failure, 'A failed source check must never reach feed CAS')
+                        state['commit'] = data['sha']
+                        return {}
+                    self.fail('Unexpected publication API: ' + method + ' ' + endpoint)
+
+                with ExitStack() as stack:
+                    stack.enter_context(patch.dict(os.environ, {'GITHUB_RUN_ID': '555', 'GITHUB_RUN_ATTEMPT': '1'}))
+                    replacements = {
+                        'publisher_identity': lambda: publisher,
+                        'read_publisher_artifact': artifact,
+                        'verify_prepared': lambda *args: {'macos': dict.fromkeys(summaries, 'source-proof')},
+                        'source_provenance': lambda *args: {},
+                        'installed_verify': lambda *args: dict.fromkeys(summaries, 'fresh-proof'),
+                        'registry_state': lambda: deepcopy(state),
+                        'validate_previous_registry': lambda *args: None,
+                        'predecessor_state': lambda *args: {'retained': 'unchanged'},
+                        'verify_release': lambda *args: None,
+                        'validate_release_tag': lambda *args: None,
+                        'check_registry_change': lambda *args: None,
+                        'upload_asset': lambda release_id, path: uploads.append((release_id, Path(path).name)),
+                        'api': api,
+                    }
+                    for name, function in replacements.items():
+                        stack.enter_context(patch.object(pub, name, side_effect=function))
+                    stack.enter_context(patch.object(pub.subprocess, 'run'))
+                    if failure is None:
+                        pub.publish(output, self.temp / 'source', self.doc, 101, 102, None)
+                    else:
+                        error = OSError if network_error else ValueError
+                        message = 'source ref unavailable' if network_error else 'Publication blocked: live source'
+                        with self.assertRaisesRegex(error, message):
+                            pub.publish(output, self.temp / 'source', self.doc, 101, 102, None)
+
+                receipt = pub.read(output / 'receipt.json')
+                expected_count = failure if failure is not None else len(stages)
+                self.assertEqual([item['stage'] for item in receipt['sourceHeadChecks']], list(stages[:expected_count]))
+                self.assertEqual([item['passed'] for item in receipt['sourceHeadChecks']],
+                                 [True] * (expected_count - 1) + [failure is None])
+                self.assertTrue(all(item['expectedSource'] == self.doc['source'] for item in receipt['sourceHeadChecks']))
+                self.assertEqual(receipt['pass'], failure is None)
+                if failure is None:
+                    self.assertTrue(receipt['channelsActivated'])
+                    self.assertEqual(state['commit'], commit)
+                else:
+                    self.assertIn(message, receipt['error'])
+                    self.assertNotIn('channelsActivated', receipt)
+                    self.assertFalse(any(endpoint.endswith('/git/refs/heads/main') for endpoint, _, _ in writes))
+                    if failure == 1:
+                        self.assertEqual(writes, [])
+                        self.assertEqual(uploads, [])
+                        self.assertEqual(receipt['releases'], {})
+                    else:
+                        self.assertGreater(len(uploads), 0)
+                        self.assertEqual(receipt['releases']['macos']['published'], failure == 3)
+                        activated = any(endpoint.endswith('/releases/77') and method == 'PATCH'
+                                        for endpoint, method, _ in writes)
+                        self.assertEqual(activated, failure == 3)
+                        self.assertEqual('feedIntent' in receipt, failure == 3)
+
     def test_handoff_requires_browser_installed_control_and_room_capture_steps(self):
         valid = [dict(name=name, status='completed', conclusion='success') for name in pub.REQUIRED_NATIVE_STEPS]
         pub.verify_handoff({'steps': [dict(name='Set up job'), *valid]})
@@ -89,6 +235,9 @@ class Publisher(unittest.TestCase):
             'room-capture/room-capture-native.json', 'room-capture/room-capture-install.json',
             'room-capture/room-capture-keychain.json', 'room-capture/room-capture-preview.png',
             'room-capture/room-capture-local.png', 'room-capture/room-capture-region.png', 'room-capture/relay-image-contract.json',
+            'editor-transfer/editor-transfer-native.json', 'editor-transfer/editor-transfer-install.json',
+            'editor-transfer/editor-transfer-before.png', 'editor-transfer/editor-transfer-preview.png',
+            'editor-transfer/editor-transfer-pasted.png',
             'upgrades/mac91/upgrade-acceptance.json', 'upgrades/mac91/mouse-637-update-button.json',
             'upgrades/mac91/mouse-637-upgrade.json',
               'upgrades/mac93/upgrade-acceptance.json', 'upgrades/mac93/mouse-637-update-button.json',
@@ -152,6 +301,89 @@ class Publisher(unittest.TestCase):
         info.write_bytes(plistlib.dumps({'CFBundleIconFile': 'MouseSystem-v66.icns'}))
         self.assertNotEqual(check().returncode, 0)
 
+    def test_fresh_editor_witness_requires_its_owned_child_and_unchanged_package(self):
+        # Execute the actual workflow observer around a small offline child. This
+        # tests its process/file binding only, never native macOS acceptance.
+        workflow = (ROOT / pub.WORKFLOW).read_text()
+        section = workflow.split('    - name: Independently repeat installed context continuity, permissions and Mouse shell functions\n', 1)[1]
+        script = textwrap.dedent(section.split('        python3 - "$build" <<\'PY\'\n', 1)[1].split('\n        PY\n', 1)[0])
+        markers = ('MOUSE_668_WELCOME_OK', 'MOUSE_668_GESTURES_OK', 'MOUSE_694_VOICE_OFF_OK',
+                   'MOUSE_694_WINDOW13_OK', 'MOUSE_694_PANEL_OK', 'MOUSE_694_LOCAL_DIALOGUE_OK',
+                   'MOUSE_694_GRID_OK', 'MOUSE_694_HOME_SWITCH_OK', 'MOUSE_694_CHATGPT_ONLY_OK',
+                   'MOUSE_694_SESSION_CONSENT_OK', 'MOUSE_694_MASCOT_OK', 'MOUSE_694_PERMISSIONS_OK',
+                   'MOUSE_694_SHELL_FUNCTIONS_OK', 'MOUSE_694_EDITOR_TRANSFER_OK',
+                   'MOUSE_694_CONTEXT_CONTINUITY_OK', 'MOUSE_694_PERMISSION_EDIT_FIXTURE_OK', 'MOUSE_694_PRIVATE_OK')
+        for mode in ('valid', 'pid', 'profile', 'executable', 'marker', 'package'):
+            with self.subTest(mode=mode):
+                directory = self.temp / mode
+                app = directory / 'Mouse Browser.app'
+                exe = app / 'Contents/MacOS/Mouse Browser'
+                asar = app / 'Contents/Resources/app.asar'
+                addon = app / 'Contents/Resources/app.asar.unpacked/mouse-native-menu.node'
+                exe.parent.mkdir(parents=True)
+                addon.parent.mkdir(parents=True)
+                asar.write_bytes(b'offline asar identity fixture')
+                addon.write_bytes(b'offline native addon identity fixture')
+                profile = directory / 'mouse-gesture-profile.fixture123'
+                profile.mkdir()
+                package = directory / 'fixture.dmg'
+                package.write_bytes(b'offline package identity fixture')
+                child = '''from pathlib import Path
+import json, os, sys
+profile = Path(os.environ['MOUSE_TEST_PROFILE']).resolve()
+directory = profile / 'editor-transfer'
+directory.mkdir()
+mode = os.environ['EDITOR_WITNESS_TEST_MODE']
+native = {'pid': os.getpid(), 'executable': str(Path(sys.argv[0]).resolve()), 'profileName': profile.name}
+if mode == 'pid': native['pid'] += 1
+if mode == 'profile': native['profileName'] += 'other'
+if mode == 'executable': native['executable'] += '.other'
+(directory / 'editor-transfer-native.json').write_text(json.dumps({'passed': True, 'native': native}))
+for name in ('before', 'preview', 'pasted'):
+    (directory / ('editor-transfer-' + name + '.png')).write_bytes(('offline PNG identity ' + name).encode())
+(profile / 'mouse-startup.log').write_text('MOUSE_READY 6.0.94\\n')
+if mode == 'package':
+    (Path(sys.argv[0]).resolve().parents[2] / 'Contents/Resources/app.asar').write_bytes(b'changed')
+for marker in MARKERS:
+    if mode != 'marker' or marker != 'MOUSE_694_EDITOR_TRANSFER_OK': print(marker)
+'''
+                exe.write_text('#!' + sys.executable + '\nMARKERS = ' + repr(markers) + '\n' + child)
+                exe.chmod(0o755)
+                proof = directory / 'proof'
+                env = {**os.environ, 'MAC_EXE': str(exe), 'MOUSE_TEST_PROFILE': str(profile),
+                       'MOUSE_694_HOME_PROOF': str(proof), 'EDITOR_WITNESS_TEST_MODE': mode,
+                       'MOUSE_694_SOURCE': self.doc['source'], 'MOUSE_694_SOURCE_RUN': str(self.doc['run']),
+                       'MOUSE_694_SOURCE_ATTEMPT': str(self.doc['attempt']),
+                       'GITHUB_SHA': 'e' * 40, 'GITHUB_RUN_ID': '555', 'GITHUB_RUN_ATTEMPT': '2'}
+                result = subprocess.run([sys.executable, '-B', '-', str(package)], input=script,
+                                        text=True, capture_output=True, timeout=15, env=env)
+                witness = proof / 'editor-transfer/editor-transfer-install.json'
+                if mode != 'valid':
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertFalse(witness.exists(), result.stderr)
+                    expected = 'Missing or ambiguous native screenshot' if mode == 'marker' else \
+                               'changed package bytes' if mode == 'package' else 'another installed process'
+                    self.assertIn(expected, result.stderr)
+                    continue
+                self.assertEqual(result.returncode, 0, result.stderr)
+                report = pub.read(witness)
+                self.assertEqual((report['source'], report['sourceRun'], report['sourceAttempt']),
+                                 (self.doc['source'], str(self.doc['run']), str(self.doc['attempt'])))
+                self.assertEqual(report['execution'], {'source': 'e' * 40, 'run': '555', 'attempt': '2'})
+                self.assertEqual(report['installed'], {'executable': pub.identity(exe), 'asar': pub.identity(asar),
+                                                       'nativeAddon': pub.identity(addon)})
+                self.assertEqual(set(report['files']), {'editor-transfer-native.json', 'editor-transfer-before.png',
+                                                        'editor-transfer-preview.png', 'editor-transfer-pasted.png'})
+                for name, expected in report['files'].items():
+                    self.assertEqual(expected, pub.identity(proof / 'editor-transfer' / name))
+                self.assertNotEqual(report['native']['pid'], os.getpid())
+                self.assertEqual(report['native']['exit'], {'code': 0, 'signal': None})
+                self.assertIs(report['native']['sameOwnedExecutable'], True)
+                self.assertIs(report['fixtureOnly'], True)
+                self.assertIs(report['physicalUserDeviceVerified'], False)
+                self.assertEqual(pub.read(proof / 'room-swipe.json')['editorTransferMarker'],
+                                 'MOUSE_694_EDITOR_TRANSFER_OK')
+
     def test_closed_source_and_publisher(self):
         for field, value in {
             'source': 'a' * 40, 'run': 48684663019, 'attempt': self.doc['attempt'] + 1,
@@ -188,6 +420,7 @@ class Publisher(unittest.TestCase):
                         chatGPTOnlyMarker='MOUSE_694_CHATGPT_ONLY_OK',
                         permissionsMarker='MOUSE_694_PERMISSIONS_OK',
                         shellFunctionsMarker='MOUSE_694_SHELL_FUNCTIONS_OK',
+                        editorTransferMarker='MOUSE_694_EDITOR_TRANSFER_OK',
                         contextContinuityMarker='MOUSE_694_CONTEXT_CONTINUITY_OK',
                         permissionEditFixtureMarker='MOUSE_694_PERMISSION_EDIT_FIXTURE_OK',
                         permissionDialogResponses='fixture-supplied, cancel then apply; physical consent click not verified',
@@ -293,6 +526,24 @@ class Publisher(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Original source archive changed'):
             pub.verify_source_archives(self.temp, pin)
 
+    def test_old_native_archive_cannot_omit_the_installed_editor_transfer(self):
+        required = pub.REQUIRED_PROOF_MEMBERS['macos']
+        editor = {name for name in required if name.startswith('editor-transfer/')}
+        self.assertEqual(len(editor), 5)
+        for index, missing in enumerate([set(), editor, *({name} for name in sorted(editor))]):
+            directory = self.temp / ('source-proof-' + str(index))
+            directory.mkdir()
+            archive = directory / 'macos.zip'
+            with zipfile.ZipFile(archive, 'w') as bundle:
+                for name in sorted(required - missing):
+                    bundle.writestr(name, b'offline proof member presence fixture')
+            with self.subTest(missing=missing):
+                if missing:
+                    with self.assertRaisesRegex(ValueError, 'Missing raw source data: macos'):
+                        pub.original_members(directory, 'macos', pub.identity(archive))
+                else:
+                    self.assertEqual(set(pub.original_members(directory, 'macos', pub.identity(archive))), required)
+
     def test_no_unsafe_archives(self):
         for i, name in enumerate(('../path', '/etc/foo', 'a\\b', 'a//b', 'c:/temp', 'a/./b')):
             archive = self.temp / (str(i) + '.zip')
@@ -315,11 +566,13 @@ class Publisher(unittest.TestCase):
             pub.write(proof / 'control' / name, {})
         for name in ('room-capture-native.json', 'room-capture-install.json', 'room-capture-keychain.json', 'relay-image-contract.json', 'room-capture-region.png'):
             pub.write(proof / 'room-capture' / name, {})
+        for name in ('native.json', 'install.json', 'before.png', 'preview.png', 'pasted.png'):
+            pub.write(proof / 'editor-transfer' / ('editor-transfer-' + name), {})
         with patch.object(pub.subprocess, 'run') as launch, patch.dict(os.environ, {'GH_TOKEN': 'test'}), \
                 patch.object(pub, 'registration_diagnostics', return_value={}), patch.object(pub, 'verify_room_swipe', return_value={}):
             summary = pub.installed_verify(self.temp, proof, self.temp, self.doc,
                                            {'sha': 'b' * 40, 'runId': '123', 'attempt': '1'})
-            self.assertEqual(set(summary), {'systemIcon', 'updater', 'previous91', 'previous90', 'previous93', 'homeControls', 'account', 'control', 'roomCapture'})
+            self.assertEqual(set(summary), {'systemIcon', 'updater', 'previous91', 'previous90', 'previous93', 'homeControls', 'account', 'control', 'roomCapture', 'editorTransfer'})
             args = launch.call_args.args[0]
             self.assertIn('--verify-only', args)
             self.assertNotIn('--bind', args)
