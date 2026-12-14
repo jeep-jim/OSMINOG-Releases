@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.89",
+  "version": "6.0.90",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.89-arm64/Mouse-Browser-6.0.89-mac-arm64.dmg",
-  "size": 185073153,
-  "digest": "sha256:abd8ecfaf17ac606235aad1cb074154c76e1e72302c2862da093d8dc750943f2",
-  "publishedAt": "2026-12-13T13:18:32Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.90-arm64/Mouse-Browser-6.0.90-mac-arm64.dmg",
+  "size": 185058976,
+  "digest": "sha256:017c84946b2d69a7082d87fe08bb7ae7851e9fa4b3e29243d9008eea7e5bc990",
+  "publishedAt": "2026-12-14T01:59:38Z",
   "prerelease": true,
-  "source": "0f8bb8b3ac76c01704321526f91090804c31cd62",
-  "sourceRun": 49112089416,
+  "source": "122794300878394b1a8fcbdfb97f45c036af0160",
+  "sourceRun": 49192290454,
   "sourceAttempt": 1,
-  "publisher": "fa877096fe2fae9da220429c34a1a8fdc52229c5",
+  "publisher": "3bcf6c1531eda1b5e603a48f63400d51d26e369a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В обычном окне чата включите «Доступ к Дому» и нажмите «Показать окна». В беседу передаются названия и сайты разрешённых окон. Для чтения страницы нажмите «Поручить». В режиме «Только чтение» поручение сразу получает свежий список.\nПереключатель доступа появился и в режиме ИИ Google Поиска. На обычной странице поиска доступ остаётся закрыт.\nMouse распознаёт поле ввода Алисы и сообщает, если передаче мешает черновик. Для ответа на поручение Mouse просит обычный текст и отклоняет старые JSON-команды, в том числе в DeepSeek.\nПодпись ad hoc, без нотариального заверения Apple."
+  "notes": "Оркестрация собрана в 13-м окне. Панели доступа и переключатели из обычных окон удалены.\nВыбор ИИ, собеседника по умолчанию и ход поручений находятся в одной панели.\nПоручения и доступ к другим окнам работают через ИИ в 13-м окне.\nПодпись ad hoc, без нотариального заверения Apple."
 }
