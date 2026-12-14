@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16709179498,
+      "job": "mac-candidate",
+      "name": "mouse90-editor-1",
+      "sha256": "8801b56a2eb7d5aa0c9d0426b3e9c99164856e5dc619eda72d0e53ea3aff6cdd",
+      "size": 198587
+    },
+    "macos": {
+      "id": 16709299006,
+      "job": "mac-candidate",
+      "name": "mouse90-macos-arm64-verification-1",
+      "sha256": "f99a1dbe130e0cd8765e30f7e61b4f7ed55005a7256c3d34d617639a03af35c7",
+      "size": 836641
+    },
+    "macos-candidate": {
+      "id": 16709358794,
+      "job": "mac-candidate",
+      "name": "mouse90-macos-arm64-candidate-1",
+      "sha256": "038bcf9cb8c5fad876e4131de029f16c82b8bcadd9ff38496dff81ee49812d25",
+      "size": 370174287
+    },
+    "public-readiness": {
+      "id": 16708502493,
+      "job": "public-readiness",
+      "name": "mouse90-public-readiness-1",
+      "sha256": "b8f77bd74c2340ccdd407f71a0a2ce0f82226b37eeb3d1792cde3b38c616e45b",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/macos90-window13",
+  "changes": [
+    "Оркестрация собрана в 13-м окне. Панели доступа и переключатели из обычных окон удалены.",
+    "Выбор ИИ, собеседника по умолчанию и ход поручений находятся в одной панели.",
+    "Поручения и доступ к другим окнам работают через ИИ в 13-м окне.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.90-mac-arm64.dmg": {
+        "sha256": "017c84946b2d69a7082d87fe08bb7ae7851e9fa4b3e29243d9008eea7e5bc990",
+        "size": 185058976
+      },
+      "Mouse-Browser-6.0.90-mac-arm64.zip": {
+        "sha256": "226dd0406f308d0e152b7b78d74b150cb1ed1deb75d5f5673bb648d7a3457f01",
+        "size": 185113014
+      },
+      "SHA256SUMS": {
+        "sha256": "13fd55aeb542ef143e3c5e57d96d8985124d6dc783a436cf42d0bcc55a28f622",
+        "size": 202
+      },
+      "mouse-build.json": {
+        "sha256": "c8405e72ff2caca0690cef8e20af80c408e3679fab057d1277a47ebf72213807",
+        "size": 1517
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "mac-candidate": {
+      "id": 151330144044,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    },
+    "public-readiness": {
+      "id": 151330068919,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "6ea4f065f688cb728f01a05d6c30fe10e076ea5e",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49192290454,
+  "schema": 1,
+  "scope": "macos",
+  "source": "122794300878394b1a8fcbdfb97f45c036af0160",
+  "template": false,
+  "version": "6.0.90",
+  "windowsPublisher": "1260d6926b09e9781c02072f4e0da7eec94063f1",
+  "workflow": ".github/workflows/mouse-macos-ui90.yml",
+  "workflowSha256": "ddf43e09fa85c8add24709b17d79cd8dcecd6736deafc47370fa0542037367c5"
+}
