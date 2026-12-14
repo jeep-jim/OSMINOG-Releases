@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.90",
+  "version": "6.0.91",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.90-arm64/Mouse-Browser-6.0.90-mac-arm64.dmg",
-  "size": 185058976,
-  "digest": "sha256:017c84946b2d69a7082d87fe08bb7ae7851e9fa4b3e29243d9008eea7e5bc990",
-  "publishedAt": "2026-12-14T01:59:38Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.91-arm64/Mouse-Browser-6.0.91-mac-arm64.dmg",
+  "size": 185098868,
+  "digest": "sha256:a0afed38f1a5ff6c12d609168d35905d455810833646f1cd601b2315f4c8105d",
+  "publishedAt": "2026-12-14T06:19:54Z",
   "prerelease": true,
-  "source": "122794300878394b1a8fcbdfb97f45c036af0160",
-  "sourceRun": 49192290454,
+  "source": "1a23ba367a62e8ce5e03a1b6e80b10335a3606ab",
+  "sourceRun": 49221671329,
   "sourceAttempt": 1,
-  "publisher": "3bcf6c1531eda1b5e603a48f63400d51d26e369a",
+  "publisher": "850aaeb0d1f3df9b4c75df92f2e9c7a453072b19",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Оркестрация собрана в 13-м окне. Панели доступа и переключатели из обычных окон удалены.\nВыбор ИИ, собеседника по умолчанию и ход поручений находятся в одной панели.\nПоручения и доступ к другим окнам работают через ИИ в 13-м окне.\nПодпись ad hoc, без нотариального заверения Apple."
+  "notes": "Mouse Control доступен через Mouse ID 1 в основном приложении с сохранением личного профиля.\nПолноэкранные переходы сохраняют сеанс панели и незавершённые изменения.\nВладелец может дать выбранному Mouse ID доступ к панели только для просмотра и отозвать его.\nВ 13-м окне упрощено управление; голосовой запуск и получение кода подключения работают до подключения коннектора.\nПодпись ad hoc, без нотариального заверения Apple."
 }
