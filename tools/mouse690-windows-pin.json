@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "installer": {
+      "id": 16708229820,
+      "job": "native",
+      "name": "mouse90-windows-x64-candidate-1",
+      "sha256": "fd07f95c8a3b6080456053a679d5a7a151077c6a421be97d5b6cd151ab6ee816",
+      "size": 168418086
+    },
+    "proof": {
+      "id": 16708737015,
+      "job": "native",
+      "name": "mouse90-windows-checks-1",
+      "sha256": "0490bdbc146886609dcadf471b978d9c5cbbdf76f507328334a590d38f2bd758",
+      "size": 280861
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/windows90-window13",
+  "jobs": {
+    "native": {
+      "id": 151330105015,
+      "name": "Windows x64 NSIS, offline voice and Settings 89 to 90",
+      "runner": "windows-2022"
+    },
+    "ui": {
+      "id": 151330105355,
+      "name": "Windows shell, AI consent, voice, Home, translation and profiles",
+      "runner": "ubuntu-24.04"
+    }
+  },
+  "package": {
+    "sha256": "3cd4d36e31e8eb30216460fca3d3603489251e8acf683ccdd9cbbccc29aca0ed",
+    "size": 168417900
+  },
+  "readiness": "READY",
+  "run": 49192301991,
+  "scope": "windows",
+  "source": "b910bd62e58cf374ce5088dc326446b12d542358",
+  "workflowSha256": "db77fb05ab2b4c56309c3b14365b63abee3aaa4ee3f74f577fd4967ec3b918af"
+}
