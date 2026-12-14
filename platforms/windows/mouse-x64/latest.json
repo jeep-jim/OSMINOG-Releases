@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.89",
+  "version": "6.0.90",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.89-x64/Mouse-Browser-6.0.89-Windows-x64.exe",
-  "size": 168447507,
-  "digest": "sha256:c31d16471534b9039903cbab3359fc8920d8ab4c7858f16e1d674de37b6a3596",
-  "publishedAt": "2026-12-13T13:25:37Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.90-x64/Mouse-Browser-6.0.90-Windows-x64.exe",
+  "size": 168417900,
+  "digest": "sha256:3cd4d36e31e8eb30216460fca3d3603489251e8acf683ccdd9cbbccc29aca0ed",
+  "publishedAt": "2026-12-14T02:09:43Z",
   "prerelease": true,
-  "source": "d52fb202a92fb6e3dc848a726d921b9445308ce7",
-  "sourceRun": 49112091182,
+  "source": "b910bd62e58cf374ce5088dc326446b12d542358",
+  "sourceRun": 49192301991,
   "sourceAttempt": 1,
-  "publisher": "1260d6926b09e9781c02072f4e0da7eec94063f1",
+  "publisher": "d28af2844692957ba26c381554a3aac01a864563",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В обычном окне чата включите «Доступ к Дому» и нажмите «Показать окна». В беседу передаются названия и сайты разрешённых окон. Для чтения страницы нажмите «Поручить». В режиме «Только чтение» поручение сразу получает свежий список.\nПереключатель доступа появился и в режиме ИИ Google Поиска. На обычной странице поиска доступ остаётся закрыт.\nMouse распознаёт поле ввода Алисы и сообщает, если передаче мешает черновик. Для ответа на поручение Mouse просит обычный текст и отклоняет старые JSON-команды, в том числе в DeepSeek.\nОбновление с версии 6.0.88 проверено через настройки на тестовом канале. Установщик Windows x64 без подписи Authenticode."
+  "notes": "Оркестрация собрана в 13-м окне. Панели доступа и переключатели из обычных окон удалены.\nВыбор ИИ, собеседника по умолчанию и ход поручений находятся в одной панели.\nПоручения и доступ к другим окнам работают через ИИ в 13-м окне.\nОбновление с версии 6.0.89 проверено через настройки на тестовом канале. Установщик Windows x64 без подписи Authenticode."
 }
