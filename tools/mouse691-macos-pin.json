@@ -1,0 +1,98 @@
+{
+  "artifacts": {
+    "editor": {
+      "id": 16721896893,
+      "job": "mac-candidate",
+      "name": "mouse91-editor-1",
+      "sha256": "5dd745e1fd3a6f408f31c6c95ed4bf4744cf359995c7724efc4d77e15fd3b1d8",
+      "size": 201345
+    },
+    "macos": {
+      "id": 16721747179,
+      "job": "mac-candidate",
+      "name": "mouse91-macos-arm64-verification-1",
+      "sha256": "0fd8a2171f67e3a62426dcd5968673f55bfba26b131c81f82e613c1b6d81c588",
+      "size": 903547
+    },
+    "macos-candidate": {
+      "id": 16722515559,
+      "job": "mac-candidate",
+      "name": "mouse91-macos-arm64-candidate-1",
+      "sha256": "4bfc577036feb48d793d2f15cc08a459bdad20ccb03923e82fce7d29644aa570",
+      "size": 370246445
+    },
+    "public-readiness": {
+      "id": 16720877363,
+      "job": "public-readiness",
+      "name": "mouse91-public-readiness-1",
+      "sha256": "7294d9b98569f6e7c61bfc264fd10d6253fb61ff0e3153f4f267af46d56b1ff2",
+      "size": 687
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/control91-id1",
+  "changes": [
+    "Mouse Control доступен через Mouse ID 1 в основном приложении с сохранением личного профиля.",
+    "Полноэкранные переходы сохраняют сеанс панели и незавершённые изменения.",
+    "Владелец может дать выбранному Mouse ID доступ к панели только для просмотра и отозвать его.",
+    "В 13-м окне упрощено управление; голосовой запуск и получение кода подключения работают до подключения коннектора.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.91-mac-arm64.dmg": {
+        "size": 185098868,
+        "sha256": "a0afed38f1a5ff6c12d609168d35905d455810833646f1cd601b2315f4c8105d"
+      },
+      "Mouse-Browser-6.0.91-mac-arm64.zip": {
+        "size": 185145280,
+        "sha256": "6b7015d4d85a06e4e71c30d327abf71b139f68c9411e4ffc253df7e5fa9f1091"
+      },
+      "SHA256SUMS": {
+        "size": 202,
+        "sha256": "b2c9cc9749f4d9c36971087ba2554fc955f6eb8e23b832e6213fdfd06b4fed50"
+      },
+      "mouse-build.json": {
+        "size": 1517,
+        "sha256": "d56657344a5e476398686e596a329b03cd06b839e11349fdab7450008d7b509d"
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "public-readiness": {
+      "id": 151424482081,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "identity-contracts": {
+      "id": 151424481727,
+      "name": "identity-contracts",
+      "runner": "ubuntu-24.04"
+    },
+    "mac-candidate": {
+      "id": 151424734942,
+      "name": "mac-candidate",
+      "runner": "macos-26"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "81469c1dea1d5362927ed3d0e71326ad1cc15dd9",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49221671329,
+  "schema": 1,
+  "scope": "macos",
+  "source": "1a23ba367a62e8ce5e03a1b6e80b10335a3606ab",
+  "template": false,
+  "version": "6.0.91",
+  "windowsPublisher": "d28af2844692957ba26c381554a3aac01a864563",
+  "workflow": ".github/workflows/mouse-macos-ui91.yml",
+  "workflowSha256": "5ef9a49040b43ab9e47677a7aa62f4c1db2c53207152d6169696d214ed3e9704"
+}
