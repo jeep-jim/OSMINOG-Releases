@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "macos": {
+      "id": 16743300585,
+      "name": "mouse93-macos-arm64-verification-1",
+      "size": 3014894,
+      "sha256": "c3ad1c0b7cd172707aa7d79b37a5fdf350ff8163d9a6954b269d12b65c80007f",
+      "job": "mac-candidate"
+    },
+    "editor": {
+      "id": 16742367816,
+      "name": "mouse93-editor-1",
+      "size": 198919,
+      "sha256": "20f73d6740e07162239e89214ca47915f33a347db2353005314353335d03e4f8",
+      "job": "mac-candidate"
+    },
+    "macos-candidate": {
+      "id": 16741369466,
+      "name": "mouse93-macos-arm64-candidate-1",
+      "size": 372760304,
+      "sha256": "5acbd5bf1f5668c842ac366068af7143f73d66e1a5d2aae57ab22fc87b563dea",
+      "job": "mac-candidate"
+    },
+    "public-readiness": {
+      "id": 16740994408,
+      "name": "mouse93-public-readiness-1",
+      "size": 685,
+      "sha256": "b543b2cc14f062b8723b174a89804097b6ed08a6908197a93e9d2091ada8db61",
+      "job": "public-readiness"
+    }
+  },
+  "attempt": 1,
+  "branch": "mouse/chatgpt93-restore",
+  "changes": [
+    "Управление Домом возвращено к маршруту ChatGPT через Mouse MCP из 13-го окна, использовавшемуся в версии 6.0.87.",
+    "В шапке 13-го окна — «Показать мой Дом ИИ» с явным выбором окон и разрешением управления. Независимое управление через другие ИИ, API и оркестрацию удалено; обычные сайты остаются доступными окнами.",
+    "Mouse Control, гостевой просмотр по Mouse ID, снимки комнаты и локальные голосовые команды сохранены.",
+    "Обновление сохраняет профиль, комнаты, открытые страницы и зашифрованные пароли; проверяется установка и обновление с опубликованных Mac 6.0.90, 6.0.91 и 6.0.92.",
+    "Проверка голосового режима ChatGPT и действий в личных аккаунтах проводится отдельно от установленных тестовых сценариев.",
+    "Подпись ad hoc, без нотариального заверения Apple."
+  ],
+  "files": {
+    "macos": {
+      "Mouse-Browser-6.0.93-mac-arm64.dmg": {
+        "size": 186352522,
+        "sha256": "ac289f61d4de134cde7e0b30264418fd88efe69411ac402b0782b0bc365061b7"
+      },
+      "Mouse-Browser-6.0.93-mac-arm64.zip": {
+        "size": 186404667,
+        "sha256": "fa837250a752467967a21e2e53e23178f3bbf19b9879e6c2c980fb363678b46f"
+      },
+      "SHA256SUMS": {
+        "size": 202,
+        "sha256": "ac123bad6011f95b9b8c3d5df55ce038dd643250da6ad31b821a3f23b22a6ce9"
+      },
+      "mouse-build.json": {
+        "size": 2335,
+        "sha256": "02f7b42c5fc81e3212e23bbbb4876f5a7fd6de316c396443cd30bdb63dfdb2d4"
+      }
+    }
+  },
+  "fullAcceptance": false,
+  "jobs": {
+    "identity-contracts": {
+      "id": 151580487355,
+      "name": "identity-contracts",
+      "runner": "ubuntu-24.04"
+    },
+    "public-readiness": {
+      "id": 151580487848,
+      "name": "public-readiness",
+      "runner": "ubuntu-24.04"
+    },
+    "mac-candidate": {
+      "id": 151581063437,
+      "name": "mac-candidate",
+      "runner": "macos-15"
+    }
+  },
+  "physicalPhoneVerified": false,
+  "protectedFeeds": {
+    "channels/mouse/home-android.json": "5c32be7398e8d8d6dd360633aac2574a97bab6be",
+    "platforms/android/mouse-tv/latest.json": "c3c8e6fd5a6e8ecd82cb2c8f09c83b0d35b977ea",
+    "platforms/linux/mouse-x64/latest.json": "a2785eb072ab4e564d063e5618c2f5fb8c516da6",
+    "platforms/windows/mouse-x64/latest.json": "81469c1dea1d5362927ed3d0e71326ad1cc15dd9",
+    "registry.json": "559af7cf5589dbbd7ef5d700341a93ac7e7caea8"
+  },
+  "publicationMode": "desktop-channels-and-website",
+  "readiness": "READY",
+  "run": 49268539429,
+  "schema": 1,
+  "scope": "macos",
+  "source": "fbc709cce0b5cdb36bde690216b129381e90d3ed",
+  "template": false,
+  "version": "6.0.93",
+  "windowsPublisher": "d28af2844692957ba26c381554a3aac01a864563",
+  "workflow": ".github/workflows/mouse-macos-ui93.yml",
+  "workflowSha256": "a7f1154a66c607ee4d36e8dde5986430ac68ddd31d835c20e478b98ecc1e906a"
+}
