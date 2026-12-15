@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.95",
+  "version": "6.0.97",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.95-arm64/Mouse-Browser-6.0.95-mac-arm64.dmg",
-  "size": 186383557,
-  "digest": "sha256:5752d7d5151248ee0e84e981374c50712305eecbfbfa71f1ae10a46fd34da92b",
-  "publishedAt": "2026-12-15T08:26:39Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.97-arm64/Mouse-Browser-6.0.97-mac-arm64.dmg",
+  "size": 186390630,
+  "digest": "sha256:00ebf6f03051d3afe7cf394b35d42042ae818861e2571e22b5dc2dca6a419b36",
+  "publishedAt": "2026-12-15T09:54:02Z",
   "prerelease": true,
-  "source": "c8f6ee918b6e52c67558dcbeb69200fe343ee54a",
-  "sourceRun": 49495661383,
+  "source": "b64f297dec31b68b621066c33a80193248b7c89c",
+  "sourceRun": 49511229078,
   "sourceAttempt": 1,
-  "publisher": "0b7b36a7a604a1b19e1efe8f2604fabb63a4bd6b",
+  "publisher": "ccac17e3cc46eb0bb6e01d44abcfc0f1eec76c0c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
+  "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12."
 }
