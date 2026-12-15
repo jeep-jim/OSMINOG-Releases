@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.95",
+  "version": "6.0.97",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.95-x64/Mouse-Browser-6.0.95-Windows-x64.exe",
-  "size": 168036772,
-  "digest": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09",
-  "publishedAt": "2026-12-15T08:33:21Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.97-x64/Mouse-Browser-6.0.97-Windows-x64.exe",
+  "size": 168037734,
+  "digest": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5",
+  "publishedAt": "2026-12-15T10:04:03Z",
   "prerelease": true,
-  "source": "b15d683ce4866a4f14bfc770a13728d8729e6a3b",
-  "sourceRun": 49496684631,
+  "source": "02d36c16942233165e4b62cdfdc8ce994387c2f3",
+  "sourceRun": 49511224816,
   "sourceAttempt": 1,
-  "publisher": "2601af1fe70b1af4f06b8f4ea8b280abffcb15a4",
+  "publisher": "d8d99086060de946c3e2c7f47faa48c774e6295e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
+  "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12. Обновлены стеклянная тема, значок «Флэш» и переходы между комнатами."
 }
