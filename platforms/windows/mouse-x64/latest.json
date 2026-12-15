@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.90",
+  "version": "6.0.95",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.90-x64/Mouse-Browser-6.0.90-Windows-x64.exe",
-  "size": 168417900,
-  "digest": "sha256:3cd4d36e31e8eb30216460fca3d3603489251e8acf683ccdd9cbbccc29aca0ed",
-  "publishedAt": "2026-12-14T02:09:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.95-x64/Mouse-Browser-6.0.95-Windows-x64.exe",
+  "size": 168036772,
+  "digest": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09",
+  "publishedAt": "2026-12-15T08:33:21Z",
   "prerelease": true,
-  "source": "b910bd62e58cf374ce5088dc326446b12d542358",
-  "sourceRun": 49192301991,
+  "source": "b15d683ce4866a4f14bfc770a13728d8729e6a3b",
+  "sourceRun": 49496684631,
   "sourceAttempt": 1,
-  "publisher": "d28af2844692957ba26c381554a3aac01a864563",
+  "publisher": "2601af1fe70b1af4f06b8f4ea8b280abffcb15a4",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Оркестрация собрана в 13-м окне. Панели доступа и переключатели из обычных окон удалены.\nВыбор ИИ, собеседника по умолчанию и ход поручений находятся в одной панели.\nПоручения и доступ к другим окнам работают через ИИ в 13-м окне.\nОбновление с версии 6.0.89 проверено через настройки на тестовом канале. Установщик Windows x64 без подписи Authenticode."
+  "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
 }
