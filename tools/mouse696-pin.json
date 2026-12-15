@@ -1,0 +1,22 @@
+{
+  "source": "ae02659cf81f7c9531f7f33f52936b0277b62e71",
+  "run": 49508715527,
+  "workflow": ".github/workflows/mouse96-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16862709959,
+  "artifact": "mouse96-mac-arm64",
+  "digest": "sha256:459929be89bf4b130fe22fc0d7cc7384e797239adf49ce52ca901e4448eace5b",
+  "files": {
+    "Mouse-Browser-6.0.96-mac-arm64.dmg": "sha256:1ac7717e24cf123f44e8e6b18b61491106040b6deb7c21a29744a62cdafa3c18",
+    "Mouse-Browser-6.0.96-mac-arm64.zip": "sha256:4172049088a77b1e0219c635a89d2bc0d1883f46b6c75e7da99061544df2fe08"
+  },
+  "platform": "darwin",
+  "previous": "6.0.95",
+  "previousDigest": "sha256:5752d7d5151248ee0e84e981374c50712305eecbfbfa71f1ae10a46fd34da92b",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.96-arm64",
+  "notes": "Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12."
+}
