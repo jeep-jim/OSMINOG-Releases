@@ -1,22 +1,20 @@
 {
-  "source": "b64f297dec31b68b621066c33a80193248b7c89c",
-  "run": 49511229078,
-  "workflow": ".github/workflows/mouse97-mac.yml",
+  "source": "02d36c16942233165e4b62cdfdc8ce994387c2f3",
+  "run": 49511224816,
+  "workflow": ".github/workflows/mouse97-windows.yml",
   "jobs": [
-    "drag",
-    "mac"
+    "windows"
   ],
-  "id": 16865490094,
-  "artifact": "mouse97-mac-arm64",
-  "digest": "sha256:9b88c33b23eb1c7c073488a7ce157d1ea54412c9989c625264e3c078e5af55a6",
+  "id": 16864463616,
+  "artifact": "mouse97-windows-x64",
+  "digest": "sha256:9c386b06b59fd108b2e492b25a56dc5a35e9b0dce4a854a9365d235056452ae2",
   "files": {
-    "Mouse-Browser-6.0.97-mac-arm64.dmg": "sha256:00ebf6f03051d3afe7cf394b35d42042ae818861e2571e22b5dc2dca6a419b36",
-    "Mouse-Browser-6.0.97-mac-arm64.zip": "sha256:4a0aeb5634e1dea358fadc121d2e49dab3c1308f67c67ea2298d8e3b3463ffcb"
+    "Mouse-Browser-6.0.97-Windows-x64.exe": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5"
   },
-  "platform": "darwin",
+  "platform": "win32",
   "previous": "6.0.95",
-  "previousDigest": "sha256:5752d7d5151248ee0e84e981374c50712305eecbfbfa71f1ae10a46fd34da92b",
-  "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.97-arm64",
-  "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12."
+  "previousDigest": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.97-x64",
+  "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12. Обновлены стеклянная тема, значок «Флэш» и переходы между комнатами."
 }
