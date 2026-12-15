@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.97",
+  "version": "6.0.98",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.97-x64/Mouse-Browser-6.0.97-Windows-x64.exe",
-  "size": 168037734,
-  "digest": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5",
-  "publishedAt": "2026-12-15T10:04:03Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.98-x64/Mouse-Browser-6.0.98-Windows-x64.exe",
+  "size": 168037073,
+  "digest": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2",
+  "publishedAt": "2026-12-15T11:37:13Z",
   "prerelease": true,
-  "source": "02d36c16942233165e4b62cdfdc8ce994387c2f3",
-  "sourceRun": 49511224816,
+  "source": "cfa23c9f51c1fbab3d2f159bec079b26f1f3f6ee",
+  "sourceRun": 49525260662,
   "sourceAttempt": 1,
-  "publisher": "d8d99086060de946c3e2c7f47faa48c774e6295e",
+  "publisher": "78f2393c274481aabb02f175b7032fdb2d0fb7de",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12. Обновлены стеклянная тема, значок «Флэш» и переходы между комнатами."
+  "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
 }
