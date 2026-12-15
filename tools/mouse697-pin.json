@@ -1,20 +1,21 @@
 {
-  "source": "02d36c16942233165e4b62cdfdc8ce994387c2f3",
-  "run": 49511224816,
-  "workflow": ".github/workflows/mouse97-windows.yml",
+  "source": "4f85bcff9312b32f6f4e246ce80db8646233c25d",
+  "run": 49510283787,
+  "workflow": ".github/workflows/mouse97-linux.yml",
   "jobs": [
-    "windows"
+    "linux"
   ],
-  "id": 16864463616,
-  "artifact": "mouse97-windows-x64",
-  "digest": "sha256:9c386b06b59fd108b2e492b25a56dc5a35e9b0dce4a854a9365d235056452ae2",
+  "id": 16863633680,
+  "artifact": "mouse97-linux-x64",
+  "digest": "sha256:5e85ea7c035d80379fd0e7100fd1ee39ab51194302c3b6db5b021109a4ab430f",
   "files": {
-    "Mouse-Browser-6.0.97-Windows-x64.exe": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5"
+    "Mouse-Browser-6.0.97-Linux-x64.AppImage": "sha256:147e1e70a65bc8ceb105f0539725c320d6c90339d38eb353a3917c49a8ed5c96",
+    "Mouse-Browser-6.0.97-Linux-x64.deb": "sha256:b67925575c8dd564a62166bad7c1076d1f41095e83789776ddaeff9dd9919aae"
   },
-  "platform": "win32",
+  "platform": "linux",
   "previous": "6.0.95",
-  "previousDigest": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09",
-  "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.97-x64",
+  "previousDigest": "sha256:01f275197ba68ada1655fb062021ea6b2e499c3ad8ab25630afb3c80208275f9",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.97-x64",
   "notes": "Кнопка «Свернуть» убирает всё окно Mouse за одно нажатие и сохраняет классический вид, комнату и активную вкладку. Загрузку страницы можно остановить кнопкой обновления. Инспектор справа закрывается крестиком или F12. Обновлены стеклянная тема, значок «Флэш» и переходы между комнатами."
 }
