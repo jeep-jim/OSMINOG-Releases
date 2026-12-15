@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   install:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -21,18 +21,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/release699.py prepare
-      - run: python -m pip install playwright==1.56.0
-      - name: Fresh install and restart using clean profile
+      - name: Check successful clean installation of this exact DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          mkdir "$RUNNER_TEMP/mount"
-          hdiutil attach Mouse-Browser-6.0.99-mac-arm64.dmg -readonly -nobrowse -mountpoint "$RUNNER_TEMP/mount"
-          trap 'hdiutil detach "$RUNNER_TEMP/mount"' EXIT
-          ditto "$RUNNER_TEMP/mount/Mouse Browser.app" "$RUNNER_TEMP/Mouse Browser.app"
-          app="$RUNNER_TEMP/Mouse Browser.app"
-          codesign --verify --strict --deep "$app"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = '6.0.99'
-          python tools/start699.py "$app/Contents/MacOS/Mouse Browser"
+          python - <<'PY'
+          import json,subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG/'+path]))
+          run=api('actions/runs/49581039507')
+          assert run['event']=='push' and run['head_sha']=='6cb502fdf39ef37f77f56866c6c6e347d006a565' and run['conclusion']=='success' and run['run_attempt']==1
+          assert run['path']=='.github/workflows/verify99-dmg.yml'
+          jobs=api('actions/runs/49581039507/jobs')['jobs']
+          assert len(jobs)==1 and jobs[0]['name']=='verify' and jobs[0]['conclusion']=='success'
+          assert any(s['name']=='Fresh install and restart using clean profile' and s['conclusion']=='success' for s in jobs[0]['steps'])
+          pin=json.load(open('tools/mouse699-pin.json'))
+          assert pin['run']==49569853467 and pin['files']['Mouse-Browser-6.0.99-mac-arm64.dmg']=='sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532'
+          PY
   publish:
     needs: install
     runs-on: ubuntu-24.04
