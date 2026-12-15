@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.98",
+  "version": "6.0.99",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.98-arm64/Mouse-Browser-6.0.98-mac-arm64.dmg",
-  "size": 186390443,
-  "digest": "sha256:2ecbb0532705b675196659a2800da4c21b43cbe0aeaa853440e9cd2570e36a9f",
-  "publishedAt": "2026-12-15T11:34:54Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.99-arm64/Mouse-Browser-6.0.99-mac-arm64.dmg",
+  "size": 186375199,
+  "digest": "sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532",
+  "publishedAt": "2026-12-15T15:53:07Z",
   "prerelease": true,
-  "source": "94d5f4a2c82c6b3d1189efeb981e4ecc9e3af01b",
-  "sourceRun": 49525254797,
+  "source": "94a750b238b53d6042fb48ace49199984f8b9536",
+  "sourceRun": 49569853467,
   "sourceAttempt": 1,
-  "publisher": "c899bcec119771bc94079534a2f1fd4be8c9e136",
+  "publisher": "40d24428806687d098872495bbeae6b291075056",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
+  "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
 }
