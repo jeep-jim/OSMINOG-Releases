@@ -1,20 +1,21 @@
 {
-  "source": "b15d683ce4866a4f14bfc770a13728d8729e6a3b",
-  "run": 49496684631,
-  "workflow": ".github/workflows/mouse95-windows.yml",
+  "source": "67c8216a97c3f0a499c1d4678268971bbf939c34",
+  "run": 49494793041,
+  "workflow": ".github/workflows/mouse95-linux.yml",
   "jobs": [
-    "windows"
+    "linux"
   ],
-  "id": 16857867849,
-  "artifact": "mouse95-windows-x64",
-  "digest": "sha256:432deb20ef2b362f0a130318c52a62ad4dcf4b487034dcfb90bcd022d2438062",
+  "id": 16856947770,
+  "artifact": "mouse95-linux-x64",
+  "digest": "sha256:f71370c429f3946d0cbbb44bf696c0818e411ac41883df2c4af133251a3f64df",
   "files": {
-    "Mouse-Browser-6.0.95-Windows-x64.exe": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09"
+    "Mouse-Browser-6.0.95-Linux-x64.AppImage": "sha256:01f275197ba68ada1655fb062021ea6b2e499c3ad8ab25630afb3c80208275f9",
+    "Mouse-Browser-6.0.95-Linux-x64.deb": "sha256:8e901d7d3560c171fa5d0916b7f599515c3534bc2b251f28d5943b5f80af1955"
   },
-  "platform": "win32",
-  "previous": "6.0.90",
-  "previousDigest": "sha256:3cd4d36e31e8eb30216460fca3d3603489251e8acf683ccdd9cbbccc29aca0ed",
-  "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.95-x64",
+  "platform": "linux",
+  "previous": "6.0.42",
+  "previousDigest": "sha256:47663773e021d28b0d0ac97cc3689f6c5f3ce0d20975d88dbcef91480de38fde",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.95-x64",
   "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
 }
