@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.98",
+  "version": "6.0.99",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.98-x64/Mouse-Browser-6.0.98-Windows-x64.exe",
-  "size": 168037073,
-  "digest": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2",
-  "publishedAt": "2026-12-15T11:37:13Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.99-x64/Mouse-Browser-6.0.99-Windows-x64.exe",
+  "size": 168008520,
+  "digest": "sha256:69f34fa9b26191fded017616e1e2a4ef9eae8cbff1f397ebdaae5ee5a8c89441",
+  "publishedAt": "2026-12-15T15:55:32Z",
   "prerelease": true,
-  "source": "cfa23c9f51c1fbab3d2f159bec079b26f1f3f6ee",
-  "sourceRun": 49525260662,
+  "source": "1dceb373e0ec8e01e3fc99c5fdff3831914aec4d",
+  "sourceRun": 49569688115,
   "sourceAttempt": 1,
-  "publisher": "78f2393c274481aabb02f175b7032fdb2d0fb7de",
+  "publisher": "3c63b1e0d9c5eae6f18505df86a0b30598eb1bd0",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
+  "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
 }
