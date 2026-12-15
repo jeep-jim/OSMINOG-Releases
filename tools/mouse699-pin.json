@@ -1,0 +1,22 @@
+{
+  "source": "94a750b238b53d6042fb48ace49199984f8b9536",
+  "run": 49569853467,
+  "workflow": ".github/workflows/mouse99-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16895058307,
+  "artifact": "mouse99-mac-arm64",
+  "digest": "sha256:13caada2df83a3bc211762404eee945617e181f74f36f0edcc27d2e68b5d894d",
+  "files": {
+    "Mouse-Browser-6.0.99-mac-arm64.dmg": "sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532",
+    "Mouse-Browser-6.0.99-mac-arm64.zip": "sha256:282e1a225f9d4f3b5e59b3801cc57f4809b42941d3635d538d61b44f82a3b36d"
+  },
+  "platform": "darwin",
+  "previous": "6.0.98",
+  "previousDigest": "sha256:2ecbb0532705b675196659a2800da4c21b43cbe0aeaa853440e9cd2570e36a9f",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.99-arm64",
+  "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
+}
