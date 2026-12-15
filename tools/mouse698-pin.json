@@ -1,0 +1,22 @@
+{
+  "source": "94d5f4a2c82c6b3d1189efeb981e4ecc9e3af01b",
+  "run": 49525254797,
+  "workflow": ".github/workflows/mouse98-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16871257809,
+  "artifact": "mouse98-mac-arm64",
+  "digest": "sha256:91e64869faf9f2956843be69f114e3fc3e84c0eab98ac03dada0e8f71acdd42b",
+  "files": {
+    "Mouse-Browser-6.0.98-mac-arm64.dmg": "sha256:2ecbb0532705b675196659a2800da4c21b43cbe0aeaa853440e9cd2570e36a9f",
+    "Mouse-Browser-6.0.98-mac-arm64.zip": "sha256:7f133b8bf2be4a0ec013f441fcff77b7c9a1b07fdc624d7400694606febf0ef6"
+  },
+  "platform": "darwin",
+  "previous": "6.0.97",
+  "previousDigest": "sha256:00ebf6f03051d3afe7cf394b35d42042ae818861e2571e22b5dc2dca6a419b36",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.98-arm64",
+  "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
+}
