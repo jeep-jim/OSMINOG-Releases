@@ -1,4 +1,4 @@
-name: Mouse 6.0.98 win32 verified publication
+name: Mouse 6.0.98 linux verified publication
 on:
   push:
     branches: [mouse/publish98-desktop]
@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: mouse98-publish-windows
+  group: mouse98-publish-linux
   cancel-in-progress: false
 jobs:
   install:
-    runs-on: windows-2025
+    runs-on: ubuntu-22.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -24,14 +24,16 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - name: Fresh install and restart using clean profile
         run: |
-          $ErrorActionPreference = 'Stop'
-          $dest = Join-Path $env:RUNNER_TEMP 'Mouse98'
-          $p = Start-Process -FilePath .\Mouse-Browser-6.0.98-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
-          $exe = Join-Path $dest 'Mouse Browser.exe'
-          if (!(Test-Path $exe)) { throw 'Mouse executable missing' }
-          python tools/start698.py "$exe"
-          if ($LASTEXITCODE -ne 0) { throw 'Startup failed' }
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y openbox xvfb libgtk-3-0 libnss3 libasound2 libgbm1
+          chmod +x Mouse-Browser-6.0.98-Linux-x64.AppImage
+          ./Mouse-Browser-6.0.98-Linux-x64.AppImage --appimage-extract >/dev/null
+          xvfb-run -a sh -c 'openbox >/tmp/wm.log 2>&1 & exec python tools/start698.py "$1"' sh "$PWD/squashfs-root/AppRun"
+          dpkg-deb -x Mouse-Browser-6.0.98-Linux-x64.deb "$RUNNER_TEMP/deb"
+          bin=$(find "$RUNNER_TEMP/deb/opt" -type f -name mouse-browser -print -quit)
+          test -x "$bin"
+          xvfb-run -a sh -c 'openbox >/tmp/wm.log 2>&1 & exec python tools/start698.py "$1"' sh "$bin"
   publish:
     needs: install
     runs-on: ubuntu-24.04

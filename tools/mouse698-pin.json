@@ -1,20 +1,21 @@
 {
-  "source": "cfa23c9f51c1fbab3d2f159bec079b26f1f3f6ee",
-  "run": 49525260662,
-  "workflow": ".github/workflows/mouse98-windows.yml",
+  "source": "e04a9166f0b6643febde4038b9e43b6579acd27b",
+  "run": 49525997218,
+  "workflow": ".github/workflows/mouse98-linux.yml",
   "jobs": [
-    "windows"
+    "linux"
   ],
-  "id": 16869749223,
-  "artifact": "mouse98-windows-x64",
-  "digest": "sha256:3a42d02528df625418023246f4fde4b4cf32f81138710bd4c4ad1943f4e1fd70",
+  "id": 16872275981,
+  "artifact": "mouse98-linux-x64",
+  "digest": "sha256:a3685c3a61ab9ed9d8f64035be5cac4107639f57b1eb5dd82cac495b7457401d",
   "files": {
-    "Mouse-Browser-6.0.98-Windows-x64.exe": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2"
+    "Mouse-Browser-6.0.98-Linux-x64.AppImage": "sha256:000ee6a128c23a1b48c2f49ca0062b61dfc7f80e8afac34639da1ff4b601548e",
+    "Mouse-Browser-6.0.98-Linux-x64.deb": "sha256:9371e33b2d12ba39086929208a5963a52be038f9ed13de78176765b0dc17fdb2"
   },
-  "platform": "win32",
+  "platform": "linux",
   "previous": "6.0.97",
-  "previousDigest": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5",
-  "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.98-x64",
+  "previousDigest": "sha256:147e1e70a65bc8ceb105f0539725c320d6c90339d38eb353a3917c49a8ed5c96",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.98-x64",
   "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
 }
