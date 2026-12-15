@@ -8,7 +8,7 @@ def require(ok,msg):
     if not ok: raise RuntimeError(msg)
 def digest(path):
     with open(path,'rb') as f: return 'sha256:'+hashlib.file_digest(f,'sha256').hexdigest()
-pin=json.loads(Path('tools/mouse695-pin.json').read_text())
+pin=json.loads(Path('tools/mouse695-pin.json').read_text(encoding='utf-8'))
 src='jeep-jim/OSMINOG'
 repo=src+'-Releases'
 root='repos/'+repo
@@ -70,7 +70,7 @@ run('gh','api',root+'/contents/'+feed,'--method','PUT','--input','-',input=json.
 require(json.loads(base64.b64decode(api(root+'/contents/'+feed+'?ref=main')['content']))==data,'incorrect feed')
 for n in range(40):
     try:
-        with urllib.request.urlopen('https://mouse.black/downloads.json?verify='+sha+str(n),timeout=15) as f:
+        with urllib.request.urlopen(urllib.request.Request('https://mouse.black/downloads.json',headers={'Cache-Control':'no-cache','User-Agent':'Mouse95-public-verifier'}),timeout=15) as f:
             catalog=f.read().decode()
         if '/downloads/'+name in catalog:
             run('curl','-fsSL','--retry','3','--output','site.bin','https://mouse.black/downloads/'+name)
