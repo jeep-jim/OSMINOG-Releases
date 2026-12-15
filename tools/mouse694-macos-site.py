@@ -103,11 +103,11 @@ def validate_receipt(receipt, source, run, attempt):
             and receipt.get('publisherAttempt') == attempt, 'Publication receipt identity differs')
     require(receipt.get('channelsActivated') is True and receipt.get('freshPublisherInstallVerified') is True
             and receipt.get('protectedFeedsAndPredecessorsPreserved') is True
-            and receipt.get('ownerContinuityVerified') is True and receipt.get('actual92UpgradeVerified') is True and receipt.get('actual91UpgradeVerified') is True and receipt.get('actual90UpgradeVerified') is True and receipt.get('actual93UpgradeVerified') is True
+            and receipt.get('ownerContinuityVerified') is True and receipt.get('actual93UpgradeVerified') is True and receipt.get('actual92UpgradeVerified') is True and receipt.get('actual91UpgradeVerified') is True and receipt.get('actual90UpgradeVerified') is True
             and receipt.get('actualSignedIn92UpgradeVerified') is True and receipt.get('macosOnlyPublication') is True
             and receipt.get('roomCaptureVerified') is True and receipt.get('relayImageContractVerified') is True
-            and all(receipt.get(key) is True for key in ('nativeRegionPixelsVerified', 'nativeComposerFixtureVerified',
-                'shellFunctionsVerified', 'contextContinuityVerified', 'permissionsEditFixtureVerified'))
+            and receipt.get('nativeStopCancellationVerified') is True
+            and receipt.get('nativeEditorTransferVerified') is True
             and receipt.get('mouseTvPreserved') is True
             and receipt.get('physicalPhoneVerified') is False and receipt.get('fullAcceptance') is False,
             'Successful native and channel publication required')

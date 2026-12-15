@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-# Preserve immutable Mac93 assets; require reviewed source94 and fresh native proof.
-# Reviewed source94 is pinned below; NOT_READY or altered pins still fail before API access.
+# Preserve immutable Mac93 assets; require the reviewed source94 and fresh native proof.
+# Unknown pins remain null in the NOT_READY template until a successful run is reviewed.
 """Publish the exact verified Mac94 candidate; Windows/Linux/Android remain unchanged."""
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -28,11 +29,11 @@ WORKFLOW = '.github/workflows/publish-mouse694-macos.yml'
 SOURCE_WORKFLOW = '.github/workflows/mouse-macos-ui94.yml'
 SOURCE_BRANCH = 'mouse/regression94-tests'
 PIN_PATH = 'tools/mouse694-macos-pin.json'
-SOURCE = '46a6d7e7bf70103f2751190d89475e7787fcab40'
-SOURCE_EXECUTION = (SOURCE, 49298094462, 1)
-SOURCE_WORKFLOW_SHA256 = '9079c41edcbf42cfcf8a0058fa081e50cd788dfe10ffca48c4ac78f64db0976a'
+SOURCE = '9692fdcf08d1cf0d37d12f27b306713a404b4fc2'
+SOURCE_EXECUTION = ('9692fdcf08d1cf0d37d12f27b306713a404b4fc2', 49475422956, 1)
+SOURCE_WORKFLOW_SHA256 = '060928bbeabbb3215f67c80efa81a394d31519e75924b3e07fb3ebdb4aae3f3b'
 KINDS = {
-    'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-15',
+    'macos': {'platform': 'darwin', 'arch': 'arm64', 'runner': 'macos-26',
               'package': 'Mouse-Browser-6.0.94-mac-arm64.dmg',
               'manifest': 'mouse-build.json', 'candidate': 'mouse94-macos-arm64-candidate-' + str(SOURCE_EXECUTION[2]),
               'tag': 'quadro-macos-v6.0.94-arm64', 'feed': 'channels/mouse/macos-arm64.json',
@@ -42,24 +43,38 @@ COMMON_JOBS = {'public-readiness', 'identity-contracts'}
 PLATFORM_JOBS = {'macos': {'mac-candidate'}}
 PLATFORM_PROOFS = {'macos': ('macos', 'editor', 'public-readiness')}
 JOB_NAMES = {'public-readiness': 'public-readiness', 'identity-contracts': 'identity-contracts', 'mac-candidate': 'mac-candidate'}
-JOB_IDS = {'identity-contracts': 151682788215, 'mac-candidate': 151683508689, 'public-readiness': 151682785753}
+JOB_IDS = {'identity-contracts': 152305734533, 'mac-candidate': 152306167383, 'public-readiness': 152305734216}
 PROOF_NAMES = {'macos': 'mouse94-macos-arm64-verification-',
                'editor': 'mouse94-editor-', 'public-readiness': 'mouse94-public-readiness-'}
 ARTIFACT_JOBS = {'macos': 'mac-candidate', 'editor': 'mac-candidate', 'public-readiness': 'public-readiness'}
-ARCHIVES = {'editor': (16758933292, 199209, '7899fbdda9aa6fbf848328291d0c484281dca125c0a31a3268b044c77b123646'), 'macos': (16760252290, 4247492, 'ca827293c40bb768fa7754c823025d8c7aa958996c1f5b4b4f9b26f6c65e4df0'), 'macos-candidate': (16760292354, 372855129, 'c80feccf00f950688dedaed79c607fc48763547727a4bff4856ccff775dff137'), 'public-readiness': (16757675156, 686, 'f487ac5699bea087ba1dcf427f59779fd2828032925efc5c726cdf7030f9d269')}
-CANDIDATE_FILES = {'Mouse-Browser-6.0.94-mac-arm64.dmg': {'sha256': '62f2ed7a43af591dabfdcf579570cc86f971bed133a128825f3350257bfc51f8', 'size': 186408132}, 'Mouse-Browser-6.0.94-mac-arm64.zip': {'sha256': 'f36f4329479da323b8855185e778cc763d4e2a79f58d3dd02d1c6f8747c99fb1', 'size': 186443679}, 'SHA256SUMS': {'sha256': 'b437e0736fec2670f66aaf6c91926d909f7294c8911b71e5b91ce16fb6130ecc', 'size': 202}, 'mouse-build.json': {'sha256': '0229facbcc3057c1b62626c1db1a1d7a01aba29be5e62c1de6b805e51497402c', 'size': 2538}}
+ARCHIVES = {'editor': (16850169508, 197604, 'c1df214c2dbf4a1fc24ca5223702972c10cf03b75d974d058804225d721ca6a0'),
+ 'macos': (16850174310, 4448469, 'd1e026897701e1c674abd04845107d1a5afa31c71b6ce7c3bf6aedb6791d62e8'),
+ 'macos-candidate': (16851690261,
+                     370352616,
+                     '659d7dc01b7063d273e5727e166648e1c9d32c4c0d40e836b9e4aa0e98e92516'),
+ 'public-readiness': (16850035011, 688, 'ecda41d0a4be584378550b3f6cf56c4d12b72ac688e19a2215de4e09af1e6648')}
+CANDIDATE_FILES = {'Mouse-Browser-6.0.94-mac-arm64.dmg': {'sha256': '19ef33b071db4ed619b7cdfb45ad9eb752a8504ff16e7ca1abaf4502f8826a2e',
+                                        'size': 185135427},
+ 'Mouse-Browser-6.0.94-mac-arm64.zip': {'sha256': 'dec1994b3c585b3a0be83237339053a39f19d6e7b61d37cbd9beaab70dc0fd3f',
+                                        'size': 185213871},
+ 'SHA256SUMS': {'sha256': '3ad10ae48acace3168102523215631bb7dac1a6146627ae1d974d7756a245658', 'size': 202},
+ 'mouse-build.json': {'sha256': '6890820304420fa289354126f42012b0dff8af525a7c0ef1cd0e8698d83def28',
+                      'size': 2538}}
 REQUIRED_PROOF_MEMBERS = {
-    'macos': {'room-swipe.json', 'upgrades/mac92/upgrade-acceptance.json', 'upgrades/mac92/mouse-637-update-button.json',
+    'macos': {'room-swipe.json', 'website-compatibility.json', 'early-page-translation.json', 'upgrades/mac92/upgrade-acceptance.json', 'upgrades/mac92/mouse-637-update-button.json',
               'upgrades/mac92/mouse-637-upgrade.json', 'upgrades/account92/account694-upgrade.json',
               'upgrades/account92/account-upgrade92.json', 'upgrades/account92/account-upgrade94.json',
               'control/control-native.json', 'control/control-keychain.json',
               'room-capture/room-capture-native.json', 'room-capture/room-capture-install.json',
               'room-capture/room-capture-keychain.json', 'room-capture/room-capture-preview.png',
-              'room-capture/room-capture-local.png', 'room-capture/room-capture-region.png', 'room-capture/relay-image-contract.json',
-              'upgrades/mac91/upgrade-acceptance.json', 'upgrades/mac91/mouse-637-update-button.json',
-              'upgrades/mac91/mouse-637-upgrade.json',
+              'room-capture/room-capture-local.png', 'room-capture/relay-image-contract.json',
+              'editor-transfer/editor-transfer-native.json', 'editor-transfer/editor-transfer-install.json',
+              'editor-transfer/editor-transfer-before.png', 'editor-transfer/editor-transfer-preview.png',
+              'editor-transfer/editor-transfer-pasted.png',
               'upgrades/mac93/upgrade-acceptance.json', 'upgrades/mac93/mouse-637-update-button.json',
               'upgrades/mac93/mouse-637-upgrade.json',
+              'upgrades/mac91/upgrade-acceptance.json', 'upgrades/mac91/mouse-637-update-button.json',
+              'upgrades/mac91/mouse-637-upgrade.json',
               'upgrades/mac90/upgrade-acceptance.json', 'upgrades/mac90/mouse-637-update-button.json',
               'upgrades/mac90/mouse-637-upgrade.json'},
     'editor': {'summary.json', 'capture64-dark-inline.png', 'capture64-dark-eyedropper.png',
@@ -295,10 +310,80 @@ def verify_source_archives(output, pin):
             directory = output / 'proofs' / key
             members[key] = original_members(output, key, item)
         verify_member_tree(directory, members[key])
+        if key == 'macos':
+            verify_early_page_translation(directory / 'early-page-translation.json')
+            verify_website_compatibility(directory / 'website-compatibility.json')
     return members
 
 
-def verify_room_swipe(proof, pin, execution=None):
+def verify_early_page_translation(proof):
+    record = identity(proof)
+    require(0 < record['size'] <= 16384, 'Bounded early page translation proof required')
+    evidence = read(proof)
+    # This is the owned held-resource fixture on the reviewed Electron runtime,
+    # not a claim about a live translation provider or a physical user device.
+    expected = {'schema': 1, 'passed': True, 'fixtureOnly': True,
+                'electron': '44.5.0', 'chromium': '152.0.7977.130',
+                'platform': 'darwin', 'arch': 'arm64', 'preloadErrors': [],
+                'physicalUserDeviceVerified': False, 'automaticOffer': 'ko',
+                'offerWhileLoading': True, 'noTranslationBeforeConsent': True,
+                'nativeContextBeforeLoad': True, 'translatedWhileLoading': True,
+                'isolatedWorld': 1492, 'preservedDrafts': True, 'restoredWhileLoading': True,
+                'fullLoadEvents': 0, 'wrapperCalls': 0}
+    require(isinstance(evidence, dict) and set(evidence) == set(expected) | {'documentReady', 'requestCount'}
+            and all(type(evidence.get(key)) is type(value) and evidence[key] == value
+                    for key, value in expected.items())
+            and evidence['documentReady'] in ('loading', 'interactive')
+            and type(evidence['requestCount']) is int and evidence['requestCount'] >= 2,
+            'Early page translation proof lacks the reviewed runtime or before-load, consent and isolation facts')
+    return record
+
+
+def verify_website_compatibility(proof):
+    record = identity(proof)
+    require(0 < record['size'] <= 65536, 'Bounded website compatibility proof required')
+    evidence = read(proof)
+    expected = {'schema': 1, 'passed': True, 'fixtureOnly': False,
+                'electron': '44.5.0', 'chromium': '152.0.7977.130',
+                'platform': 'darwin', 'arch': 'arm64', 'physicalUserDeviceVerified': False}
+    require(isinstance(evidence, dict) and set(evidence) == set(expected) | {'cases', 'whatsapp'}
+            and all(type(evidence.get(key)) is type(value) and evidence[key] == value
+                    for key, value in expected.items()), 'Reviewed native website compatibility runtime required')
+    cases = evidence['cases']
+    require(isinstance(cases, list) and len(cases) == 2 and all(isinstance(row, dict) for row in cases)
+            and all(row.get('mode') in ('normal', 'private') for row in cases)
+            and sorted(row.get('mode', '') for row in cases) == ['normal', 'private'],
+            'Both normal and private native user agent cases required')
+    agents = []
+    for row in cases:
+        facts = {'privateMode': row['mode'] == 'private', 'persistentSession': False, 'passed': True,
+                 'navigationRetained': True, 'generatedPreload': True, 'preloadErrors': 0, 'preloadProgressBridge': True}
+        require(all(type(row.get(key)) is type(value) and row[key] == value for key, value in facts.items()),
+                'Native user agent or production preload checks are incomplete')
+        ua, original = row.get('userAgent'), row.get('originalUserAgent')
+        platform = re.match(r'^Mozilla/5\.0 (\([^)]*\))', ua) if isinstance(ua, str) else None
+        old_platform = re.match(r'^Mozilla/5\.0 (\([^)]*\))', original) if isinstance(original, str) else None
+        require(isinstance(ua, str) and 0 < len(ua) <= 2048 and 'Chrome/152.0.7977.130 ' in ua
+                and not re.search(r'\b(?:Electron|Mouse(?:[- ]?Browser)?|osminog-desktop|OSMINOG-Preview|trader-os-desktop|Trader[ -]?OS)/', ua, re.I)
+                and platform is not None and old_platform is not None and platform[1] == old_platform[1]
+                and row.get('subrequestUserAgent') == ua, 'Native website user agent changed engine, platform or subrequest identity')
+        agents.append(ua)
+    require(agents[0] == agents[1], 'Normal and private native user agents differ')
+    whatsapp = evidence['whatsapp']
+    expected = {'attempted': True, 'authenticated': False, 'messagesSent': 0,
+                'origin': 'https://web.whatsapp.com', 'browserBlocked': False}
+    require(isinstance(whatsapp, dict)
+            and all(type(whatsapp.get(key)) is type(value) and whatsapp[key] == value
+                    for key, value in expected.items())
+            and whatsapp.get('status') in ('login-screen', 'login-qr')
+            and type(whatsapp.get('qrVisible')) is bool and type(whatsapp.get('phoneLoginVisible')) is bool
+            and (whatsapp['qrVisible'] if whatsapp['status'] == 'login-qr' else whatsapp['phoneLoginVisible'])
+            and whatsapp.get('userAgent') == agents[0] and 'error' not in whatsapp,
+            'Fresh public WhatsApp login screen without a browser block is required; authenticated use is not claimed')
+    return record
+
+
+def verify_room_swipe(proof, pin):
     evidence = read(proof)
     expected = {'schema': 1, 'version': VERSION, 'source': pin['source'], 'runId': str(pin['run']),
                 'attempt': str(pin['attempt']), 'marker': 'MOUSE_668_GESTURES_OK', 'panelMarker': 'MOUSE_694_PANEL_OK',
@@ -309,14 +394,13 @@ def verify_room_swipe(proof, pin, execution=None):
                 'chatGPTOnlyMarker': 'MOUSE_694_CHATGPT_ONLY_OK',
                 'permissionsMarker': 'MOUSE_694_PERMISSIONS_OK',
                 'shellFunctionsMarker': 'MOUSE_694_SHELL_FUNCTIONS_OK',
+                'editorTransferMarker': 'MOUSE_694_EDITOR_TRANSFER_OK',
                 'contextContinuityMarker': 'MOUSE_694_CONTEXT_CONTINUITY_OK',
                 'permissionEditFixtureMarker': 'MOUSE_694_PERMISSION_EDIT_FIXTURE_OK',
                 'permissionDialogResponses': 'fixture-supplied, cancel then apply; physical consent click not verified',
                 'mascotMarker': 'MOUSE_694_MASCOT_OK',
                 'packageSha256': pin['files']['macos'][KINDS['macos']['package']]['sha256'],
                 'passed': True, 'physicalUserDeviceVerified': False}
-    if execution is not None:
-        expected['execution'] = execution
     require(isinstance(evidence, dict) and all(type(evidence.get(key)) is type(value)
             and evidence[key] == value for key, value in expected.items()),
             'Missing native room swipe proof or different source, run or DMG')
@@ -404,7 +488,7 @@ def configure(path):
     require(isinstance(jobs, dict) and set(jobs) == required_jobs(pin), 'Every scoped desktop and retained native job is required')
     ids = []
     for key, job in jobs.items():
-        expected_runner = 'macos-15' if key == 'mac-candidate' else 'ubuntu-24.04'
+        expected_runner = 'macos-26' if key == 'mac-candidate' else 'ubuntu-24.04'
         require(set(job) == {'id', 'name', 'runner'} and type(job['id']) is int and job['id'] == JOB_IDS[key]
                 and job['name'] == JOB_NAMES[key]
                 and job['runner'] == expected_runner, 'Malformed native job pin: ' + key)
@@ -460,9 +544,12 @@ def api(endpoint, method='GET', data=None, missing=False):
 
 
 REQUIRED_NATIVE_STEPS = (
+    'Native F12, inspect element and real website user agent',
     'Window 13 Home header and retained permissions',
     'Installed Control owner, fullscreen, live graphs and revocable viewer access',
     'Installed room capture, native layout and encrypted MCP image',
+    'Verify additional published 93 to 94 profile replacement and Settings update',
+    'Bind exact package bytes to all independently checked installed proofs',
 )
 
 
@@ -474,7 +561,26 @@ def verify_handoff(job):
                 name + ' was missing, skipped, incomplete or failed')
 
 
+def verify_source_tip(pin):
+    require(pin.get('branch') == SOURCE_BRANCH and pin.get('source') == SOURCE,
+            'Current source tip requires the reviewed branch and source pin')
+    ref = api(f'repos/{SOURCE_REPO}/git/ref/heads/{SOURCE_BRANCH}')
+    require(isinstance(ref, dict) and ref.get('ref') == 'refs/heads/' + SOURCE_BRANCH
+            and isinstance(ref.get('object'), dict) and ref['object'].get('type') == 'commit'
+            and ref['object'].get('sha') == pin['source'],
+            'Source branch advanced or changed; review a successful run of the current tip before publication')
+    return ref
+
+
+def source_bound_write(pin, operation, *args, **kwargs):
+    # Do not reuse a check from preparation or a previous asset upload. A second
+    # chat may advance the source during this run; each remote write reads it again.
+    verify_source_tip(pin)
+    return operation(*args, **kwargs)
+
+
 def source_provenance(pin):
+    tip = verify_source_tip(pin)
     base = f'repos/{SOURCE_REPO}/actions'
     run = api(f'{base}/runs/{pin["run"]}/attempts/{pin["attempt"]}')
     require(run['id'] == pin['run'] and run['run_attempt'] == pin['attempt'] and run['head_sha'] == pin['source']
@@ -488,7 +594,7 @@ def source_provenance(pin):
             and hashlib.sha256(base64.b64decode(''.join(workflow['content'].split()), validate=True)).hexdigest() == pin['workflowSha256'],
             'Source workflow bytes differ from the reviewed run')
     require(set(pin['jobs']) == required_jobs(pin), 'Scoped source gates are incomplete')
-    result = {'scope': pin['scope'], 'run': run, 'jobs': {}, 'artifacts': {}}
+    result = {'scope': pin['scope'], 'sourceTip': tip, 'run': run, 'jobs': {}, 'artifacts': {}}
     for key, expected in pin['jobs'].items():
         job = api(f'{base}/jobs/{expected["id"]}')
         require(job['id'] == expected['id'] and job['name'] == expected['name'] and job['labels'] == [expected['runner']]
@@ -611,6 +717,46 @@ def registration_diagnostics(proof):
     return observed
 
 
+def native_stop_verify(source_tree, proof):
+    # The full installed reader below already binds these raw facts to the
+    # package, source and execution. Reuse its exact cancellation reader before
+    # emitting an explicit guarantee; a stored summary boolean is not evidence.
+    path = Path(source_tree) / 'tools/mouse694-room-capture-evidence.py'
+    require(path.is_file() and not path.is_symlink(), 'Exact source native Stop reader required')
+    spec = importlib.util.spec_from_file_location('mouse694_native_stop_evidence', path)
+    require(spec is not None and spec.loader is not None, 'Source native Stop reader cannot be loaded')
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    checker = getattr(reader, 'verify_native_cancellation', None)
+    require(callable(checker), 'Source native Stop cancellation reader required')
+    raw = read(Path(proof) / 'room-capture/room-capture-native.json')
+    native = raw.get('nativeInput') if isinstance(raw, dict) else None
+    require(isinstance(native, dict), 'Raw native input proof required for Stop cancellation')
+    checker(native.get('cancellation'))
+    return True
+
+
+def native_editor_verify(source_tree, proof, pin, execution=None):
+    # Reuse the exact source's independent PNG reader. It verifies the freshly
+    # edited pixels and exact paste/send bytes, not a stored success boolean.
+    path = Path(source_tree) / 'tools/mouse694-room-capture-evidence.py'
+    require(path.is_file() and not path.is_symlink(), 'Exact source native editor reader required')
+    spec = importlib.util.spec_from_file_location('mouse694_native_editor_evidence', path)
+    require(spec is not None and spec.loader is not None, 'Source native editor reader cannot be loaded')
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    checker = getattr(reader, 'verify_editor_transfer', None)
+    require(callable(checker), 'Source native editor transfer reader required')
+    source = {'sha': pin['source'], 'runId': str(pin['run']), 'attempt': str(pin['attempt'])}
+    installed = read(Path(proof) / 'upgrades/account92/account694-upgrade.json').get('installed94')
+    require(isinstance(installed, dict), 'Verified installed editor package identity required')
+    summary = checker(Path(proof) / 'editor-transfer', installed, source, execution or source)
+    require(isinstance(summary, dict) and summary.get('nativeEditorTransferVerified') is True
+            and summary.get('fixtureOnly') is True and summary.get('physicalUserDeviceVerified') is False,
+            'Independent installed editor transfer verification required')
+    return True
+
+
 def installed_verify(source_tree, proof, package, pin, execution=None):
     source_tree, proof, package = map(lambda p: Path(p).resolve(), (source_tree, proof, package))
     args = [sys.executable, '-B', str(source_tree / 'tools/mouse694-install-acceptance.py'),
@@ -625,17 +771,20 @@ def installed_verify(source_tree, proof, package, pin, execution=None):
     # replacement, Settings update, signed-in cold launch and Keychain raw files.
     subprocess.run(args, check=True, timeout=600, env=reader_environment())
     return {'systemIcon': registration_diagnostics(proof),
+            'nativeStopCancellationVerified': native_stop_verify(source_tree, proof),
+            'nativeEditorTransferVerified': native_editor_verify(source_tree, proof, pin, execution),
             'updater': identity(proof / 'upgrades/mac92/upgrade-acceptance.json'),
-            'previous91': identity(proof / 'upgrades/mac91/upgrade-acceptance.json'),
             'previous93': identity(proof / 'upgrades/mac93/upgrade-acceptance.json'),
-            'homeControls': verify_room_swipe(proof / 'room-swipe.json', pin, execution),
+            'previous91': identity(proof / 'upgrades/mac91/upgrade-acceptance.json'),
             'previous90': identity(proof / 'upgrades/mac90/upgrade-acceptance.json'),
             'account': identity(proof / 'upgrades/account92/account694-upgrade.json'),
             'roomCapture': {'native': identity(proof / 'room-capture/room-capture-native.json'),
                             'install': identity(proof / 'room-capture/room-capture-install.json'),
                             'keychain': identity(proof / 'room-capture/room-capture-keychain.json'),
-                            'relay': identity(proof / 'room-capture/relay-image-contract.json'),
-                            'region': identity(proof / 'room-capture/room-capture-region.png')},
+                            'relay': identity(proof / 'room-capture/relay-image-contract.json')},
+            'editorTransfer': {name: identity(proof / 'editor-transfer' / ('editor-transfer-' + name + suffix))
+                               for name, suffix in (('native', '.json'), ('install', '.json'),
+                                                    ('before', '.png'), ('preview', '.png'), ('pasted', '.png'))},
             'control': {'native': identity(proof / 'control/control-native.json'),
                         'keychain': identity(proof / 'control/control-keychain.json')}}
 
@@ -650,7 +799,7 @@ def verify_prepared(output, source_tree, pin):
     package = output / 'candidates/macos' / KINDS['macos']['package']
     receipt = installed_verify(source_tree, output / 'proofs/macos', package, pin)
     auxiliary = verify_auxiliary_proofs(output / 'proofs', source_tree, pin)
-    require(manifest.get('actualInstalled') is True and manifest.get('actual92Upgrade') is True and manifest.get('actual91Upgrade') is True and manifest.get('actual90Upgrade') is True and manifest.get('actual93Upgrade') is True
+    require(manifest.get('actualInstalled') is True and manifest.get('actual93Upgrade') is True and manifest.get('actual92Upgrade') is True and manifest.get('actual91Upgrade') is True and manifest.get('actual90Upgrade') is True
             and manifest.get('roomCaptureVerified') is True and manifest.get('relayImageContractVerified') is True
             and manifest.get('actualSignedIn92Upgrade') is True and manifest.get('notarized') is False
             and manifest.get('signing') == 'ad-hoc' and manifest.get('publicChannelDownloadVerified') is False
@@ -872,7 +1021,7 @@ def read_publisher_artifact(artifact_id, purpose, output, publisher):
             and run['repository']['full_name'] == RELEASE_REPO and run['head_repository']['full_name'] == RELEASE_REPO,
             'Publisher run binding differs')
     expected_name = 'mouse94-publisher-' + purpose + '-' + str(attempt)
-    names = {'prepared': ('prepare', 'ubuntu-24.04'), 'macos': ('fresh-macos', 'macos-15'), 'windows': ('fresh-windows', 'windows-latest')}
+    names = {'prepared': ('prepare', 'ubuntu-24.04'), 'macos': ('fresh-macos', 'macos-26'), 'windows': ('fresh-windows', 'windows-latest')}
     expected_job, runner = names[purpose]
     jobs = api(f'{base}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100')['jobs']
     found = [job for job in jobs if job['name'] == expected_job]
@@ -919,7 +1068,7 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             summary = installed_verify(source_tree, directory, prepared / 'candidates' / kind / KINDS[kind]['package'], pin,
                                        {'sha': publisher, 'runId': os.environ['GITHUB_RUN_ID'],
                                         'attempt': os.environ['GITHUB_RUN_ATTEMPT']})
-            require(all(summary[key] != receipt['sourceVerified']['macos'][key] for key in ('account', 'updater', 'control', 'previous91', 'previous90', 'previous93', 'homeControls', 'roomCapture')),
+            require(all(summary[key] != receipt['sourceVerified']['macos'][key] for key in ('account', 'updater', 'control', 'previous93', 'previous91', 'previous90', 'roomCapture', 'editorTransfer')),
                     'Reused source receipts cannot substitute for fresh publisher installation')
             receipt['fresh'][kind] = {'provenance': provenance, 'summary': summary}
         subprocess.run([sys.executable, '-B', str(Path(source_tree) / 'infra/mouse-services/public-probe.py'),
@@ -964,19 +1113,19 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             checksum_files = sorted(file for file in release_dir.iterdir() if file.name != 'SHA256SUMS.txt')
             (release_dir / 'SHA256SUMS.txt').write_text(''.join(sha(file) + '  ' + file.name + '\n' for file in checksum_files))
             payload = {file.name: identity(file) for file in release_dir.iterdir()}
-            release = api(f'{base}/releases', 'POST', {'tag_name': definition['tag'], 'target_commitish': publisher,
+            release = source_bound_write(pin, api, f'{base}/releases', 'POST', {'tag_name': definition['tag'], 'target_commitish': publisher,
                           'name': f'Mouse {VERSION} — ' + ('macOS Apple Silicon' if kind == 'macos' else 'Windows x64'),
                           'body': notes, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
             receipt['releases'][kind] = {'id': release['id'], 'payload': payload, 'published': False}
             record()
             for name in payload:
-                upload_asset(release['id'], release_dir / name)
+                source_bound_write(pin, upload_asset, release['id'], release_dir / name)
             release = api(f'{base}/releases/{release["id"]}')
             verify_release(release, kind, publisher, payload, True)
         require(registry_state() == before and predecessor_state(pin) == predecessors,
                 'Official registry or predecessor release changed before activation')
         for kind, item in receipt['releases'].items():
-            release = api(f'{base}/releases/{item["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
+            release = source_bound_write(pin, api, f'{base}/releases/{item["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
             verify_release(release, kind, publisher, item['payload'], False)
             tag_ref = api(f'{base}/git/ref/tags/{KINDS[kind]["tag"]}')
             validate_release_tag(tag_ref, KINDS[kind]['tag'], publisher)
@@ -1004,22 +1153,22 @@ def publish(output, source_tree, pin, prepared_artifact, macos_artifact, windows
             expected_blobs[definition['feed']] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
             entries.append({'path': definition['feed'], 'mode': '100644', 'type': 'blob', 'content': content})
             feeds[kind] = feed
-        tree = api(f'{base}/git/trees', 'POST', {'base_tree': before['tree'], 'tree': entries})
-        commit = api(f'{base}/git/commits', 'POST', {'message': 'Publish verified Mouse94 ' + pin['scope'] + ' update feed',
+        tree = source_bound_write(pin, api, f'{base}/git/trees', 'POST', {'base_tree': before['tree'], 'tree': entries})
+        commit = source_bound_write(pin, api, f'{base}/git/commits', 'POST', {'message': 'Publish verified Mouse94 ' + pin['scope'] + ' update feed',
                                                   'tree': tree['sha'], 'parents': [before['commit']]})
         require(api(f'{base}/git/ref/heads/main')['object']['sha'] == before['commit'], 'Main lease changed before compare-and-swap')
         receipt['feedIntent'] = {'parent': before['commit'], 'commit': commit['sha'], 'blobs': expected_blobs, 'feeds': feeds}
         record()
-        api(f'{base}/git/refs/heads/main', 'PATCH', {'sha': commit['sha'], 'force': False})
+        source_bound_write(pin, api, f'{base}/git/refs/heads/main', 'PATCH', {'sha': commit['sha'], 'force': False})
         after = registry_state()
         require(after['commit'] == commit['sha'], 'Main readback differs from activated commit')
         check_registry_change(before, after, expected_blobs, pin['scope'])
         require(predecessor_state(pin) == predecessors, 'Historical release mutated')
         receipt.update({'registryAfter': after, 'channelsActivated': True, 'protectedFeedsAndPredecessorsPreserved': True,
-                        'freshPublisherInstallVerified': True, 'ownerContinuityVerified': True, 'actual92UpgradeVerified': True, 'actual91UpgradeVerified': True, 'actual90UpgradeVerified': True, 'actual93UpgradeVerified': True, 'actualSignedIn92UpgradeVerified': True,
+                        'freshPublisherInstallVerified': True, 'ownerContinuityVerified': True, 'actual93UpgradeVerified': True, 'actual92UpgradeVerified': True, 'actual91UpgradeVerified': True, 'actual90UpgradeVerified': True, 'actualSignedIn92UpgradeVerified': True,
                         'roomCaptureVerified': True, 'relayImageContractVerified': True,
-                        'nativeRegionPixelsVerified': True, 'nativeComposerFixtureVerified': True,
-                        'shellFunctionsVerified': True, 'contextContinuityVerified': True, 'permissionsEditFixtureVerified': True,
+                        'nativeStopCancellationVerified': True,
+                        'nativeEditorTransferVerified': True,
                         'macosOnlyPublication': True, 'mouseTvPreserved': True, 'physicalTVVerified': False, 'pass': True})
         record()
     except BaseException as error:
