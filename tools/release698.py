@@ -46,12 +46,34 @@ require(old['version']==pin['previous'] and old['digest']==pin['previousDigest']
 name=next(iter(files))
 tag=pin['tag']
 verify()
-run('gh','release','create',tag,*files,'--repo',repo,'--draft','--prerelease','--target',sha,'--title','Mouse Browser 6.0.98 '+pin['platform'],'--notes',pin['notes'])
-check=next(a for a in api(root+'/releases?per_page=100') if a['tag_name']==tag)
-require(check['draft'] and check['prerelease'] and check['target_commitish']==sha,'wrong draft')
+prior='3d80528eb4249296331f8b37643bb5c92be814f4'
+for attempt in range(4):
+    drafts=[r for r in api(root+'/releases?per_page=100') if r['tag_name']==tag]
+    if drafts:
+        require(len(drafts)==1,'ambiguous release')
+        check=drafts[0]
+        break
+    try:
+        check=api(root+'/releases','--method','POST','--input','-',input=json.dumps(dict(tag_name=tag,target_commitish=sha,draft=True,prerelease=True,name='Mouse Browser 6.0.98 '+pin['platform'],body=pin['notes'])).encode())
+        break
+    except subprocess.CalledProcessError:
+        if attempt==3: raise
+        time.sleep(12)
+require(check['draft'] and check['prerelease'] and check['target_commitish'] in (prior,sha) and check['body']==pin['notes'],'wrong draft')
+for attempt in range(4):
+    check=api(root+'/releases/'+str(check['id']))
+    require(check['draft'] and check['tag_name']==tag,'draft changed')
+    assets={a['name']:a['digest'] for a in check['assets']}
+    require(all(files.get(k)==v and k in files for k,v in assets.items()),'different content')
+    if assets==files: break
+    try:
+        run('gh','release','upload',tag,*(f for f in files if f not in assets),'--repo',repo)
+    except subprocess.CalledProcessError:
+        time.sleep(10)
+check=api(root+'/releases/'+str(check['id']))
 require({a['name']:a['digest'] for a in check['assets']}==files,'asset mismatch')
 verify()
-run('gh','api',root+'/releases/'+str(check['id']),'--method','PATCH','--input','-',input=json.dumps({'draft':False,'prerelease':True,'make_latest':'false'}).encode())
+run('gh','api',root+'/releases/'+str(check['id']),'--method','PATCH','--input','-',input=json.dumps({'target_commitish':sha,'draft':False,'prerelease':True,'make_latest':'false'}).encode())
 release=api(root+'/releases/tags/'+tag)
 require(not release['draft'] and release['prerelease'] and release['target_commitish']==sha,'release mismatch')
 packages={}
