@@ -21,6 +21,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/release695.py prepare
+      - run: python -m pip install playwright==1.56.0
       - name: Fresh install and restart using clean profile
         run: |
           set -euo pipefail
