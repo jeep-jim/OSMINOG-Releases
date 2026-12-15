@@ -1,22 +1,20 @@
 {
-  "source": "94a750b238b53d6042fb48ace49199984f8b9536",
-  "run": 49569853467,
-  "workflow": ".github/workflows/mouse99-mac.yml",
+  "source": "1dceb373e0ec8e01e3fc99c5fdff3831914aec4d",
+  "run": 49569688115,
+  "workflow": ".github/workflows/mouse99-windows.yml",
   "jobs": [
-    "drag",
-    "mac"
+    "windows"
   ],
-  "id": 16895058307,
-  "artifact": "mouse99-mac-arm64",
-  "digest": "sha256:13caada2df83a3bc211762404eee945617e181f74f36f0edcc27d2e68b5d894d",
+  "id": 16893922855,
+  "artifact": "mouse99-windows-x64",
+  "digest": "sha256:977e1ff03f313a9f2b941625035b7a2f85cac9e9227c84a142314c5acefd0e73",
   "files": {
-    "Mouse-Browser-6.0.99-mac-arm64.dmg": "sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532",
-    "Mouse-Browser-6.0.99-mac-arm64.zip": "sha256:282e1a225f9d4f3b5e59b3801cc57f4809b42941d3635d538d61b44f82a3b36d"
+    "Mouse-Browser-6.0.99-Windows-x64.exe": "sha256:69f34fa9b26191fded017616e1e2a4ef9eae8cbff1f397ebdaae5ee5a8c89441"
   },
-  "platform": "darwin",
+  "platform": "win32",
   "previous": "6.0.98",
-  "previousDigest": "sha256:2ecbb0532705b675196659a2800da4c21b43cbe0aeaa853440e9cd2570e36a9f",
-  "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.99-arm64",
+  "previousDigest": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.99-x64",
   "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
 }
