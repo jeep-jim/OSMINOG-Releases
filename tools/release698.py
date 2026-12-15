@@ -2,8 +2,8 @@ import base64,hashlib,json,os,subprocess,sys,zipfile,time,urllib.request
 from pathlib import Path
 def run(*args,**kw):
     return subprocess.check_output(args,**kw)
-def api(endpoint,**kw):
-    return json.loads(run('gh','api',endpoint,**kw))
+def api(endpoint,*args,**kw):
+    return json.loads(run('gh','api',endpoint,*args,**kw))
 def require(ok,msg):
     if not ok: raise RuntimeError(msg)
 def digest(path):
