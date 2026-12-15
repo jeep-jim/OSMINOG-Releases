@@ -1,20 +1,21 @@
 {
-  "source": "1dceb373e0ec8e01e3fc99c5fdff3831914aec4d",
-  "run": 49569688115,
-  "workflow": ".github/workflows/mouse99-windows.yml",
+  "source": "b9051e9e847d5d85fa15ea5f69132371620a347a",
+  "run": 49569693506,
+  "workflow": ".github/workflows/mouse99-linux.yml",
   "jobs": [
-    "windows"
+    "linux"
   ],
-  "id": 16893922855,
-  "artifact": "mouse99-windows-x64",
-  "digest": "sha256:977e1ff03f313a9f2b941625035b7a2f85cac9e9227c84a142314c5acefd0e73",
+  "id": 16896096206,
+  "artifact": "mouse99-linux-x64",
+  "digest": "sha256:267aefeacbdb2f1ea85a4503c0bbd0c9fe31a27e6d087cfec4314a9990fb335f",
   "files": {
-    "Mouse-Browser-6.0.99-Windows-x64.exe": "sha256:69f34fa9b26191fded017616e1e2a4ef9eae8cbff1f397ebdaae5ee5a8c89441"
+    "Mouse-Browser-6.0.99-Linux-x64.AppImage": "sha256:77abc7b37ef11e4564c6d1c8cdf8bf14b2b0ddb5b7e5cf37725169cd1efafb77",
+    "Mouse-Browser-6.0.99-Linux-x64.deb": "sha256:b11ae66f7ec95b8f6f5897670612e2d14f40880e0b50b188a2ec1d3a749e5674"
   },
-  "platform": "win32",
+  "platform": "linux",
   "previous": "6.0.98",
-  "previousDigest": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2",
-  "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.99-x64",
+  "previousDigest": "sha256:000ee6a128c23a1b48c2f49ca0062b61dfc7f80e8afac34639da1ff4b601548e",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.99-x64",
   "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
 }
