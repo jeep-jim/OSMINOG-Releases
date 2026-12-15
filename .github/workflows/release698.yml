@@ -1,4 +1,4 @@
-name: Mouse 6.0.98 darwin verified publication
+name: Mouse 6.0.98 win32 verified publication
 on:
   push:
     branches: [mouse/publish98-desktop]
@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: mouse98-publish-mac
+  group: mouse98-publish-windows
   cancel-in-progress: false
 jobs:
   install:
-    runs-on: macos-26
+    runs-on: windows-2025
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -24,15 +24,14 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - name: Fresh install and restart using clean profile
         run: |
-          set -euo pipefail
-          mkdir "$RUNNER_TEMP/mount"
-          hdiutil attach Mouse-Browser-6.0.98-mac-arm64.dmg -readonly -nobrowse -mountpoint "$RUNNER_TEMP/mount"
-          trap 'hdiutil detach "$RUNNER_TEMP/mount"' EXIT
-          ditto "$RUNNER_TEMP/mount/Mouse Browser.app" "$RUNNER_TEMP/Mouse Browser.app"
-          app="$RUNNER_TEMP/Mouse Browser.app"
-          codesign --verify --strict --deep "$app"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = '6.0.98'
-          python tools/start698.py "$app/Contents/MacOS/Mouse Browser"
+          $ErrorActionPreference = 'Stop'
+          $dest = Join-Path $env:RUNNER_TEMP 'Mouse98'
+          $p = Start-Process -FilePath .\Mouse-Browser-6.0.98-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
+          $exe = Join-Path $dest 'Mouse Browser.exe'
+          if (!(Test-Path $exe)) { throw 'Mouse executable missing' }
+          python tools/start698.py "$exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Startup failed' }
   publish:
     needs: install
     runs-on: ubuntu-24.04

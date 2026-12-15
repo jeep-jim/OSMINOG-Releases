@@ -1,22 +1,20 @@
 {
-  "source": "94d5f4a2c82c6b3d1189efeb981e4ecc9e3af01b",
-  "run": 49525254797,
-  "workflow": ".github/workflows/mouse98-mac.yml",
+  "source": "cfa23c9f51c1fbab3d2f159bec079b26f1f3f6ee",
+  "run": 49525260662,
+  "workflow": ".github/workflows/mouse98-windows.yml",
   "jobs": [
-    "drag",
-    "mac"
+    "windows"
   ],
-  "id": 16871257809,
-  "artifact": "mouse98-mac-arm64",
-  "digest": "sha256:91e64869faf9f2956843be69f114e3fc3e84c0eab98ac03dada0e8f71acdd42b",
+  "id": 16869749223,
+  "artifact": "mouse98-windows-x64",
+  "digest": "sha256:3a42d02528df625418023246f4fde4b4cf32f81138710bd4c4ad1943f4e1fd70",
   "files": {
-    "Mouse-Browser-6.0.98-mac-arm64.dmg": "sha256:2ecbb0532705b675196659a2800da4c21b43cbe0aeaa853440e9cd2570e36a9f",
-    "Mouse-Browser-6.0.98-mac-arm64.zip": "sha256:7f133b8bf2be4a0ec013f441fcff77b7c9a1b07fdc624d7400694606febf0ef6"
+    "Mouse-Browser-6.0.98-Windows-x64.exe": "sha256:080f1e5b7b51e998d2496ab65d8eeef7df4eebf0e247899dfb30391043de3df2"
   },
-  "platform": "darwin",
+  "platform": "win32",
   "previous": "6.0.97",
-  "previousDigest": "sha256:00ebf6f03051d3afe7cf394b35d42042ae818861e2571e22b5dc2dca6a419b36",
-  "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.98-arm64",
+  "previousDigest": "sha256:47d4e91aa50cbe22ce4e39aa60a0b1b617953b6c784bbff5c284e69dd86838d5",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.98-x64",
   "notes": "Верхний «+» открывает новое окно в фокусе и сохраняет сетку. При возврате открытое окно остаётся за комнатой до ручного размещения. Обновлены названия окон в интерфейсе Mouse."
 }
