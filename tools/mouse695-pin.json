@@ -1,0 +1,22 @@
+{
+  "source": "6f511efbbab5d18d72fe50889f694dc3c5d72633",
+  "run": 49493751996,
+  "workflow": ".github/workflows/mouse-rooms95.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16855993809,
+  "artifact": "mouse95-mac-arm64",
+  "digest": "sha256:537f59d7cd77a660b47523d0ba77822d5afb1c0c3eea2a814264273ce3f756ff",
+  "files": {
+    "Mouse-Browser-6.0.95-mac-arm64.dmg": "sha256:d6aed8153ad7bb24a9dcfaf8691e0b75e958b738843e98fdffa7955afa3748d8",
+    "Mouse-Browser-6.0.95-mac-arm64.zip": "sha256:8ed4fda0e1697378db99b4c1fc3a461d6039b62c3d62836aa2ad86a31e7fa4eb"
+  },
+  "platform": "darwin",
+  "previous": "6.0.94",
+  "previousDigest": "sha256:19ef33b071db4ed619b7cdfb45ad9eb752a8504ff16e7ca1abaf4502f8826a2e",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.95-arm64",
+  "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
+}
