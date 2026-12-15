@@ -1,22 +1,20 @@
 {
-  "source": "c8f6ee918b6e52c67558dcbeb69200fe343ee54a",
-  "run": 49495661383,
-  "workflow": ".github/workflows/mouse-rooms95.yml",
+  "source": "b15d683ce4866a4f14bfc770a13728d8729e6a3b",
+  "run": 49496684631,
+  "workflow": ".github/workflows/mouse95-windows.yml",
   "jobs": [
-    "drag",
-    "mac"
+    "windows"
   ],
-  "id": 16857304103,
-  "artifact": "mouse95-mac-arm64",
-  "digest": "sha256:3a458da606c6bacaea44ddfe2e48c282f16df4956dc69acdbe7a1afd19425a9e",
+  "id": 16857867849,
+  "artifact": "mouse95-windows-x64",
+  "digest": "sha256:432deb20ef2b362f0a130318c52a62ad4dcf4b487034dcfb90bcd022d2438062",
   "files": {
-    "Mouse-Browser-6.0.95-mac-arm64.dmg": "sha256:5752d7d5151248ee0e84e981374c50712305eecbfbfa71f1ae10a46fd34da92b",
-    "Mouse-Browser-6.0.95-mac-arm64.zip": "sha256:3ae63459784317c2a5a339caa02314ef2ba763301b719ff4328233a3e95bc82b"
+    "Mouse-Browser-6.0.95-Windows-x64.exe": "sha256:535b86b9421e29a2df1f336f34d7769ddfad9228b2273fa5597a02abe30aef09"
   },
-  "platform": "darwin",
-  "previous": "6.0.94",
-  "previousDigest": "sha256:19ef33b071db4ed619b7cdfb45ad9eb752a8504ff16e7ca1abaf4502f8826a2e",
-  "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.95-arm64",
+  "platform": "win32",
+  "previous": "6.0.90",
+  "previousDigest": "sha256:3cd4d36e31e8eb30216460fca3d3603489251e8acf683ccdd9cbbccc29aca0ed",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.95-x64",
   "notes": "Новые вкладки в классическом режиме не меняют сетку. Вкладки за комнатой отмечены пунктиром. Перетащите вкладку из норки или боковой панели на нужное окно. F12 открывает инспектор справа, F11 в инспекторе меняет размер."
 }
