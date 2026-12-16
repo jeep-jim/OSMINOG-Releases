@@ -1,0 +1,49 @@
+name: Verify clean Mouse 105 from pinned DMG
+on:
+  push:
+    branches: [mouse/verify105-release-mac]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jeep-jim/OSMINOG
+          ref: cffb0d925b0e75ed8e1ebbe838489928e45cbaaf
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: jeep-jim/OSMINOG
+          run-id: 49791601308
+          name: mouse105-mac-arm64
+      - run: echo "49f0243e328552e2ca11d39997085fe3ea768b198946a7dbfe61914ca3e05d13  Mouse-Browser-6.0.105-mac-arm64.dmg" | shasum -a 256 -c -
+      - run: python -m pip install playwright==1.56.0
+      - name: Fresh install and restart using clean profile
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/mount"
+          hdiutil attach Mouse-Browser-6.0.105-mac-arm64.dmg -readonly -nobrowse -mountpoint "$RUNNER_TEMP/mount"
+          trap 'hdiutil detach "$RUNNER_TEMP/mount"' EXIT
+          ditto "$RUNNER_TEMP/mount/Mouse Browser.app" "$RUNNER_TEMP/Mouse Browser.app"
+          app="$RUNNER_TEMP/Mouse Browser.app"
+          codesign --verify --strict --deep "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = '6.0.105'
+          python tools/start6105.py "$app/Contents/MacOS/Mouse Browser"
+
+      - name: Verify update button and installed profile from 6.0.104
+        run: |
+          set -euo pipefail
+          python3 -B tools/check105-upgrade.py
+          dmg="$PWD/Mouse-Browser-6.0.105-mac-arm64.dmg"
+          mkdir "$RUNNER_TEMP/proof104"
+          cd "$RUNNER_TEMP/proof104"
+          python3 "$GITHUB_WORKSPACE/tools/mouse699-from104-update-button.py" "$dmg" --from-version 6.0.104
+          python3 "$GITHUB_WORKSPACE/tools/mouse699-from104-upgrade.py" "$dmg" --from-version 6.0.104
+          python3 "$GITHUB_WORKSPACE/tools/mouse699-from104-upgrade-evidence.py" --directory "$PWD" --platform darwin --previous 6.0.104 --package "$dmg" --output "$PWD/upgrade-acceptance.json"
