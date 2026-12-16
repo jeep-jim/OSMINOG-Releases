@@ -1,0 +1,22 @@
+{
+  "source": "e9309b52adf960fe192e2652103779bc7459026c",
+  "run": 49791601308,
+  "workflow": ".github/workflows/mouse105-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16995698755,
+  "artifact": "mouse105-mac-arm64",
+  "digest": "sha256:6bda34e4a889c3b214bcc9ab7c6a526f4def57d6e17914c1c6bb84404e4b2f87",
+  "files": {
+    "Mouse-Browser-6.0.105-mac-arm64.dmg": "sha256:49f0243e328552e2ca11d39997085fe3ea768b198946a7dbfe61914ca3e05d13",
+    "Mouse-Browser-6.0.105-mac-arm64.zip": "sha256:af0ad4ccaf3847e9744efec28bcdde9f592655a23fd3668ec09afbcfb4cee765"
+  },
+  "platform": "darwin",
+  "previous": "6.0.104",
+  "previousDigest": "sha256:0d8abea58c4f4feb4a30dc879cceb90f04a95b0306368aaaeed82f162d0d498a",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.105-arm64",
+  "notes": "PDF: редактирование строк и кириллицы, шрифты, сетка, прокрутка страниц, перевод страницы и выделения, история изменений и сочетания клавиш."
+}
