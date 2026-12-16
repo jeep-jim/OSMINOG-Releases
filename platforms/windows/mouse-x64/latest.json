@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.106",
+  "version": "6.0.107",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.106-x64/Mouse-Browser-6.0.106-Windows-x64.exe",
-  "size": 168022591,
-  "digest": "sha256:fc7caec0c0acb2e74aa2c2b15639be19210e53570e84efcd70f7e36ade3c8bff",
-  "publishedAt": "2026-12-16T13:28:19Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.107-x64/Mouse-Browser-6.0.107-Windows-x64.exe",
+  "size": 168023141,
+  "digest": "sha256:bd449cffd8c25ecf258d815c5f423c15dc586b8025f5beece92f2434bdc9ca61",
+  "publishedAt": "2026-12-16T14:46:53Z",
   "prerelease": true,
-  "source": "3a15e1be95dd730aab82bd8daaca250dbc3e7038",
-  "sourceRun": 49805534785,
+  "source": "199e4994814018a9c3c3de270e3ab1f3d6718db7",
+  "sourceRun": 49810295720,
   "sourceAttempt": 1,
-  "publisher": "db91ea2ed140a8f91955933083fc01b14fa21697",
+  "publisher": "e92fa03efc73f44021ede253ea67c19d605eda4b",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "PDF: перевод всего документа прямо на страницах и возврат к оригиналу. В окне выделения кнопка перевода рядом с языком и крестик для закрытия."
+  "notes": "PDF — сохранение правок без Enter, редактирование кириллицы и снятие выделения"
 }
