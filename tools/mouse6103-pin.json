@@ -1,0 +1,22 @@
+{
+  "source": "e04b395e6cf4415c8b3f36f1f4e20a14a44a85db",
+  "run": 49755780127,
+  "workflow": ".github/workflows/mouse103-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16978024713,
+  "artifact": "mouse103-mac-arm64",
+  "digest": "sha256:08941ef6d3812c8d7a9998cfbde026da1914d3609b4e77b3d5ef74f204b4b973",
+  "files": {
+    "Mouse-Browser-6.0.103-mac-arm64.dmg": "sha256:8cc8e62d4eea730f2794d50742be7dfe60ba33486ab51ed7ee27eaadf45db160",
+    "Mouse-Browser-6.0.103-mac-arm64.zip": "sha256:5eedc42db7d613300ea4ea3e8bed8b4424f45c84964c6ff84e0ac6e01cb8a4b8"
+  },
+  "platform": "darwin",
+  "previous": "6.0.102",
+  "previousDigest": "sha256:4198995e419545ebce3a88726f2c69f74c84b658d8cd04e993edd23cd9dc91fc",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.103-arm64",
+  "notes": "Редактор PDF. Меняйте доступные фрагменты исходного текста, удаляйте и перемещайте отдельные изображения или заменяйте их из буфера. Открытие через систему и перетаскиванием."
+}
