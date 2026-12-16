@@ -1,0 +1,20 @@
+{
+  "source": "80290888f8e80ad8de75b14f2f3700fc8c7693ba",
+  "run": 49778324034,
+  "workflow": ".github/workflows/mouse104-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 16987353916,
+  "artifact": "mouse104-windows-x64",
+  "digest": "sha256:9421befd80c50edff545d8d3bac21bacfa151767aba72781b5ae60bb1fb20b91",
+  "files": {
+    "Mouse-Browser-6.0.104-Windows-x64.exe": "sha256:e016ae575cca454e8ee6dc2a392c3888149bb5954618f8346db3d05fed0f9ac1"
+  },
+  "platform": "win32",
+  "previous": "6.0.103",
+  "previousDigest": "sha256:28f48b3d7e804f8f1230d2fc47aa1147d2e99896d442e52cd09786f322fb2c17",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.104-x64",
+  "notes": "PDF: правка текста на странице, размер шрифта, миниатюры, изображения, перевод выделенного текста через Google, отмена и повтор. Закреплённые вкладки показывают гвоздик до наведения."
+}
