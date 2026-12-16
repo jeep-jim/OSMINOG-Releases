@@ -1,17 +1,17 @@
 {
-  "source": "9a87910f87928fca8d0cde55c8291ed48a6e6e7e",
-  "run": 49694435216,
+  "source": "b241959fb8b02be7b204229b550c8194d35b9698",
+  "run": 49696085156,
   "workflow": ".github/workflows/mouse100-mac-visual.yml",
   "jobs": [
     "drag",
     "mac"
   ],
-  "id": 16952393798,
+  "id": 16954100281,
   "artifact": "mouse100-mac-arm64",
-  "digest": "sha256:d5fbc9163efd010a79f66dfdd3abcc93cc9196e88cadf3c4ec9df67d53c97f32",
+  "digest": "sha256:d6962338d9817e6c8a8bb6f31d03bab3ec86f3da6c436a2035a4ba52005783b7",
   "files": {
-    "Mouse-Browser-6.0.100-mac-arm64.dmg": "sha256:ce7d552e2f20eda3fb4e0a74c853738b98d8795b17bbf8e5c5e027a7b75533ab",
-    "Mouse-Browser-6.0.100-mac-arm64.zip": "sha256:bc514b85e6c5b7cd6a31b1cc21a4568cb5de2c29b4ab8f9dd6dededffe6a42a5"
+    "Mouse-Browser-6.0.100-mac-arm64.dmg": "sha256:10d69072018ef3acaffe09252185e712e36cdb8c69fe75aac5e325e74da7c565",
+    "Mouse-Browser-6.0.100-mac-arm64.zip": "sha256:d80d522f3bc01b64bd094a7b36770ef14fcd2e008d2afb6e6856de6c4324bd22"
   },
   "platform": "darwin",
   "previous": "6.0.99",
