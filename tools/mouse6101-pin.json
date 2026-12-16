@@ -1,0 +1,20 @@
+{
+  "source": "d078d828d5312992cf6e6924d0906a5d62230a38",
+  "run": 49749822810,
+  "workflow": ".github/workflows/mouse101-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 16976119160,
+  "artifact": "mouse101-windows-x64",
+  "digest": "sha256:fca95738f44cdff9b3cbfbc4c756385278c82b68da496898e5e35571e33eaa7c",
+  "files": {
+    "Mouse-Browser-6.0.101-Windows-x64.exe": "sha256:69cebaeefcdbd09af60a692bdcf1c41dcc35ab5148368d72d107f53404d33f44"
+  },
+  "platform": "win32",
+  "previous": "6.0.99",
+  "previousDigest": "sha256:69f34fa9b26191fded017616e1e2a4ef9eae8cbff1f397ebdaae5ee5a8c89441",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.101-x64",
+  "notes": "13-е окно запоминает сворачивание. В «Показать мой Дом ИИ» видны управление и настройка коннектора. Для подключения нужен доступ к приложению Mouse в ChatGPT. Добавлены текстовые кнопки обновления и настройка подсказок раскладки."
+}
