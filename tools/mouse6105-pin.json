@@ -1,0 +1,20 @@
+{
+  "source": "b69e071ee6e95d832a2a7ef999c2468ef4d071b3",
+  "run": 49791615522,
+  "workflow": ".github/workflows/mouse105-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 16996916284,
+  "artifact": "mouse105-windows-x64",
+  "digest": "sha256:6174b5a7ddc61cf508acd06336f89b9d04d87bffe1021c2f3c32f535054e592d",
+  "files": {
+    "Mouse-Browser-6.0.105-Windows-x64.exe": "sha256:c07da658fbb4f2769aa9386946047a6f90a4090c9d02522dac1e48279b278f19"
+  },
+  "platform": "win32",
+  "previous": "6.0.104",
+  "previousDigest": "sha256:e016ae575cca454e8ee6dc2a392c3888149bb5954618f8346db3d05fed0f9ac1",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.105-x64",
+  "notes": "PDF: редактирование строк и кириллицы, шрифты, сетка, прокрутка страниц, перевод страницы и выделения, история изменений и сочетания клавиш."
+}
