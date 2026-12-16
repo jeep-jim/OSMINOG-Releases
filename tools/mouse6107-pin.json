@@ -1,0 +1,22 @@
+{
+  "source": "47cb723aa376428b398219ff3b044295ec192e97",
+  "run": 49811812430,
+  "workflow": ".github/workflows/mouse107-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 17007710238,
+  "artifact": "mouse107-mac-arm64",
+  "digest": "sha256:38d6bda4e35f432c9e80b49362520af83e4ae070bbdc4ee91582dd2ddaad1566",
+  "files": {
+    "Mouse-Browser-6.0.107-mac-arm64.dmg": "sha256:dd785cd98d335c034d5ded3eb81635946ec5a96db28dbe9bd55157dfafe314df",
+    "Mouse-Browser-6.0.107-mac-arm64.zip": "sha256:7e2dc795ac82ff1aaeb0e275ba40610e29771a29703752721d8fb6b3504baa60"
+  },
+  "platform": "darwin",
+  "previous": "6.0.106",
+  "previousDigest": "sha256:34c24efeec47986f80d96c794c390fba70227e7fa0906da78dc5de1d09c69330",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.107-arm64",
+  "notes": "PDF — сохранение правок без Enter, редактирование кириллицы и снятие выделения"
+}
