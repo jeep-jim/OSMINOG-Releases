@@ -1,0 +1,20 @@
+{
+  "source": "e7247106c5179d31ccb6f4c9b06795d754f9987a",
+  "run": 49753993503,
+  "workflow": ".github/workflows/mouse102-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 16976604406,
+  "artifact": "mouse102-windows-x64",
+  "digest": "sha256:941709b9c98e0fde252883f49ba189114978331582c971332516daa5c5483d47",
+  "files": {
+    "Mouse-Browser-6.0.102-Windows-x64.exe": "sha256:e3d513451bdbe1382b0eacd9f114d5dd78e1bc16a96dab3a4d9532f8de620e8f"
+  },
+  "platform": "win32",
+  "previous": "6.0.101",
+  "previousDigest": "sha256:69cebaeefcdbd09af60a692bdcf1c41dcc35ab5148368d72d107f53404d33f44",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.102-x64",
+  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
+}
