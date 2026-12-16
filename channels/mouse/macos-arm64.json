@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.100",
+  "version": "6.0.101",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.100-arm64/Mouse-Browser-6.0.100-mac-arm64.dmg",
-  "size": 186374089,
-  "digest": "sha256:10d69072018ef3acaffe09252185e712e36cdb8c69fe75aac5e325e74da7c565",
-  "publishedAt": "2026-12-16T01:59:37Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.101-arm64/Mouse-Browser-6.0.101-mac-arm64.dmg",
+  "size": 186379702,
+  "digest": "sha256:1221bbbaa9e9ee90412f5335a37085f6d3e2ffe71ec617f4dc64655146eacf1c",
+  "publishedAt": "2026-12-16T05:41:12Z",
   "prerelease": true,
-  "source": "b241959fb8b02be7b204229b550c8194d35b9698",
-  "sourceRun": 49696085156,
+  "source": "e60d30c3e30f89566bcc56c8abb9a98140ecda49",
+  "sourceRun": 49727051474,
   "sourceAttempt": 1,
-  "publisher": "bbc8b8467f70bb8978be5fa6283bf543aa0f6d55",
+  "publisher": "4a76c3950127218189f2be2ea0f1cf96752f64e2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse для Mac. В подключённом чате с разрешением на функции Mouse можно передать снимок страницы, работать с выделением и нажать на точку снимка. При доступе ко всему Дому доступны снимок дисплея, открытие Загрузок и список имён в выбранной папке. Действия требуют подтверждения на Mac."
+  "notes": "В меню RU/EN появился переключатель подсказок раскладки. Подсказка сопровождается звуком. История, закладки и загрузки закрываются повторным нажатием. Control+A снимает экран без выбора источника при наличии разрешения macOS."
 }
