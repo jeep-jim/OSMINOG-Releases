@@ -1,0 +1,22 @@
+{
+  "source": "e60d30c3e30f89566bcc56c8abb9a98140ecda49",
+  "run": 49727051474,
+  "workflow": ".github/workflows/mouse101-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16966119552,
+  "artifact": "mouse101-mac-arm64",
+  "digest": "sha256:cdf16db1513779b4cdeff586f7f11e9f9369bdeaa26198a05a6d7d3c9271f1a5",
+  "files": {
+    "Mouse-Browser-6.0.101-mac-arm64.dmg": "sha256:1221bbbaa9e9ee90412f5335a37085f6d3e2ffe71ec617f4dc64655146eacf1c",
+    "Mouse-Browser-6.0.101-mac-arm64.zip": "sha256:ec70fa19f3eaecc38ab7d4cd664bff65a5174c43f0548b195d06c40e0ee42184"
+  },
+  "platform": "darwin",
+  "previous": "6.0.100",
+  "previousDigest": "sha256:10d69072018ef3acaffe09252185e712e36cdb8c69fe75aac5e325e74da7c565",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.101-arm64",
+  "notes": "В меню RU/EN появился переключатель подсказок раскладки. Подсказка сопровождается звуком. История, закладки и загрузки закрываются повторным нажатием. Control+A снимает экран без выбора источника при наличии разрешения macOS."
+}
