@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.102",
+  "version": "6.0.103",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.102-arm64/Mouse-Browser-6.0.102-mac-arm64.dmg",
-  "size": 186380681,
-  "digest": "sha256:4198995e419545ebce3a88726f2c69f74c84b658d8cd04e993edd23cd9dc91fc",
-  "publishedAt": "2026-12-16T08:40:34Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.103-arm64/Mouse-Browser-6.0.103-mac-arm64.dmg",
+  "size": 186382739,
+  "digest": "sha256:8cc8e62d4eea730f2794d50742be7dfe60ba33486ab51ed7ee27eaadf45db160",
+  "publishedAt": "2026-12-16T09:43:57Z",
   "prerelease": true,
-  "source": "7e095c564f6a671f757f68db81808225f1034a23",
-  "sourceRun": 49753971836,
+  "source": "e04b395e6cf4415c8b3f36f1f4e20a14a44a85db",
+  "sourceRun": 49755780127,
   "sourceAttempt": 1,
-  "publisher": "cbc3bd38f2f939e8e15a8ee45fe715c0783837c1",
+  "publisher": "2bf5d7dd64b8d008c7bf5399bfeaba78fd19801c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
+  "notes": "Редактор PDF. Меняйте доступные фрагменты исходного текста, удаляйте и перемещайте отдельные изображения или заменяйте их из буфера. Открытие через систему и перетаскиванием."
 }
