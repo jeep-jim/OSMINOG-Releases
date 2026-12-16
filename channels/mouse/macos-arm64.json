@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.101",
+  "version": "6.0.102",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.101-arm64/Mouse-Browser-6.0.101-mac-arm64.dmg",
-  "size": 186379702,
-  "digest": "sha256:1221bbbaa9e9ee90412f5335a37085f6d3e2ffe71ec617f4dc64655146eacf1c",
-  "publishedAt": "2026-12-16T05:41:12Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.102-arm64/Mouse-Browser-6.0.102-mac-arm64.dmg",
+  "size": 186380681,
+  "digest": "sha256:4198995e419545ebce3a88726f2c69f74c84b658d8cd04e993edd23cd9dc91fc",
+  "publishedAt": "2026-12-16T08:40:34Z",
   "prerelease": true,
-  "source": "e60d30c3e30f89566bcc56c8abb9a98140ecda49",
-  "sourceRun": 49727051474,
+  "source": "7e095c564f6a671f757f68db81808225f1034a23",
+  "sourceRun": 49753971836,
   "sourceAttempt": 1,
-  "publisher": "4a76c3950127218189f2be2ea0f1cf96752f64e2",
+  "publisher": "cbc3bd38f2f939e8e15a8ee45fe715c0783837c1",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В меню RU/EN появился переключатель подсказок раскладки. Подсказка сопровождается звуком. История, закладки и загрузки закрываются повторным нажатием. Control+A снимает экран без выбора источника при наличии разрешения macOS."
+  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
 }
