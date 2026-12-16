@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.103",
+  "version": "6.0.104",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.103-arm64/Mouse-Browser-6.0.103-mac-arm64.dmg",
-  "size": 186382739,
-  "digest": "sha256:8cc8e62d4eea730f2794d50742be7dfe60ba33486ab51ed7ee27eaadf45db160",
-  "publishedAt": "2026-12-16T09:43:57Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.104-arm64/Mouse-Browser-6.0.104-mac-arm64.dmg",
+  "size": 185116654,
+  "digest": "sha256:0d8abea58c4f4feb4a30dc879cceb90f04a95b0306368aaaeed82f162d0d498a",
+  "publishedAt": "2026-12-16T11:00:25Z",
   "prerelease": true,
-  "source": "e04b395e6cf4415c8b3f36f1f4e20a14a44a85db",
-  "sourceRun": 49755780127,
+  "source": "4c5729c8541f94336c32413e2432c57ddbccef8d",
+  "sourceRun": 49778312197,
   "sourceAttempt": 1,
-  "publisher": "2bf5d7dd64b8d008c7bf5399bfeaba78fd19801c",
+  "publisher": "cfb7cad4a9c23bc3323c48eeea334bfa4ea7e89a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Редактор PDF. Меняйте доступные фрагменты исходного текста, удаляйте и перемещайте отдельные изображения или заменяйте их из буфера. Открытие через систему и перетаскиванием."
+  "notes": "PDF: правка текста на странице, размер шрифта, миниатюры, изображения, перевод выделенного текста через Google, отмена и повтор. Закреплённые вкладки показывают гвоздик до наведения."
 }
