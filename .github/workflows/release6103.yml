@@ -50,8 +50,8 @@ jobs:
           python - <<'PY'
           import json,subprocess,time
           for i in range(275):
-              result=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/runs/49758512446']))
-              assert result['head_sha']=='90035500511eb8d634803b1b08c91f2d07b519f5'
+              result=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/runs/49759985033']))
+              assert result['head_sha']=='2bf5d7dd64b8d008c7bf5399bfeaba78fd19801c'
               if result['status']=='completed':
                   assert result['conclusion']=='success'
                   break
