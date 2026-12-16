@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.106",
+  "version": "6.0.107",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.106-arm64/Mouse-Browser-6.0.106-mac-arm64.dmg",
-  "size": 185122909,
-  "digest": "sha256:34c24efeec47986f80d96c794c390fba70227e7fa0906da78dc5de1d09c69330",
-  "publishedAt": "2026-12-16T13:25:31Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.107-arm64/Mouse-Browser-6.0.107-mac-arm64.dmg",
+  "size": 186378926,
+  "digest": "sha256:dd785cd98d335c034d5ded3eb81635946ec5a96db28dbe9bd55157dfafe314df",
+  "publishedAt": "2026-12-16T14:40:10Z",
   "prerelease": true,
-  "source": "506b5cacf47f12b57c921de51801b6e20660d7a8",
-  "sourceRun": 49805526634,
+  "source": "47cb723aa376428b398219ff3b044295ec192e97",
+  "sourceRun": 49811812430,
   "sourceAttempt": 1,
-  "publisher": "d7f39c5bdd2a232c575a26d9887ed8525b333199",
+  "publisher": "e8ed7b0f7346acff5dd654496efcc36567d69dd6",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "PDF: перевод всего документа прямо на страницах и возврат к оригиналу. В окне выделения кнопка перевода рядом с языком и крестик для закрытия."
+  "notes": "PDF — сохранение правок без Enter, редактирование кириллицы и снятие выделения"
 }
