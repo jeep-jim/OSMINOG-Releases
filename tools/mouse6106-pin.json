@@ -1,0 +1,22 @@
+{
+  "source": "506b5cacf47f12b57c921de51801b6e20660d7a8",
+  "run": 49805526634,
+  "workflow": ".github/workflows/mouse106-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 17003069613,
+  "artifact": "mouse106-mac-arm64",
+  "digest": "sha256:f48a7aea3b4df10bd251c242999a7afc15df9f8f25e99bcfaa7b25a9a7cb5823",
+  "files": {
+    "Mouse-Browser-6.0.106-mac-arm64.dmg": "sha256:34c24efeec47986f80d96c794c390fba70227e7fa0906da78dc5de1d09c69330",
+    "Mouse-Browser-6.0.106-mac-arm64.zip": "sha256:2f79209f5738c501939e4e44c829368b40082a50ada2900e34b55a56c422119d"
+  },
+  "platform": "darwin",
+  "previous": "6.0.105",
+  "previousDigest": "sha256:49f0243e328552e2ca11d39997085fe3ea768b198946a7dbfe61914ca3e05d13",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.106-arm64",
+  "notes": "PDF: перевод всего документа прямо на страницах и возврат к оригиналу. В окне выделения кнопка перевода рядом с языком и крестик для закрытия."
+}
