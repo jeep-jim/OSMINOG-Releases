@@ -1,0 +1,20 @@
+{
+  "source": "d8e73d05d15fb9f82baa82faa5fdd7f9bad394c3",
+  "run": 49844694145,
+  "workflow": ".github/workflows/mouse108-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17021347679,
+  "artifact": "mouse108-windows-x64",
+  "digest": "sha256:e1092d108688a290b4a0c968129d25f53be4cc151095e671d52f931787c63ec7",
+  "files": {
+    "Mouse-Browser-6.0.108-Windows-x64.exe": "sha256:a5a3d4f9b4f0ac27940eece8c831320fcdbf5180ff39208f4c79f0dd20ce90d7"
+  },
+  "platform": "win32",
+  "previous": "6.0.107",
+  "previousDigest": "sha256:bd449cffd8c25ecf258d815c5f423c15dc586b8025f5beece92f2434bdc9ca61",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.108-x64",
+  "notes": "PDF — исправлено применение правок в строках с разными наборами символов, перетаскивание документов и отступы в окне перевода."
+}
