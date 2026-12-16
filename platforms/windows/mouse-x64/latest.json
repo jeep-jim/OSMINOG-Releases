@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.102",
+  "version": "6.0.103",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.102-x64/Mouse-Browser-6.0.102-Windows-x64.exe",
-  "size": 168012574,
-  "digest": "sha256:e3d513451bdbe1382b0eacd9f114d5dd78e1bc16a96dab3a4d9532f8de620e8f",
-  "publishedAt": "2026-12-16T08:37:18Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.103-x64/Mouse-Browser-6.0.103-Windows-x64.exe",
+  "size": 168015668,
+  "digest": "sha256:28f48b3d7e804f8f1230d2fc47aa1147d2e99896d442e52cd09786f322fb2c17",
+  "publishedAt": "2026-12-16T09:46:34Z",
   "prerelease": true,
-  "source": "e7247106c5179d31ccb6f4c9b06795d754f9987a",
-  "sourceRun": 49753993503,
+  "source": "21fe8e97e1ad1726b39396aaff6a1a10d0c681c0",
+  "sourceRun": 49755962897,
   "sourceAttempt": 1,
-  "publisher": "98e23260d08ec7271801b79c63467abe7dad8329",
+  "publisher": "83244030da0fe57ebbb82fb818e1c6b504d289a0",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
+  "notes": "Редактор PDF. Меняйте доступные фрагменты исходного текста, удаляйте и перемещайте отдельные изображения или заменяйте их из буфера. Открытие через систему и перетаскиванием."
 }
