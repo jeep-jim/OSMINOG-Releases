@@ -1,0 +1,22 @@
+{
+  "source": "9a87910f87928fca8d0cde55c8291ed48a6e6e7e",
+  "run": 49694435216,
+  "workflow": ".github/workflows/mouse100-mac-visual.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16952393798,
+  "artifact": "mouse100-mac-arm64",
+  "digest": "sha256:d5fbc9163efd010a79f66dfdd3abcc93cc9196e88cadf3c4ec9df67d53c97f32",
+  "files": {
+    "Mouse-Browser-6.0.100-mac-arm64.dmg": "sha256:ce7d552e2f20eda3fb4e0a74c853738b98d8795b17bbf8e5c5e027a7b75533ab",
+    "Mouse-Browser-6.0.100-mac-arm64.zip": "sha256:bc514b85e6c5b7cd6a31b1cc21a4568cb5de2c29b4ab8f9dd6dededffe6a42a5"
+  },
+  "platform": "darwin",
+  "previous": "6.0.99",
+  "previousDigest": "sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.100-arm64",
+  "notes": "Mouse для Mac. В подключённом чате с разрешением на функции Mouse можно передать снимок страницы, работать с выделением и нажать на точку снимка. При доступе ко всему Дому доступны снимок дисплея, открытие Загрузок и список имён в выбранной папке. Действия требуют подтверждения на Mac."
+}
