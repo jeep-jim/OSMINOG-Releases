@@ -1,0 +1,68 @@
+name: Mouse 6.0.104 darwin verified publication
+on:
+  push:
+    branches: [mouse/publish104-mac]
+    paths: ['tools/mouse6104-pin.json','.github/workflows/release6104.yml','tools/release6104.py','tools/start6104.py']
+permissions:
+  contents: read
+concurrency:
+  group: mouse104-publish-mac
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify source, jobs and immutable package bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6104.py prepare
+      - name: Check successful clean installation of this exact DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/'+path]))
+          import time
+          candidates={49778930765:'f0fef79f63b1ac1751f2f4a30b4e1ee57fe43dcb',49779245855:'8c7d842d575e6eafadd99eeebf9b827abd3a2657'}
+          for attempt in range(240):
+              for rid,head in candidates.items():
+                  run=api('actions/runs/'+str(rid))
+                  assert run['head_sha']==head
+                  if run['conclusion']=='failure' and any(step.get('conclusion')=='failure' for job in api('actions/runs/'+str(rid)+'/jobs')['jobs'] for step in job.get('steps',[])): raise RuntimeError('verification failed')
+                  if run['conclusion']=='success': break
+              else:
+                  time.sleep(30)
+                  continue
+              break
+          else: raise RuntimeError('no completed Mac verification')
+          assert run['event']=='push' and run['head_sha']==head and run['conclusion']=='success' and 1<=run['run_attempt']<=5
+          assert run['path']=='.github/workflows/verify104-dmg.yml'
+          jobs=api('actions/runs/'+str(rid)+'/jobs')['jobs']
+          assert len(jobs)==1 and jobs[0]['name']=='verify' and jobs[0]['conclusion']=='success'
+          assert any(s['name']=='Fresh install and restart using clean profile' and s['conclusion']=='success' for s in jobs[0]['steps'])
+          assert any(s['name']=='Verify update button and installed profile from 6.0.103' and s['conclusion']=='success' for s in jobs[0]['steps'])
+          pin=json.load(open('tools/mouse6104-pin.json'))
+          assert pin['run']==49778312197 and pin['files']['Mouse-Browser-6.0.104-mac-arm64.dmg']=='sha256:0d8abea58c4f4feb4a30dc879cceb90f04a95b0306368aaaeed82f162d0d498a'
+          PY
+  publish:
+    needs: install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Publish checked assets, verify download bytes and update the selected channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6104.py publish

@@ -1,0 +1,22 @@
+{
+  "source": "4c5729c8541f94336c32413e2432c57ddbccef8d",
+  "run": 49778312197,
+  "workflow": ".github/workflows/mouse104-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16987358543,
+  "artifact": "mouse104-mac-arm64",
+  "digest": "sha256:c853a62d1ae2f6ed164a31d714f4ed9b67e67d84568d1788742cb151393c913d",
+  "files": {
+    "Mouse-Browser-6.0.104-mac-arm64.dmg": "sha256:0d8abea58c4f4feb4a30dc879cceb90f04a95b0306368aaaeed82f162d0d498a",
+    "Mouse-Browser-6.0.104-mac-arm64.zip": "sha256:c2d24fd421efdcb25f9afc3e6f6217c902dbac9ea541757466c6f0f4816830b7"
+  },
+  "platform": "darwin",
+  "previous": "6.0.103",
+  "previousDigest": "sha256:8cc8e62d4eea730f2794d50742be7dfe60ba33486ab51ed7ee27eaadf45db160",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.104-arm64",
+  "notes": "PDF: правка текста на странице, размер шрифта, миниатюры, изображения, перевод выделенного текста через Google, отмена и повтор. Закреплённые вкладки показывают гвоздик до наведения."
+}
