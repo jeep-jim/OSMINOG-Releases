@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.107",
+  "version": "6.0.108",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.107-x64/Mouse-Browser-6.0.107-Windows-x64.exe",
-  "size": 168023141,
-  "digest": "sha256:bd449cffd8c25ecf258d815c5f423c15dc586b8025f5beece92f2434bdc9ca61",
-  "publishedAt": "2026-12-16T14:46:53Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.108-x64/Mouse-Browser-6.0.108-Windows-x64.exe",
+  "size": 168027230,
+  "digest": "sha256:a5a3d4f9b4f0ac27940eece8c831320fcdbf5180ff39208f4c79f0dd20ce90d7",
+  "publishedAt": "2026-12-16T16:44:23Z",
   "prerelease": true,
-  "source": "199e4994814018a9c3c3de270e3ab1f3d6718db7",
-  "sourceRun": 49810295720,
+  "source": "d8e73d05d15fb9f82baa82faa5fdd7f9bad394c3",
+  "sourceRun": 49844694145,
   "sourceAttempt": 1,
-  "publisher": "e92fa03efc73f44021ede253ea67c19d605eda4b",
+  "publisher": "474e4d8629813ec2090d8f10620bca48f7b38981",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "PDF — сохранение правок без Enter, редактирование кириллицы и снятие выделения"
+  "notes": "PDF — исправлено применение правок в строках с разными наборами символов, перетаскивание документов и отступы в окне перевода."
 }
