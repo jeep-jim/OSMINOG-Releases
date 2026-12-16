@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.101",
+  "version": "6.0.102",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.101-x64/Mouse-Browser-6.0.101-Windows-x64.exe",
-  "size": 168012663,
-  "digest": "sha256:69cebaeefcdbd09af60a692bdcf1c41dcc35ab5148368d72d107f53404d33f44",
-  "publishedAt": "2026-12-16T08:12:47Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.102-x64/Mouse-Browser-6.0.102-Windows-x64.exe",
+  "size": 168012574,
+  "digest": "sha256:e3d513451bdbe1382b0eacd9f114d5dd78e1bc16a96dab3a4d9532f8de620e8f",
+  "publishedAt": "2026-12-16T08:37:18Z",
   "prerelease": true,
-  "source": "d078d828d5312992cf6e6924d0906a5d62230a38",
-  "sourceRun": 49749822810,
+  "source": "e7247106c5179d31ccb6f4c9b06795d754f9987a",
+  "sourceRun": 49753993503,
   "sourceAttempt": 1,
-  "publisher": "c43ff1f6c025e913068b3da28e4ece7f6255b370",
+  "publisher": "98e23260d08ec7271801b79c63467abe7dad8329",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "13-е окно запоминает сворачивание. В «Показать мой Дом ИИ» видны управление и настройка коннектора. Для подключения нужен доступ к приложению Mouse в ChatGPT. Добавлены текстовые кнопки обновления и настройка подсказок раскладки."
+  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
 }
