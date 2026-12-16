@@ -1,0 +1,21 @@
+{
+  "source": "4710122b471b5d062f61b746fef21585db3bc062",
+  "run": 49846041313,
+  "workflow": ".github/workflows/mouse108-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17022643445,
+  "artifact": "mouse108-mac-arm64",
+  "digest": "sha256:2206c65edd3357e78a2f32fee17edf4635d8060d575ea38ee873fbd4583ff5c2",
+  "files": {
+    "Mouse-Browser-6.0.108-mac-arm64.dmg": "sha256:2a8801136f6641f5563965ef4cf5055a2469cbf2b6815bf15bb80a17cfebca7d",
+    "Mouse-Browser-6.0.108-mac-arm64.zip": "sha256:c04556fe799e0461a26281497d7ad3c26f4eadd7bed12582cd772fcae4aed659"
+  },
+  "platform": "darwin",
+  "previous": "6.0.107",
+  "previousDigest": "sha256:dd785cd98d335c034d5ded3eb81635946ec5a96db28dbe9bd55157dfafe314df",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.108-arm64",
+  "notes": "PDF — исправлено применение правок в строках с разными наборами символов, перетаскивание документов и отступы в окне перевода."
+}
