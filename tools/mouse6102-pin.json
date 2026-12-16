@@ -1,0 +1,22 @@
+{
+  "source": "7e095c564f6a671f757f68db81808225f1034a23",
+  "run": 49753971836,
+  "workflow": ".github/workflows/mouse102-mac.yml",
+  "jobs": [
+    "drag",
+    "mac"
+  ],
+  "id": 16978505838,
+  "artifact": "mouse102-mac-arm64",
+  "digest": "sha256:bd457eb72c4ab88191ad10d17e0956aaf8a9351079c90bec59b6345b12e2f24d",
+  "files": {
+    "Mouse-Browser-6.0.102-mac-arm64.dmg": "sha256:4198995e419545ebce3a88726f2c69f74c84b658d8cd04e993edd23cd9dc91fc",
+    "Mouse-Browser-6.0.102-mac-arm64.zip": "sha256:84e97ed6c2bc724622a85d413c02d3633906f1573215ffa7a18211c00e6a68d5"
+  },
+  "platform": "darwin",
+  "previous": "6.0.101",
+  "previousDigest": "sha256:1221bbbaa9e9ee90412f5335a37085f6d3e2ffe71ec617f4dc64655146eacf1c",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.102-arm64",
+  "notes": "Переключатель подсказок слева от подписи. Исправлено распознавание фраз в неверной раскладке при Caps Lock. Убраны поля ручной настройки адреса в 13-м окне. Для управления из ChatGPT нужен подключённый плагин Mouse."
+}
