@@ -1,0 +1,64 @@
+name: Mouse 6.0.106 win32 verified publication
+on:
+  push:
+    branches: [mouse/publish106-windows]
+    paths: ['tools/mouse6106-pin.json','.github/workflows/release6106.yml','tools/release6106.py','tools/start6106.py']
+permissions:
+  contents: read
+concurrency:
+  group: mouse106-publish-windows
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify source, jobs and immutable package bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6106.py prepare
+      - run: python -m pip install playwright==1.56.0
+      - name: Fresh install and restart using clean profile
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = Join-Path $env:RUNNER_TEMP 'Mouse106'
+          $p = Start-Process -FilePath .\Mouse-Browser-6.0.106-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
+          $exe = Join-Path $dest 'Mouse Browser.exe'
+          if (!(Test-Path $exe)) { throw 'Mouse executable missing' }
+          python tools/start6106.py "$exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Startup failed' }
+  publish:
+    needs: install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Require successful verified Mac publication first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,time
+          for i in range(275):
+              result=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/runs/49806249307']))
+              assert result['head_sha']=='d7f39c5bdd2a232c575a26d9887ed8525b333199'
+              if result['status']=='completed':
+                  assert result['conclusion']=='success'
+                  break
+              time.sleep(30)
+          else: raise RuntimeError('Mac not released')
+          PY
+      - name: Publish checked assets, verify download bytes and update the selected channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6106.py publish

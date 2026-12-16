@@ -1,0 +1,20 @@
+{
+  "source": "3a15e1be95dd730aab82bd8daaca250dbc3e7038",
+  "run": 49805534785,
+  "workflow": ".github/workflows/mouse106-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17003753003,
+  "artifact": "mouse106-windows-x64",
+  "digest": "sha256:6ce484d8636f7b04ef87c28e8dba5d89c6aad102b9082fe3bf96de08611db831",
+  "files": {
+    "Mouse-Browser-6.0.106-Windows-x64.exe": "sha256:fc7caec0c0acb2e74aa2c2b15639be19210e53570e84efcd70f7e36ade3c8bff"
+  },
+  "platform": "win32",
+  "previous": "6.0.105",
+  "previousDigest": "sha256:c07da658fbb4f2769aa9386946047a6f90a4090c9d02522dac1e48279b278f19",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.106-x64",
+  "notes": "PDF: перевод всего документа прямо на страницах и возврат к оригиналу. В окне выделения кнопка перевода рядом с языком и крестик для закрытия."
+}
