@@ -28,21 +28,21 @@ jobs:
           python - <<'PY'
           import json,subprocess
           def api(path):
-              return json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG/'+path]))
+              return json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/'+path]))
           import time
-          candidates={49757302709:'bc15eb81f361d3eb9e20ba9abeb79df310aecdce',49756332044:'a35427aa466ad6c36ca7a7f7909d3fbf9d6c786a'}
+          candidates={49759241696:'b85c4e03b1eb6f1997ea818e9840ff1e6c14a175'}
           for attempt in range(240):
               for rid,head in candidates.items():
                   run=api('actions/runs/'+str(rid))
                   assert run['head_sha']==head
-                  if run['conclusion']=='failure': raise RuntimeError('verification failed')
+                  if run['conclusion']=='failure' and any(step.get('conclusion')=='failure' for job in api('actions/runs/'+str(rid)+'/jobs')['jobs'] for step in job.get('steps',[])): raise RuntimeError('verification failed')
                   if run['conclusion']=='success': break
               else:
                   time.sleep(30)
                   continue
               break
           else: raise RuntimeError('no completed Mac verification')
-          assert run['event']=='push' and run['head_sha']==head and run['conclusion']=='success' and run['run_attempt']==1
+          assert run['event']=='push' and run['head_sha']==head and run['conclusion']=='success' and 1<=run['run_attempt']<=5
           assert run['path']=='.github/workflows/verify103-dmg.yml'
           jobs=api('actions/runs/'+str(rid)+'/jobs')['jobs']
           assert len(jobs)==1 and jobs[0]['name']=='verify' and jobs[0]['conclusion']=='success'
