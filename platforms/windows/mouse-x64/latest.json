@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.104",
+  "version": "6.0.105",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.104-x64/Mouse-Browser-6.0.104-Windows-x64.exe",
-  "size": 168017559,
-  "digest": "sha256:e016ae575cca454e8ee6dc2a392c3888149bb5954618f8346db3d05fed0f9ac1",
-  "publishedAt": "2026-12-16T11:03:26Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.105-x64/Mouse-Browser-6.0.105-Windows-x64.exe",
+  "size": 168021090,
+  "digest": "sha256:c07da658fbb4f2769aa9386946047a6f90a4090c9d02522dac1e48279b278f19",
+  "publishedAt": "2026-12-16T12:16:11Z",
   "prerelease": true,
-  "source": "80290888f8e80ad8de75b14f2f3700fc8c7693ba",
-  "sourceRun": 49778324034,
+  "source": "b69e071ee6e95d832a2a7ef999c2468ef4d071b3",
+  "sourceRun": 49791615522,
   "sourceAttempt": 1,
-  "publisher": "c3da51d8a0037e768724e78f3763d7873fee2b0b",
+  "publisher": "ad3f70ca044e4ff6292717e64096ae6ed7b9ad93",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "PDF: правка текста на странице, размер шрифта, миниатюры, изображения, перевод выделенного текста через Google, отмена и повтор. Закреплённые вкладки показывают гвоздик до наведения."
+  "notes": "PDF: редактирование строк и кириллицы, шрифты, сетка, прокрутка страниц, перевод страницы и выделения, история изменений и сочетания клавиш."
 }
