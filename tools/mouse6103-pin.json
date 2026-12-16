@@ -1,0 +1,20 @@
+{
+  "source": "21fe8e97e1ad1726b39396aaff6a1a10d0c681c0",
+  "run": 49755962897,
+  "workflow": ".github/workflows/mouse103-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 16978965992,
+  "artifact": "mouse103-windows-x64",
+  "digest": "sha256:b1c0e2268c211fb857e8291aed6353b2f5f110f02780cdbf29ebbb9293ad71f3",
+  "files": {
+    "Mouse-Browser-6.0.103-Windows-x64.exe": "sha256:28f48b3d7e804f8f1230d2fc47aa1147d2e99896d442e52cd09786f322fb2c17"
+  },
+  "platform": "win32",
+  "previous": "6.0.102",
+  "previousDigest": "sha256:e3d513451bdbe1382b0eacd9f114d5dd78e1bc16a96dab3a4d9532f8de620e8f",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.103-x64",
+  "notes": "Редактор PDF. Меняйте доступные фрагменты исходного текста, удаляйте и перемещайте отдельные изображения или заменяйте их из буфера. Открытие через систему и перетаскиванием."
+}
