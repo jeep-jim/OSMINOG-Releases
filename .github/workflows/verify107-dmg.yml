@@ -1,13 +1,13 @@
 name: Verify clean Mouse 107 from pinned DMG
 on:
   push:
-    branches: [mouse/verify107-release-mac]
+    branches: [mouse/verify107-release-mac26]
 permissions:
   contents: read
   actions: read
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
