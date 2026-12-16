@@ -1,0 +1,20 @@
+{
+  "source": "199e4994814018a9c3c3de270e3ab1f3d6718db7",
+  "run": 49810295720,
+  "workflow": ".github/workflows/mouse107-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17006332760,
+  "artifact": "mouse107-windows-x64",
+  "digest": "sha256:9f85252efdc851153f4f76e1ca91946ab9fa3a6b4d53dce5c5e6e4452e362b76",
+  "files": {
+    "Mouse-Browser-6.0.107-Windows-x64.exe": "sha256:bd449cffd8c25ecf258d815c5f423c15dc586b8025f5beece92f2434bdc9ca61"
+  },
+  "platform": "win32",
+  "previous": "6.0.106",
+  "previousDigest": "sha256:fc7caec0c0acb2e74aa2c2b15639be19210e53570e84efcd70f7e36ade3c8bff",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.107-x64",
+  "notes": "PDF — сохранение правок без Enter, редактирование кириллицы и снятие выделения"
+}
