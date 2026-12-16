@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.99",
+  "version": "6.0.100",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.99-arm64/Mouse-Browser-6.0.99-mac-arm64.dmg",
-  "size": 186375199,
-  "digest": "sha256:3081e8036da6457fdbc41ebb96cdc28ac22faec04dcef8e382135babb8458532",
-  "publishedAt": "2026-12-15T15:53:07Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.100-arm64/Mouse-Browser-6.0.100-mac-arm64.dmg",
+  "size": 186374089,
+  "digest": "sha256:10d69072018ef3acaffe09252185e712e36cdb8c69fe75aac5e325e74da7c565",
+  "publishedAt": "2026-12-16T01:59:37Z",
   "prerelease": true,
-  "source": "94a750b238b53d6042fb48ace49199984f8b9536",
-  "sourceRun": 49569853467,
+  "source": "b241959fb8b02be7b204229b550c8194d35b9698",
+  "sourceRun": 49696085156,
   "sourceAttempt": 1,
-  "publisher": "40d24428806687d098872495bbeae6b291075056",
+  "publisher": "bbc8b8467f70bb8978be5fa6283bf543aa0f6d55",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
+  "notes": "Mouse для Mac. В подключённом чате с разрешением на функции Mouse можно передать снимок страницы, работать с выделением и нажать на точку снимка. При доступе ко всему Дому доступны снимок дисплея, открытие Загрузок и список имён в выбранной папке. Действия требуют подтверждения на Mac."
 }
