@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.99",
+  "version": "6.0.101",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.99-x64/Mouse-Browser-6.0.99-Windows-x64.exe",
-  "size": 168008520,
-  "digest": "sha256:69f34fa9b26191fded017616e1e2a4ef9eae8cbff1f397ebdaae5ee5a8c89441",
-  "publishedAt": "2026-12-15T15:55:32Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.101-x64/Mouse-Browser-6.0.101-Windows-x64.exe",
+  "size": 168012663,
+  "digest": "sha256:69cebaeefcdbd09af60a692bdcf1c41dcc35ab5148368d72d107f53404d33f44",
+  "publishedAt": "2026-12-16T08:12:47Z",
   "prerelease": true,
-  "source": "1dceb373e0ec8e01e3fc99c5fdff3831914aec4d",
-  "sourceRun": 49569688115,
+  "source": "d078d828d5312992cf6e6924d0906a5d62230a38",
+  "sourceRun": 49749822810,
   "sourceAttempt": 1,
-  "publisher": "3c63b1e0d9c5eae6f18505df86a0b30598eb1bd0",
+  "publisher": "c43ff1f6c025e913068b3da28e4ece7f6255b370",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Удалён блок автоответов и выбор мессенджера. Для отправки по команде достаточно назвать чат и сообщение в 13-м окне в пределах разрешённого доступа."
+  "notes": "13-е окно запоминает сворачивание. В «Показать мой Дом ИИ» видны управление и настройка коннектора. Для подключения нужен доступ к приложению Mouse в ChatGPT. Добавлены текстовые кнопки обновления и настройка подсказок раскладки."
 }
