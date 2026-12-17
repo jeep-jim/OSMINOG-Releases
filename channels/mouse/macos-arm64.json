@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.110",
+  "version": "6.0.111",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.110-arm64/Mouse-Browser-6.0.110-mac-arm64.dmg",
-  "size": 186430745,
-  "digest": "sha256:e15134c034ace02a55d25f5099f9b73cb79b9de31b65583b58dbc2b41dcafbbe",
-  "publishedAt": "2026-12-17T04:49:23Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.111-arm64/Mouse-Browser-6.0.111-mac-arm64.dmg",
+  "size": 186437151,
+  "digest": "sha256:242ef515d8c4b2c75d5089c1486161922ea91603dbba377b8fe6a80d1caa8421",
+  "publishedAt": "2026-12-17T05:57:24Z",
   "prerelease": true,
-  "source": "66c83600f6a1e03c9ef022076602e358c21b5763",
-  "sourceRun": 49977567627,
+  "source": "c0210afd7c78c8c7cee0e1aeda21cdd5223adef7",
+  "sourceRun": 49986855334,
   "sourceAttempt": 1,
-  "publisher": "d17d1abd3d612aeb1d85098bc68cf505f7e638a7",
+  "publisher": "6b58ff42c8e530661b45deed7eec8cfdbdf34fd1",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse Office — создание, правка и перевод DOCX, XLSX и PPTX, векторные фигуры и показ слайдов. В PDF сохраняется направление линии при изменении длины."
+  "notes": "Вставка изображений из буфера в Word и Excel, заливка фона в PDF и офисных документах, компактная панель и название файла вверху."
 }
