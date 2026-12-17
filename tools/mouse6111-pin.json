@@ -1,0 +1,21 @@
+{
+  "source": "1eb1a2bf4f42b77e80b19636679d203b0f60b416",
+  "run": 49986856911,
+  "workflow": ".github/workflows/mouse111-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17085202322,
+  "artifact": "mouse111-windows-x64",
+  "digest": "sha256:003a45bbe4f08320a0fabad3eeb72a8fa89ba7983c3062aab72801ab13852b1f",
+  "files": {
+    "Mouse-Browser-6.0.111-Windows-x64.exe": "sha256:c371666d1e4426d1930887a59eab66342468e5edaf8351c4210cb71e2abcece0"
+  },
+  "platform": "win32",
+  "previous": "6.0.110",
+  "previousDigest": "sha256:d19b02b9157c938a76335db03c87c8285fc12f065f5fe8d0adba4b77f6db57cd",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.111-x64",
+  "notes": "Вставка изображений из буфера в Word и Excel, заливка фона в PDF и офисных документах, компактная панель и название файла вверху.",
+  "officeRun": 49986856751
+}
