@@ -1,0 +1,22 @@
+{
+  "source": "c0210afd7c78c8c7cee0e1aeda21cdd5223adef7",
+  "run": 49986855334,
+  "workflow": ".github/workflows/mouse111-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17084748044,
+  "artifact": "mouse111-mac-arm64",
+  "digest": "sha256:64327582d02418a853ede07f75d4c7e75a1eae4480696ce6e8a759b75326cb8d",
+  "files": {
+    "Mouse-Browser-6.0.111-mac-arm64.dmg": "sha256:242ef515d8c4b2c75d5089c1486161922ea91603dbba377b8fe6a80d1caa8421",
+    "Mouse-Browser-6.0.111-mac-arm64.zip": "sha256:d05334d517c385b82c6e2ad885af73f08ba29f24288e63a9a6a00dfb4e448465"
+  },
+  "platform": "darwin",
+  "previous": "6.0.110",
+  "previousDigest": "sha256:e15134c034ace02a55d25f5099f9b73cb79b9de31b65583b58dbc2b41dcafbbe",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.111-arm64",
+  "notes": "Вставка изображений из буфера в Word и Excel, заливка фона в PDF и офисных документах, компактная панель и название файла вверху.",
+  "officeRun": 49986854320
+}

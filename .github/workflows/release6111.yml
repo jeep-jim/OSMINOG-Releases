@@ -1,0 +1,49 @@
+name: Mouse 6.0.111 darwin verified publication
+on:
+  push:
+    branches: [mouse/publish111-mac]
+    paths: ['tools/mouse6111-pin.json','.github/workflows/release6111.yml','tools/release6111.py','tools/start6111.py']
+permissions:
+  contents: read
+concurrency:
+  group: mouse111-publish-mac
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify source, jobs and immutable package bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6111.py prepare
+      - name: Check fresh install, restart and upgrade on the packaged DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          jobs=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG/actions/runs/49986855334/jobs']))['jobs']
+          assert len(jobs)==1 and jobs[0]['conclusion']=='success'
+          for name in ['Verify mounted Mac package','Fresh install and restart using clean profile','Verify update button and installed profile from 6.0.110']:
+              assert any(s['name']==name and s['conclusion']=='success' for s in jobs[0]['steps'])
+          PY
+  publish:
+    needs: install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Publish checked assets, verify download bytes and update the selected channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release6111.py publish
