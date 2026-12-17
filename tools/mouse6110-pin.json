@@ -1,0 +1,21 @@
+{
+  "source": "dbfae2e1bd63a11948679a34288b6f1581ab9341",
+  "run": 49977565406,
+  "workflow": ".github/workflows/mouse110-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17080554397,
+  "artifact": "mouse110-windows-x64",
+  "digest": "sha256:7b5c83780956ff12e0e212c7765b6b40ecf057514a9df763c4723f93fa97b969",
+  "files": {
+    "Mouse-Browser-6.0.110-Windows-x64.exe": "sha256:d19b02b9157c938a76335db03c87c8285fc12f065f5fe8d0adba4b77f6db57cd"
+  },
+  "platform": "win32",
+  "previous": "6.0.109",
+  "previousDigest": "sha256:94d242771c604f9f8723716cff4ac1fc820211c8f6d4eae3aaac62dd0d561052",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.110-x64",
+  "notes": "Mouse Office — создание, правка и перевод DOCX, XLSX и PPTX, векторные фигуры и показ слайдов. В PDF сохраняется направление линии при изменении длины.",
+  "officeRun": 49977565415
+}
