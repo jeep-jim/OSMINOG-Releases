@@ -1,0 +1,20 @@
+{
+  "source": "ae128ebadb949444061ad8932cc1dfeb073fe7c6",
+  "run": 49966278874,
+  "workflow": ".github/workflows/mouse109-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17076681080,
+  "artifact": "mouse109-windows-x64",
+  "digest": "sha256:f4e7fff99432c95a728899cfb9fead8f161c123ce41b6c02178f5bec4f4b4156",
+  "files": {
+    "Mouse-Browser-6.0.109-Windows-x64.exe": "sha256:94d242771c604f9f8723716cff4ac1fc820211c8f6d4eae3aaac62dd0d561052"
+  },
+  "platform": "win32",
+  "previous": "6.0.108",
+  "previousDigest": "sha256:a5a3d4f9b4f0ac27940eece8c831320fcdbf5180ff39208f4c79f0dd20ce90d7",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.109-x64",
+  "notes": "PDF — печать с выбором принтера, компактные кнопки, выделение групп, изменение линий, размера, кадрирования и порядка изображений."
+}
