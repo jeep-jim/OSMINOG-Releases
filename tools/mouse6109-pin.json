@@ -1,0 +1,21 @@
+{
+  "source": "2cea5ff0f26abd63c19272fe2c370851f1194884",
+  "run": 49966275787,
+  "workflow": ".github/workflows/mouse109-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17076996547,
+  "artifact": "mouse109-mac-arm64",
+  "digest": "sha256:e603e9d35b23679d9f5193671e3e427b671aa0ba653592014ac3cc22765e8d60",
+  "files": {
+    "Mouse-Browser-6.0.109-mac-arm64.dmg": "sha256:135c98273d1eb9c37b20e591b8ef55eec1c723ec3cc9d948ce262054c60c2b6e",
+    "Mouse-Browser-6.0.109-mac-arm64.zip": "sha256:ca7d2d9caf5712808cb4e1e7c953350dc2ab52f764334ec8ed1f958e085985f4"
+  },
+  "platform": "darwin",
+  "previous": "6.0.108",
+  "previousDigest": "sha256:2a8801136f6641f5563965ef4cf5055a2469cbf2b6815bf15bb80a17cfebca7d",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.109-arm64",
+  "notes": "PDF — печать с выбором принтера, компактные кнопки, выделение групп, изменение линий, размера, кадрирования и порядка изображений."
+}
