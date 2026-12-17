@@ -1,0 +1,22 @@
+{
+  "source": "66c83600f6a1e03c9ef022076602e358c21b5763",
+  "run": 49977567627,
+  "workflow": ".github/workflows/mouse110-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17080968513,
+  "artifact": "mouse110-mac-arm64",
+  "digest": "sha256:3049963709effbb8328b2ca2ba08f9e1ed39cfa9c840094e18d1d41273884e08",
+  "files": {
+    "Mouse-Browser-6.0.110-mac-arm64.dmg": "sha256:e15134c034ace02a55d25f5099f9b73cb79b9de31b65583b58dbc2b41dcafbbe",
+    "Mouse-Browser-6.0.110-mac-arm64.zip": "sha256:951e6ed63d7823f8382c23a2b34afdc62c974851f96037de0a81eac6f9e4bfd8"
+  },
+  "platform": "darwin",
+  "previous": "6.0.109",
+  "previousDigest": "sha256:135c98273d1eb9c37b20e591b8ef55eec1c723ec3cc9d948ce262054c60c2b6e",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.110-arm64",
+  "notes": "Mouse Office — создание, правка и перевод DOCX, XLSX и PPTX, векторные фигуры и показ слайдов. В PDF сохраняется направление линии при изменении длины.",
+  "officeRun": 49977567634
+}
