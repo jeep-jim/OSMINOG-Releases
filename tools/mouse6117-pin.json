@@ -1,24 +1,24 @@
 {
-  "source": "8b1493b7fc8bb6fdf33174462b70b9d680cd7daa",
-  "run": 50274716039,
+  "source": "eaaa34f5ceaac474a529a3f159f80e9b7d49598b",
+  "run": 50291339346,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17217626826,
-  "artifact": "mouse118-mac-arm64",
-  "digest": "sha256:a6f0b3aed48fd937c215e596060f6ed40f4022e41d60377e245c964d04995754",
+  "id": 17224457083,
+  "artifact": "mouse119-mac-arm64",
+  "digest": "sha256:8042b0a87f0d9faafb744648002f955e62f5e90bf95c30adb668eb303486a881",
   "files": {
-    "Mouse-Browser-6.0.118-mac-arm64.dmg": "sha256:e94f24d67c19bf28c3ebd7845e32214ff771327b18082dd05f2f3d718bfa2a0d",
-    "Mouse-Browser-6.0.118-mac-arm64.zip": "sha256:887c02722968403d1ab2bb1f4c181ead013b5658e3d02709f3572dbb33dd1d5f"
+    "Mouse-Browser-6.0.119-mac-arm64.dmg": "sha256:cfae0b15e9edda15cec9991291a6a12dcb2cbb2c1c72973a83630d955a02d7f1",
+    "Mouse-Browser-6.0.119-mac-arm64.zip": "sha256:52ab571c55171e0a68f705fcfaf24bc999bcd85223d50534ec0f3ade7fb64d74"
   },
   "platform": "darwin",
-  "previous": "6.0.117",
-  "previousDigest": "sha256:74609d594142e42ee6b51848eb6845594a7a326fe2a66a78c50e47458732d7c4",
+  "previous": "6.0.118",
+  "previousDigest": "sha256:e94f24d67c19bf28c3ebd7845e32214ff771327b18082dd05f2f3d718bfa2a0d",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.118-arm64",
-  "notes": "Пошаговая настройка личного подключения ChatGPT в 13-м окне. Разведите два пальца над окном, чтобы раскрыть его, и сведите для возврата в сетку. Скрыт служебный текст за открытыми страницами при движении норки.",
-  "officeRun": 50274716057,
-  "mediaRun": 50274715928,
-  "nativeRun": 50274715924
+  "tag": "quadro-macos-v6.0.119-arm64",
+  "notes": "Исправлен запрос доступа к записи экрана. Можно обновить список экранов и управлять записью из панели, если маркер недоступен. На macOS 15 и новее доступен системный выбор экрана.",
+  "officeRun": 50291339512,
+  "mediaRun": 50291339668,
+  "nativeRun": 50291339572
 }
