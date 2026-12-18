@@ -1,23 +1,23 @@
 {
-  "source": "01b2949348345bded366e9aafd1e11d0a9778f96",
-  "run": 50247522499,
+  "source": "e60cd650da82fdba1ffa992b57e03c86ad6006e5",
+  "run": 50274551491,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17205226623,
-  "artifact": "mouse117-windows-x64",
-  "digest": "sha256:85b531a3c83ba6d7ed903805c740b7bc1d132eb42b98660cf6f348acf48a0038",
+  "id": 17217072633,
+  "artifact": "mouse118-windows-x64",
+  "digest": "sha256:a48c07533479859725688a0ad9cf0a4c87d6940b73bb70dee40f013894802d53",
   "files": {
-    "Mouse-Browser-6.0.117-Windows-x64.exe": "sha256:7a70e9f466206f899a401f55ef59fe41493e233f2fc000a225223582848f7a49"
+    "Mouse-Browser-6.0.118-Windows-x64.exe": "sha256:10123475e8b6799f3fefa5be791c696f27d600025cf7294b46d86b7696a78648"
   },
   "platform": "win32",
-  "previous": "6.0.116",
-  "previousDigest": "sha256:f10fc6fc7b7197815b021a041cf526a98f655ea25e88527181bc61de664a0cfc",
+  "previous": "6.0.117",
+  "previousDigest": "sha256:7a70e9f466206f899a401f55ef59fe41493e233f2fc000a225223582848f7a49",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.117-x64",
-  "notes": "Запись экрана с системным звуком, микрофоном или обоими источниками. Пауза и остановка из меню записи, подсветка правым кликом и управление из 13-го окна.",
-  "officeRun": 50247522411,
-  "mediaRun": 50247522513,
-  "nativeRun": 50247522425
+  "tag": "mouse-windows-v6.0.118-x64",
+  "notes": "Пошаговая настройка личного подключения ChatGPT в 13-м окне. Разведите два пальца над окном, чтобы раскрыть его, и сведите для возврата в сетку. Скрыт служебный текст за открытыми страницами при движении норки.",
+  "officeRun": 50274551435,
+  "mediaRun": 50274551498,
+  "nativeRun": 50274551446
 }
