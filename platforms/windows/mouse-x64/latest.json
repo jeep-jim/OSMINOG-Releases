@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.111",
+  "version": "6.0.112",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.111-x64/Mouse-Browser-6.0.111-Windows-x64.exe",
-  "size": 168076449,
-  "digest": "sha256:c371666d1e4426d1930887a59eab66342468e5edaf8351c4210cb71e2abcece0",
-  "publishedAt": "2026-12-17T05:56:44Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.112-x64/Mouse-Browser-6.0.112-Windows-x64.exe",
+  "size": 168096379,
+  "digest": "sha256:ad1b9a2a0aae42bda3706cf9eb0627f07c777215d192589d6b42b80c5c621162",
+  "publishedAt": "2026-12-18T01:49:02Z",
   "prerelease": true,
-  "source": "1eb1a2bf4f42b77e80b19636679d203b0f60b416",
-  "sourceRun": 49986856911,
+  "source": "99796a522b69fababb8c4bf0db59a038d730a503",
+  "sourceRun": 50202325676,
   "sourceAttempt": 1,
-  "publisher": "4cfdd28fe499bed70f3426c2980454262f0a5270",
+  "publisher": "2120bc6e073687c5a7dbce8a248129af52194133",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Вставка изображений из буфера в Word и Excel, заливка фона в PDF и офисных документах, компактная панель и название файла вверху."
+  "notes": "Загрузки открываются плиткой. Встроены 12 иконок поисковиков, добавлено копирование изображений в документах и управление видео пробелом."
 }
