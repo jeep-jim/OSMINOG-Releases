@@ -1,0 +1,23 @@
+{
+  "source": "d43b8205294a06cff9dd601a6d3f1cdbc9e4acb8",
+  "run": 50235138177,
+  "workflow": ".github/workflows/mouse115-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17198999632,
+  "artifact": "mouse115-windows-x64",
+  "digest": "sha256:103cdd4e404242c640456fc292f896f58ad016ca0ae33431d2a91d4947550897",
+  "files": {
+    "Mouse-Browser-6.0.115-Windows-x64.exe": "sha256:ea16ae25d209b66f127fe1dc30ad233261dd1f058ece7bae9c4ef96728fdaa04"
+  },
+  "platform": "win32",
+  "previous": "6.0.114",
+  "previousDigest": "sha256:4376c9826f7f6590320ff66f2c8c04b66d1f3167bc5c27ef9cbc7783e6641521",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.115-x64",
+  "notes": "Исправлено исчезновение подсказки раскладки при повторных событиях ввода в чатах. Если страница перекрывает подсказку, Mouse возвращает её на передний план.",
+  "officeRun": 50235138054,
+  "mediaRun": 50235138031,
+  "nativeRun": 50235138029
+}
