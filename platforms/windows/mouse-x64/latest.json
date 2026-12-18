@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.116",
+  "version": "6.0.117",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.116-x64/Mouse-Browser-6.0.116-Windows-x64.exe",
-  "size": 168103712,
-  "digest": "sha256:f10fc6fc7b7197815b021a041cf526a98f655ea25e88527181bc61de664a0cfc",
-  "publishedAt": "2026-12-18T07:06:36Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.117-x64/Mouse-Browser-6.0.117-Windows-x64.exe",
+  "size": 168108751,
+  "digest": "sha256:7a70e9f466206f899a401f55ef59fe41493e233f2fc000a225223582848f7a49",
+  "publishedAt": "2026-12-18T07:58:19Z",
   "prerelease": true,
-  "source": "3597ed17e5efd01bb2813773927d06fac128b53d",
-  "sourceRun": 50244471096,
+  "source": "01b2949348345bded366e9aafd1e11d0a9778f96",
+  "sourceRun": 50247522499,
   "sourceAttempt": 1,
-  "publisher": "c116e2802bbe3b61e96818f449934335550a398c",
+  "publisher": "a334f851afa11d2513106d096bc1f833edfecd64",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "При отказе Google во входе в ChatGPT можно вернуться к форме входа в Mouse или открыть ChatGPT в системном браузере."
+  "notes": "Запись экрана с системным звуком, микрофоном или обоими источниками. Пауза и остановка из меню записи, подсветка правым кликом и управление из 13-го окна."
 }
