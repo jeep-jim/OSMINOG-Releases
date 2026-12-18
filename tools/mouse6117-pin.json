@@ -1,0 +1,24 @@
+{
+  "source": "7c834e797af870daf272fee3ee77870f4a155073",
+  "run": 50250872703,
+  "workflow": ".github/workflows/mouse117-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17206087480,
+  "artifact": "mouse117-mac-arm64",
+  "digest": "sha256:563435c5db1bc78f9fa50f39936b34f5e531954ca16cc25bfcee49f8c4303b83",
+  "files": {
+    "Mouse-Browser-6.0.117-mac-arm64.dmg": "sha256:74609d594142e42ee6b51848eb6845594a7a326fe2a66a78c50e47458732d7c4",
+    "Mouse-Browser-6.0.117-mac-arm64.zip": "sha256:9b648f8c70593fe077840720122f5778f45826a3e1fbb98db15443f652e520c3"
+  },
+  "platform": "darwin",
+  "previous": "6.0.115",
+  "previousDigest": "sha256:8cf7f26a7465834b01d5e04e0f6b1f75d8b41cafbb6d14399a4293cb159d6355",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.117-arm64",
+  "notes": "Запись экрана с системным звуком, микрофоном или обоими источниками. Пауза и остановка из меню записи, подсветка правым кликом и управление из 13-го окна.",
+  "officeRun": 50250872687,
+  "mediaRun": 50250872702,
+  "nativeRun": 50250872761
+}
