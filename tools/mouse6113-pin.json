@@ -1,0 +1,23 @@
+{
+  "source": "7dbe736e3aee9f423317d6dacde87c95314628cf",
+  "run": 50212580718,
+  "workflow": ".github/workflows/mouse113-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17189581604,
+  "artifact": "mouse113-windows-x64",
+  "digest": "sha256:555516ec66c991ac2b40a7b0bbfa8321b6a55f6a1c5101ac67881d0a5ddf7a7b",
+  "files": {
+    "Mouse-Browser-6.0.113-Windows-x64.exe": "sha256:9c1747ebd981689979eb17d1c3cfe0c2bc68b6ae9f3fd5b4fad46be92e991b75"
+  },
+  "platform": "win32",
+  "previous": "6.0.112",
+  "previousDigest": "sha256:ad1b9a2a0aae42bda3706cf9eb0627f07c777215d192589d6b42b80c5c621162",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.113-x64",
+  "notes": "Исправлены копирование и вставка изображений в документах и перемещение изображений в PDF. Улучшены подсказки раскладки, уменьшен переключатель автоисправления.",
+  "officeRun": 50212580594,
+  "mediaRun": 50212580652,
+  "nativeRun": 50212580859
+}
