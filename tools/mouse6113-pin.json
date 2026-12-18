@@ -1,0 +1,24 @@
+{
+  "source": "6ff7bc6807b27e03c28c2da10166291439c03be6",
+  "run": 50212578104,
+  "workflow": ".github/workflows/mouse113-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17189736373,
+  "artifact": "mouse113-mac-arm64",
+  "digest": "sha256:65ff785796faa88a544bf14be3670767d74e404002d07304600a7523753d5913",
+  "files": {
+    "Mouse-Browser-6.0.113-mac-arm64.dmg": "sha256:ff18c972ff0731ab03381b697fe3ece4037e91711b6f5f79a3b90bc6a6a1a95b",
+    "Mouse-Browser-6.0.113-mac-arm64.zip": "sha256:8f9187acacb990383caaea3e4e593700f97ad2de991226237ccdfcdb90224f43"
+  },
+  "platform": "darwin",
+  "previous": "6.0.112",
+  "previousDigest": "sha256:9327f13368fce41b428fe6cb0b79d985ac3ef8309114e790e3dc6660f0f98ed2",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.113-arm64",
+  "notes": "Исправлены копирование и вставка изображений в документах и перемещение изображений в PDF. Улучшены подсказки раскладки, уменьшен переключатель автоисправления.",
+  "officeRun": 50212578091,
+  "mediaRun": 50212578095,
+  "nativeRun": 50212578101
+}
