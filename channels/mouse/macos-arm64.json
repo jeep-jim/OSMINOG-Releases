@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.117",
+  "version": "6.0.118",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.117-arm64/Mouse-Browser-6.0.117-mac-arm64.dmg",
-  "size": 186492061,
-  "digest": "sha256:74609d594142e42ee6b51848eb6845594a7a326fe2a66a78c50e47458732d7c4",
-  "publishedAt": "2026-12-18T07:53:00Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.118-arm64/Mouse-Browser-6.0.118-mac-arm64.dmg",
+  "size": 185243759,
+  "digest": "sha256:e94f24d67c19bf28c3ebd7845e32214ff771327b18082dd05f2f3d718bfa2a0d",
+  "publishedAt": "2026-12-18T10:32:49Z",
   "prerelease": true,
-  "source": "7c834e797af870daf272fee3ee77870f4a155073",
-  "sourceRun": 50250872703,
+  "source": "8b1493b7fc8bb6fdf33174462b70b9d680cd7daa",
+  "sourceRun": 50274716039,
   "sourceAttempt": 1,
-  "publisher": "40a418f0607dff4c281473323cc1e25034a07a0c",
+  "publisher": "c222353fb948a3b88e26e93528d4a8607e18ea6d",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Запись экрана с системным звуком, микрофоном или обоими источниками. Пауза и остановка из меню записи, подсветка правым кликом и управление из 13-го окна."
+  "notes": "Пошаговая настройка личного подключения ChatGPT в 13-м окне. Разведите два пальца над окном, чтобы раскрыть его, и сведите для возврата в сетку. Скрыт служебный текст за открытыми страницами при движении норки."
 }
