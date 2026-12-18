@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.115",
+  "version": "6.0.116",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.115-x64/Mouse-Browser-6.0.115-Windows-x64.exe",
-  "size": 168103731,
-  "digest": "sha256:ea16ae25d209b66f127fe1dc30ad233261dd1f058ece7bae9c4ef96728fdaa04",
-  "publishedAt": "2026-12-18T06:03:01Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.116-x64/Mouse-Browser-6.0.116-Windows-x64.exe",
+  "size": 168103712,
+  "digest": "sha256:f10fc6fc7b7197815b021a041cf526a98f655ea25e88527181bc61de664a0cfc",
+  "publishedAt": "2026-12-18T07:06:36Z",
   "prerelease": true,
-  "source": "d43b8205294a06cff9dd601a6d3f1cdbc9e4acb8",
-  "sourceRun": 50235138177,
+  "source": "3597ed17e5efd01bb2813773927d06fac128b53d",
+  "sourceRun": 50244471096,
   "sourceAttempt": 1,
-  "publisher": "c8382e0a0db9f2a04c7a5c0c16396f6829673b8e",
+  "publisher": "c116e2802bbe3b61e96818f449934335550a398c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлено исчезновение подсказки раскладки при повторных событиях ввода в чатах. Если страница перекрывает подсказку, Mouse возвращает её на передний план."
+  "notes": "При отказе Google во входе в ChatGPT можно вернуться к форме входа в Mouse или открыть ChatGPT в системном браузере."
 }
