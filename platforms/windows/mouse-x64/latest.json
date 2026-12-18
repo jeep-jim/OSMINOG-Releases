@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.113",
+  "version": "6.0.114",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.113-x64/Mouse-Browser-6.0.113-Windows-x64.exe",
-  "size": 168097086,
-  "digest": "sha256:9c1747ebd981689979eb17d1c3cfe0c2bc68b6ae9f3fd5b4fad46be92e991b75",
-  "publishedAt": "2026-12-18T03:06:28Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.114-x64/Mouse-Browser-6.0.114-Windows-x64.exe",
+  "size": 168102802,
+  "digest": "sha256:4376c9826f7f6590320ff66f2c8c04b66d1f3167bc5c27ef9cbc7783e6641521",
+  "publishedAt": "2026-12-18T04:29:18Z",
   "prerelease": true,
-  "source": "7dbe736e3aee9f423317d6dacde87c95314628cf",
-  "sourceRun": 50212580718,
+  "source": "3752adb3174d87117395fbd8425f69db2295ab6d",
+  "sourceRun": 50223417510,
   "sourceAttempt": 1,
-  "publisher": "1b3096e24ca57f372fa67307a8067b462d36fb34",
+  "publisher": "d0f850d35cc2568847641186ceb4e84b3a773f88",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлены копирование и вставка изображений в документах и перемещение изображений в PDF. Улучшены подсказки раскладки, уменьшен переключатель автоисправления."
+  "notes": "В Word добавлены непрерывное выделение текста, выбор шрифта и размера, управление изображениями и раскрывающаяся панель. Расширено редактирование текста PDF, при копировании изображений сохраняется прозрачность. Исправлено отображение подсказки раскладки. Исправлено перетаскивание документов в Windows."
 }
