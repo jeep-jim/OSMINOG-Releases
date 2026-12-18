@@ -1,0 +1,23 @@
+{
+  "source": "3885e91b4257a2b9b39ea525f21b9245da8f47fd",
+  "run": 50202328598,
+  "workflow": ".github/workflows/mouse112-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17185601462,
+  "artifact": "mouse112-mac-arm64",
+  "digest": "sha256:c39c86e378b75de25c600c715eb3522fb57bb62168e1125e0f66aa7e14315e09",
+  "files": {
+    "Mouse-Browser-6.0.112-mac-arm64.dmg": "sha256:9327f13368fce41b428fe6cb0b79d985ac3ef8309114e790e3dc6660f0f98ed2",
+    "Mouse-Browser-6.0.112-mac-arm64.zip": "sha256:b4cebc7ef703791656c430d057c9d27276fc32885ad96cca96b4fb6824bc2524"
+  },
+  "platform": "darwin",
+  "previous": "6.0.111",
+  "previousDigest": "sha256:242ef515d8c4b2c75d5089c1486161922ea91603dbba377b8fe6a80d1caa8421",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.112-arm64",
+  "notes": "Загрузки открываются плиткой. Встроены 12 иконок поисковиков, добавлено копирование изображений в документах и управление видео пробелом.",
+  "officeRun": 50202328548,
+  "mediaRun": 50202328531
+}
