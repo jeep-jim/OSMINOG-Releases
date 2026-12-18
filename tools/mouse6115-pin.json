@@ -1,0 +1,24 @@
+{
+  "source": "31bb0b3eb55f3fbfbac2ed47269a72e0f6448f3f",
+  "run": 50235135772,
+  "workflow": ".github/workflows/mouse115-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17199880671,
+  "artifact": "mouse115-mac-arm64",
+  "digest": "sha256:9ea61b4a5f863b1677b181c23c508f6b4e5db99a50a9c8cf1f7dfc1f4f80cccd",
+  "files": {
+    "Mouse-Browser-6.0.115-mac-arm64.dmg": "sha256:8cf7f26a7465834b01d5e04e0f6b1f75d8b41cafbb6d14399a4293cb159d6355",
+    "Mouse-Browser-6.0.115-mac-arm64.zip": "sha256:aaa534aed67d9bd566aa215320e7ae09b28032e5ac1a4013c7e1e37a4c64b283"
+  },
+  "platform": "darwin",
+  "previous": "6.0.114",
+  "previousDigest": "sha256:9eb008266e47eb1f4d3e936a801d520e4c0d32062080a3303a07db75e24627bb",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.115-arm64",
+  "notes": "Исправлено исчезновение подсказки раскладки при повторных событиях ввода в чатах. Если страница перекрывает подсказку, Mouse возвращает её на передний план.",
+  "officeRun": 50235135874,
+  "mediaRun": 50235135818,
+  "nativeRun": 50235135889
+}
