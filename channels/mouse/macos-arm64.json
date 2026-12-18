@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.115",
+  "version": "6.0.117",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.115-arm64/Mouse-Browser-6.0.115-mac-arm64.dmg",
-  "size": 186471845,
-  "digest": "sha256:8cf7f26a7465834b01d5e04e0f6b1f75d8b41cafbb6d14399a4293cb159d6355",
-  "publishedAt": "2026-12-18T05:56:39Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.117-arm64/Mouse-Browser-6.0.117-mac-arm64.dmg",
+  "size": 186492061,
+  "digest": "sha256:74609d594142e42ee6b51848eb6845594a7a326fe2a66a78c50e47458732d7c4",
+  "publishedAt": "2026-12-18T07:53:00Z",
   "prerelease": true,
-  "source": "31bb0b3eb55f3fbfbac2ed47269a72e0f6448f3f",
-  "sourceRun": 50235135772,
+  "source": "7c834e797af870daf272fee3ee77870f4a155073",
+  "sourceRun": 50250872703,
   "sourceAttempt": 1,
-  "publisher": "54a898385274442cd8b6efdc453c5c39285cfc2f",
+  "publisher": "40a418f0607dff4c281473323cc1e25034a07a0c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлено исчезновение подсказки раскладки при повторных событиях ввода в чатах. Если страница перекрывает подсказку, Mouse возвращает её на передний план."
+  "notes": "Запись экрана с системным звуком, микрофоном или обоими источниками. Пауза и остановка из меню записи, подсветка правым кликом и управление из 13-го окна."
 }
