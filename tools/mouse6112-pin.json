@@ -1,0 +1,22 @@
+{
+  "source": "99796a522b69fababb8c4bf0db59a038d730a503",
+  "run": 50202325676,
+  "workflow": ".github/workflows/mouse112-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17185905681,
+  "artifact": "mouse112-windows-x64",
+  "digest": "sha256:7e165343642cc9bf702b960550e89e5d97b80800bd0bd6d15ac85c270da8b612",
+  "files": {
+    "Mouse-Browser-6.0.112-Windows-x64.exe": "sha256:ad1b9a2a0aae42bda3706cf9eb0627f07c777215d192589d6b42b80c5c621162"
+  },
+  "platform": "win32",
+  "previous": "6.0.111",
+  "previousDigest": "sha256:c371666d1e4426d1930887a59eab66342468e5edaf8351c4210cb71e2abcece0",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.112-x64",
+  "notes": "Загрузки открываются плиткой. Встроены 12 иконок поисковиков, добавлено копирование изображений в документах и управление видео пробелом.",
+  "officeRun": 50202325577,
+  "mediaRun": 50202325538
+}
