@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.114",
+  "version": "6.0.115",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.114-arm64/Mouse-Browser-6.0.114-mac-arm64.dmg",
-  "size": 186471397,
-  "digest": "sha256:9eb008266e47eb1f4d3e936a801d520e4c0d32062080a3303a07db75e24627bb",
-  "publishedAt": "2026-12-18T04:23:22Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.115-arm64/Mouse-Browser-6.0.115-mac-arm64.dmg",
+  "size": 186471845,
+  "digest": "sha256:8cf7f26a7465834b01d5e04e0f6b1f75d8b41cafbb6d14399a4293cb159d6355",
+  "publishedAt": "2026-12-18T05:56:39Z",
   "prerelease": true,
-  "source": "3dec3c26f7ab11761e012e1d1d4c21622d4be594",
-  "sourceRun": 50223420134,
+  "source": "31bb0b3eb55f3fbfbac2ed47269a72e0f6448f3f",
+  "sourceRun": 50235135772,
   "sourceAttempt": 1,
-  "publisher": "9557e5c8a656c0c9ff217e9a6f6a8059d1405e55",
+  "publisher": "54a898385274442cd8b6efdc453c5c39285cfc2f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "В Word добавлены непрерывное выделение текста, выбор шрифта и размера, управление изображениями и раскрывающаяся панель. Расширено редактирование текста PDF, при копировании изображений сохраняется прозрачность. Исправлено отображение подсказки раскладки."
+  "notes": "Исправлено исчезновение подсказки раскладки при повторных событиях ввода в чатах. Если страница перекрывает подсказку, Mouse возвращает её на передний план."
 }
