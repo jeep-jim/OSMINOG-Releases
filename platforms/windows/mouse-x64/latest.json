@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.112",
+  "version": "6.0.113",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.112-x64/Mouse-Browser-6.0.112-Windows-x64.exe",
-  "size": 168096379,
-  "digest": "sha256:ad1b9a2a0aae42bda3706cf9eb0627f07c777215d192589d6b42b80c5c621162",
-  "publishedAt": "2026-12-18T01:49:02Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.113-x64/Mouse-Browser-6.0.113-Windows-x64.exe",
+  "size": 168097086,
+  "digest": "sha256:9c1747ebd981689979eb17d1c3cfe0c2bc68b6ae9f3fd5b4fad46be92e991b75",
+  "publishedAt": "2026-12-18T03:06:28Z",
   "prerelease": true,
-  "source": "99796a522b69fababb8c4bf0db59a038d730a503",
-  "sourceRun": 50202325676,
+  "source": "7dbe736e3aee9f423317d6dacde87c95314628cf",
+  "sourceRun": 50212580718,
   "sourceAttempt": 1,
-  "publisher": "2120bc6e073687c5a7dbce8a248129af52194133",
+  "publisher": "1b3096e24ca57f372fa67307a8067b462d36fb34",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Загрузки открываются плиткой. Встроены 12 иконок поисковиков, добавлено копирование изображений в документах и управление видео пробелом."
+  "notes": "Исправлены копирование и вставка изображений в документах и перемещение изображений в PDF. Улучшены подсказки раскладки, уменьшен переключатель автоисправления."
 }
