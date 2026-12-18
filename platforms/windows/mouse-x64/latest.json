@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.118",
+  "version": "6.0.119",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.118-x64/Mouse-Browser-6.0.118-Windows-x64.exe",
-  "size": 168125618,
-  "digest": "sha256:10123475e8b6799f3fefa5be791c696f27d600025cf7294b46d86b7696a78648",
-  "publishedAt": "2026-12-18T10:34:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.119-x64/Mouse-Browser-6.0.119-Windows-x64.exe",
+  "size": 168126008,
+  "digest": "sha256:2ea7a4cc2c225e0d0e39342d9a6155da2cdfe33a6748af07e8a4bffc5b426204",
+  "publishedAt": "2026-12-18T12:19:30Z",
   "prerelease": true,
-  "source": "e60cd650da82fdba1ffa992b57e03c86ad6006e5",
-  "sourceRun": 50274551491,
+  "source": "eb01a64b275c210b368400ef8a01dbc51d314c38",
+  "sourceRun": 50291345752,
   "sourceAttempt": 1,
-  "publisher": "1fa5b2bc4b331bd744e0fd3e3d1f65fd8effcccd",
+  "publisher": "f9c43c6d4b46056b94c3e30f1d150fb08df45c8e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Пошаговая настройка личного подключения ChatGPT в 13-м окне. Разведите два пальца над окном, чтобы раскрыть его, и сведите для возврата в сетку. Скрыт служебный текст за открытыми страницами при движении норки."
+  "notes": "Исправлен запрос доступа к записи экрана. Можно обновить список экранов и управлять записью из панели, если маркер недоступен. При открытии чата восстанавливается ширина боковой панели."
 }
