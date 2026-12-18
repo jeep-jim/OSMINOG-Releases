@@ -1,0 +1,24 @@
+{
+  "source": "3dec3c26f7ab11761e012e1d1d4c21622d4be594",
+  "run": 50223420134,
+  "workflow": ".github/workflows/mouse114-mac.yml",
+  "jobs": [
+    "mac"
+  ],
+  "id": 17193837989,
+  "artifact": "mouse114-mac-arm64",
+  "digest": "sha256:360abcebac13b96544e58491409ecd4ed974776f81358f72d88abb00c5715516",
+  "files": {
+    "Mouse-Browser-6.0.114-mac-arm64.dmg": "sha256:9eb008266e47eb1f4d3e936a801d520e4c0d32062080a3303a07db75e24627bb",
+    "Mouse-Browser-6.0.114-mac-arm64.zip": "sha256:4a04c4af901f16dc1c8b45e7748f4b03151bddaa27b75e3f3c0cb5b808a469a7"
+  },
+  "platform": "darwin",
+  "previous": "6.0.113",
+  "previousDigest": "sha256:ff18c972ff0731ab03381b697fe3ece4037e91711b6f5f79a3b90bc6a6a1a95b",
+  "feed": "channels/mouse/macos-arm64.json",
+  "tag": "quadro-macos-v6.0.114-arm64",
+  "notes": "В Word добавлены непрерывное выделение текста, выбор шрифта и размера, управление изображениями и раскрывающаяся панель. Расширено редактирование текста PDF, при копировании изображений сохраняется прозрачность. Исправлено отображение подсказки раскладки.",
+  "officeRun": 50223420158,
+  "mediaRun": 50223420205,
+  "nativeRun": 50223420103
+}
