@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.112",
+  "version": "6.0.113",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.112-arm64/Mouse-Browser-6.0.112-mac-arm64.dmg",
-  "size": 186469380,
-  "digest": "sha256:9327f13368fce41b428fe6cb0b79d985ac3ef8309114e790e3dc6660f0f98ed2",
-  "publishedAt": "2026-12-18T01:42:47Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.113-arm64/Mouse-Browser-6.0.113-mac-arm64.dmg",
+  "size": 186469806,
+  "digest": "sha256:ff18c972ff0731ab03381b697fe3ece4037e91711b6f5f79a3b90bc6a6a1a95b",
+  "publishedAt": "2026-12-18T02:59:57Z",
   "prerelease": true,
-  "source": "3885e91b4257a2b9b39ea525f21b9245da8f47fd",
-  "sourceRun": 50202328598,
+  "source": "6ff7bc6807b27e03c28c2da10166291439c03be6",
+  "sourceRun": 50212578104,
   "sourceAttempt": 1,
-  "publisher": "4beaa72b39b2b1ae4e5e6851aa3a5207284486ca",
+  "publisher": "39d93fc4747a6109982ed4ee37370b178f95339b",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Загрузки открываются плиткой. Встроены 12 иконок поисковиков, добавлено копирование изображений в документах и управление видео пробелом."
+  "notes": "Исправлены копирование и вставка изображений в документах и перемещение изображений в PDF. Улучшены подсказки раскладки, уменьшен переключатель автоисправления."
 }
