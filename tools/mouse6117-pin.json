@@ -1,23 +1,23 @@
 {
-  "source": "e60cd650da82fdba1ffa992b57e03c86ad6006e5",
-  "run": 50274551491,
+  "source": "eb01a64b275c210b368400ef8a01dbc51d314c38",
+  "run": 50291345752,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17217072633,
-  "artifact": "mouse118-windows-x64",
-  "digest": "sha256:a48c07533479859725688a0ad9cf0a4c87d6940b73bb70dee40f013894802d53",
+  "id": 17225145650,
+  "artifact": "mouse119-windows-x64",
+  "digest": "sha256:2a7808a28dc0209a773c76e1628b13991c5628b5aea24f0f92c2c4e1d3a1d65a",
   "files": {
-    "Mouse-Browser-6.0.118-Windows-x64.exe": "sha256:10123475e8b6799f3fefa5be791c696f27d600025cf7294b46d86b7696a78648"
+    "Mouse-Browser-6.0.119-Windows-x64.exe": "sha256:2ea7a4cc2c225e0d0e39342d9a6155da2cdfe33a6748af07e8a4bffc5b426204"
   },
   "platform": "win32",
-  "previous": "6.0.117",
-  "previousDigest": "sha256:7a70e9f466206f899a401f55ef59fe41493e233f2fc000a225223582848f7a49",
+  "previous": "6.0.118",
+  "previousDigest": "sha256:10123475e8b6799f3fefa5be791c696f27d600025cf7294b46d86b7696a78648",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.118-x64",
-  "notes": "Пошаговая настройка личного подключения ChatGPT в 13-м окне. Разведите два пальца над окном, чтобы раскрыть его, и сведите для возврата в сетку. Скрыт служебный текст за открытыми страницами при движении норки.",
-  "officeRun": 50274551435,
-  "mediaRun": 50274551498,
-  "nativeRun": 50274551446
+  "tag": "mouse-windows-v6.0.119-x64",
+  "notes": "Исправлен запрос доступа к записи экрана. Можно обновить список экранов и управлять записью из панели, если маркер недоступен. При открытии чата восстанавливается ширина боковой панели.",
+  "officeRun": 50291345747,
+  "mediaRun": 50291345792,
+  "nativeRun": 50291345771
 }
