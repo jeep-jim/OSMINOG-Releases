@@ -1,24 +1,24 @@
 {
-  "source": "9b05ce83d5b87619cb271862a5ce9be965bb9b04",
-  "run": 50481500299,
+  "source": "002fea9635fc45a566d6a3fa4552af681816dc5d",
+  "run": 50500065501,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17307740223,
-  "artifact": "mouse124-mac-arm64",
-  "digest": "sha256:0bbd574419f72f4d5b508fe1e25fc374c9a528f5a2507a351d4537bef7c2b4ea",
+  "id": 17313674911,
+  "artifact": "mouse125-mac-arm64",
+  "digest": "sha256:38ae8454d766afee70919bfb43558db963e6875c872310f46fa27429b65da08f",
   "files": {
-    "Mouse-Browser-6.0.124-mac-arm64.dmg": "sha256:a601c3585aa655ca26297409c8425322e856355221e26a37c28a4f72ebd9c987",
-    "Mouse-Browser-6.0.124-mac-arm64.zip": "sha256:496abc2bf382435530593cf4fecf041bc736113ce19eb4a188a7a4c310a21f05"
+    "Mouse-Browser-6.0.125-mac-arm64.dmg": "sha256:8670bc3d3416b8a035f0a63830cd092ee47da606dd09ae4b1718b7facb02edcf",
+    "Mouse-Browser-6.0.125-mac-arm64.zip": "sha256:2c093756ff25995ec2c4929f0b944f8b624a22294a696d35bc72dadaa40340f4"
   },
   "platform": "darwin",
-  "previous": "6.0.123",
-  "previousDigest": "sha256:a4a7821f7d247206270948ac1c43aa37929ab2cd6da81c2cdb60f4c68d87aca2",
+  "previous": "6.0.124",
+  "previousDigest": "sha256:a601c3585aa655ca26297409c8425322e856355221e26a37c28a4f72ebd9c987",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.124-arm64",
-  "notes": "На Mac подсказка исправления раскладки отображается поверх страницы и обновляется при продолжении ввода.",
-  "officeRun": 50481500219,
-  "mediaRun": 50481500173,
-  "nativeRun": 50481500152
+  "tag": "quadro-macos-v6.0.125-arm64",
+  "notes": "Обновлена подсказка раскладки при перерисовке поля ввода. Панель записи открывается по центру, добавлена подсказка для выбора экрана в macOS.",
+  "officeRun": 50500065471,
+  "mediaRun": 50500065449,
+  "nativeRun": 50500065505
 }
