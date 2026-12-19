@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.121",
+  "version": "6.0.123",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.121-x64/Mouse-Browser-6.0.121-Windows-x64.exe",
-  "size": 168126674,
-  "digest": "sha256:a4d5e47e77f17faf2e295e70b344f2fa9a3bb890cf3fb34b927bea8156a8edd8",
-  "publishedAt": "2026-12-19T04:50:50Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.123-x64/Mouse-Browser-6.0.123-Windows-x64.exe",
+  "size": 168127341,
+  "digest": "sha256:8d8f93bc942e061c5a399496ab8d84bcd939641ff932fb529bbf7a5de9029f99",
+  "publishedAt": "2026-12-19T10:46:53Z",
   "prerelease": true,
-  "source": "718a3144f6b7d623ed8ff97583516cb3b554dc50",
-  "sourceRun": 50444799893,
+  "source": "3370efeb452d0b6028512c2e92e662bc78a7fd47",
+  "sourceRun": 50474198628,
   "sourceAttempt": 1,
-  "publisher": "ab21944d1f15efac2ee659799508c2bf996ccb0d",
+  "publisher": "14ddbcacb5a8f55075df04b9efe1c611892da11f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Если Google блокирует вход в ChatGPT, Mouse предлагает другой способ входа или открывает ChatGPT в браузере системы. Сеансы браузеров остаются раздельными."
+  "notes": "Автоматическая очистка старых временных файлов обновлений Mouse."
 }
