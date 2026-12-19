@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.119",
+  "version": "6.0.120",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.119-arm64/Mouse-Browser-6.0.119-mac-arm64.dmg",
-  "size": 185244004,
-  "digest": "sha256:cfae0b15e9edda15cec9991291a6a12dcb2cbb2c1c72973a83630d955a02d7f1",
-  "publishedAt": "2026-12-18T12:12:42Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.120-arm64/Mouse-Browser-6.0.120-mac-arm64.dmg",
+  "size": 185244382,
+  "digest": "sha256:70a4493bccfa1258bc5ef6746bc20e7f068f3122fd92d02fffe33fd946e3ea52",
+  "publishedAt": "2026-12-19T03:05:00Z",
   "prerelease": true,
-  "source": "eaaa34f5ceaac474a529a3f159f80e9b7d49598b",
-  "sourceRun": 50291339346,
+  "source": "1055e71e22ff597ac908263941ef8565a471b981",
+  "sourceRun": 50430765840,
   "sourceAttempt": 1,
-  "publisher": "06b6aed8725484a102c397e8488291fd6b528828",
+  "publisher": "92b3715fd96991564465171f3816b405c2de5db2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Исправлен запрос доступа к записи экрана. Можно обновить список экранов и управлять записью из панели, если маркер недоступен. На macOS 15 и новее доступен системный выбор экрана."
+  "notes": "Запись экрана с автоматическим выбором монитора, выбором звука и компактным таймером с паузой. Обновлены системная иконка и подсказки исправления раскладки. В меню «Файл» добавлен снимок через 4 секунды."
 }
