@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.125",
+  "version": "6.0.126",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.125-arm64/Mouse-Browser-6.0.125-mac-arm64.dmg",
-  "size": 186129088,
-  "digest": "sha256:8670bc3d3416b8a035f0a63830cd092ee47da606dd09ae4b1718b7facb02edcf",
-  "publishedAt": "2026-12-19T14:49:58Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.126-arm64/Mouse-Browser-6.0.126-mac-arm64.dmg",
+  "size": 186140939,
+  "digest": "sha256:fe8d46aadfb58c29d7d9ecfbacd9e75c32fb4b82650a76c1736611dbe7748e42",
+  "publishedAt": "2026-12-19T15:52:23Z",
   "prerelease": true,
-  "source": "002fea9635fc45a566d6a3fa4552af681816dc5d",
-  "sourceRun": 50500065501,
+  "source": "bdb2fa2245221aaba4d46c7c3cab5deed8701bc7",
+  "sourceRun": 50506316500,
   "sourceAttempt": 1,
-  "publisher": "66564afb87276dac9222d0c8589b9efd226eab54",
+  "publisher": "f15249ac2a659ad842e5750bffa6fa1a8bfd118f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Обновлена подсказка раскладки при перерисовке поля ввода. Панель записи открывается по центру, добавлена подсказка для выбора экрана в macOS."
+  "notes": "Изменена обработка кнопки «Применить» в подсказке раскладки и захват системного звука на Mac. Добавлено воспроизведение WebM и повышен битрейт записи."
 }
