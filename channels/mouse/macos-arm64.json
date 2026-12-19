@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.120",
+  "version": "6.0.121",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.120-arm64/Mouse-Browser-6.0.120-mac-arm64.dmg",
-  "size": 185244382,
-  "digest": "sha256:70a4493bccfa1258bc5ef6746bc20e7f068f3122fd92d02fffe33fd946e3ea52",
-  "publishedAt": "2026-12-19T03:05:00Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.121-arm64/Mouse-Browser-6.0.121-mac-arm64.dmg",
+  "size": 186109009,
+  "digest": "sha256:6138dccd8fc777b60864e7afcba2e7a88e48b957d4fb06b25ad1691a884abaac",
+  "publishedAt": "2026-12-19T04:41:42Z",
   "prerelease": true,
-  "source": "1055e71e22ff597ac908263941ef8565a471b981",
-  "sourceRun": 50430765840,
+  "source": "7e5a51c9449569b95465d74eb0650ab992ab0f2e",
+  "sourceRun": 50441787996,
   "sourceAttempt": 1,
-  "publisher": "92b3715fd96991564465171f3816b405c2de5db2",
+  "publisher": "97f05302395f1b3439277d672837a5a232a58cc2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Запись экрана с автоматическим выбором монитора, выбором звука и компактным таймером с паузой. Обновлены системная иконка и подсказки исправления раскладки. В меню «Файл» добавлен снимок через 4 секунды."
+  "notes": "Подсказки исправления раскладки отображаются в интерфейсе Mouse. При ошибке записи можно повторить выбор экрана через macOS 15 и новее. Обновлены ресурсы системной иконки."
 }
