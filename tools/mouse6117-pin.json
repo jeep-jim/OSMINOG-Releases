@@ -1,24 +1,24 @@
 {
-  "source": "718fe27b21d43b723377f89348e36df07afbe7d8",
-  "run": 50471654825,
+  "source": "9fe542645180e225bcf3780daa3389beaafb3314",
+  "run": 50474187068,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17303645923,
-  "artifact": "mouse122-mac-arm64",
-  "digest": "sha256:f26b9265c8b56cffa33ee9c969475bd5726e3d93a29f8c5dbf9d87ad9f92a2fd",
+  "id": 17304860627,
+  "artifact": "mouse123-mac-arm64",
+  "digest": "sha256:6e39f4896b55d90fb5cea720945fd993c8c6efd583c9c775406c519a5c333201",
   "files": {
-    "Mouse-Browser-6.0.122-mac-arm64.dmg": "sha256:d5f432e86c40168bda2b700609f730822878235e40a4d4a85c8f918b3d7d3554",
-    "Mouse-Browser-6.0.122-mac-arm64.zip": "sha256:f06a95ddf5f72e7fcd2b1f1de15789b705b4ec230b78767c9d67d7895000c1e6"
+    "Mouse-Browser-6.0.123-mac-arm64.dmg": "sha256:a4a7821f7d247206270948ac1c43aa37929ab2cd6da81c2cdb60f4c68d87aca2",
+    "Mouse-Browser-6.0.123-mac-arm64.zip": "sha256:c0f152702a0ad49266e8a716ee7dc0dfd32cbd4797a2cb1005197e39a2cdd8b5"
   },
   "platform": "darwin",
-  "previous": "6.0.121",
-  "previousDigest": "sha256:6138dccd8fc777b60864e7afcba2e7a88e48b957d4fb06b25ad1691a884abaac",
+  "previous": "6.0.122",
+  "previousDigest": "sha256:d5f432e86c40168bda2b700609f730822878235e40a4d4a85c8f918b3d7d3554",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.122-arm64",
-  "notes": "После успешного обновления Mouse сохраняет последнюю резервную копию и удаляет проверенные устаревшие копии.",
-  "officeRun": 50471654880,
-  "mediaRun": 50471654837,
-  "nativeRun": 50471654820
+  "tag": "quadro-macos-v6.0.123-arm64",
+  "notes": "Автоматическая очистка старых временных файлов обновлений Mouse.",
+  "officeRun": 50474187098,
+  "mediaRun": 50474187078,
+  "nativeRun": 50474187070
 }
