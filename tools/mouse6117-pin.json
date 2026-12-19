@@ -1,24 +1,24 @@
 {
-  "source": "7e5a51c9449569b95465d74eb0650ab992ab0f2e",
-  "run": 50441787996,
+  "source": "718fe27b21d43b723377f89348e36df07afbe7d8",
+  "run": 50471654825,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17290397838,
-  "artifact": "mouse121-mac-arm64",
-  "digest": "sha256:59c869898d9a2f26de61d5ae39ba3a6f7590bdfcdc55d2ecb6c6e66ee76c7d67",
+  "id": 17303645923,
+  "artifact": "mouse122-mac-arm64",
+  "digest": "sha256:f26b9265c8b56cffa33ee9c969475bd5726e3d93a29f8c5dbf9d87ad9f92a2fd",
   "files": {
-    "Mouse-Browser-6.0.121-mac-arm64.dmg": "sha256:6138dccd8fc777b60864e7afcba2e7a88e48b957d4fb06b25ad1691a884abaac",
-    "Mouse-Browser-6.0.121-mac-arm64.zip": "sha256:ae439ac34d974b8226db3675eded7988fd1b105b4995877f666c7793b5ed7e66"
+    "Mouse-Browser-6.0.122-mac-arm64.dmg": "sha256:d5f432e86c40168bda2b700609f730822878235e40a4d4a85c8f918b3d7d3554",
+    "Mouse-Browser-6.0.122-mac-arm64.zip": "sha256:f06a95ddf5f72e7fcd2b1f1de15789b705b4ec230b78767c9d67d7895000c1e6"
   },
   "platform": "darwin",
-  "previous": "6.0.120",
-  "previousDigest": "sha256:70a4493bccfa1258bc5ef6746bc20e7f068f3122fd92d02fffe33fd946e3ea52",
+  "previous": "6.0.121",
+  "previousDigest": "sha256:6138dccd8fc777b60864e7afcba2e7a88e48b957d4fb06b25ad1691a884abaac",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.121-arm64",
-  "notes": "Подсказки исправления раскладки отображаются в интерфейсе Mouse. При ошибке записи можно повторить выбор экрана через macOS 15 и новее. Обновлены ресурсы системной иконки.",
-  "officeRun": 50441787955,
-  "mediaRun": 50441787991,
-  "nativeRun": 50441787958
+  "tag": "quadro-macos-v6.0.122-arm64",
+  "notes": "После успешного обновления Mouse сохраняет последнюю резервную копию и удаляет проверенные устаревшие копии.",
+  "officeRun": 50471654880,
+  "mediaRun": 50471654837,
+  "nativeRun": 50471654820
 }
