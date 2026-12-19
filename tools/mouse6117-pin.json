@@ -1,23 +1,23 @@
 {
-  "source": "eb01a64b275c210b368400ef8a01dbc51d314c38",
-  "run": 50291345752,
+  "source": "cf9233a758e819fc027cf773b43aafc81f1c805d",
+  "run": 50429506195,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17225145650,
-  "artifact": "mouse119-windows-x64",
-  "digest": "sha256:2a7808a28dc0209a773c76e1628b13991c5628b5aea24f0f92c2c4e1d3a1d65a",
+  "id": 17285252971,
+  "artifact": "mouse120-windows-x64",
+  "digest": "sha256:45058ed305f63e38b70511ac9327d952d14284e8a2039cc6739c2333e0db718e",
   "files": {
-    "Mouse-Browser-6.0.119-Windows-x64.exe": "sha256:2ea7a4cc2c225e0d0e39342d9a6155da2cdfe33a6748af07e8a4bffc5b426204"
+    "Mouse-Browser-6.0.120-Windows-x64.exe": "sha256:314800c286daa51740cb3c85c77e97815c27e99b2e5c7a902c87ed90912f40ed"
   },
   "platform": "win32",
-  "previous": "6.0.118",
-  "previousDigest": "sha256:10123475e8b6799f3fefa5be791c696f27d600025cf7294b46d86b7696a78648",
+  "previous": "6.0.119",
+  "previousDigest": "sha256:2ea7a4cc2c225e0d0e39342d9a6155da2cdfe33a6748af07e8a4bffc5b426204",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.119-x64",
-  "notes": "Исправлен запрос доступа к записи экрана. Можно обновить список экранов и управлять записью из панели, если маркер недоступен. При открытии чата восстанавливается ширина боковой панели.",
-  "officeRun": 50291345747,
-  "mediaRun": 50291345792,
-  "nativeRun": 50291345771
+  "tag": "mouse-windows-v6.0.120-x64",
+  "notes": "Запись экрана с автоматическим выбором монитора, выбором звука и компактным таймером с паузой.",
+  "officeRun": 50429506112,
+  "mediaRun": 50429506132,
+  "nativeRun": 50429506139
 }
