@@ -51,7 +51,7 @@ with isolated_profile() as root:
                             welcome.locator('[data-ob="dismiss"]').click(timeout=15000,no_wait_after=True)
                             print('Clean onboarding completed')
                             break
-                        if log.exists() and 'MOUSE_READY 6.0.99' in log.read_text(errors='replace'): break
+                        if log.exists() and 'MOUSE_READY 6.0.123' in log.read_text(errors='replace'): break
                         time.sleep(1)
                     else: raise RuntimeError('No welcome page in isolated Mouse fixture '+str([p.url.split('/')[-1] for p in pages])+' '+(log.read_text(errors='replace')[-900:] if log.exists() else 'no log'))
             for _ in range(120):
@@ -59,7 +59,7 @@ with isolated_profile() as root:
                 data=log.read_text(errors='replace') if log.exists() else ''
                 if any(x in data for x in ('STARTUP_FAILED','PRELOAD_ERROR','Uncaught Exception')):
                     raise RuntimeError('Startup error: '+data[-1600:])
-                if 'MOUSE_READY 6.0.99' in data:
+                if 'MOUSE_READY 6.0.123' in data:
                     time.sleep(4)
                     if p.poll()!=None: raise RuntimeError('Mouse exited')
                     if attempt:
@@ -69,6 +69,15 @@ with isolated_profile() as root:
                             page.locator('#flash-button svg[data-mingcute=flash]').first.wait_for(state='attached',timeout=15000)
                             assert page.evaluate("""()=>typeof createMouseHomeAccess==='function' && !/start-telegram|home-access-telegram|Messenger auto-replies|Автоответы в мессенджере/.test(createMouseHomeAccess.toString()) && !document.querySelector('[id^="home-access-telegram"]')"""),'Legacy reply panel returned'
                             print('MOUSE99_NO_AUTO_REPLY_PANEL_PASS')
+                            assert page.evaluate("""async()=>{
+                              const n=window.MouseNative;
+                              for(const k of ['homeAccess','onHomeAccess','recordScreen','notebook','dropDocuments']){
+                                if(typeof n[k]!=='function')throw Error('missing '+k);
+                              }
+                              const state=await n.homeAccess('available',{});
+                              return typeof state.configured==='boolean' && n.platform==='linux' && n.version==='6.0.123';
+                            }""")
+                            print('LINUX_123_HOME_IPC_PASS')
                             avatar=page.locator('#mouse-avatar-picker[open]')
                             if avatar.count():
                                 avatar.locator('.avatar-picker-close').evaluate('(button)=>button.click()')
