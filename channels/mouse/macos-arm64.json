@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.122",
+  "version": "6.0.123",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.122-arm64/Mouse-Browser-6.0.122-mac-arm64.dmg",
-  "size": 186115157,
-  "digest": "sha256:d5f432e86c40168bda2b700609f730822878235e40a4d4a85c8f918b3d7d3554",
-  "publishedAt": "2026-12-19T09:46:07Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.123-arm64/Mouse-Browser-6.0.123-mac-arm64.dmg",
+  "size": 186120850,
+  "digest": "sha256:a4a7821f7d247206270948ac1c43aa37929ab2cd6da81c2cdb60f4c68d87aca2",
+  "publishedAt": "2026-12-19T10:40:09Z",
   "prerelease": true,
-  "source": "718fe27b21d43b723377f89348e36df07afbe7d8",
-  "sourceRun": 50471654825,
+  "source": "9fe542645180e225bcf3780daa3389beaafb3314",
+  "sourceRun": 50474187068,
   "sourceAttempt": 1,
-  "publisher": "ace616afc136f3210fc3400fd713eca9f6ac8449",
+  "publisher": "016a1ca6453ae3b117689494d6f67627b4fb02d8",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "После успешного обновления Mouse сохраняет последнюю резервную копию и удаляет проверенные устаревшие копии."
+  "notes": "Автоматическая очистка старых временных файлов обновлений Mouse."
 }
