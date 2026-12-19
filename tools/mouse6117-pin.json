@@ -1,24 +1,24 @@
 {
-  "source": "1055e71e22ff597ac908263941ef8565a471b981",
-  "run": 50430765840,
+  "source": "7e5a51c9449569b95465d74eb0650ab992ab0f2e",
+  "run": 50441787996,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17286216400,
-  "artifact": "mouse120-mac-arm64",
-  "digest": "sha256:d71798846dc940e4bab9b0b769ddd21d633e2941c481805009f7e648b349e5bd",
+  "id": 17290397838,
+  "artifact": "mouse121-mac-arm64",
+  "digest": "sha256:59c869898d9a2f26de61d5ae39ba3a6f7590bdfcdc55d2ecb6c6e66ee76c7d67",
   "files": {
-    "Mouse-Browser-6.0.120-mac-arm64.dmg": "sha256:70a4493bccfa1258bc5ef6746bc20e7f068f3122fd92d02fffe33fd946e3ea52",
-    "Mouse-Browser-6.0.120-mac-arm64.zip": "sha256:aa78944e0651b0fd96d7f2338ad82c876f773d78364bf7322d7b7a6c0441be39"
+    "Mouse-Browser-6.0.121-mac-arm64.dmg": "sha256:6138dccd8fc777b60864e7afcba2e7a88e48b957d4fb06b25ad1691a884abaac",
+    "Mouse-Browser-6.0.121-mac-arm64.zip": "sha256:ae439ac34d974b8226db3675eded7988fd1b105b4995877f666c7793b5ed7e66"
   },
   "platform": "darwin",
-  "previous": "6.0.119",
-  "previousDigest": "sha256:cfae0b15e9edda15cec9991291a6a12dcb2cbb2c1c72973a83630d955a02d7f1",
+  "previous": "6.0.120",
+  "previousDigest": "sha256:70a4493bccfa1258bc5ef6746bc20e7f068f3122fd92d02fffe33fd946e3ea52",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.120-arm64",
-  "notes": "Запись экрана с автоматическим выбором монитора, выбором звука и компактным таймером с паузой. Обновлены системная иконка и подсказки исправления раскладки. В меню «Файл» добавлен снимок через 4 секунды.",
-  "officeRun": 50430765805,
-  "mediaRun": 50430765903,
-  "nativeRun": 50430765826
+  "tag": "quadro-macos-v6.0.121-arm64",
+  "notes": "Подсказки исправления раскладки отображаются в интерфейсе Mouse. При ошибке записи можно повторить выбор экрана через macOS 15 и новее. Обновлены ресурсы системной иконки.",
+  "officeRun": 50441787955,
+  "mediaRun": 50441787991,
+  "nativeRun": 50441787958
 }
