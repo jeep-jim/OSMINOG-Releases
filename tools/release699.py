@@ -20,7 +20,7 @@ def verify():
     r=api(f'{base}/actions/runs/{rid}')
     require(r['head_sha']==pin['source'] and r['run_attempt']==1 and r['conclusion']=='success' and r['event']=='push' and r['path']==pin['workflow'] and r['head_repository']['full_name']==src,'wrong source')
     require(api(base+'/git/ref/heads/'+r['head_branch'])['object']['sha']==pin['source'],'source superseded')
-    require(api(root+'/git/ref/heads/mouse/publish123-desktop')['object']['sha']==sha,'publisher superseded')
+    require(api(root+'/git/ref/heads/mouse/publish129-desktop')['object']['sha']==sha,'publisher superseded')
     jobs=api(f'{base}/actions/runs/{rid}/jobs')['jobs']
     require({j['name'] for j in jobs}==set(pin['jobs']) and all(j['conclusion']=='success' for j in jobs),'checks incomplete')
 verify()
@@ -54,7 +54,7 @@ for attempt in range(4):
         check=drafts[0]
         break
     try:
-        check=api(root+'/releases','--method','POST','--input','-',input=json.dumps(dict(tag_name=tag,target_commitish=sha,draft=True,prerelease=True,name='Mouse Browser 6.0.123 '+pin['platform'],body=pin['notes'])).encode())
+        check=api(root+'/releases','--method','POST','--input','-',input=json.dumps(dict(tag_name=tag,target_commitish=sha,draft=True,prerelease=True,name='Mouse Browser 6.0.129 '+pin['platform'],body=pin['notes'])).encode())
         break
     except subprocess.CalledProcessError:
         if attempt==3: raise
@@ -84,15 +84,15 @@ for a in release['assets']:
     run('curl','-fsSL','--retry','4','--output','public.bin',url)
     require(digest('public.bin')==files[fn] and Path('public.bin').stat().st_size==a['size'],'public download differs')
     packages[fn]={'url':url,'size':a['size'],'digest':files[fn]}
-data=dict(schema=1,version='6.0.123',platform=old['platform'],arch=old['arch'],**packages[name],publishedAt=release['published_at'],prerelease=True,source=pin['source'],sourceRun=rid,sourceAttempt=1,publisher=sha,freshPublisherInstallVerified=True,physicalPhoneVerified=False,fullAcceptance=False,notes=pin['notes'])
+data=dict(schema=1,version='6.0.129',platform=old['platform'],arch=old['arch'],**packages[name],publishedAt=release['published_at'],prerelease=True,source=pin['source'],sourceRun=rid,sourceAttempt=1,publisher=sha,freshPublisherInstallVerified=True,physicalPhoneVerified=False,fullAcceptance=False,notes=pin['notes'])
 if old['platform']=='linux': data['packages']={k.split('.')[-1].lower():v for k,v in packages.items()}
 verify()
-body={'message':'Publish verified Mouse 6.0.123 '+pin['platform'],'branch':'main','sha':info['sha'],'content':base64.b64encode((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode()).decode()}
+body={'message':'Publish verified Mouse 6.0.129 '+pin['platform'],'branch':'main','sha':info['sha'],'content':base64.b64encode((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode()).decode()}
 run('gh','api',root+'/contents/'+feed,'--method','PUT','--input','-',input=json.dumps(body).encode())
 require(json.loads(base64.b64decode(api(root+'/contents/'+feed+'?ref=main')['content']))==data,'incorrect feed')
 for n in range(40):
     try:
-        with urllib.request.urlopen(urllib.request.Request('https://mouse.black/downloads.json',headers={'Cache-Control':'no-cache','User-Agent':'Mouse123-public-verifier'}),timeout=15) as f:
+        with urllib.request.urlopen(urllib.request.Request('https://mouse.black/downloads.json',headers={'Cache-Control':'no-cache','User-Agent':'Mouse129-public-verifier'}),timeout=15) as f:
             catalog=f.read().decode()
         if '/downloads/'+name in catalog:
             run('curl','-fsSL','--retry','3','--output','site.bin','https://mouse.black/downloads/'+name)

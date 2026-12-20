@@ -1,24 +1,24 @@
 {
-  "source": "e42dcc6afc4ba89ddef2a50378f3c9853abbf84c",
-  "run": 50474261087,
+  "source": "2307250aa11e6a954ab47e9a39e597e725dc55a5",
+  "run": 50580482145,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17303919233,
-  "artifact": "mouse123-linux-x64",
-  "digest": "sha256:fe81eae65d4321d692df901fd98cabb628d5ad0c76250ebbf1aa8cd4c9058416",
+  "id": 17347532429,
+  "artifact": "mouse129-linux-x64",
+  "digest": "sha256:2ddd47dfd910c9ae3133bbd6ba95b8c306dd44518ab5a915f0b2b24b9e8a560c",
   "files": {
-    "Mouse-Browser-6.0.123-Linux-x64.AppImage": "sha256:59f9ca53bd79460c8e9c838f84681265b1a11516587624b1e941135482aa0cfd",
-    "Mouse-Browser-6.0.123-Linux-x64.deb": "sha256:fb0966272e7a9986cc331591bbc97af4dbcc783db2d39404d5d80e6944c7c522"
+    "Mouse-Browser-6.0.129-Linux-x64.AppImage": "sha256:7945f0bab37d917eddcad09c12f8ad1e4c1a6cd820e044a0dd6c0a4fc1038a9c",
+    "Mouse-Browser-6.0.129-Linux-x64.deb": "sha256:d7501e4e63894dda74c71c00e1610ded9aaca6a88d889ed12fe3559ed6c9bf37"
   },
   "platform": "linux",
-  "previous": "6.0.99",
-  "previousDigest": "sha256:77abc7b37ef11e4564c6d1c8cdf8bf14b2b0ddb5b7e5cf37725169cd1efafb77",
+  "previous": "6.0.123",
+  "previousDigest": "sha256:59f9ca53bd79460c8e9c838f84681265b1a11516587624b1e941135482aa0cfd",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.123-x64",
-  "notes": "Личный коннектор Mouse, жесты, блокнот, обновлённая работа с документами и запись экрана. Автоматическая очистка старых временных файлов обновлений Mouse.",
-  "officeRun": 50474261027,
-  "mediaRun": 50474261040,
-  "nativeRun": 50474261026
+  "tag": "mouse-linux-v6.0.129-x64",
+  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
+  "officeRun": 50580482152,
+  "mediaRun": 50580482183,
+  "nativeRun": 50580482173
 }
