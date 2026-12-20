@@ -1,24 +1,24 @@
 {
-  "source": "da0b5a41cb127a2ea0b42d824ed0963e043ac473",
-  "run": 50618443523,
+  "source": "f12552d4743d9908828b373ca29a3c42fc84c09d",
+  "run": 50619322843,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17362882747,
-  "artifact": "mouse131-mac-arm64",
-  "digest": "sha256:bb9efdcb603a4a2ebbc0b3406afd6df2ef391aeee22742f6dea97fe16d0c3de4",
+  "id": 17362634119,
+  "artifact": "mouse132-mac-arm64",
+  "digest": "sha256:b0df70e789097f531037f84836aa6eada37f0c09c9463f1b3feecb788f6dc0a3",
   "files": {
-    "Mouse-Browser-6.0.131-mac-arm64.dmg": "sha256:751b05fd9d77b35aacdc8492d62cd097af2325240c575377420bc59d36cd4520",
-    "Mouse-Browser-6.0.131-mac-arm64.zip": "sha256:8c9fe7ee6375424578fffc8875841dc7f39f9da82c4cf1829685f8229218520b"
+    "Mouse-Browser-6.0.132-mac-arm64.dmg": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
+    "Mouse-Browser-6.0.132-mac-arm64.zip": "sha256:9de3efdca2ed29791eb62b9c7c1d1b3807a314e018b499fc0b38da26e85d1cb3"
   },
   "platform": "darwin",
-  "previous": "6.0.130",
-  "previousDigest": "sha256:1e4530c9dd67025c601854a658f3e99fb889a0b7c0f9a8be3b87e66a418ae899",
+  "previous": "6.0.131",
+  "previousDigest": "sha256:751b05fd9d77b35aacdc8492d62cd097af2325240c575377420bc59d36cd4520",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.131-arm64",
-  "notes": "Mac: изменена обработка нажатия «Применить» при исправлении раскладки, загрузка фото и работа с микрофоном. Убрана вторая стрелка выбора ИИ, сокращены фоновые проверки интерфейса.",
-  "officeRun": 50618443240,
-  "mediaRun": 50618443250,
-  "nativeRun": 50618443241
+  "tag": "quadro-macos-v6.0.132-arm64",
+  "notes": "Mac: запись системного звука с выбранного дисплея, обработка отключения звуковой дорожки. Включены изменения автозамены, профиля и панели 6.0.131.",
+  "officeRun": 50619322903,
+  "mediaRun": 50619322835,
+  "nativeRun": 50619322895
 }
