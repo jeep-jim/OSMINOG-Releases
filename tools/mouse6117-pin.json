@@ -1,24 +1,24 @@
 {
-  "source": "bdb2fa2245221aaba4d46c7c3cab5deed8701bc7",
-  "run": 50506316500,
+  "source": "c80b88fe5e2acb716f32744f8862eb8ccc95dc30",
+  "run": 50560006383,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17316254844,
-  "artifact": "mouse126-mac-arm64",
-  "digest": "sha256:6232ff5e2f79e3a5704f7730ea8b96b9647bebc8d12263e9d5d8ae70cf7e7de9",
+  "id": 17338777389,
+  "artifact": "mouse127-mac-arm64",
+  "digest": "sha256:f2a75db8adbcf537f6731c4101201b383ceeb8f81f558169e43eed41962d936c",
   "files": {
-    "Mouse-Browser-6.0.126-mac-arm64.dmg": "sha256:fe8d46aadfb58c29d7d9ecfbacd9e75c32fb4b82650a76c1736611dbe7748e42",
-    "Mouse-Browser-6.0.126-mac-arm64.zip": "sha256:4cef828b4c4ae3ac03e8054ca336f9a3a506719238410b334b8f846c27f80bfe"
+    "Mouse-Browser-6.0.127-mac-arm64.dmg": "sha256:f01067b41e71ab457981882857046bd2207bd3e292f6645d3c4fb75395cb8bd5",
+    "Mouse-Browser-6.0.127-mac-arm64.zip": "sha256:4fe00232507cb78a8eec672f3396f620f6a51ec349197e3e6845f37faa88bf75"
   },
   "platform": "darwin",
-  "previous": "6.0.125",
-  "previousDigest": "sha256:8670bc3d3416b8a035f0a63830cd092ee47da606dd09ae4b1718b7facb02edcf",
+  "previous": "6.0.126",
+  "previousDigest": "sha256:fe8d46aadfb58c29d7d9ecfbacd9e75c32fb4b82650a76c1736611dbe7748e42",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.126-arm64",
-  "notes": "Изменена обработка кнопки «Применить» в подсказке раскладки и захват системного звука на Mac. Добавлено воспроизведение WebM и повышен битрейт записи.",
-  "officeRun": 50506316453,
-  "mediaRun": 50506316379,
-  "nativeRun": 50506316382
+  "tag": "quadro-macos-v6.0.127-arm64",
+  "notes": "Изменена обработка нажатия «Применить» в подсказке исправления раскладки на Mac.",
+  "officeRun": 50560006403,
+  "mediaRun": 50560006429,
+  "nativeRun": 50560006374
 }

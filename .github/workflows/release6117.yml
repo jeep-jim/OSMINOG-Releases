@@ -1,12 +1,12 @@
-name: Mouse 6.0.126 darwin verified publication
+name: Mouse 6.0.127 darwin verified publication
 on:
   push:
-    branches: [mouse/publish126-mac]
+    branches: [mouse/publish127-mac]
     paths: ['tools/mouse6117-pin.json','.github/workflows/release6117.yml','tools/release6117.py','tools/start6117.py']
 permissions:
   contents: read
 concurrency:
-  group: mouse126-publish-mac
+  group: mouse127-publish-mac
   cancel-in-progress: false
 jobs:
   install:
@@ -27,7 +27,7 @@ jobs:
         run: |
           python - <<'PY'
           import json,subprocess
-          jobs=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG/actions/runs/50506316500/jobs']))['jobs']
+          jobs=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG/actions/runs/50560006383/jobs']))['jobs']
           assert len(jobs)==1 and jobs[0]['conclusion']=='success'
           for name in ['Verify mounted Mac package','Fresh install and restart using clean profile','Verify update button and installed profile from 6.0.114']:
               assert any(s['name']==name and s['conclusion']=='success' for s in jobs[0]['steps'])
