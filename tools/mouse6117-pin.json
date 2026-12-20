@@ -1,23 +1,23 @@
 {
-  "source": "026f1b1aa1f2d705020f025dfba711953f8ebedf",
-  "run": 50629275741,
+  "source": "8b381ada9032f5d1c35c8381a07fe4b70217dc77",
+  "run": 50632851320,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17368000296,
-  "artifact": "mouse133-windows-x64",
-  "digest": "sha256:641e626c888b4264d9327289d9fc011e799fa94d9cdf82b28f07444fa619171e",
+  "id": 17368838039,
+  "artifact": "mouse134-windows-x64",
+  "digest": "sha256:f8bbf0ef1b862c9920c9fafe7bfd00801f724e630d15ec0103b1534075f74e1b",
   "files": {
-    "Mouse-Browser-6.0.133-Windows-x64.exe": "sha256:6152b88c9686e012fad682f3558ebcb017830b62c0a9b7f593101e336b8f3549"
+    "Mouse-Browser-6.0.134-Windows-x64.exe": "sha256:a61396ca9db8d42096fa9504951d1919e257a4151fa6c26f365d8725e523d860"
   },
   "platform": "win32",
-  "previous": "6.0.130",
-  "previousDigest": "sha256:977e4588c222de1732da47abe8b714e4e71afdbae70373be361f683ed2a7dcb6",
+  "previous": "6.0.133",
+  "previousDigest": "sha256:6152b88c9686e012fad682f3558ebcb017830b62c0a9b7f593101e336b8f3549",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.133-x64",
-  "notes": "Windows. Исправлен отступ после загрузок. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена.",
-  "officeRun": 50629275747,
-  "mediaRun": 50629275732,
-  "nativeRun": 50629275742
+  "tag": "mouse-windows-v6.0.134-x64",
+  "notes": "Тестовый автодиалог для открытых чатов в пределах разрешений. Журнал сеанса, снимки разрешённых окон каждые две секунды при полном доступе. В бессрочном сеансе сняты ограничения 10 минут и 30 сообщений. Проверка на реальных переписках продолжается.",
+  "officeRun": 50632851253,
+  "mediaRun": 50632851310,
+  "nativeRun": 50632851257
 }
