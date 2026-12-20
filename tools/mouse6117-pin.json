@@ -1,24 +1,24 @@
 {
-  "source": "8c3df2a2f972bd953498d3e9d9360cc88c22aaaf",
-  "run": 50580343171,
+  "source": "3eab027a1c8a3c9d1b8727884c4eed68537a6a34",
+  "run": 50592349908,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17347506320,
-  "artifact": "mouse129-mac-arm64",
-  "digest": "sha256:4e78d44d3bc4d86b4db4f450d21c55e2ddcfa490bbb5557992c95da5d17922b8",
+  "id": 17352890495,
+  "artifact": "mouse130-mac-arm64",
+  "digest": "sha256:8b13978c03c0af9e3ec7f329dcab8d762f6999980aa9c913902045b6a66cde1c",
   "files": {
-    "Mouse-Browser-6.0.129-mac-arm64.dmg": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
-    "Mouse-Browser-6.0.129-mac-arm64.zip": "sha256:5325ed4ec04831da955d4b50c81120077c65ba1189cf3ada61ae2075a78fdd09"
+    "Mouse-Browser-6.0.130-mac-arm64.dmg": "sha256:1e4530c9dd67025c601854a658f3e99fb889a0b7c0f9a8be3b87e66a418ae899",
+    "Mouse-Browser-6.0.130-mac-arm64.zip": "sha256:c9a3779385c16d7931102a935ceabe78a363d76492a7753b6b82e8a6b74cea0f"
   },
   "platform": "darwin",
-  "previous": "6.0.128",
-  "previousDigest": "sha256:7c38594fa27e4c1a8908a11da5e6357df2cb0193351f367330f6cf8da4cec35c",
+  "previous": "6.0.129",
+  "previousDigest": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.129-arm64",
-  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
-  "officeRun": 50580343214,
-  "mediaRun": 50580343166,
-  "nativeRun": 50580343184
+  "tag": "quadro-macos-v6.0.130-arm64",
+  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна. Исправлена замена текста при неверной раскладке в редакторе.",
+  "officeRun": 50592349897,
+  "mediaRun": 50592349906,
+  "nativeRun": 50592349916
 }
