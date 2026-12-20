@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.126",
+  "version": "6.0.127",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.126-arm64/Mouse-Browser-6.0.126-mac-arm64.dmg",
-  "size": 186140939,
-  "digest": "sha256:fe8d46aadfb58c29d7d9ecfbacd9e75c32fb4b82650a76c1736611dbe7748e42",
-  "publishedAt": "2026-12-19T15:52:23Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.127-arm64/Mouse-Browser-6.0.127-mac-arm64.dmg",
+  "size": 186142175,
+  "digest": "sha256:f01067b41e71ab457981882857046bd2207bd3e292f6645d3c4fb75395cb8bd5",
+  "publishedAt": "2026-12-20T00:43:56Z",
   "prerelease": true,
-  "source": "bdb2fa2245221aaba4d46c7c3cab5deed8701bc7",
-  "sourceRun": 50506316500,
+  "source": "c80b88fe5e2acb716f32744f8862eb8ccc95dc30",
+  "sourceRun": 50560006383,
   "sourceAttempt": 1,
-  "publisher": "f15249ac2a659ad842e5750bffa6fa1a8bfd118f",
+  "publisher": "f0944659453890de5dbdab180ebd8966f12abeb5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Изменена обработка кнопки «Применить» в подсказке раскладки и захват системного звука на Mac. Добавлено воспроизведение WebM и повышен битрейт записи."
+  "notes": "Изменена обработка нажатия «Применить» в подсказке исправления раскладки на Mac."
 }
