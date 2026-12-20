@@ -1,24 +1,24 @@
 {
-  "source": "f12552d4743d9908828b373ca29a3c42fc84c09d",
-  "run": 50619322843,
+  "source": "af00bcdad5485f2127704030d76061f0f8a11607",
+  "run": 50629278426,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17362634119,
-  "artifact": "mouse132-mac-arm64",
-  "digest": "sha256:b0df70e789097f531037f84836aa6eada37f0c09c9463f1b3feecb788f6dc0a3",
+  "id": 17367311883,
+  "artifact": "mouse133-mac-arm64",
+  "digest": "sha256:66f8ed8f3bc75e78180860d55cccec6a86f160416b6e2177e6a93cfecb86528c",
   "files": {
-    "Mouse-Browser-6.0.132-mac-arm64.dmg": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
-    "Mouse-Browser-6.0.132-mac-arm64.zip": "sha256:9de3efdca2ed29791eb62b9c7c1d1b3807a314e018b499fc0b38da26e85d1cb3"
+    "Mouse-Browser-6.0.133-mac-arm64.dmg": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
+    "Mouse-Browser-6.0.133-mac-arm64.zip": "sha256:bec6ff2d0df9bbdb2d076d6ed1562c4ae70d246038568a647e0ebce956ed40a1"
   },
   "platform": "darwin",
-  "previous": "6.0.131",
-  "previousDigest": "sha256:751b05fd9d77b35aacdc8492d62cd097af2325240c575377420bc59d36cd4520",
+  "previous": "6.0.132",
+  "previousDigest": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.132-arm64",
-  "notes": "Mac: запись системного звука с выбранного дисплея, обработка отключения звуковой дорожки. Включены изменения автозамены, профиля и панели 6.0.131.",
-  "officeRun": 50619322903,
-  "mediaRun": 50619322835,
-  "nativeRun": 50619322895
+  "tag": "quadro-macos-v6.0.133-arm64",
+  "notes": "Mac: обработка кнопки «Применить» через AppKit, системный звук, обновлённые значки и отступ у загрузок. Во время записи пауза и остановка доступны из строки меню macOS. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена.",
+  "officeRun": 50629278456,
+  "mediaRun": 50629278397,
+  "nativeRun": 50629278389
 }
