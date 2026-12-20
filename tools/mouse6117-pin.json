@@ -1,24 +1,24 @@
 {
-  "source": "af00bcdad5485f2127704030d76061f0f8a11607",
-  "run": 50629278426,
+  "source": "59be5ee8e146da79cab70ddeb68824e20e6f27de",
+  "run": 50632849852,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17367311883,
-  "artifact": "mouse133-mac-arm64",
-  "digest": "sha256:66f8ed8f3bc75e78180860d55cccec6a86f160416b6e2177e6a93cfecb86528c",
+  "id": 17368583825,
+  "artifact": "mouse134-mac-arm64",
+  "digest": "sha256:b83112072cd96b1f7a2bf1e18f9d23402e641180cc30fe1482dd72f49e0bfaa2",
   "files": {
-    "Mouse-Browser-6.0.133-mac-arm64.dmg": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
-    "Mouse-Browser-6.0.133-mac-arm64.zip": "sha256:bec6ff2d0df9bbdb2d076d6ed1562c4ae70d246038568a647e0ebce956ed40a1"
+    "Mouse-Browser-6.0.134-mac-arm64.dmg": "sha256:c24bbb0213a053e2ef616423b9a4c267e7f11d56619289fcfb5f59428339d2cd",
+    "Mouse-Browser-6.0.134-mac-arm64.zip": "sha256:58b3da1aeaf9dc05472a5da27844f319458979419ee0fefb83029cb3ccf06ba6"
   },
   "platform": "darwin",
-  "previous": "6.0.132",
-  "previousDigest": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
+  "previous": "6.0.133",
+  "previousDigest": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.133-arm64",
-  "notes": "Mac: обработка кнопки «Применить» через AppKit, системный звук, обновлённые значки и отступ у загрузок. Во время записи пауза и остановка доступны из строки меню macOS. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена.",
-  "officeRun": 50629278456,
-  "mediaRun": 50629278397,
-  "nativeRun": 50629278389
+  "tag": "quadro-macos-v6.0.134-arm64",
+  "notes": "Тестовый автодиалог для открытых чатов в пределах разрешений. Журнал сеанса, снимки разрешённых окон каждые две секунды при полном доступе. В бессрочном сеансе сняты ограничения 10 минут и 30 сообщений. Проверка на реальных переписках продолжается.",
+  "officeRun": 50632849872,
+  "mediaRun": 50632849804,
+  "nativeRun": 50632849874
 }
