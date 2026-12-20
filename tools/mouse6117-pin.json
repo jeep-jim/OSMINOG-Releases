@@ -1,24 +1,24 @@
 {
-  "source": "3eab027a1c8a3c9d1b8727884c4eed68537a6a34",
-  "run": 50592349908,
+  "source": "da0b5a41cb127a2ea0b42d824ed0963e043ac473",
+  "run": 50618443523,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17352890495,
-  "artifact": "mouse130-mac-arm64",
-  "digest": "sha256:8b13978c03c0af9e3ec7f329dcab8d762f6999980aa9c913902045b6a66cde1c",
+  "id": 17362882747,
+  "artifact": "mouse131-mac-arm64",
+  "digest": "sha256:bb9efdcb603a4a2ebbc0b3406afd6df2ef391aeee22742f6dea97fe16d0c3de4",
   "files": {
-    "Mouse-Browser-6.0.130-mac-arm64.dmg": "sha256:1e4530c9dd67025c601854a658f3e99fb889a0b7c0f9a8be3b87e66a418ae899",
-    "Mouse-Browser-6.0.130-mac-arm64.zip": "sha256:c9a3779385c16d7931102a935ceabe78a363d76492a7753b6b82e8a6b74cea0f"
+    "Mouse-Browser-6.0.131-mac-arm64.dmg": "sha256:751b05fd9d77b35aacdc8492d62cd097af2325240c575377420bc59d36cd4520",
+    "Mouse-Browser-6.0.131-mac-arm64.zip": "sha256:8c9fe7ee6375424578fffc8875841dc7f39f9da82c4cf1829685f8229218520b"
   },
   "platform": "darwin",
-  "previous": "6.0.129",
-  "previousDigest": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
+  "previous": "6.0.130",
+  "previousDigest": "sha256:1e4530c9dd67025c601854a658f3e99fb889a0b7c0f9a8be3b87e66a418ae899",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.130-arm64",
-  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна. Исправлена замена текста при неверной раскладке в редакторе.",
-  "officeRun": 50592349897,
-  "mediaRun": 50592349906,
-  "nativeRun": 50592349916
+  "tag": "quadro-macos-v6.0.131-arm64",
+  "notes": "Mac: изменена обработка нажатия «Применить» при исправлении раскладки, загрузка фото и работа с микрофоном. Убрана вторая стрелка выбора ИИ, сокращены фоновые проверки интерфейса.",
+  "officeRun": 50618443240,
+  "mediaRun": 50618443250,
+  "nativeRun": 50618443241
 }
