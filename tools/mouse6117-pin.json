@@ -1,24 +1,24 @@
 {
-  "source": "59be5ee8e146da79cab70ddeb68824e20e6f27de",
-  "run": 50632849852,
+  "source": "aa637edeae6bc5370df180e1dd6a773383d428cd",
+  "run": 50637466028,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17368583825,
-  "artifact": "mouse134-mac-arm64",
-  "digest": "sha256:b83112072cd96b1f7a2bf1e18f9d23402e641180cc30fe1482dd72f49e0bfaa2",
+  "id": 17370726760,
+  "artifact": "mouse135-mac-arm64",
+  "digest": "sha256:01e20bfaf8c7a5a04bc097033d62eec6a7c9e19f527826eebcbe12336fc580da",
   "files": {
-    "Mouse-Browser-6.0.134-mac-arm64.dmg": "sha256:c24bbb0213a053e2ef616423b9a4c267e7f11d56619289fcfb5f59428339d2cd",
-    "Mouse-Browser-6.0.134-mac-arm64.zip": "sha256:58b3da1aeaf9dc05472a5da27844f319458979419ee0fefb83029cb3ccf06ba6"
+    "Mouse-Browser-6.0.135-mac-arm64.dmg": "sha256:474f9469c59eff76da7d32da03f88e7b297b59c63fb0744953ed818f9b46e6e0",
+    "Mouse-Browser-6.0.135-mac-arm64.zip": "sha256:0d30e79005c0dc285b69a017d153872e0093de9673b1683766f3ba18298ab66e"
   },
   "platform": "darwin",
-  "previous": "6.0.133",
-  "previousDigest": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
+  "previous": "6.0.134",
+  "previousDigest": "sha256:c24bbb0213a053e2ef616423b9a4c267e7f11d56619289fcfb5f59428339d2cd",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.134-arm64",
-  "notes": "Тестовый автодиалог для открытых чатов в пределах разрешений. Журнал сеанса, снимки разрешённых окон каждые две секунды при полном доступе. В бессрочном сеансе сняты ограничения 10 минут и 30 сообщений. Проверка на реальных переписках продолжается.",
-  "officeRun": 50632849872,
-  "mediaRun": 50632849804,
-  "nativeRun": 50632849874
+  "tag": "quadro-macos-v6.0.135-arm64",
+  "notes": "Тестовая версия macOS. Изменена обработка кнопки «Применить» при исправлении раскладки. Запрос микрофона до выбора экрана, скрытие панели при запуске записи.",
+  "officeRun": 50637466096,
+  "mediaRun": 50637466066,
+  "nativeRun": 50637466031
 }
