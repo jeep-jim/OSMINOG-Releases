@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.135",
+  "version": "6.0.136",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.135-arm64/Mouse-Browser-6.0.135-mac-arm64.dmg",
-  "size": 186413614,
-  "digest": "sha256:474f9469c59eff76da7d32da03f88e7b297b59c63fb0744953ed818f9b46e6e0",
-  "publishedAt": "2026-12-20T14:37:47Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.136-arm64/Mouse-Browser-6.0.136-mac-arm64.dmg",
+  "size": 186413919,
+  "digest": "sha256:725ab97d77b0328182cac3fca93afcff333cf1e2ba13280273492f01bff0aa19",
+  "publishedAt": "2026-12-20T15:16:34Z",
   "prerelease": true,
-  "source": "aa637edeae6bc5370df180e1dd6a773383d428cd",
-  "sourceRun": 50637466028,
+  "source": "66dec0063cbb9f8f7636314355c34048f715f428",
+  "sourceRun": 50641519364,
   "sourceAttempt": 1,
-  "publisher": "8896d2ea2397a26c56fa88e01e63051022b95870",
+  "publisher": "94f955576a8a00a261b6abf593cef0110a678cb6",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия macOS. Изменена обработка кнопки «Применить» при исправлении раскладки. Запрос микрофона до выбора экрана, скрытие панели при запуске записи."
+  "notes": "Тестовая версия macOS. Исправлен порядок открытия микрофона, на macOS 27 включён штатный CoreAudio Tap, изменена проверка фокуса ProseMirror при замене текста. Проверка на macOS 27.3 продолжается."
 }
