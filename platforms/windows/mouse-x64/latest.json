@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.130",
+  "version": "6.0.133",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.130-x64/Mouse-Browser-6.0.130-Windows-x64.exe",
-  "size": 168131615,
-  "digest": "sha256:977e4588c222de1732da47abe8b714e4e71afdbae70373be361f683ed2a7dcb6",
-  "publishedAt": "2026-12-20T06:44:37Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.133-x64/Mouse-Browser-6.0.133-Windows-x64.exe",
+  "size": 168136791,
+  "digest": "sha256:6152b88c9686e012fad682f3558ebcb017830b62c0a9b7f593101e336b8f3549",
+  "publishedAt": "2026-12-20T13:23:43Z",
   "prerelease": true,
-  "source": "8008eeb832993ed5103aaecc720803b5bcf5059b",
-  "sourceRun": 50592085704,
+  "source": "026f1b1aa1f2d705020f025dfba711953f8ebedf",
+  "sourceRun": 50629275741,
   "sourceAttempt": 1,
-  "publisher": "e89538d301b40f954d740d47ee6650cc87fe087a",
+  "publisher": "c70cac6d954de8921dce965b291f46e3441aa8b6",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна."
+  "notes": "Windows. Исправлен отступ после загрузок. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена."
 }
