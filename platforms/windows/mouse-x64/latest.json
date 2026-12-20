@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.129",
+  "version": "6.0.130",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.129-x64/Mouse-Browser-6.0.129-Windows-x64.exe",
-  "size": 168130536,
-  "digest": "sha256:1266a5338b7dd63bc9992dbbf5a6d832b8ebfc9d54e3c141f5efa04798a44b0b",
-  "publishedAt": "2026-12-20T04:29:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.130-x64/Mouse-Browser-6.0.130-Windows-x64.exe",
+  "size": 168131615,
+  "digest": "sha256:977e4588c222de1732da47abe8b714e4e71afdbae70373be361f683ed2a7dcb6",
+  "publishedAt": "2026-12-20T06:44:37Z",
   "prerelease": true,
-  "source": "f4d1603cce1dd31e03889a11322c72959f612714",
-  "sourceRun": 50580460850,
+  "source": "8008eeb832993ed5103aaecc720803b5bcf5059b",
+  "sourceRun": 50592085704,
   "sourceAttempt": 1,
-  "publisher": "160cc2e20ba6997512b66a8d6cff0d2acffc6a08",
+  "publisher": "e89538d301b40f954d740d47ee6650cc87fe087a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков."
+  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна."
 }
