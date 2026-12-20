@@ -80,7 +80,7 @@ class RealUiSelectors(unittest.TestCase):
 
     def test_incomplete_wrong_version_and_error_statuses_are_not_ready(self):
         for message in ('Downloading: 234 / 261 MB', 'Verifying the update…',
-                        'Version 6.0.69 is available', 'Version 6.0.69 is ready to install',
+                        'Version 6.0.69 is available', 'Version 6.0.70 is ready to install',
                         'The update failed verification. The file will not be installed.',
                         'Allow updates from Mouse in Android settings',
                         'Allow updates from Another app in Android settings, then tap Install.'):
@@ -200,7 +200,7 @@ class PublicFeedBinding(unittest.TestCase):
     def test_wrong_authority_or_bytes_fail(self):
         substitutions = {'url': 'http://127.0.0.1/app.apk', 'applicationId': button.PACKAGE + '.debug',
                          'digest': 'sha256:' + 'c' * 64, 'size': 1, 'signerSha256': 'c' * 64,
-                         'versionCode': 669, 'version': '6.0.69', 'source': 'c' * 40,
+                         'versionCode': 670, 'version': '6.0.70', 'source': 'c' * 40,
                          'sourceRun': 54321, 'sourceAttempt': 2}
         for key, value in substitutions.items():
             with self.subTest(key=key):
