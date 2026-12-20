@@ -1,24 +1,24 @@
 {
-  "source": "aa637edeae6bc5370df180e1dd6a773383d428cd",
-  "run": 50637466028,
+  "source": "66dec0063cbb9f8f7636314355c34048f715f428",
+  "run": 50641519364,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17370726760,
-  "artifact": "mouse135-mac-arm64",
-  "digest": "sha256:01e20bfaf8c7a5a04bc097033d62eec6a7c9e19f527826eebcbe12336fc580da",
+  "id": 17372114192,
+  "artifact": "mouse136-mac-arm64",
+  "digest": "sha256:5cacfd95425fc8d03aa0e8b5a42164bfa277f5949c14ae237ce38088631208d8",
   "files": {
-    "Mouse-Browser-6.0.135-mac-arm64.dmg": "sha256:474f9469c59eff76da7d32da03f88e7b297b59c63fb0744953ed818f9b46e6e0",
-    "Mouse-Browser-6.0.135-mac-arm64.zip": "sha256:0d30e79005c0dc285b69a017d153872e0093de9673b1683766f3ba18298ab66e"
+    "Mouse-Browser-6.0.136-mac-arm64.dmg": "sha256:725ab97d77b0328182cac3fca93afcff333cf1e2ba13280273492f01bff0aa19",
+    "Mouse-Browser-6.0.136-mac-arm64.zip": "sha256:e9dafa469f1ed17322fa791e83d6a1694f66d24bd21d8780d4a5922cfda6542b"
   },
   "platform": "darwin",
-  "previous": "6.0.134",
-  "previousDigest": "sha256:c24bbb0213a053e2ef616423b9a4c267e7f11d56619289fcfb5f59428339d2cd",
+  "previous": "6.0.135",
+  "previousDigest": "sha256:474f9469c59eff76da7d32da03f88e7b297b59c63fb0744953ed818f9b46e6e0",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.135-arm64",
-  "notes": "Тестовая версия macOS. Изменена обработка кнопки «Применить» при исправлении раскладки. Запрос микрофона до выбора экрана, скрытие панели при запуске записи.",
-  "officeRun": 50637466096,
-  "mediaRun": 50637466066,
-  "nativeRun": 50637466031
+  "tag": "quadro-macos-v6.0.136-arm64",
+  "notes": "Тестовая версия macOS. Исправлен порядок открытия микрофона, на macOS 27 включён штатный CoreAudio Tap, изменена проверка фокуса ProseMirror при замене текста. Проверка на macOS 27.3 продолжается.",
+  "officeRun": 50641519349,
+  "mediaRun": 50641519296,
+  "nativeRun": 50641519353
 }
