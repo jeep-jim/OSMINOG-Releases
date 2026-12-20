@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.133",
+  "version": "6.0.134",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.133-arm64/Mouse-Browser-6.0.133-mac-arm64.dmg",
-  "size": 186394389,
-  "digest": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
-  "publishedAt": "2026-12-20T13:17:50Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.134-arm64/Mouse-Browser-6.0.134-mac-arm64.dmg",
+  "size": 186413997,
+  "digest": "sha256:c24bbb0213a053e2ef616423b9a4c267e7f11d56619289fcfb5f59428339d2cd",
+  "publishedAt": "2026-12-20T13:53:19Z",
   "prerelease": true,
-  "source": "af00bcdad5485f2127704030d76061f0f8a11607",
-  "sourceRun": 50629278426,
+  "source": "59be5ee8e146da79cab70ddeb68824e20e6f27de",
+  "sourceRun": 50632849852,
   "sourceAttempt": 1,
-  "publisher": "addf3a21d4f621feffd44ace80483925a8fee3b7",
+  "publisher": "acbc996c0f291005d9630e72a8623ee14381673d",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mac: обработка кнопки «Применить» через AppKit, системный звук, обновлённые значки и отступ у загрузок. Во время записи пауза и остановка доступны из строки меню macOS. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена."
+  "notes": "Тестовый автодиалог для открытых чатов в пределах разрешений. Журнал сеанса, снимки разрешённых окон каждые две секунды при полном доступе. В бессрочном сеансе сняты ограничения 10 минут и 30 сообщений. Проверка на реальных переписках продолжается."
 }
