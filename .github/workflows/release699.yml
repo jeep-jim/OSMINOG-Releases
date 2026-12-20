@@ -1,12 +1,12 @@
-name: Mouse 6.0.129 linux verified publication
+name: Mouse 6.0.130 linux verified publication
 on:
   push:
-    branches: [mouse/publish129-desktop]
+    branches: [mouse/publish130-desktop]
     paths: ['tools/mouse699-pin.json','.github/workflows/release699.yml','tools/release699.py','tools/start699.py']
 permissions:
   contents: read
 concurrency:
-  group: mouse129-publish-linux
+  group: mouse130-publish-linux
   cancel-in-progress: false
 jobs:
   install:
@@ -27,10 +27,10 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y openbox xvfb libgtk-3-0 libnss3 libasound2 libgbm1
-          chmod +x Mouse-Browser-6.0.129-Linux-x64.AppImage
-          ./Mouse-Browser-6.0.129-Linux-x64.AppImage --appimage-extract >/dev/null
+          chmod +x Mouse-Browser-6.0.130-Linux-x64.AppImage
+          ./Mouse-Browser-6.0.130-Linux-x64.AppImage --appimage-extract >/dev/null
           xvfb-run -a sh -c 'openbox >/tmp/wm.log 2>&1 & exec python tools/start699.py "$1"' sh "$PWD/squashfs-root/AppRun"
-          dpkg-deb -x Mouse-Browser-6.0.129-Linux-x64.deb "$RUNNER_TEMP/deb"
+          dpkg-deb -x Mouse-Browser-6.0.130-Linux-x64.deb "$RUNNER_TEMP/deb"
           bin=$(find "$RUNNER_TEMP/deb/opt" -type f -name mouse-browser -print -quit)
           test -x "$bin"
           xvfb-run -a sh -c 'openbox >/tmp/wm.log 2>&1 & exec python tools/start699.py "$1"' sh "$bin"

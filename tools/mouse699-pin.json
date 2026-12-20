@@ -1,24 +1,24 @@
 {
-  "source": "2307250aa11e6a954ab47e9a39e597e725dc55a5",
-  "run": 50580482145,
+  "source": "4aeee4610bed124a737a75083781f6de44253420",
+  "run": 50592084137,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17347532429,
-  "artifact": "mouse129-linux-x64",
-  "digest": "sha256:2ddd47dfd910c9ae3133bbd6ba95b8c306dd44518ab5a915f0b2b24b9e8a560c",
+  "id": 17351879219,
+  "artifact": "mouse130-linux-x64",
+  "digest": "sha256:16e1e09444cb24cc291b18003cffd7ccdf07a2b34a307de1b757a6036050c9e2",
   "files": {
-    "Mouse-Browser-6.0.129-Linux-x64.AppImage": "sha256:7945f0bab37d917eddcad09c12f8ad1e4c1a6cd820e044a0dd6c0a4fc1038a9c",
-    "Mouse-Browser-6.0.129-Linux-x64.deb": "sha256:d7501e4e63894dda74c71c00e1610ded9aaca6a88d889ed12fe3559ed6c9bf37"
+    "Mouse-Browser-6.0.130-Linux-x64.AppImage": "sha256:ea1b630a74f2bede13f0a91dc85ddb6780a74162661902afe0613148e67e71df",
+    "Mouse-Browser-6.0.130-Linux-x64.deb": "sha256:26a043fdece150022b0674887a300c19f58c68fda0eb5b7c39020da35dfe7691"
   },
   "platform": "linux",
-  "previous": "6.0.123",
-  "previousDigest": "sha256:59f9ca53bd79460c8e9c838f84681265b1a11516587624b1e941135482aa0cfd",
+  "previous": "6.0.129",
+  "previousDigest": "sha256:7945f0bab37d917eddcad09c12f8ad1e4c1a6cd820e044a0dd6c0a4fc1038a9c",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.129-x64",
-  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
-  "officeRun": 50580482152,
-  "mediaRun": 50580482183,
-  "nativeRun": 50580482173
+  "tag": "mouse-linux-v6.0.130-x64",
+  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна.",
+  "officeRun": 50592084132,
+  "mediaRun": 50592084213,
+  "nativeRun": 50592084161
 }
