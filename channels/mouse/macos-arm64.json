@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.127",
+  "version": "6.0.128",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.127-arm64/Mouse-Browser-6.0.127-mac-arm64.dmg",
-  "size": 186142175,
-  "digest": "sha256:f01067b41e71ab457981882857046bd2207bd3e292f6645d3c4fb75395cb8bd5",
-  "publishedAt": "2026-12-20T00:43:56Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.128-arm64/Mouse-Browser-6.0.128-mac-arm64.dmg",
+  "size": 186139737,
+  "digest": "sha256:7c38594fa27e4c1a8908a11da5e6357df2cb0193351f367330f6cf8da4cec35c",
+  "publishedAt": "2026-12-20T02:07:01Z",
   "prerelease": true,
-  "source": "c80b88fe5e2acb716f32744f8862eb8ccc95dc30",
-  "sourceRun": 50560006383,
+  "source": "2d8aa21cca414dd867a8a9f9fc0184b8a982d677",
+  "sourceRun": 50567483146,
   "sourceAttempt": 1,
-  "publisher": "f0944659453890de5dbdab180ebd8966f12abeb5",
+  "publisher": "5d66f7243e98425d2f38e7527b900cf1af412ebf",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Изменена обработка нажатия «Применить» в подсказке исправления раскладки на Mac."
+  "notes": "На Mac исправление раскладки в полях страниц вводится через Chromium. Mouse проверяет текст после обновления редактора."
 }
