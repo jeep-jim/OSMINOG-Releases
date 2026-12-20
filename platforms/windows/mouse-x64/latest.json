@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.133",
+  "version": "6.0.134",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.133-x64/Mouse-Browser-6.0.133-Windows-x64.exe",
-  "size": 168136791,
-  "digest": "sha256:6152b88c9686e012fad682f3558ebcb017830b62c0a9b7f593101e336b8f3549",
-  "publishedAt": "2026-12-20T13:23:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.134-x64/Mouse-Browser-6.0.134-Windows-x64.exe",
+  "size": 168138935,
+  "digest": "sha256:a61396ca9db8d42096fa9504951d1919e257a4151fa6c26f365d8725e523d860",
+  "publishedAt": "2026-12-20T13:59:51Z",
   "prerelease": true,
-  "source": "026f1b1aa1f2d705020f025dfba711953f8ebedf",
-  "sourceRun": 50629275741,
+  "source": "8b381ada9032f5d1c35c8381a07fe4b70217dc77",
+  "sourceRun": 50632851320,
   "sourceAttempt": 1,
-  "publisher": "c70cac6d954de8921dce965b291f46e3441aa8b6",
+  "publisher": "8a0d8313ef07ea32125b092cea6ce3cf5f1172d0",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Windows. Исправлен отступ после загрузок. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена."
+  "notes": "Тестовый автодиалог для открытых чатов в пределах разрешений. Журнал сеанса, снимки разрешённых окон каждые две секунды при полном доступе. В бессрочном сеансе сняты ограничения 10 минут и 30 сообщений. Проверка на реальных переписках продолжается."
 }
