@@ -17,16 +17,16 @@ jobs:
         run: |
           set -eu
           mkdir originals
-          base=repos/jeep-jim/OSMINOG
-          run=$base/actions/runs/50582816928
+          base=repos/jeep-jim/OSMINOG-Releases
+          run=$base/actions/runs/50583729505
           gh api "$run" > originals/run.json
           gh api "$run/jobs" > originals/jobs.json
           gh api "$run/artifacts" > originals/artifacts.json
           sha=$(jq -r .head_sha originals/run.json)
-          gh api "$base/contents/.github/workflows/mouse-android69-test-update.yml?ref=$sha" --jq .content | base64 -d > originals/workflow.yml
-          for kind in unsigned native; do
-            id=$(jq -er --arg prefix "mouse-home69-test-$kind" '.artifacts[]|select(.name|startswith($prefix))|.id' originals/artifacts.json)
+          gh api "$base/contents/.github/workflows/prepare-mouse669-android-test.yml?ref=$sha" --jq .content | base64 -d > originals/workflow.yml
+          for kind in signed-preflight; do
+            id=$(jq -er --arg prefix "mouse-home69-$kind" '.artifacts[]|select(.name|startswith($prefix))|.id' originals/artifacts.json)
             gh api "$base/actions/artifacts/$id/zip" > "originals/$kind.zip"
           done
-          python3 -B tools/mouse669-android-freeze-pin.py --phase source --pin tools/mouse669-android-test-pin.json --originals originals --output checked.json
+          python3 -B tools/mouse669-android-freeze-pin.py --phase preparation --pin tools/mouse669-android-test-prepare-pin.json --originals originals --output checked.json
           jq -c . checked.json | base64 -w 1500 | sed 's/^/PINPART /'
