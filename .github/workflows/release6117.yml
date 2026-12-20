@@ -1,12 +1,12 @@
-name: Mouse 6.0.129 win32 verified publication
+name: Mouse 6.0.130 win32 verified publication
 on:
   push:
-    branches: [mouse/publish129-windows]
+    branches: [mouse/publish130-windows]
     paths: ['tools/mouse6117-pin.json','.github/workflows/release6117.yml','tools/release6117.py','tools/start6117.py']
 permissions:
   contents: read
 concurrency:
-  group: mouse129-publish-windows
+  group: mouse130-publish-windows
   cancel-in-progress: false
 jobs:
   install:
@@ -25,8 +25,8 @@ jobs:
       - name: Fresh install and restart using clean profile
         run: |
           $ErrorActionPreference = 'Stop'
-          $dest = Join-Path $env:RUNNER_TEMP 'Mouse129'
-          $p = Start-Process -FilePath .\Mouse-Browser-6.0.129-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          $dest = Join-Path $env:RUNNER_TEMP 'Mouse130'
+          $p = Start-Process -FilePath .\Mouse-Browser-6.0.130-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
           $exe = Join-Path $dest 'Mouse Browser.exe'
           if (!(Test-Path $exe)) { throw 'Mouse executable missing' }
