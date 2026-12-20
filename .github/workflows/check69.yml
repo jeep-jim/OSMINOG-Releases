@@ -1,0 +1,14 @@
+name: Check Mouse Android update evidence
+on:
+  push:
+    branches: [mouse/check69-evidence]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 -B -m unittest discover -s tools -p 'test_mouse669_android_*.py' -v
