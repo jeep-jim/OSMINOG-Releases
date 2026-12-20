@@ -1,24 +1,24 @@
 {
-  "source": "2d8aa21cca414dd867a8a9f9fc0184b8a982d677",
-  "run": 50567483146,
+  "source": "8c3df2a2f972bd953498d3e9d9360cc88c22aaaf",
+  "run": 50580343171,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17342171476,
-  "artifact": "mouse128-mac-arm64",
-  "digest": "sha256:aeb2d61e6546e851ef9517f632a8ca9efda0cf90efea007a4b82d74daf59b572",
+  "id": 17347506320,
+  "artifact": "mouse129-mac-arm64",
+  "digest": "sha256:4e78d44d3bc4d86b4db4f450d21c55e2ddcfa490bbb5557992c95da5d17922b8",
   "files": {
-    "Mouse-Browser-6.0.128-mac-arm64.dmg": "sha256:7c38594fa27e4c1a8908a11da5e6357df2cb0193351f367330f6cf8da4cec35c",
-    "Mouse-Browser-6.0.128-mac-arm64.zip": "sha256:4435ca79c53956e120f1e92a251e09caa5aec1e31b6dc329d6045092d6c1c6f5"
+    "Mouse-Browser-6.0.129-mac-arm64.dmg": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
+    "Mouse-Browser-6.0.129-mac-arm64.zip": "sha256:5325ed4ec04831da955d4b50c81120077c65ba1189cf3ada61ae2075a78fdd09"
   },
   "platform": "darwin",
-  "previous": "6.0.127",
-  "previousDigest": "sha256:f01067b41e71ab457981882857046bd2207bd3e292f6645d3c4fb75395cb8bd5",
+  "previous": "6.0.128",
+  "previousDigest": "sha256:7c38594fa27e4c1a8908a11da5e6357df2cb0193351f367330f6cf8da4cec35c",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.128-arm64",
-  "notes": "На Mac исправление раскладки в полях страниц вводится через Chromium. Mouse проверяет текст после обновления редактора.",
-  "officeRun": 50567483159,
-  "mediaRun": 50567483122,
-  "nativeRun": 50567483114
+  "tag": "quadro-macos-v6.0.129-arm64",
+  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
+  "officeRun": 50580343214,
+  "mediaRun": 50580343166,
+  "nativeRun": 50580343184
 }
