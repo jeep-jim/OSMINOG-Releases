@@ -1,24 +1,24 @@
 {
-  "source": "66dec0063cbb9f8f7636314355c34048f715f428",
-  "run": 50641519364,
+  "source": "0a0e14dc540b100095c557760c923c5d93709fd2",
+  "run": 50649042631,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17372114192,
-  "artifact": "mouse136-mac-arm64",
-  "digest": "sha256:5cacfd95425fc8d03aa0e8b5a42164bfa277f5949c14ae237ce38088631208d8",
+  "id": 17374659189,
+  "artifact": "mouse137-mac-arm64",
+  "digest": "sha256:d4cdcfe1ae46db634b1f81ec0dd12736b266ba8786d39600ffa7902b02ba20da",
   "files": {
-    "Mouse-Browser-6.0.136-mac-arm64.dmg": "sha256:725ab97d77b0328182cac3fca93afcff333cf1e2ba13280273492f01bff0aa19",
-    "Mouse-Browser-6.0.136-mac-arm64.zip": "sha256:e9dafa469f1ed17322fa791e83d6a1694f66d24bd21d8780d4a5922cfda6542b"
+    "Mouse-Browser-6.0.137-mac-arm64.dmg": "sha256:ab2a7b9ef56da95c031a61cd0362f4f969d5d18e68ca77f0b99de4b82a70382b",
+    "Mouse-Browser-6.0.137-mac-arm64.zip": "sha256:4f13faa70e6361de9f52d747ce09f4ddac70b20428a14eddb54633d41dfb94ca"
   },
   "platform": "darwin",
-  "previous": "6.0.135",
-  "previousDigest": "sha256:474f9469c59eff76da7d32da03f88e7b297b59c63fb0744953ed818f9b46e6e0",
+  "previous": "6.0.136",
+  "previousDigest": "sha256:725ab97d77b0328182cac3fca93afcff333cf1e2ba13280273492f01bff0aa19",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.136-arm64",
-  "notes": "Тестовая версия macOS. Исправлен порядок открытия микрофона, на macOS 27 включён штатный CoreAudio Tap, изменена проверка фокуса ProseMirror при замене текста. Проверка на macOS 27.3 продолжается.",
-  "officeRun": 50641519349,
-  "mediaRun": 50641519296,
-  "nativeRun": 50641519353
+  "tag": "quadro-macos-v6.0.137-arm64",
+  "notes": "Тестовая версия macOS. Таймер и остановка записи в нижней панели, правый клик для паузы. Возврат фокуса в Mouse, проверка ввода до записи, во время и после сохранения.",
+  "officeRun": 50649042530,
+  "mediaRun": 50649042529,
+  "nativeRun": 50649042541
 }
