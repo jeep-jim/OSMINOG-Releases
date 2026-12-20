@@ -65,8 +65,8 @@ NATIVE_FILES |= {'screens/home54-evidence/' + name for name in PULL.FILES | {'ho
 NATIVE_FILES |= {'home64-interface-instrumentation.txt', 'home64-private-storage-instrumentation.txt'} | {prefix + name for prefix in ('', 'screens/home54-evidence/')
     for name in INTERFACE.UI_SCREENSHOTS | {'home64-simplify.json'}}
 NATIVE_FILES |= {FILTER.LOG, FILTER.PROOF, 'screens/home54-evidence/' + FILTER.PROOF}
-NATIVE_FILES |= {'home68-media-instrumentation.txt', 'home68-system-media.json',
-                 'home68-media-home.png', 'home68-media-home.xml'}
+NATIVE_FILES |= {'home67-media-instrumentation.txt', 'home67-system-media.json',
+                 'home67-media-home.png', 'home67-media-home.xml'}
 LIMIT = 768 * 1024**2
 ARCHIVE_LIMIT = 512 * 1024**2
 require, read_json, write_json = BASE.require, BASE.read_json, BASE.write_json
@@ -298,20 +298,20 @@ def validate_filter_native(directory, receipt, unsigned_apk):
 
 def validate_music(directory, receipt):
     selector = 'black.mouse.home.HomeMediaPlaybackNativeTest#systemMediaControlsOnly'
-    log = (directory / 'home68-media-instrumentation.txt').read_text()
+    log = (directory / 'home67-media-instrumentation.txt').read_text()
     require(receipt.get('mediaShortcut', {}).get('selector') == selector
             and re.findall(r'(?m)^OK \((\d+) tests?\)\s*$', log) == ['1']
             and not re.search('FAILURES!!!|Process crashed|INSTRUMENTATION_ABORTED', log),
             'Installed system media instrumentation must pass')
-    proof = read_json(directory / 'home68-system-media.json')
-    require(proof.get('schema') == 'mouse-home68-system-media/v1'
+    proof = read_json(directory / 'home67-system-media.json')
+    require(proof.get('schema') == 'mouse-home67-system-media/v1'
             and all(proof.get(k) is True for k in ('passed', 'sameDocument', 'notification', 'noOverlay',
                        'noteReturnedToSource', 'screenOffPauseResume', 'localHttpFixture'))
             and proof['physicalPhoneVerified'] is False and proof['systemUiTapVerified'] is False
             and proof['windowId'] != proof['readerWindowId'] and proof['pageLoads'] == 1,
             'Real source window, notification and display-off media proof required')
     for ext in ('png', 'xml'):
-        path = directory / ('home68-media-home.' + ext)
+        path = directory / ('home67-media-home.' + ext)
         require(proof['capture'][ext]['sha256'] == digest(path), 'Media capture hash differs')
     x, y, right, bottom = proof['fieldBounds']
     a, b, c, d = proof['noteBounds']
