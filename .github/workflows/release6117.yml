@@ -1,12 +1,12 @@
-name: Mouse 6.0.130 win32 verified publication
+name: Mouse 6.0.133 win32 verified publication
 on:
   push:
-    branches: [mouse/publish130-windows]
+    branches: [mouse/publish133-windows]
     paths: ['tools/mouse6117-pin.json','.github/workflows/release6117.yml','tools/release6117.py','tools/start6117.py']
 permissions:
   contents: read
 concurrency:
-  group: mouse130-publish-windows
+  group: mouse133-publish-windows
   cancel-in-progress: false
 jobs:
   install:
@@ -25,8 +25,8 @@ jobs:
       - name: Fresh install and restart using clean profile
         run: |
           $ErrorActionPreference = 'Stop'
-          $dest = Join-Path $env:RUNNER_TEMP 'Mouse130'
-          $p = Start-Process -FilePath .\Mouse-Browser-6.0.130-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          $dest = Join-Path $env:RUNNER_TEMP 'Mouse133'
+          $p = Start-Process -FilePath .\Mouse-Browser-6.0.133-Windows-x64.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
           $exe = Join-Path $dest 'Mouse Browser.exe'
           if (!(Test-Path $exe)) { throw 'Mouse executable missing' }
@@ -50,8 +50,8 @@ jobs:
           python - <<'PY'
           import json,subprocess,time
           for i in range(275):
-              result=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/runs/50477290984']))
-              assert result['head_sha']=='016a1ca6453ae3b117689494d6f67627b4fb02d8'
+              result=json.loads(subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/runs/50630074430']))
+              assert result['head_sha']=='addf3a21d4f621feffd44ace80483925a8fee3b7'
               if result['status']=='completed':
                   assert result['conclusion']=='success'
                   break
