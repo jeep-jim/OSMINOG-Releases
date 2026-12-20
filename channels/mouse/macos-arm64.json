@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.129",
+  "version": "6.0.130",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.129-arm64/Mouse-Browser-6.0.129-mac-arm64.dmg",
-  "size": 186151028,
-  "digest": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
-  "publishedAt": "2026-12-20T04:29:52Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.130-arm64/Mouse-Browser-6.0.130-mac-arm64.dmg",
+  "size": 186138917,
+  "digest": "sha256:1e4530c9dd67025c601854a658f3e99fb889a0b7c0f9a8be3b87e66a418ae899",
+  "publishedAt": "2026-12-20T06:49:16Z",
   "prerelease": true,
-  "source": "8c3df2a2f972bd953498d3e9d9360cc88c22aaaf",
-  "sourceRun": 50580343171,
+  "source": "3eab027a1c8a3c9d1b8727884c4eed68537a6a34",
+  "sourceRun": 50592349908,
   "sourceAttempt": 1,
-  "publisher": "c469febdd7dcd3ed632d1acaecd37fc75130c02d",
+  "publisher": "ec59c7e19aad0b5f7753251ac742971104201b38",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков."
+  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна. Исправлена замена текста при неверной раскладке в редакторе."
 }
