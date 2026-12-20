@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.131",
+  "version": "6.0.132",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.131-arm64/Mouse-Browser-6.0.131-mac-arm64.dmg",
-  "size": 186122906,
-  "digest": "sha256:751b05fd9d77b35aacdc8492d62cd097af2325240c575377420bc59d36cd4520",
-  "publishedAt": "2026-12-20T11:28:45Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.132-arm64/Mouse-Browser-6.0.132-mac-arm64.dmg",
+  "size": 186123450,
+  "digest": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
+  "publishedAt": "2026-12-20T11:38:51Z",
   "prerelease": true,
-  "source": "da0b5a41cb127a2ea0b42d824ed0963e043ac473",
-  "sourceRun": 50618443523,
+  "source": "f12552d4743d9908828b373ca29a3c42fc84c09d",
+  "sourceRun": 50619322843,
   "sourceAttempt": 1,
-  "publisher": "55bd13c8e2803f1f7dd6e44317fcec5c0e1f6301",
+  "publisher": "2a6d9186dc184c09e592b40c52feae471b97d04f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mac: изменена обработка нажатия «Применить» при исправлении раскладки, загрузка фото и работа с микрофоном. Убрана вторая стрелка выбора ИИ, сокращены фоновые проверки интерфейса."
+  "notes": "Mac: запись системного звука с выбранного дисплея, обработка отключения звуковой дорожки. Включены изменения автозамены, профиля и панели 6.0.131."
 }
