@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.128",
+  "version": "6.0.129",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.128-arm64/Mouse-Browser-6.0.128-mac-arm64.dmg",
-  "size": 186139737,
-  "digest": "sha256:7c38594fa27e4c1a8908a11da5e6357df2cb0193351f367330f6cf8da4cec35c",
-  "publishedAt": "2026-12-20T02:07:01Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.129-arm64/Mouse-Browser-6.0.129-mac-arm64.dmg",
+  "size": 186151028,
+  "digest": "sha256:6a113081d25819391ffba48be715ed7f9b8331e3acf0bf6493d8c20ca7760ea0",
+  "publishedAt": "2026-12-20T04:29:52Z",
   "prerelease": true,
-  "source": "2d8aa21cca414dd867a8a9f9fc0184b8a982d677",
-  "sourceRun": 50567483146,
+  "source": "8c3df2a2f972bd953498d3e9d9360cc88c22aaaf",
+  "sourceRun": 50580343171,
   "sourceAttempt": 1,
-  "publisher": "5d66f7243e98425d2f38e7527b900cf1af412ebf",
+  "publisher": "c469febdd7dcd3ed632d1acaecd37fc75130c02d",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "На Mac исправление раскладки в полях страниц вводится через Chromium. Mouse проверяет текст после обновления редактора."
+  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков."
 }
