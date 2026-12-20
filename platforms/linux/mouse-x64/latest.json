@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.129",
+  "version": "6.0.130",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.129-x64/Mouse-Browser-6.0.129-Linux-x64.AppImage",
-  "size": 134845394,
-  "digest": "sha256:7945f0bab37d917eddcad09c12f8ad1e4c1a6cd820e044a0dd6c0a4fc1038a9c",
-  "publishedAt": "2026-12-20T04:29:03Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.130-x64/Mouse-Browser-6.0.130-Linux-x64.AppImage",
+  "size": 134845508,
+  "digest": "sha256:ea1b630a74f2bede13f0a91dc85ddb6780a74162661902afe0613148e67e71df",
+  "publishedAt": "2026-12-20T06:43:16Z",
   "prerelease": true,
-  "source": "2307250aa11e6a954ab47e9a39e597e725dc55a5",
-  "sourceRun": 50580482145,
+  "source": "4aeee4610bed124a737a75083781f6de44253420",
+  "sourceRun": 50592084137,
   "sourceAttempt": 1,
-  "publisher": "15f440df392441d4b4af6bc7e88769281d0735fa",
+  "publisher": "5265c682c946a40f150bfac8903be1e81500c5f3",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
+  "notes": "Инструменты разделены на группы. В панели появился значок профиля и круглый аватар. Обновлены кнопка разделения окна и отступ у 13-го окна.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.129-x64/Mouse-Browser-6.0.129-Linux-x64.AppImage",
-      "size": 134845394,
-      "digest": "sha256:7945f0bab37d917eddcad09c12f8ad1e4c1a6cd820e044a0dd6c0a4fc1038a9c"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.130-x64/Mouse-Browser-6.0.130-Linux-x64.AppImage",
+      "size": 134845508,
+      "digest": "sha256:ea1b630a74f2bede13f0a91dc85ddb6780a74162661902afe0613148e67e71df"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.129-x64/Mouse-Browser-6.0.129-Linux-x64.deb",
-      "size": 106825204,
-      "digest": "sha256:d7501e4e63894dda74c71c00e1610ded9aaca6a88d889ed12fe3559ed6c9bf37"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.130-x64/Mouse-Browser-6.0.130-Linux-x64.deb",
+      "size": 106824584,
+      "digest": "sha256:26a043fdece150022b0674887a300c19f58c68fda0eb5b7c39020da35dfe7691"
     }
   }
 }
