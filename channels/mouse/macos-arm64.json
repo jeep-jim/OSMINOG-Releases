@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.132",
+  "version": "6.0.133",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.132-arm64/Mouse-Browser-6.0.132-mac-arm64.dmg",
-  "size": 186123450,
-  "digest": "sha256:ef10264bc1777e8d81fae11f3d72bd8eeae5dca5bd7419615cc0a42d2dd5ed27",
-  "publishedAt": "2026-12-20T11:38:51Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.133-arm64/Mouse-Browser-6.0.133-mac-arm64.dmg",
+  "size": 186394389,
+  "digest": "sha256:7e2f2b062e1ce70b99d02c57bee8caa5c6d8c8042be3128d8beefa56e2b599ba",
+  "publishedAt": "2026-12-20T13:17:50Z",
   "prerelease": true,
-  "source": "f12552d4743d9908828b373ca29a3c42fc84c09d",
-  "sourceRun": 50619322843,
+  "source": "af00bcdad5485f2127704030d76061f0f8a11607",
+  "sourceRun": 50629278426,
   "sourceAttempt": 1,
-  "publisher": "2a6d9186dc184c09e592b40c52feae471b97d04f",
+  "publisher": "addf3a21d4f621feffd44ace80483925a8fee3b7",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mac: запись системного звука с выбранного дисплея, обработка отключения звуковой дорожки. Включены изменения автозамены, профиля и панели 6.0.131."
+  "notes": "Mac: обработка кнопки «Применить» через AppKit, системный звук, обновлённые значки и отступ у загрузок. Во время записи пауза и остановка доступны из строки меню macOS. Добавлены поиск чатов, снимок окна и тестовый автодиалог до 10 минут. Живая проверка диалогов ещё не завершена."
 }
