@@ -1,23 +1,23 @@
 {
-  "source": "3370efeb452d0b6028512c2e92e662bc78a7fd47",
-  "run": 50474198628,
+  "source": "f4d1603cce1dd31e03889a11322c72959f612714",
+  "run": 50580460850,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17304885599,
-  "artifact": "mouse123-windows-x64",
-  "digest": "sha256:466ca92aae8117c1c549c414b6aab0871ff04953676f2005943293a6c809b6de",
+  "id": 17347214005,
+  "artifact": "mouse129-windows-x64",
+  "digest": "sha256:effcd99a826cf9dfa49fe4765e8f4e09b21f9917a8d5ac6a1fe553f6d1ac498b",
   "files": {
-    "Mouse-Browser-6.0.123-Windows-x64.exe": "sha256:8d8f93bc942e061c5a399496ab8d84bcd939641ff932fb529bbf7a5de9029f99"
+    "Mouse-Browser-6.0.129-Windows-x64.exe": "sha256:1266a5338b7dd63bc9992dbbf5a6d832b8ebfc9d54e3c141f5efa04798a44b0b"
   },
   "platform": "win32",
-  "previous": "6.0.121",
-  "previousDigest": "sha256:a4d5e47e77f17faf2e295e70b344f2fa9a3bb890cf3fb34b927bea8156a8edd8",
+  "previous": "6.0.123",
+  "previousDigest": "sha256:8d8f93bc942e061c5a399496ab8d84bcd939641ff932fb529bbf7a5de9029f99",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.123-x64",
-  "notes": "Автоматическая очистка старых временных файлов обновлений Mouse.",
-  "officeRun": 50474198703,
-  "mediaRun": 50474198720,
-  "nativeRun": 50474198646
+  "tag": "mouse-windows-v6.0.129-x64",
+  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков.",
+  "officeRun": 50580460854,
+  "mediaRun": 50580460805,
+  "nativeRun": 50580460855
 }
