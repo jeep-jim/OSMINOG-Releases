@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.123",
+  "version": "6.0.129",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.123-x64/Mouse-Browser-6.0.123-Windows-x64.exe",
-  "size": 168127341,
-  "digest": "sha256:8d8f93bc942e061c5a399496ab8d84bcd939641ff932fb529bbf7a5de9029f99",
-  "publishedAt": "2026-12-19T10:46:53Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.129-x64/Mouse-Browser-6.0.129-Windows-x64.exe",
+  "size": 168130536,
+  "digest": "sha256:1266a5338b7dd63bc9992dbbf5a6d832b8ebfc9d54e3c141f5efa04798a44b0b",
+  "publishedAt": "2026-12-20T04:29:43Z",
   "prerelease": true,
-  "source": "3370efeb452d0b6028512c2e92e662bc78a7fd47",
-  "sourceRun": 50474198628,
+  "source": "f4d1603cce1dd31e03889a11322c72959f612714",
+  "sourceRun": 50580460850,
   "sourceAttempt": 1,
-  "publisher": "14ddbcacb5a8f55075df04b9efe1c611892da11f",
+  "publisher": "160cc2e20ba6997512b66a8d6cff0d2acffc6a08",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Автоматическая очистка старых временных файлов обновлений Mouse."
+  "notes": "Менеджер паролей: сохранение после подтверждения, поиск и значки сайтов. Добавлены кнопки показа пароля и отступы у стрелок выпадающих списков."
 }
