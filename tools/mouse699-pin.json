@@ -1,24 +1,24 @@
 {
-  "source": "ab6bd71a1b3dbad8a9c190642f9712edf39eb5a3",
-  "run": 50731443245,
+  "source": "a22835bf180297eb72e86a0b60f713387aa9146f",
+  "run": 50829671589,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17408851155,
-  "artifact": "mouse141-linux-x64",
-  "digest": "sha256:62388bbcd141311974f325c312eaba6145ffd5c8f15fd0bf75ec284b22be1a89",
+  "id": 17451111033,
+  "artifact": "mouse142-linux-x64",
+  "digest": "sha256:19793ca71d9e582d84dbdbadb5f68f917a6e698d05451d82a4fc88b2b08df89f",
   "files": {
-    "Mouse-Browser-6.0.141-Linux-x64.AppImage": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24",
-    "Mouse-Browser-6.0.141-Linux-x64.deb": "sha256:7c36f97506062a5d2d058795ed8f914a1592df8292d7f592f3520702c24fc8cb"
+    "Mouse-Browser-6.0.142-Linux-x64.AppImage": "sha256:c6c117dd7417b41b0cb66ede975d6322bc2d81ed2cd97b476217495b084ccbdc",
+    "Mouse-Browser-6.0.142-Linux-x64.deb": "sha256:4b846fdd73538f309587ecd0a2fa5ac94068653aae2cd9a1abb70d10cb880fbe"
   },
   "platform": "linux",
-  "previous": "6.0.130",
-  "previousDigest": "sha256:ea1b630a74f2bede13f0a91dc85ddb6780a74162661902afe0613148e67e71df",
+  "previous": "6.0.141",
+  "previousDigest": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.141-x64",
-  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски.",
-  "officeRun": 50731443261,
-  "mediaRun": 50731443253,
-  "nativeRun": 50731443254
+  "tag": "mouse-linux-v6.0.142-x64",
+  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
+  "officeRun": 50829671583,
+  "mediaRun": 50829671604,
+  "nativeRun": 50829671623
 }
