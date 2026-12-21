@@ -1,16 +1,16 @@
 {
-  "source": "298cae529687d5e44e3df1761d688cc9164b2ad0",
-  "run": 50730917139,
+  "source": "ab6bd71a1b3dbad8a9c190642f9712edf39eb5a3",
+  "run": 50731443245,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17407989938,
+  "id": 17408851155,
   "artifact": "mouse141-linux-x64",
-  "digest": "sha256:2e469f3af4c2470672c55bc4ac3935fd54d8ff5adbe82f4d873dde68d1db7a38",
+  "digest": "sha256:62388bbcd141311974f325c312eaba6145ffd5c8f15fd0bf75ec284b22be1a89",
   "files": {
-    "Mouse-Browser-6.0.141-Linux-x64.AppImage": "sha256:5882bf56463553affe4c50634d8584ed67c7133ab3c230c1c21c4a1c7c1a8629",
-    "Mouse-Browser-6.0.141-Linux-x64.deb": "sha256:6ff92cc78554c6e2e97f17467a3e7ffcb4ce1d8e11b304ef943095c76968c233"
+    "Mouse-Browser-6.0.141-Linux-x64.AppImage": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24",
+    "Mouse-Browser-6.0.141-Linux-x64.deb": "sha256:7c36f97506062a5d2d058795ed8f914a1592df8292d7f592f3520702c24fc8cb"
   },
   "platform": "linux",
   "previous": "6.0.130",
@@ -18,7 +18,7 @@
   "feed": "platforms/linux/mouse-x64/latest.json",
   "tag": "mouse-linux-v6.0.141-x64",
   "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски.",
-  "officeRun": 50730917140,
-  "mediaRun": 50730917142,
-  "nativeRun": 50730917148
+  "officeRun": 50731443261,
+  "mediaRun": 50731443253,
+  "nativeRun": 50731443254
 }
