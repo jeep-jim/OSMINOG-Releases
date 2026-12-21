@@ -1,24 +1,24 @@
 {
-  "source": "0a0e14dc540b100095c557760c923c5d93709fd2",
-  "run": 50649042631,
+  "source": "f28de1c139e48aca9b91ea6d018bbf0275687ce0",
+  "run": 50702422457,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17374659189,
-  "artifact": "mouse137-mac-arm64",
-  "digest": "sha256:d4cdcfe1ae46db634b1f81ec0dd12736b266ba8786d39600ffa7902b02ba20da",
+  "id": 17396888195,
+  "artifact": "mouse138-mac-arm64",
+  "digest": "sha256:88cae10fead01af194d636acf7ff2e933b62e3e098aa88887ed0f5c4168d4353",
   "files": {
-    "Mouse-Browser-6.0.137-mac-arm64.dmg": "sha256:ab2a7b9ef56da95c031a61cd0362f4f969d5d18e68ca77f0b99de4b82a70382b",
-    "Mouse-Browser-6.0.137-mac-arm64.zip": "sha256:4f13faa70e6361de9f52d747ce09f4ddac70b20428a14eddb54633d41dfb94ca"
+    "Mouse-Browser-6.0.138-mac-arm64.dmg": "sha256:9d62f30825f1b7f195dc15756d432cde54012907eded4c4aa6d9ad8187c5e874",
+    "Mouse-Browser-6.0.138-mac-arm64.zip": "sha256:9deebfcd0256b408c3ed6d960f16802f6718c088c13f807917d5d711aa6824ba"
   },
   "platform": "darwin",
-  "previous": "6.0.136",
-  "previousDigest": "sha256:725ab97d77b0328182cac3fca93afcff333cf1e2ba13280273492f01bff0aa19",
+  "previous": "6.0.137",
+  "previousDigest": "sha256:ab2a7b9ef56da95c031a61cd0362f4f969d5d18e68ca77f0b99de4b82a70382b",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.137-arm64",
-  "notes": "Тестовая версия macOS. Таймер и остановка записи в нижней панели, правый клик для паузы. Возврат фокуса в Mouse, проверка ввода до записи, во время и после сохранения.",
-  "officeRun": 50649042530,
-  "mediaRun": 50649042529,
-  "nativeRun": 50649042541
+  "tag": "quadro-macos-v6.0.138-arm64",
+  "notes": "Тестовая версия macOS. Подсказка раскладки обновляется на месте. Исправлена обработка первого нажатия при перерисовке текста, сохраняются завершающие пробелы.",
+  "officeRun": 50702422510,
+  "mediaRun": 50702422521,
+  "nativeRun": 50702422568
 }
