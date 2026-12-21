@@ -25,7 +25,7 @@ jobs:
           sha=$(jq -r .head_sha originals/run.json)
           gh api "$base/contents/.github/workflows/prepare-mouse670-android-test.yml?ref=$sha" --jq .content | base64 -d > originals/workflow.yml
           for kind in signed-preflight; do
-            id=$(jq -er --arg prefix "mouse-home70-test-$kind" '.artifacts[]|select(.name|startswith($prefix))|.id' originals/artifacts.json)
+            id=$(jq -er --arg prefix "mouse-home70-$kind" '.artifacts[]|select(.name|startswith($prefix))|.id' originals/artifacts.json)
             gh api "$base/actions/artifacts/$id/zip" > "originals/$kind.zip"
           done
           python3 -B tools/mouse670-android-freeze-pin.py --phase preparation --pin tools/mouse670-android-test-prepare-pin.json --originals originals --output checked.json
