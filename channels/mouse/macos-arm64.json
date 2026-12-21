@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.146",
+  "version": "6.0.147",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.146-arm64/Mouse-Browser-6.0.146-mac-arm64.dmg",
-  "size": 187110167,
-  "digest": "sha256:024665156f5d86d68e8946559617c99423612dcd94f805e754c3e73cc13bd1ec",
-  "publishedAt": "2026-12-21T11:26:29Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.147-arm64/Mouse-Browser-6.0.147-mac-arm64.dmg",
+  "size": 187086336,
+  "digest": "sha256:6392a9835adaaca12debeda0309d2b6611a8dfbf447884bbe4253a49d6781fb9",
+  "publishedAt": "2026-12-21T15:19:31Z",
   "prerelease": true,
-  "source": "fd4fb764397c8005837c319686b78362f6c99f4a",
-  "sourceRun": 50788107582,
+  "source": "52fa3e2c60615b96140d8f5e50ea6c718d311ca1",
+  "sourceRun": 50829667836,
   "sourceAttempt": 1,
-  "publisher": "f25e87d266ed4983745cde28f2c563d1ae01f495",
+  "publisher": "2b698ffce6e08a26f27fb796c59b9c6008703b2d",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Флэш — QR для отправки и получения файлов, подключение по фото, компактная история и обновлённые кнопки расширений."
+  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления."
 }
