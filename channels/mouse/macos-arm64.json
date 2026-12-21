@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.137",
+  "version": "6.0.138",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.137-arm64/Mouse-Browser-6.0.137-mac-arm64.dmg",
-  "size": 186426331,
-  "digest": "sha256:ab2a7b9ef56da95c031a61cd0362f4f969d5d18e68ca77f0b99de4b82a70382b",
-  "publishedAt": "2026-12-20T16:26:24Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.138-arm64/Mouse-Browser-6.0.138-mac-arm64.dmg",
+  "size": 186420472,
+  "digest": "sha256:9d62f30825f1b7f195dc15756d432cde54012907eded4c4aa6d9ad8187c5e874",
+  "publishedAt": "2026-12-21T00:52:02Z",
   "prerelease": true,
-  "source": "0a0e14dc540b100095c557760c923c5d93709fd2",
-  "sourceRun": 50649042631,
+  "source": "f28de1c139e48aca9b91ea6d018bbf0275687ce0",
+  "sourceRun": 50702422457,
   "sourceAttempt": 1,
-  "publisher": "4a26f75d5169a106c5db5ec84cdfaac020399bee",
+  "publisher": "a99a84852d16edcc7e510515828411f32fe44aae",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия macOS. Таймер и остановка записи в нижней панели, правый клик для паузы. Возврат фокуса в Mouse, проверка ввода до записи, во время и после сохранения."
+  "notes": "Тестовая версия macOS. Подсказка раскладки обновляется на месте. Исправлена обработка первого нажатия при перерисовке текста, сохраняются завершающие пробелы."
 }
