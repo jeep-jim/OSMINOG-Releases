@@ -1,24 +1,24 @@
 {
-  "source": "e36a82d87db05ff18138fa2fd26391178ea54cf2",
-  "run": 50773866259,
+  "source": "fd4fb764397c8005837c319686b78362f6c99f4a",
+  "run": 50788107582,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17427110395,
-  "artifact": "mouse145-mac-arm64",
-  "digest": "sha256:db8cf38a35ee607863d15a07b192e7c8a8985c061e3d4b0af33b79706f83f661",
+  "id": 17432607127,
+  "artifact": "mouse146-mac-arm64",
+  "digest": "sha256:08e30c1acb03ac0cceea11771d051a362395ece5b98bf632a1a687325450c371",
   "files": {
-    "Mouse-Browser-6.0.145-mac-arm64.dmg": "sha256:1b8d286fe650163d7a25a75a70c8637545ed165c74f574a04724481b21b12c0e",
-    "Mouse-Browser-6.0.145-mac-arm64.zip": "sha256:39a6817d778499660017b40e6fd546c194f3d391b9ed9e4f4f6f841785d2cd64"
+    "Mouse-Browser-6.0.146-mac-arm64.dmg": "sha256:024665156f5d86d68e8946559617c99423612dcd94f805e754c3e73cc13bd1ec",
+    "Mouse-Browser-6.0.146-mac-arm64.zip": "sha256:74bc41f21796f0430d09465fa0ab53b5ed3bcdf2e951f7042cb1e7bc692716e1"
   },
   "platform": "darwin",
-  "previous": "6.0.144",
-  "previousDigest": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
+  "previous": "6.0.145",
+  "previousDigest": "sha256:1b8d286fe650163d7a25a75a70c8637545ed165c74f574a04724481b21b12c0e",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.145-arm64",
-  "notes": "Большие плитки архива и выбор звука и формата перед записью экрана.",
-  "officeRun": 50773866372,
-  "mediaRun": 50773866214,
-  "nativeRun": 50773866326
+  "tag": "quadro-macos-v6.0.146-arm64",
+  "notes": "Флэш — QR для отправки и получения файлов, подключение по фото, компактная история и обновлённые кнопки расширений.",
+  "officeRun": 50788108096,
+  "mediaRun": 50788107622,
+  "nativeRun": 50788107707
 }
