@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.141",
+  "version": "6.0.142",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.141-x64/Mouse-Browser-6.0.141-Windows-x64.exe",
-  "size": 184050793,
-  "digest": "sha256:ce1d348c5ecbc30e34a72148624645a978f665cef3bdef7706549611c5984b0e",
-  "publishedAt": "2026-12-21T05:24:16Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.142-x64/Mouse-Browser-6.0.142-Windows-x64.exe",
+  "size": 184096642,
+  "digest": "sha256:688f02c9b192c7d440801cd20048b506c9cdeed5943bbbd60374d7f6f993dc6c",
+  "publishedAt": "2026-12-21T15:12:56Z",
   "prerelease": true,
-  "source": "360805e5ffc038e68dd89baf47ba1b6a66bf2e9c",
-  "sourceRun": 50731446837,
+  "source": "307ef13805d131ecd62b20f3098760c0a5db2f1e",
+  "sourceRun": 50829667551,
   "sourceAttempt": 1,
-  "publisher": "de56078397bb96de96f1152fd32ae5ddeda3cbd3",
+  "publisher": "9da87a86cfd3778060f10011c0dd42a5d75e17b9",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски."
+  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления."
 }
