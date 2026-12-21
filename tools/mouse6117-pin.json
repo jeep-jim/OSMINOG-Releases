@@ -1,24 +1,24 @@
 {
-  "source": "8a7868fc6d08514c782be4eac42ac66fa14a7069",
-  "run": 50710105544,
+  "source": "61c3cc5fed678395d0d68f39eeda14fb1acbfbc3",
+  "run": 50724745564,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17399907267,
-  "artifact": "mouse139-mac-arm64",
-  "digest": "sha256:8a42fb04a182ccfc4bce1d8b1e99867d6248c8069fbb8fe4f39321d135251743",
+  "id": 17406605053,
+  "artifact": "mouse140-mac-arm64",
+  "digest": "sha256:da9c6937bec44dc24166ffb67332287c12ef03adb6c45cd8f6a8739d9d956316",
   "files": {
-    "Mouse-Browser-6.0.139-mac-arm64.dmg": "sha256:104222546911566931d485f09e543a6a15114b245e7298b28cae8e7c42bb644f",
-    "Mouse-Browser-6.0.139-mac-arm64.zip": "sha256:84df73ffa80b5872bd96d0405f05794949ed19b9a663e6b6c0ea7a586601aff2"
+    "Mouse-Browser-6.0.140-mac-arm64.dmg": "sha256:b58e991f811fd71e9e4533e87b6b25be01010e7b34a929958bf40c420ba0f1a8",
+    "Mouse-Browser-6.0.140-mac-arm64.zip": "sha256:98ddc1efd99e16c38354dc55b4354162c79a7dd3a100440179604de3bdd775b8"
   },
   "platform": "darwin",
-  "previous": "6.0.138",
-  "previousDigest": "sha256:9d62f30825f1b7f195dc15756d432cde54012907eded4c4aa6d9ad8187c5e874",
+  "previous": "6.0.139",
+  "previousDigest": "sha256:104222546911566931d485f09e543a6a15114b245e7298b28cae8e7c42bb644f",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.139-arm64",
-  "notes": "Тестовая версия macOS. Единый захват экрана через Electron. Записи сохраняются в Загрузках. Ограничено ожидание остановки при выходе.",
-  "officeRun": 50710105401,
-  "mediaRun": 50710105415,
-  "nativeRun": 50710105598
+  "tag": "quadro-macos-v6.0.140-arm64",
+  "notes": "Тестовая версия macOS. Выбор экрана при недоступности списка, контроль зависания записи и передача источника перехода при открытии HTTPS-вкладок с учётом политики сайта.",
+  "officeRun": 50724745660,
+  "mediaRun": 50724745514,
+  "nativeRun": 50724745513
 }
