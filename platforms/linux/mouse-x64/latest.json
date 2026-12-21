@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.141",
+  "version": "6.0.142",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.141-x64/Mouse-Browser-6.0.141-Linux-x64.AppImage",
-  "size": 153966149,
-  "digest": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24",
-  "publishedAt": "2026-12-21T05:02:19Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.142-x64/Mouse-Browser-6.0.142-Linux-x64.AppImage",
+  "size": 154043364,
+  "digest": "sha256:c6c117dd7417b41b0cb66ede975d6322bc2d81ed2cd97b476217495b084ccbdc",
+  "publishedAt": "2026-12-21T15:12:34Z",
   "prerelease": true,
-  "source": "ab6bd71a1b3dbad8a9c190642f9712edf39eb5a3",
-  "sourceRun": 50731443245,
+  "source": "a22835bf180297eb72e86a0b60f713387aa9146f",
+  "sourceRun": 50829671589,
   "sourceAttempt": 1,
-  "publisher": "4176503660b90753d7e867b54642fc5e28218731",
+  "publisher": "b4b5d3b498289155148620bc3168af50fb48f7d7",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски.",
+  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.141-x64/Mouse-Browser-6.0.141-Linux-x64.AppImage",
-      "size": 153966149,
-      "digest": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.142-x64/Mouse-Browser-6.0.142-Linux-x64.AppImage",
+      "size": 154043364,
+      "digest": "sha256:c6c117dd7417b41b0cb66ede975d6322bc2d81ed2cd97b476217495b084ccbdc"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.141-x64/Mouse-Browser-6.0.141-Linux-x64.deb",
-      "size": 121463408,
-      "digest": "sha256:7c36f97506062a5d2d058795ed8f914a1592df8292d7f592f3520702c24fc8cb"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.142-x64/Mouse-Browser-6.0.142-Linux-x64.deb",
+      "size": 121519776,
+      "digest": "sha256:4b846fdd73538f309587ecd0a2fa5ac94068653aae2cd9a1abb70d10cb880fbe"
     }
   }
 }
