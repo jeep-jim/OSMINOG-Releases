@@ -1,24 +1,24 @@
 {
-  "source": "aebfbcd44510f7d8015f2483a085a516728fc83c",
-  "run": 50758519230,
+  "source": "e36a82d87db05ff18138fa2fd26391178ea54cf2",
+  "run": 50773866259,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17420150265,
-  "artifact": "mouse144-mac-arm64",
-  "digest": "sha256:5073e743364a417a2d64ca23325765ca12950631316ddd933af0126432c5f727",
+  "id": 17427110395,
+  "artifact": "mouse145-mac-arm64",
+  "digest": "sha256:db8cf38a35ee607863d15a07b192e7c8a8985c061e3d4b0af33b79706f83f661",
   "files": {
-    "Mouse-Browser-6.0.144-mac-arm64.dmg": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
-    "Mouse-Browser-6.0.144-mac-arm64.zip": "sha256:3b7d25d757943f995e883bff4bca2c4ccca1449030759df21b3b847943e81d34"
+    "Mouse-Browser-6.0.145-mac-arm64.dmg": "sha256:1b8d286fe650163d7a25a75a70c8637545ed165c74f574a04724481b21b12c0e",
+    "Mouse-Browser-6.0.145-mac-arm64.zip": "sha256:39a6817d778499660017b40e6fd546c194f3d391b9ed9e4f4f6f841785d2cd64"
   },
   "platform": "darwin",
-  "previous": "6.0.143",
-  "previousDigest": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
+  "previous": "6.0.144",
+  "previousDigest": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.144-arm64",
-  "notes": "Большие плитки архива в две колонки, фильтры текста и изображений, видимые кнопки. Автозамена при перерисовке поля.",
-  "officeRun": 50758519243,
-  "mediaRun": 50758519602,
-  "nativeRun": 50758519231
+  "tag": "quadro-macos-v6.0.145-arm64",
+  "notes": "Большие плитки архива и выбор звука и формата перед записью экрана.",
+  "officeRun": 50773866372,
+  "mediaRun": 50773866214,
+  "nativeRun": 50773866326
 }
