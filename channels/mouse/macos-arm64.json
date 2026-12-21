@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.143",
+  "version": "6.0.144",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.143-arm64/Mouse-Browser-6.0.143-mac-arm64.dmg",
-  "size": 187024898,
-  "digest": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
-  "publishedAt": "2026-12-21T07:54:46Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.144-arm64/Mouse-Browser-6.0.144-mac-arm64.dmg",
+  "size": 187021715,
+  "digest": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
+  "publishedAt": "2026-12-21T08:25:49Z",
   "prerelease": true,
-  "source": "88ad3df4ee907b6b3e895e7a6c990d5292c886ca",
-  "sourceRun": 50753551532,
+  "source": "aebfbcd44510f7d8015f2483a085a516728fc83c",
+  "sourceRun": 50758519230,
   "sourceAttempt": 1,
-  "publisher": "4d567d3bfc64c99d661973a32f612d5aaf4b8b75",
+  "publisher": "e845fa9deef69f036745810f647a6b4d060456c0",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия macOS. На macOS 15+ один клик начинает запись всего экрана с системным звуком в MP4. Повторный клик останавливает запись. Правая кнопка открывает настройки звука. Воспроизведение записей внутри Mouse."
+  "notes": "Большие плитки архива в две колонки, фильтры текста и изображений, видимые кнопки. Автозамена при перерисовке поля."
 }
