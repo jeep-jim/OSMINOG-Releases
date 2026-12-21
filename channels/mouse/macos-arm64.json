@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.144",
+  "version": "6.0.145",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.144-arm64/Mouse-Browser-6.0.144-mac-arm64.dmg",
-  "size": 187021715,
-  "digest": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
-  "publishedAt": "2026-12-21T08:25:49Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.145-arm64/Mouse-Browser-6.0.145-mac-arm64.dmg",
+  "size": 187022275,
+  "digest": "sha256:1b8d286fe650163d7a25a75a70c8637545ed165c74f574a04724481b21b12c0e",
+  "publishedAt": "2026-12-21T10:09:07Z",
   "prerelease": true,
-  "source": "aebfbcd44510f7d8015f2483a085a516728fc83c",
-  "sourceRun": 50758519230,
+  "source": "e36a82d87db05ff18138fa2fd26391178ea54cf2",
+  "sourceRun": 50773866259,
   "sourceAttempt": 1,
-  "publisher": "e845fa9deef69f036745810f647a6b4d060456c0",
+  "publisher": "4fada87ed155778b6dd1873dcf7820d9fe6e4161",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Большие плитки архива в две колонки, фильтры текста и изображений, видимые кнопки. Автозамена при перерисовке поля."
+  "notes": "Большие плитки архива и выбор звука и формата перед записью экрана."
 }
