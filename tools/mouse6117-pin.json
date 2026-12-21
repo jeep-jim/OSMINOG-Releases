@@ -1,24 +1,24 @@
 {
-  "source": "61c3cc5fed678395d0d68f39eeda14fb1acbfbc3",
-  "run": 50724745564,
+  "source": "8ee1b29ef0166e647dfd6206f1d0873f08581e33",
+  "run": 50733063549,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17406605053,
-  "artifact": "mouse140-mac-arm64",
-  "digest": "sha256:da9c6937bec44dc24166ffb67332287c12ef03adb6c45cd8f6a8739d9d956316",
+  "id": 17408818817,
+  "artifact": "mouse141-mac-arm64",
+  "digest": "sha256:c66b1c0d2eac8b6993b488c3565c002704ddad78ae767a924ad5025b55689fbb",
   "files": {
-    "Mouse-Browser-6.0.140-mac-arm64.dmg": "sha256:b58e991f811fd71e9e4533e87b6b25be01010e7b34a929958bf40c420ba0f1a8",
-    "Mouse-Browser-6.0.140-mac-arm64.zip": "sha256:98ddc1efd99e16c38354dc55b4354162c79a7dd3a100440179604de3bdd775b8"
+    "Mouse-Browser-6.0.141-mac-arm64.dmg": "sha256:3d2f6025df4c971e2a6af05a11a57dc293af59f3a4c78ca6ffef5aeba7100dc5",
+    "Mouse-Browser-6.0.141-mac-arm64.zip": "sha256:f0895d57364eb2248de8819868503f271d60a89604cbc63bb31011941fb8d3e8"
   },
   "platform": "darwin",
-  "previous": "6.0.139",
-  "previousDigest": "sha256:104222546911566931d485f09e543a6a15114b245e7298b28cae8e7c42bb644f",
+  "previous": "6.0.140",
+  "previousDigest": "sha256:b58e991f811fd71e9e4533e87b6b25be01010e7b34a929958bf40c420ba0f1a8",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.140-arm64",
-  "notes": "Тестовая версия macOS. Выбор экрана при недоступности списка, контроль зависания записи и передача источника перехода при открытии HTTPS-вкладок с учётом политики сайта.",
-  "officeRun": 50724745660,
-  "mediaRun": 50724745514,
-  "nativeRun": 50724745513
+  "tag": "quadro-macos-v6.0.141-arm64",
+  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски. Добавлена аварийная остановка записи в Mouse по ⌘⌥⇧S.",
+  "officeRun": 50733063537,
+  "mediaRun": 50733063517,
+  "nativeRun": 50733063521
 }
