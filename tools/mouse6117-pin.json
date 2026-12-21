@@ -1,24 +1,24 @@
 {
-  "source": "f28de1c139e48aca9b91ea6d018bbf0275687ce0",
-  "run": 50702422457,
+  "source": "8a7868fc6d08514c782be4eac42ac66fa14a7069",
+  "run": 50710105544,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17396888195,
-  "artifact": "mouse138-mac-arm64",
-  "digest": "sha256:88cae10fead01af194d636acf7ff2e933b62e3e098aa88887ed0f5c4168d4353",
+  "id": 17399907267,
+  "artifact": "mouse139-mac-arm64",
+  "digest": "sha256:8a42fb04a182ccfc4bce1d8b1e99867d6248c8069fbb8fe4f39321d135251743",
   "files": {
-    "Mouse-Browser-6.0.138-mac-arm64.dmg": "sha256:9d62f30825f1b7f195dc15756d432cde54012907eded4c4aa6d9ad8187c5e874",
-    "Mouse-Browser-6.0.138-mac-arm64.zip": "sha256:9deebfcd0256b408c3ed6d960f16802f6718c088c13f807917d5d711aa6824ba"
+    "Mouse-Browser-6.0.139-mac-arm64.dmg": "sha256:104222546911566931d485f09e543a6a15114b245e7298b28cae8e7c42bb644f",
+    "Mouse-Browser-6.0.139-mac-arm64.zip": "sha256:84df73ffa80b5872bd96d0405f05794949ed19b9a663e6b6c0ea7a586601aff2"
   },
   "platform": "darwin",
-  "previous": "6.0.137",
-  "previousDigest": "sha256:ab2a7b9ef56da95c031a61cd0362f4f969d5d18e68ca77f0b99de4b82a70382b",
+  "previous": "6.0.138",
+  "previousDigest": "sha256:9d62f30825f1b7f195dc15756d432cde54012907eded4c4aa6d9ad8187c5e874",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.138-arm64",
-  "notes": "Тестовая версия macOS. Подсказка раскладки обновляется на месте. Исправлена обработка первого нажатия при перерисовке текста, сохраняются завершающие пробелы.",
-  "officeRun": 50702422510,
-  "mediaRun": 50702422521,
-  "nativeRun": 50702422568
+  "tag": "quadro-macos-v6.0.139-arm64",
+  "notes": "Тестовая версия macOS. Единый захват экрана через Electron. Записи сохраняются в Загрузках. Ограничено ожидание остановки при выходе.",
+  "officeRun": 50710105401,
+  "mediaRun": 50710105415,
+  "nativeRun": 50710105598
 }
