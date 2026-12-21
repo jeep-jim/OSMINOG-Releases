@@ -18,7 +18,7 @@ jobs:
           set -eu
           mkdir originals
           base=repos/jeep-jim/OSMINOG
-          run=$base/actions/runs/50796703483
+          run=$base/actions/runs/50806037585
           gh api "$run" > originals/run.json
           gh api "$run/jobs" > originals/jobs.json
           gh api "$run/artifacts" > originals/artifacts.json
