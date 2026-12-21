@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.142",
+  "version": "6.0.143",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.142-arm64/Mouse-Browser-6.0.142-mac-arm64.dmg",
-  "size": 186978737,
-  "digest": "sha256:eddbbad7f01ba28d50eb87a646ae5d8929bc766af71a6dc8063ebbbf4eabbeaf",
-  "publishedAt": "2026-12-21T06:51:02Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.143-arm64/Mouse-Browser-6.0.143-mac-arm64.dmg",
+  "size": 187024898,
+  "digest": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
+  "publishedAt": "2026-12-21T07:54:46Z",
   "prerelease": true,
-  "source": "cd074b1ada66dfb4c9cd03cd73f2f8532356aeb6",
-  "sourceRun": 50744550572,
+  "source": "88ad3df4ee907b6b3e895e7a6c990d5292c886ca",
+  "sourceRun": 50753551532,
   "sourceAttempt": 1,
-  "publisher": "95f9869f5a949947eb0edb894681f14e3b0fc349",
+  "publisher": "4d567d3bfc64c99d661973a32f612d5aaf4b8b75",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия macOS. Крупный индикатор языка ввода и векторный значок клавиатуры при недоступности раскладки."
+  "notes": "Тестовая версия macOS. На macOS 15+ один клик начинает запись всего экрана с системным звуком в MP4. Повторный клик останавливает запись. Правая кнопка открывает настройки звука. Воспроизведение записей внутри Mouse."
 }
