@@ -1,0 +1,45 @@
+name: Read Android 71 source evidence
+on:
+  push:
+    branches: [mouse/verify71-source]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Read immutable workflow artifacts and verify pinned members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p original
+          repo=repos/jeep-jim/OSMINOG
+          run="$repo/actions/runs/50835754199"
+          gh api "$run" >original/run.json
+          gh api "$run/jobs" >original/jobs.json
+          gh api "$run/artifacts" >original/artifacts.json
+          test "$(jq -r .conclusion original/run.json)" = success
+          sha="$(jq -r .head_sha original/run.json)"
+          path="$(jq -r .path original/run.json)"
+          gh api "$repo/contents/$path?ref=$sha" --jq .content | base64 --decode >original/workflow.yml
+          attempt="$(jq -r .run_attempt original/run.json)"
+          function fetch_archive {
+            number="$(jq -er --arg name "$1" '.artifacts[]|select(.name==$name and .expired==false)|.id' original/artifacts.json)"
+            gh api "$repo/actions/artifacts/$number/zip" >"original/$2.zip"
+          }
+          fetch_archive mouse-home71-test-unsigned unsigned
+          fetch_archive mouse-home71-test-native-$attempt native
+          python3 -B tools/mouse671-android-freeze-pin.py --phase source --pin tools/mouse671-android-test-prepare-pin.json --originals original --output verified.json
+          python3 - <<'PY'
+          import json,hashlib
+          pin = json.load(open('verified.json'))
+          for key in ['artifacts','source','run','attempt','workflowSha256','debugApkSha256']:
+              value=json.dumps(pin[key],separators=(',',':'))
+              for start in range(0,len(value),2000): print('VERIFIED71',key,value[start:start+2000])
+          print('CHECK71',hashlib.sha256(json.dumps(pin,sort_keys=True).encode()).hexdigest())
+          PY
