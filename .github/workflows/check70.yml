@@ -1,0 +1,32 @@
+name: Check Mouse Android update evidence
+on:
+  push:
+    branches: [mouse/check70-evidence]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 -B -m unittest discover -s tools -p 'test_mouse670_android_*.py' -v
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir originals
+          base=repos/jeep-jim/OSMINOG
+          run=$base/actions/runs/50796703483
+          gh api "$run" > originals/run.json
+          gh api "$run/jobs" > originals/jobs.json
+          gh api "$run/artifacts" > originals/artifacts.json
+          sha=$(jq -r .head_sha originals/run.json)
+          gh api "$base/contents/.github/workflows/mouse-android70-test-update.yml?ref=$sha" --jq .content | base64 -d > originals/workflow.yml
+          for kind in unsigned native; do
+            id=$(jq -er --arg prefix "mouse-home70-test-$kind" '.artifacts[]|select(.name|startswith($prefix))|.id' originals/artifacts.json)
+            gh api "$base/actions/artifacts/$id/zip" > "originals/$kind.zip"
+          done
+          python3 -B tools/mouse670-android-freeze-pin.py --phase source --pin tools/mouse670-android-test-pin.json --originals originals --output checked.json
+          jq -c . checked.json | base64 -w 1500 | sed 's/^/PINPART /'
