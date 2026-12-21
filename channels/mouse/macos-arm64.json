@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.139",
+  "version": "6.0.140",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.139-arm64/Mouse-Browser-6.0.139-mac-arm64.dmg",
-  "size": 186419774,
-  "digest": "sha256:104222546911566931d485f09e543a6a15114b245e7298b28cae8e7c42bb644f",
-  "publishedAt": "2026-12-21T02:01:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.140-arm64/Mouse-Browser-6.0.140-mac-arm64.dmg",
+  "size": 186420084,
+  "digest": "sha256:b58e991f811fd71e9e4533e87b6b25be01010e7b34a929958bf40c420ba0f1a8",
+  "publishedAt": "2026-12-21T04:08:39Z",
   "prerelease": true,
-  "source": "8a7868fc6d08514c782be4eac42ac66fa14a7069",
-  "sourceRun": 50710105544,
+  "source": "61c3cc5fed678395d0d68f39eeda14fb1acbfbc3",
+  "sourceRun": 50724745564,
   "sourceAttempt": 1,
-  "publisher": "1930245098e2809d1a085e57e82332bbfb4fcfbb",
+  "publisher": "7fccede85e33e378630b8c88757c4df703ce0b18",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия macOS. Единый захват экрана через Electron. Записи сохраняются в Загрузках. Ограничено ожидание остановки при выходе."
+  "notes": "Тестовая версия macOS. Выбор экрана при недоступности списка, контроль зависания записи и передача источника перехода при открытии HTTPS-вкладок с учётом политики сайта."
 }
