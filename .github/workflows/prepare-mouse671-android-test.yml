@@ -159,3 +159,5 @@ jobs:
         print('MOUSE_HOME71_FULL_PREFLIGHT_ARCHIVE_REVIEWABLE bytes=' + str(size))
         PY
     name: Sign and verify the exact Android71 test update
+
+# Verify updater refusal cases against future version 6.0.72.

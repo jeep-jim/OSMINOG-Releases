@@ -154,3 +154,5 @@ jobs:
           !${{ runner.temp }}/mouse-home71-test-button/**/*.apk
         if-no-files-found: warn
         retention-days: 14
+
+# Verify updater refusal cases against future version 6.0.72.
