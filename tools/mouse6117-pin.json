@@ -1,24 +1,24 @@
 {
-  "source": "cd074b1ada66dfb4c9cd03cd73f2f8532356aeb6",
-  "run": 50744550572,
+  "source": "88ad3df4ee907b6b3e895e7a6c990d5292c886ca",
+  "run": 50753551532,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17414300742,
-  "artifact": "mouse142-mac-arm64",
-  "digest": "sha256:437c1d5d6cdf6ffd536a0d0b2da585963d7df7e0dc2e066106351ce14b2c7445",
+  "id": 17417538460,
+  "artifact": "mouse143-mac-arm64",
+  "digest": "sha256:fbda354809fad858650203536f08877a639f1fe7dc2fc58714cbac4589fd946f",
   "files": {
-    "Mouse-Browser-6.0.142-mac-arm64.dmg": "sha256:eddbbad7f01ba28d50eb87a646ae5d8929bc766af71a6dc8063ebbbf4eabbeaf",
-    "Mouse-Browser-6.0.142-mac-arm64.zip": "sha256:d7daf05e87749040440e7a19be8a8be0e41d52d7700717b4d46ce5f92c537581"
+    "Mouse-Browser-6.0.143-mac-arm64.dmg": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
+    "Mouse-Browser-6.0.143-mac-arm64.zip": "sha256:561e3a3d3fb574ce207dabdc8d93bd80503474a0ef3dbf0ea40a53d2232f4b15"
   },
   "platform": "darwin",
-  "previous": "6.0.141",
-  "previousDigest": "sha256:3d2f6025df4c971e2a6af05a11a57dc293af59f3a4c78ca6ffef5aeba7100dc5",
+  "previous": "6.0.142",
+  "previousDigest": "sha256:eddbbad7f01ba28d50eb87a646ae5d8929bc766af71a6dc8063ebbbf4eabbeaf",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.142-arm64",
-  "notes": "Тестовая версия macOS. Крупный индикатор языка ввода и векторный значок клавиатуры при недоступности раскладки.",
-  "officeRun": 50744550539,
-  "mediaRun": 50744550604,
-  "nativeRun": 50744550491
+  "tag": "quadro-macos-v6.0.143-arm64",
+  "notes": "Тестовая версия macOS. На macOS 15+ один клик начинает запись всего экрана с системным звуком в MP4. Повторный клик останавливает запись. Правая кнопка открывает настройки звука. Воспроизведение записей внутри Mouse.",
+  "officeRun": 50753551527,
+  "mediaRun": 50753551559,
+  "nativeRun": 50753551526
 }
