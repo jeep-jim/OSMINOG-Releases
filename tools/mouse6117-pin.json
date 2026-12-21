@@ -1,23 +1,23 @@
 {
-  "source": "360805e5ffc038e68dd89baf47ba1b6a66bf2e9c",
-  "run": 50731446837,
+  "source": "307ef13805d131ecd62b20f3098760c0a5db2f1e",
+  "run": 50829667551,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17408931424,
-  "artifact": "mouse141-windows-x64",
-  "digest": "sha256:364fdd0a0457a693aca150d79c83d3c7f561edbc8ab33d25a50e4d9f84b541c5",
+  "id": 17450820584,
+  "artifact": "mouse142-windows-x64",
+  "digest": "sha256:233927539746224b40485e8369066823da9106ff503a068fd003d65e7059a153",
   "files": {
-    "Mouse-Browser-6.0.141-Windows-x64.exe": "sha256:ce1d348c5ecbc30e34a72148624645a978f665cef3bdef7706549611c5984b0e"
+    "Mouse-Browser-6.0.142-Windows-x64.exe": "sha256:688f02c9b192c7d440801cd20048b506c9cdeed5943bbbd60374d7f6f993dc6c"
   },
   "platform": "win32",
-  "previous": "6.0.134",
-  "previousDigest": "sha256:a61396ca9db8d42096fa9504951d1919e257a4151fa6c26f365d8725e523d860",
+  "previous": "6.0.141",
+  "previousDigest": "sha256:ce1d348c5ecbc30e34a72148624645a978f665cef3bdef7706549611c5984b0e",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.141-x64",
-  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски.",
-  "officeRun": 50731446773,
-  "mediaRun": 50731446770,
-  "nativeRun": 50731446839
+  "tag": "mouse-windows-v6.0.142-x64",
+  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
+  "officeRun": 50829666990,
+  "mediaRun": 50829667003,
+  "nativeRun": 50829666980
 }
