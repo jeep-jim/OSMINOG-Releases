@@ -1,24 +1,24 @@
 {
-  "source": "88ad3df4ee907b6b3e895e7a6c990d5292c886ca",
-  "run": 50753551532,
+  "source": "aebfbcd44510f7d8015f2483a085a516728fc83c",
+  "run": 50758519230,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17417538460,
-  "artifact": "mouse143-mac-arm64",
-  "digest": "sha256:fbda354809fad858650203536f08877a639f1fe7dc2fc58714cbac4589fd946f",
+  "id": 17420150265,
+  "artifact": "mouse144-mac-arm64",
+  "digest": "sha256:5073e743364a417a2d64ca23325765ca12950631316ddd933af0126432c5f727",
   "files": {
-    "Mouse-Browser-6.0.143-mac-arm64.dmg": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
-    "Mouse-Browser-6.0.143-mac-arm64.zip": "sha256:561e3a3d3fb574ce207dabdc8d93bd80503474a0ef3dbf0ea40a53d2232f4b15"
+    "Mouse-Browser-6.0.144-mac-arm64.dmg": "sha256:d600b0a7c3b007e038f4781185af9117aaf7fbb135af0e52f326193063bdb3db",
+    "Mouse-Browser-6.0.144-mac-arm64.zip": "sha256:3b7d25d757943f995e883bff4bca2c4ccca1449030759df21b3b847943e81d34"
   },
   "platform": "darwin",
-  "previous": "6.0.142",
-  "previousDigest": "sha256:eddbbad7f01ba28d50eb87a646ae5d8929bc766af71a6dc8063ebbbf4eabbeaf",
+  "previous": "6.0.143",
+  "previousDigest": "sha256:8d694cf4943add02590230dc462c983e7603b7caeff6cb1853da6b38ab6ea969",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.143-arm64",
-  "notes": "Тестовая версия macOS. На macOS 15+ один клик начинает запись всего экрана с системным звуком в MP4. Повторный клик останавливает запись. Правая кнопка открывает настройки звука. Воспроизведение записей внутри Mouse.",
-  "officeRun": 50753551527,
-  "mediaRun": 50753551559,
-  "nativeRun": 50753551526
+  "tag": "quadro-macos-v6.0.144-arm64",
+  "notes": "Большие плитки архива в две колонки, фильтры текста и изображений, видимые кнопки. Автозамена при перерисовке поля.",
+  "officeRun": 50758519243,
+  "mediaRun": 50758519602,
+  "nativeRun": 50758519231
 }
