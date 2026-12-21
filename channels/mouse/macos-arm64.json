@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.141",
+  "version": "6.0.142",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.141-arm64/Mouse-Browser-6.0.141-mac-arm64.dmg",
-  "size": 186977791,
-  "digest": "sha256:3d2f6025df4c971e2a6af05a11a57dc293af59f3a4c78ca6ffef5aeba7100dc5",
-  "publishedAt": "2026-12-21T05:20:25Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.142-arm64/Mouse-Browser-6.0.142-mac-arm64.dmg",
+  "size": 186978737,
+  "digest": "sha256:eddbbad7f01ba28d50eb87a646ae5d8929bc766af71a6dc8063ebbbf4eabbeaf",
+  "publishedAt": "2026-12-21T06:51:02Z",
   "prerelease": true,
-  "source": "8ee1b29ef0166e647dfd6206f1d0873f08581e33",
-  "sourceRun": 50733063549,
+  "source": "cd074b1ada66dfb4c9cd03cd73f2f8532356aeb6",
+  "sourceRun": 50744550572,
   "sourceAttempt": 1,
-  "publisher": "1ad96e6607b72ca8332d0aa05862fd617845751c",
+  "publisher": "95f9869f5a949947eb0edb894681f14e3b0fc349",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Тестовая версия. Наблюдение за разрешёнными окнами с интервалом в секунду, OCR в памяти и кадр с указателем по запросу. При высокой нагрузке возможны пропуски. Добавлена аварийная остановка записи в Mouse по ⌘⌥⇧S."
+  "notes": "Тестовая версия macOS. Крупный индикатор языка ввода и векторный значок клавиатуры при недоступности раскладки."
 }
