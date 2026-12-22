@@ -1,24 +1,24 @@
 {
-  "source": "259fa36b3451ae430d829586365339b1fb137bc1",
-  "run": 50975658446,
+  "source": "034868dc91e228383570012e2e4460cad72e1bc6",
+  "run": 51029157584,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17512502035,
-  "artifact": "mouse144-linux-x64",
-  "digest": "sha256:99b6a4d2834e4fdef73577df95a7e034cc7f8ea7e797dabdf2299ac8eb0f737e",
+  "id": 17534398797,
+  "artifact": "mouse145-linux-x64",
+  "digest": "sha256:1ed172086c8f3d7cd6e341527d1ee728463e4baa0fe9f9becc37b8e18802128d",
   "files": {
-    "Mouse-Browser-6.0.144-Linux-x64.AppImage": "sha256:9f35a21021d4696e5e68e9addfe6d59382c7c1afe1d90f3e78256ed1d62660c3",
-    "Mouse-Browser-6.0.144-Linux-x64.deb": "sha256:85f8342b524345b956f0d2b9949f7d152731d96fa71fe67fa0ef7daec0a333fe"
+    "Mouse-Browser-6.0.145-Linux-x64.AppImage": "sha256:c396cb5da46d65811b03b90de31eb0a8df00768553b2e3241121f93a92c31c58",
+    "Mouse-Browser-6.0.145-Linux-x64.deb": "sha256:710af29fa736da1a38a93f2889db80764305599efc530fcf3fcd2a374c6f2989"
   },
   "platform": "linux",
-  "previous": "6.0.143",
-  "previousDigest": "sha256:493a366796ea10a680fccce96ffcba87569df2a9c00f87fb1a85bb03768d2b15",
+  "previous": "6.0.144",
+  "previousDigest": "sha256:9f35a21021d4696e5e68e9addfe6d59382c7c1afe1d90f3e78256ed1d62660c3",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.144-x64",
-  "notes": "Флэш — компактный выбор файлов, значки и названия устройств в истории. Обновлены настройки доступа и сведения о разрешениях личного коннектора.",
-  "officeRun": 50975658473,
-  "mediaRun": 50975658508,
-  "nativeRun": 50975658460
+  "tag": "mouse-linux-v6.0.145-x64",
+  "notes": "Mouse Home — локальный клиент MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
+  "officeRun": 51029157547,
+  "mediaRun": 51029157523,
+  "nativeRun": 51029157582
 }
