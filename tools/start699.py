@@ -26,7 +26,7 @@ with isolated_profile() as root:
     marker=profile/'check-profile.txt'
     for attempt in range(2):
         prior=len(sys.argv)>2 and attempt==0
-        ready='MOUSE_READY 6.0.144' if prior else 'MOUSE_READY 6.0.145'
+        ready='MOUSE_READY 6.0.145' if prior else 'MOUSE_READY 6.0.146'
         log=profile/'mouse-startup.log'
         if log.exists(): log.unlink()
         with socket.socket() as sock:
@@ -78,7 +78,7 @@ with isolated_profile() as root:
                                 if(typeof n[k]!=='function')throw Error('missing '+k);
                               }
                               const state=await n.homeAccess('available',{});
-                              return typeof state.configured==='boolean' && n.platform==='linux' && n.version==='6.0.145';
+                              return typeof state.configured==='boolean' && n.platform==='linux' && n.version==='6.0.146';
                             }""")
                             print('LINUX_123_HOME_IPC_PASS')
                             avatar=page.locator('#mouse-avatar-picker[open]')
