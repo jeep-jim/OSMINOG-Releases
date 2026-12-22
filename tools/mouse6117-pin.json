@@ -1,23 +1,23 @@
 {
-  "source": "307ef13805d131ecd62b20f3098760c0a5db2f1e",
-  "run": 50829667551,
+  "source": "51dae0b8e0a3f4b188579a4db818eb9de6c6c1e8",
+  "run": 50955691048,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17450820584,
-  "artifact": "mouse142-windows-x64",
-  "digest": "sha256:233927539746224b40485e8369066823da9106ff503a068fd003d65e7059a153",
+  "id": 17503059135,
+  "artifact": "mouse143-windows-x64",
+  "digest": "sha256:0997132967d96d08842dce6165abd19ceecb78b8b9604618b567a0a411a882d2",
   "files": {
-    "Mouse-Browser-6.0.142-Windows-x64.exe": "sha256:688f02c9b192c7d440801cd20048b506c9cdeed5943bbbd60374d7f6f993dc6c"
+    "Mouse-Browser-6.0.143-Windows-x64.exe": "sha256:41af1467e7a4ff0df741c27248f36eb1927f8d26a811bc90121849523a41adc7"
   },
   "platform": "win32",
-  "previous": "6.0.141",
-  "previousDigest": "sha256:ce1d348c5ecbc30e34a72148624645a978f665cef3bdef7706549611c5984b0e",
+  "previous": "6.0.142",
+  "previousDigest": "sha256:688f02c9b192c7d440801cd20048b506c9cdeed5943bbbd60374d7f6f993dc6c",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.142-x64",
-  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
-  "officeRun": 50829666990,
-  "mediaRun": 50829667003,
-  "nativeRun": 50829666980
+  "tag": "mouse-windows-v6.0.143-x64",
+  "notes": "Флэш — отправка по ссылке и Mouse ID, QR, перетаскивание файлов, фото контактов и компактный итог. Жест масштабирования в Figma сохраняет размер окна.",
+  "officeRun": 50955690939,
+  "mediaRun": 50955690915,
+  "nativeRun": 50955690942
 }
