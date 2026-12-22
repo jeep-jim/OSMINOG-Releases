@@ -28,10 +28,10 @@ with isolated_profile() as root:
         if attempt and len(sys.argv)>2:
             time.sleep(3)
             dest=Path(sys.argv[2]).parent
-            subprocess.run(f'"{Path("Mouse-Browser-6.0.147-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
+            subprocess.run(f'"{Path("Mouse-Browser-6.0.148-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
             sys.argv[1]=sys.argv[2]
         prior=len(sys.argv)>2 and attempt==0
-        ready='MOUSE_READY 6.0.146' if prior else 'MOUSE_READY 6.0.147'
+        ready='MOUSE_READY 6.0.147' if prior else 'MOUSE_READY 6.0.148'
         log=profile/'mouse-startup.log'
         if log.exists(): log.unlink()
         with socket.socket() as sock:
@@ -84,7 +84,7 @@ with isolated_profile() as root:
                               const arrow=getComputedStyle(select.closest('.ai-provider'),'::after');
                               const css=getComputedStyle(select);
                               const calls=[],model={desktopId:'demo',aiId:'test',locale:'ru',aiOpen:true,homeConnectorConfigured:false,state:{desktops:{items:[{id:'demo',name:'Test'}]}}};
-                              const N={platform:'win32',version:'6.0.147',onHomeAccess(){},homeAccess:async (a,b)=>{calls.push([a,b]);return {phase:'off',windows:[]}}};
+                              const N={platform:'win32',version:'6.0.148',onHomeAccess(){},homeAccess:async (a,b)=>{calls.push([a,b]);return {phase:'off',windows:[]}}};
                               const original=new Set(document.querySelectorAll('#home-access'));
                               const ctl=createMouseHomeAccess({N,model,selected:()=>({lane:'side',id:'test',url:'https://chatgpt.com/c/demo'}),layout(){}});
                               ctl.sync();
@@ -147,6 +147,29 @@ with isolated_profile() as root:
                                 assert page.evaluate("room98()===original98"),'Grid changed on +'
                                 assert page.evaluate("id=>MouseTest.model.state.tabs.some(t=>t.id===id)",current)==(trial==0)
                             print('MOUSE99_GRID_PASS')
+                            panel_check=page.evaluate("""async()=>{
+                              const t=MouseTest,m=t.model,origin=m.desktopId;
+                              const next=m.state.desktops.items.find(r=>r.id!==origin).id;
+                              await t.openAI('https://panel-test.invalid/');
+                              await t.save();
+                              const id=m.aiId,width=m.aiWidth;
+                              if(!id||!m.aiOpen||!m.state.followPanel)throw Error('Panel did not open');
+                              localStorage.setItem('mouse.side.fold.'+next,'1');
+                              const trace=[];
+                              for(const room of [next,origin]){
+                                await t.switchDesktop(room);
+                                await new Promise(resolve=>setTimeout(resolve,500));
+                                const rect=document.querySelector('#ai-slot').getBoundingClientRect();
+                                if(m.desktopId!==room||!m.aiOpen||m.aiFolded||m.aiId!==id||m.aiWidth!==width||
+                                   !m.state.tabs.some(tab=>tab.id===id&&tab.lane==='side')||rect.width<1)
+                                  throw Error('Panel continuity failed');
+                                trace.push([room,rect.x,rect.width]);
+                              }
+                              if(trace[0][1]!==trace[1][1]||trace[0][2]!==trace[1][2])throw Error('Panel geometry changed');
+                              return trace;
+                            }""")
+                            print('MOUSE148_PANEL_ROUNDTRIP_PASS',panel_check)
+
                             before=page.evaluate("""async()=>{
                               const t=window.MouseTest,m=t.model;
                               const a=await t.openPage('mouse://start');

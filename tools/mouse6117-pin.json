@@ -1,23 +1,23 @@
 {
-  "source": "eebf3055ec0e31a392dbada384a974b5768d1eb1",
-  "run": 51033130292,
+  "source": "303557505a5286d7b38c9690987350a90323e675",
+  "run": 51036314873,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17536336976,
-  "artifact": "mouse147-windows-x64",
-  "digest": "sha256:6478781d1c40cf79ed69cb82a795abde0774d8436da1766d04bd8eaa393f1ed8",
+  "id": 17536099753,
+  "artifact": "mouse148-windows-x64",
+  "digest": "sha256:8098d592b97e6e63ffc66e1e6f831b4d9fc6ce45ba4b3f1060ac179d21eaf7c0",
   "files": {
-    "Mouse-Browser-6.0.147-Windows-x64.exe": "sha256:cdba5d9136d070f7c9350b6cfec16c6e6a683eb296efbdc46889942d931b10b1"
+    "Mouse-Browser-6.0.148-Windows-x64.exe": "sha256:25012ff05e8443c368dfb3e270661dba004b9408b45e852c8fe14f3b5b84064f"
   },
   "platform": "win32",
-  "previous": "6.0.146",
-  "previousDigest": "sha256:05ac420849d0ec48ee5a095bf226f83f9d6c9dd15614f20d30f4374c94e4912d",
+  "previous": "6.0.147",
+  "previousDigest": "sha256:cdba5d9136d070f7c9350b6cfec16c6e6a683eb296efbdc46889942d931b10b1",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.147-x64",
-  "notes": "Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца. Сохранены проверка ссылки, восстановление из TXT и одна стрелка выбора ИИ.",
-  "officeRun": 51033130347,
-  "mediaRun": 51033130234,
-  "nativeRun": 51033130125
+  "tag": "mouse-windows-v6.0.148-x64",
+  "notes": "Открытое 13-е окно сохраняет чат, ширину, предпросмотр и состояние при смене комнат. Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца. Сохранены проверка ссылки, восстановление из TXT и одна стрелка выбора ИИ.",
+  "officeRun": 51036314585,
+  "mediaRun": 51036314603,
+  "nativeRun": 51036314593
 }
