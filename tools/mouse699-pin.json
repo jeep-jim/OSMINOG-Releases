@@ -1,24 +1,24 @@
 {
-  "source": "a22835bf180297eb72e86a0b60f713387aa9146f",
-  "run": 50829671589,
+  "source": "0c4005822b4d429d3fbf15af85311b93efbeb431",
+  "run": 50955695963,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17451111033,
-  "artifact": "mouse142-linux-x64",
-  "digest": "sha256:19793ca71d9e582d84dbdbadb5f68f917a6e698d05451d82a4fc88b2b08df89f",
+  "id": 17504645865,
+  "artifact": "mouse143-linux-x64",
+  "digest": "sha256:1389edc0728db8a43858dee9a7b0d4cd38a258dcea3ef973526d71322839b269",
   "files": {
-    "Mouse-Browser-6.0.142-Linux-x64.AppImage": "sha256:c6c117dd7417b41b0cb66ede975d6322bc2d81ed2cd97b476217495b084ccbdc",
-    "Mouse-Browser-6.0.142-Linux-x64.deb": "sha256:4b846fdd73538f309587ecd0a2fa5ac94068653aae2cd9a1abb70d10cb880fbe"
+    "Mouse-Browser-6.0.143-Linux-x64.AppImage": "sha256:493a366796ea10a680fccce96ffcba87569df2a9c00f87fb1a85bb03768d2b15",
+    "Mouse-Browser-6.0.143-Linux-x64.deb": "sha256:7009fb3a2bbf7c403865771ef4972a1b971d275727aebe679a2f2f6ec091d19a"
   },
   "platform": "linux",
-  "previous": "6.0.141",
-  "previousDigest": "sha256:4ea0978580bc2909b7d144259b48ea17f3f2bae7ca199f99154ec22bf8dc7c24",
+  "previous": "6.0.142",
+  "previousDigest": "sha256:c6c117dd7417b41b0cb66ede975d6322bc2d81ed2cd97b476217495b084ccbdc",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.142-x64",
-  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
-  "officeRun": 50829671583,
-  "mediaRun": 50829671604,
-  "nativeRun": 50829671623
+  "tag": "mouse-linux-v6.0.143-x64",
+  "notes": "Флэш — отправка по ссылке и Mouse ID, QR, перетаскивание файлов, фото контактов и компактный итог. Жест масштабирования в Figma сохраняет размер окна.",
+  "officeRun": 50955695895,
+  "mediaRun": 50955695838,
+  "nativeRun": 50955695837
 }
