@@ -1,0 +1,23 @@
+name: Mouse 6.0.152 macOS verified publication
+on:
+  push:
+    branches: [mouse/publish152-connector-ui]
+    paths: ['tools/publish-mac152.py','.github/workflows/publish-mac152.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse-macos-publish-152-ui
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Wait for exact source gates, verify bytes, publish Mac only and advance the Mac channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish-mac152.py
