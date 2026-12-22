@@ -1,23 +1,23 @@
 {
-  "source": "6ed9b52c94fe907d7ec2226d3c6650104509a5a1",
-  "run": 50975659715,
+  "source": "e2e7d23536411432d2376ed1eebfdac537d95275",
+  "run": 51024877986,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17513525431,
-  "artifact": "mouse144-windows-x64",
-  "digest": "sha256:21b62d89c338b1d53d92ae5f6fe4445397c33ca3b0a8b43f51fd15707e8caad1",
+  "id": 17533407077,
+  "artifact": "mouse145-windows-x64",
+  "digest": "sha256:8bae212dc481c55cf1c04df774b2eb191c6b3471c290b270a0bb63947982404d",
   "files": {
-    "Mouse-Browser-6.0.144-Windows-x64.exe": "sha256:db49f03abbfa196de39f7ea4d8b31c829b22e8304ec1c865b9035d47a2f2460e"
+    "Mouse-Browser-6.0.145-Windows-x64.exe": "sha256:6b5a0544c2ceb90f8e232e40b20bee55ef040be14f48319ef9771fa40cb1a2bc"
   },
   "platform": "win32",
-  "previous": "6.0.143",
-  "previousDigest": "sha256:41af1467e7a4ff0df741c27248f36eb1927f8d26a811bc90121849523a41adc7",
+  "previous": "6.0.144",
+  "previousDigest": "sha256:db49f03abbfa196de39f7ea4d8b31c829b22e8304ec1c865b9035d47a2f2460e",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.144-x64",
-  "notes": "Флэш — компактный выбор файлов, значки и названия устройств в истории. Обновлены настройки доступа и сведения о разрешениях личного коннектора.",
-  "officeRun": 50975659787,
-  "mediaRun": 50975659716,
-  "nativeRun": 50975659739
+  "tag": "mouse-windows-v6.0.145-x64",
+  "notes": "Mouse Home — поле адреса личного сайта, проверка ссылки и восстановление из исходного TXT. Тумблер открывает настройки без сохранения файла. Убрана вторая стрелка выбора ИИ в Windows.",
+  "officeRun": 51024877696,
+  "mediaRun": 51024877758,
+  "nativeRun": 51024877730
 }

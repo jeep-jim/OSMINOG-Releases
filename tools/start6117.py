@@ -28,10 +28,10 @@ with isolated_profile() as root:
         if attempt and len(sys.argv)>2:
             time.sleep(3)
             dest=Path(sys.argv[2]).parent
-            subprocess.run(f'"{Path("Mouse-Browser-6.0.144-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
+            subprocess.run(f'"{Path("Mouse-Browser-6.0.145-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
             sys.argv[1]=sys.argv[2]
         prior=len(sys.argv)>2 and attempt==0
-        ready='MOUSE_READY 6.0.143' if prior else 'MOUSE_READY 6.0.144'
+        ready='MOUSE_READY 6.0.144' if prior else 'MOUSE_READY 6.0.145'
         log=profile/'mouse-startup.log'
         if log.exists(): log.unlink()
         with socket.socket() as sock:
@@ -79,6 +79,31 @@ with isolated_profile() as root:
                             print('MOUSE99_NO_AUTO_REPLY_PANEL_PASS')
                             assert page.evaluate("""()=>document.querySelector('#update-dialog')?.dataset.textControls==='true' && document.querySelectorAll('#update-dialog .update-header-action textPath').length===3 && !!document.querySelector('#mouse-suggest-layout') && typeof MouseNative.homeAccess==='function'"""), 'Missing Windows controls'
                             print('MOUSE101_WIN_CONTROLS_PASS')
+                            result=page.evaluate("""async()=>{
+                              const select=document.querySelector('#ai-select');
+                              const arrow=getComputedStyle(select.closest('.ai-provider'),'::after');
+                              const css=getComputedStyle(select);
+                              const calls=[],model={desktopId:'demo',aiId:'test',locale:'ru',aiOpen:true,homeConnectorConfigured:false,state:{desktops:{items:[{id:'demo',name:'Test'}]}}};
+                              const N={platform:'win32',version:'6.0.145',onHomeAccess(){},homeAccess:async (a,b)=>{calls.push([a,b]);return {phase:'off',windows:[]}}};
+                              const original=new Set(document.querySelectorAll('#home-access'));
+                              const ctl=createMouseHomeAccess({N,model,selected:()=>({lane:'side',id:'test',url:'https://chatgpt.com/c/demo'}),layout(){}});
+                              ctl.sync();
+                              const tick=()=>new Promise(r=>setTimeout(r,70));
+                              await tick();
+                              const panel=[...document.querySelectorAll('#home-access')].find(x=>!original.has(x));
+                              const get=id=>panel.querySelector('#home-access-'+id);
+                              get('switch').click();await tick();
+                              const open=!get('existing').hidden&&!get('options').hidden&&!get('switch').checked&&get('site').type==='url';
+                              const clean=!calls.some(([a])=>a==='personal-setup'||a==='enable');
+                              get('site').value='https://example.chatgpt.site/';
+                              get('verify').click();await tick();get('recover').click();await tick();
+                              const modes=calls.filter(([a])=>a==='personal-setup').map(([,b])=>b.mode);
+                              model.aiOpen=false;ctl.sync();panel.remove();
+                              return {open,clean,modes,background:css.backgroundImage,appearance:css.appearance,arrow:arrow.content,platform:document.documentElement.dataset.platform};
+                            }""")
+                            print('Windows Home controls',result)
+                            assert result['open'] and result['clean'] and result['modes']==['verify','recover'],result
+                            assert result['background']=='none' and result['appearance']=='none' and result['arrow'] not in ('none','normal') and result['platform']=='win32',result
                             avatar=page.locator('#mouse-avatar-picker[open]')
                             if avatar.count():
                                 avatar.locator('.avatar-picker-close').evaluate('(button)=>button.click()')
@@ -139,8 +164,8 @@ with isolated_profile() as root:
                             time.sleep(.6)
                             if page.evaluate("snapshot97()")!=before: raise RuntimeError('Classic state changed')
                             print('MOUSE99_CLASSIC_MINIMIZE_RESTORE_PASS')
-                    if prior: marker.write_text('143')
-                    if attempt and len(sys.argv)>2: assert marker.read_text()=='143'
+                    if prior: marker.write_text('144')
+                    if attempt and len(sys.argv)>2: assert marker.read_text()=='144'
                     print('startup pass',attempt,ready)
                     break
                 time.sleep(1)
