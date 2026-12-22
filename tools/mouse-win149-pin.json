@@ -1,0 +1,24 @@
+{
+  "source": "ec4c27a9df8d24ea0a372e6dc370c80e7e6eba37",
+  "run": 51073025756,
+  "workflow": ".github/workflows/mouse149-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17551969977,
+  "artifact": "mouse149-windows-x64",
+  "digest": "sha256:18fbaa322ab67c54b0f17cc27b9cca84f306b7198aebeac21e534d3e61a3b702",
+  "files": {
+    "Mouse-Browser-6.0.149-Windows-x64.exe": "sha256:e1b3973f11205cb6175dbf4778223598dff33ec7e5b025db332a88f4f21c134b"
+  },
+  "platform": "win32",
+  "previous": "6.0.148",
+  "previousDigest": "sha256:25012ff05e8443c368dfb3e270661dba004b9408b45e852c8fe14f3b5b84064f",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.149-x64",
+  "notes": "Автоисправление раскладки: подсказка внутри страницы без пульсации и потери фокуса; исправление первым нажатием, сохранение пробелов и курсора. Сохранены настройки, профиль, Windows MCP и ранее проверенные функции.",
+  "officeRun": 51073025943,
+  "mediaRun": 51073025811,
+  "nativeRun": 51073025801,
+  "previousSource": "303557505a5286d7b38c9690987350a90323e675"
+}
