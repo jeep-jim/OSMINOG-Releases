@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.142",
+  "version": "6.0.143",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.142-x64/Mouse-Browser-6.0.142-Windows-x64.exe",
-  "size": 184096642,
-  "digest": "sha256:688f02c9b192c7d440801cd20048b506c9cdeed5943bbbd60374d7f6f993dc6c",
-  "publishedAt": "2026-12-21T15:12:56Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.143-x64/Mouse-Browser-6.0.143-Windows-x64.exe",
+  "size": 184097398,
+  "digest": "sha256:41af1467e7a4ff0df741c27248f36eb1927f8d26a811bc90121849523a41adc7",
+  "publishedAt": "2026-12-22T02:45:35Z",
   "prerelease": true,
-  "source": "307ef13805d131ecd62b20f3098760c0a5db2f1e",
-  "sourceRun": 50829667551,
+  "source": "51dae0b8e0a3f4b188579a4db818eb9de6c6c1e8",
+  "sourceRun": 50955691048,
   "sourceAttempt": 1,
-  "publisher": "9da87a86cfd3778060f10011c0dd42a5d75e17b9",
+  "publisher": "5c8829b23ad88a206f811723043b125588f0117f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления."
+  "notes": "Флэш — отправка по ссылке и Mouse ID, QR, перетаскивание файлов, фото контактов и компактный итог. Жест масштабирования в Figma сохраняет размер окна."
 }
