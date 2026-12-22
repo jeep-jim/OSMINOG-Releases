@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.149",
+  "version": "6.0.150",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.149-arm64/Mouse-Browser-6.0.149-mac-arm64.dmg",
-  "size": 188350192,
-  "digest": "sha256:b22453c1a81736b7e578a13bfc67d8f5a463b8eb98fb88ee0cb6d3df8639a66e",
-  "publishedAt": "2026-12-22T05:01:21Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.150-arm64/Mouse-Browser-6.0.150-mac-arm64.dmg",
+  "size": 187122558,
+  "digest": "sha256:94b98227083dfa449d5e7911149d396ba0a849d9d7b09d8723e5b2158070dd70",
+  "publishedAt": "2026-12-22T10:55:39Z",
   "prerelease": true,
-  "source": "dfeb9571fc2ca31214bbde907e2504c92476d459",
-  "sourceRun": 50975531311,
+  "source": "5a3f010a1e5224cb4eace71325959781dba8fed5",
+  "sourceRun": 51036205931,
   "sourceAttempt": 1,
-  "publisher": "715e9c2e09e08dd9c83def2a284da3c3646a785b",
+  "publisher": "8536742d86ec03660ccb3c32a4337520c989bef2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Флэш — компактный выбор файлов, значки и названия устройств в истории. Обновлены настройки доступа и сведения о разрешениях личного коннектора."
+  "notes": "Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца."
 }
