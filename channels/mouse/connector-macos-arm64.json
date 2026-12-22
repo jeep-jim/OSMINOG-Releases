@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "wireVersion": 1,
+  "version": "0.1.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "digest": "sha256:71d581b0a4c15f74a116f29bdd97cd817a2980abc2f124731c6e2d385a752766",
+  "size": 36456565,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-connector-v0.1.0-mac-arm64/Mouse-Connector-0.1.0-mac-arm64.zip",
+  "publishedAt": "2026-12-22T13:08:35Z",
+  "prerelease": true,
+  "source": "5237f531da9934d131ce126b83e3ed2989e0c2cc",
+  "sourceRun": 51062393029,
+  "sourceAttempt": 1,
+  "publisher": "d73591f2a29e5e19ed6ec2377a732ec7d2903418"
+}
