@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.148",
+  "version": "6.0.149",
   "platform": "darwin",
   "arch": "arm64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.148-arm64/Mouse-Browser-6.0.148-mac-arm64.dmg",
-  "size": 188352227,
-  "digest": "sha256:7df1cfa1fab4b758e4a6b9200ccec8c29f56857ba86ef3c84958ddda196d02df",
-  "publishedAt": "2026-12-22T03:01:29Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.149-arm64/Mouse-Browser-6.0.149-mac-arm64.dmg",
+  "size": 188350192,
+  "digest": "sha256:b22453c1a81736b7e578a13bfc67d8f5a463b8eb98fb88ee0cb6d3df8639a66e",
+  "publishedAt": "2026-12-22T05:01:21Z",
   "prerelease": true,
-  "source": "8b7f23e8c0df032cd53432cd716832e89ce820c7",
-  "sourceRun": 50957475555,
+  "source": "dfeb9571fc2ca31214bbde907e2504c92476d459",
+  "sourceRun": 50975531311,
   "sourceAttempt": 1,
-  "publisher": "1c49041c6cad9c986701e6f0ad151df8fde852af",
+  "publisher": "715e9c2e09e08dd9c83def2a284da3c3646a785b",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Флэш — отправка по ссылке и Mouse ID, QR, перетаскивание файлов, фото контактов и компактный итог. Жест масштабирования в Figma сохраняет размер окна."
+  "notes": "Флэш — компактный выбор файлов, значки и названия устройств в истории. Обновлены настройки доступа и сведения о разрешениях личного коннектора."
 }
