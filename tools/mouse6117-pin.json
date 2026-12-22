@@ -1,23 +1,23 @@
 {
-  "source": "e2e7d23536411432d2376ed1eebfdac537d95275",
-  "run": 51024877986,
+  "source": "9d146360073982a03a65eb7160eea1e3c45b704d",
+  "run": 51029159466,
   "workflow": ".github/workflows/mouse117-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17533407077,
-  "artifact": "mouse145-windows-x64",
-  "digest": "sha256:8bae212dc481c55cf1c04df774b2eb191c6b3471c290b270a0bb63947982404d",
+  "id": 17534678007,
+  "artifact": "mouse146-windows-x64",
+  "digest": "sha256:12c71868f068831c324cdc75274f8fed9963c56e8ca3e6e8b4b7d84610fbf450",
   "files": {
-    "Mouse-Browser-6.0.145-Windows-x64.exe": "sha256:6b5a0544c2ceb90f8e232e40b20bee55ef040be14f48319ef9771fa40cb1a2bc"
+    "Mouse-Browser-6.0.146-Windows-x64.exe": "sha256:05ac420849d0ec48ee5a095bf226f83f9d6c9dd15614f20d30f4374c94e4912d"
   },
   "platform": "win32",
-  "previous": "6.0.144",
-  "previousDigest": "sha256:db49f03abbfa196de39f7ea4d8b31c829b22e8304ec1c865b9035d47a2f2460e",
+  "previous": "6.0.145",
+  "previousDigest": "sha256:6b5a0544c2ceb90f8e232e40b20bee55ef040be14f48319ef9771fa40cb1a2bc",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.145-x64",
-  "notes": "Mouse Home — поле адреса личного сайта, проверка ссылки и восстановление из исходного TXT. Тумблер открывает настройки без сохранения файла. Убрана вторая стрелка выбора ИИ в Windows.",
-  "officeRun": 51024877696,
-  "mediaRun": 51024877758,
-  "nativeRun": 51024877730
+  "tag": "mouse-windows-v6.0.146-x64",
+  "notes": "Mouse Home — локальный клиент MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца. Сохранены проверка ссылки, восстановление из TXT и одна стрелка выбора ИИ.",
+  "officeRun": 51029159349,
+  "mediaRun": 51029159352,
+  "nativeRun": 51029159502
 }
