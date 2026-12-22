@@ -1,24 +1,25 @@
 {
-  "source": "dfeb9571fc2ca31214bbde907e2504c92476d459",
-  "run": 50975531311,
+  "source": "5a3f010a1e5224cb4eace71325959781dba8fed5",
+  "run": 51036205931,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17512088920,
-  "artifact": "mouse149-mac-arm64",
-  "digest": "sha256:da2a2bd67465d75800ab540d6072e7bc4e17f396e9175b66d502852690d1ffbc",
+  "id": 17538129120,
+  "artifact": "mouse150-mac-arm64",
+  "digest": "sha256:72ea030f5dbd8df1cbc39d0265398cfb4a31d90a15e26ff3f16f3744fbcbf917",
   "files": {
-    "Mouse-Browser-6.0.149-mac-arm64.dmg": "sha256:b22453c1a81736b7e578a13bfc67d8f5a463b8eb98fb88ee0cb6d3df8639a66e",
-    "Mouse-Browser-6.0.149-mac-arm64.zip": "sha256:ee27ff3961053729092734682275efdc738355ad8225b0186fb0cc128626f65a"
+    "Mouse-Browser-6.0.150-mac-arm64.dmg": "sha256:94b98227083dfa449d5e7911149d396ba0a849d9d7b09d8723e5b2158070dd70",
+    "Mouse-Browser-6.0.150-mac-arm64.zip": "sha256:2dda4bcfa06092e905578162f9a4e11f614dd91c9a660d7f0fa71caf956ea8a6"
   },
   "platform": "darwin",
-  "previous": "6.0.148",
-  "previousDigest": "sha256:7df1cfa1fab4b758e4a6b9200ccec8c29f56857ba86ef3c84958ddda196d02df",
+  "previous": "6.0.149",
+  "previousDigest": "sha256:b22453c1a81736b7e578a13bfc67d8f5a463b8eb98fb88ee0cb6d3df8639a66e",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.149-arm64",
-  "notes": "Флэш — компактный выбор файлов, значки и названия устройств в истории. Обновлены настройки доступа и сведения о разрешениях личного коннектора.",
-  "officeRun": 50975531241,
-  "mediaRun": 50975531155,
-  "nativeRun": 50975531139
+  "tag": "quadro-macos-v6.0.150-arm64",
+  "notes": "Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
+  "officeRun": 51036206240,
+  "mediaRun": 51036205922,
+  "nativeRun": 51036536188,
+  "nativeSource": "d19404daa69f06c303088057f633881f8f06cf6d"
 }
