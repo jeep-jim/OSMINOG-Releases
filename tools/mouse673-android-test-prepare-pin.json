@@ -1,0 +1,64 @@
+{
+  "schema": "mouse-home73-test-pin/v1",
+  "scope": "android-only",
+  "template": true,
+  "enabled": false,
+  "readiness": false,
+  "version": "6.0.73",
+  "source": null,
+  "run": null,
+  "attempt": null,
+  "workflowSha256": null,
+  "debugApkSha256": null,
+  "artifacts": {},
+  "existingFeed": {
+    "path": "channels/mouse/home-android.json",
+    "gitBlobSha": "021e39021037711f49e0678167f986012f3ef2f3",
+    "size": 1110,
+    "sha256": "5db4304da94e5dd2b48928c5f498628df0d593acedc84fd7267e7a256689482e",
+    "version": "6.0.72",
+    "versionCode": 672,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+  },
+  "upgradeBaseline": {
+    "applicationId": "black.mouse.home",
+    "version": "6.0.72",
+    "versionCode": 672,
+    "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.72/Mouse-Home-6.0.72-Android.apk",
+    "size": 261352983,
+    "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf",
+    "sha256": "5a1d41557e5573f3705c0d1921b43513bf4384786e4c4d83c4b587fbc8aaa30b"
+  },
+  "signedPreflight": null,
+  "physicalPhoneVerified": false,
+  "fullAcceptance": false,
+  "changes": [
+    "Тестовая версия 6.0.73 для Android.",
+    "Флэш — компактный выбор файлов, значки QR, ссылки и сканера, имена устройств в истории."
+  ],
+  "releaseMode": "test",
+  "engine": {
+    "aar": {
+      "sha256": "0898dba71f099f55565f7ccb748d07e65e17f0305e5cb7cd67af635321b57ce2",
+      "size": 237876916
+    },
+    "coordinate": "black.mouse.geckoview:geckoview-rgba:161.0.20261209005154-mouse-rgba1",
+    "kind": "diagnostic-custom-rgba",
+    "provenance": {
+      "aarMember": "black/mouse/geckoview/geckoview-rgba/161.0.20261209005154-mouse-rgba1/geckoview-rgba-161.0.20261209005154-mouse-rgba1.aar",
+      "artifact": {
+        "id": 16293120885,
+        "name": "mouse63-test-gecko-maven-48315167640-1",
+        "sha256": "736e29cdbc9d04205cd9d099a98edeea9c798af11fc855ab3487695e49fa8f9c",
+        "size": 240238951
+      },
+      "attempt": 1,
+      "job": 148342506274,
+      "repository": "jeep-jim/OSMINOG",
+      "run": 48315167640,
+      "source": "a92a6d06dd441fd1c5451888a532f0f1ca647165"
+    }
+  },
+  "customEngine": true,
+  "productionQualified": false
+}
