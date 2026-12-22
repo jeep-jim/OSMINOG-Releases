@@ -1,24 +1,24 @@
 {
-  "source": "510093d57ceda6249b1ff4c4120234b942bdbf3e",
-  "run": 51033133756,
+  "source": "b00c5a23786d23cd30a1ae3f9fe75c2cfdf3d233",
+  "run": 51036311623,
   "workflow": ".github/workflows/mouse123-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17536481830,
-  "artifact": "mouse146-linux-x64",
-  "digest": "sha256:95a7114aa488336256badc3f6682fe04114bcb2fed8aaad2a3cb1ed7dc63ee67",
+  "id": 17536932881,
+  "artifact": "mouse147-linux-x64",
+  "digest": "sha256:b96370033e70d201e43faabc87f3b35d7f99d0f07c3c41221482341559ebd3ad",
   "files": {
-    "Mouse-Browser-6.0.146-Linux-x64.AppImage": "sha256:af9eed8926e1b97a6ff44ed83392609173c0cf0af782fb137535f6d1dfc5cb4f",
-    "Mouse-Browser-6.0.146-Linux-x64.deb": "sha256:e474a753beb35eef2d21627f20eda3dae72c6a7f2118a0fdff2068807bf1cbd5"
+    "Mouse-Browser-6.0.147-Linux-x64.AppImage": "sha256:78518ea285808869c263c819f5113cbca72ed487dad124beb9d6e9097273fd7b",
+    "Mouse-Browser-6.0.147-Linux-x64.deb": "sha256:8bc8558eba3f62f24fe55a1fcc56bd4246c07d67a841e142fd01b30446b7a023"
   },
   "platform": "linux",
-  "previous": "6.0.145",
-  "previousDigest": "sha256:c396cb5da46d65811b03b90de31eb0a8df00768553b2e3241121f93a92c31c58",
+  "previous": "6.0.146",
+  "previousDigest": "sha256:af9eed8926e1b97a6ff44ed83392609173c0cf0af782fb137535f6d1dfc5cb4f",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.146-x64",
-  "notes": "Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
-  "officeRun": 51033133775,
-  "mediaRun": 51033133827,
-  "nativeRun": 51033133739
+  "tag": "mouse-linux-v6.0.147-x64",
+  "notes": "Открытое 13-е окно сохраняет чат, ширину, предпросмотр и состояние при смене комнат. Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
+  "officeRun": 51036311868,
+  "mediaRun": 51036311921,
+  "nativeRun": 51036312093
 }
