@@ -23,13 +23,16 @@ def isolated_profile():
 with isolated_profile() as root:
     profile=Path(root)/'profile'
     profile.mkdir()
+    marker=profile/'check-profile.txt'
     for attempt in range(2):
+        prior=len(sys.argv)>2 and attempt==0
+        ready='MOUSE_READY 6.0.143' if prior else 'MOUSE_READY 6.0.144'
         log=profile/'mouse-startup.log'
         if log.exists(): log.unlink()
         with socket.socket() as sock:
             sock.bind(('127.0.0.1',0))
             port=sock.getsockname()[1]
-        p=subprocess.Popen([sys.argv[1],'--remote-debugging-address=127.0.0.1','--remote-debugging-port='+str(port)],env=dict(os.environ,MOUSE_TEST_PROFILE=str(profile),CI='true',MOUSE_TEST_MINIMIZE='yes'))
+        p=subprocess.Popen([sys.argv[2 if prior else 1],'--remote-debugging-address=127.0.0.1','--remote-debugging-port='+str(port)],env=dict(os.environ,MOUSE_TEST_PROFILE=str(profile),CI='true',MOUSE_TEST_MINIMIZE='yes'))
         try:
             if not attempt and sys.platform in ('win32','darwin'):
                 with sync_playwright() as pw:
@@ -51,7 +54,7 @@ with isolated_profile() as root:
                             welcome.locator('[data-ob="dismiss"]').click(timeout=15000,no_wait_after=True)
                             print('Clean onboarding completed')
                             break
-                        if log.exists() and 'MOUSE_READY 6.0.143' in log.read_text(errors='replace'): break
+                        if log.exists() and ready in log.read_text(errors='replace'): break
                         time.sleep(1)
                     else: raise RuntimeError('No welcome page in isolated Mouse fixture '+str([p.url.split('/')[-1] for p in pages])+' '+(log.read_text(errors='replace')[-900:] if log.exists() else 'no log'))
             for _ in range(120):
@@ -59,7 +62,7 @@ with isolated_profile() as root:
                 data=log.read_text(errors='replace') if log.exists() else ''
                 if any(x in data for x in ('STARTUP_FAILED','PRELOAD_ERROR','Uncaught Exception')):
                     raise RuntimeError('Startup error: '+data[-1600:])
-                if 'MOUSE_READY 6.0.143' in data:
+                if ready in data:
                     time.sleep(4)
                     if p.poll()!=None: raise RuntimeError('Mouse exited')
                     if attempt:
@@ -131,7 +134,9 @@ with isolated_profile() as root:
                             time.sleep(.6)
                             if page.evaluate("snapshot97()")!=before: raise RuntimeError('Classic state changed')
                             print('MOUSE99_CLASSIC_MINIMIZE_RESTORE_PASS')
-                    print('startup pass',attempt)
+                    if prior: marker.write_text('143')
+                    if attempt and len(sys.argv)>2: assert marker.read_text()=='143'
+                    print('startup pass',attempt,ready)
                     break
                 time.sleep(1)
             else: raise RuntimeError('No Mouse readiness: '+data[-1300:])
