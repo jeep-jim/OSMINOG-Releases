@@ -25,6 +25,11 @@ with isolated_profile() as root:
     profile.mkdir()
     marker=profile/'check-profile.txt'
     for attempt in range(2):
+        if attempt and len(sys.argv)>2:
+            time.sleep(3)
+            dest=Path(sys.argv[2]).parent
+            subprocess.run(f'"{Path("Mouse-Browser-6.0.144-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
+            sys.argv[1]=sys.argv[2]
         prior=len(sys.argv)>2 and attempt==0
         ready='MOUSE_READY 6.0.143' if prior else 'MOUSE_READY 6.0.144'
         log=profile/'mouse-startup.log'
