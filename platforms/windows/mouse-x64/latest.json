@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.147",
+  "version": "6.0.148",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.147-x64/Mouse-Browser-6.0.147-Windows-x64.exe",
-  "size": 184115369,
-  "digest": "sha256:cdba5d9136d070f7c9350b6cfec16c6e6a683eb296efbdc46889942d931b10b1",
-  "publishedAt": "2026-12-22T10:31:24Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.148-x64/Mouse-Browser-6.0.148-Windows-x64.exe",
+  "size": 184114954,
+  "digest": "sha256:25012ff05e8443c368dfb3e270661dba004b9408b45e852c8fe14f3b5b84064f",
+  "publishedAt": "2026-12-22T10:47:39Z",
   "prerelease": true,
-  "source": "eebf3055ec0e31a392dbada384a974b5768d1eb1",
-  "sourceRun": 51033130292,
+  "source": "303557505a5286d7b38c9690987350a90323e675",
+  "sourceRun": 51036314873,
   "sourceAttempt": 1,
-  "publisher": "d7862df9b73a17ec91c34e03052273a1dbac8909",
+  "publisher": "a09f6c89b896457c2c0747e05fe22fab51790289",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца. Сохранены проверка ссылки, восстановление из TXT и одна стрелка выбора ИИ."
+  "notes": "Открытое 13-е окно сохраняет чат, ширину, предпросмотр и состояние при смене комнат. Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца. Сохранены проверка ссылки, восстановление из TXT и одна стрелка выбора ИИ."
 }
