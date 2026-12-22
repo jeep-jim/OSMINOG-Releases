@@ -28,10 +28,10 @@ with isolated_profile() as root:
         if attempt and len(sys.argv)>2:
             time.sleep(3)
             dest=Path(sys.argv[2]).parent
-            subprocess.run(f'"{Path("Mouse-Browser-6.0.146-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
+            subprocess.run(f'"{Path("Mouse-Browser-6.0.147-Windows-x64.exe").resolve()}" /S /D={dest}',check=True,timeout=300)
             sys.argv[1]=sys.argv[2]
         prior=len(sys.argv)>2 and attempt==0
-        ready='MOUSE_READY 6.0.145' if prior else 'MOUSE_READY 6.0.146'
+        ready='MOUSE_READY 6.0.146' if prior else 'MOUSE_READY 6.0.147'
         log=profile/'mouse-startup.log'
         if log.exists(): log.unlink()
         with socket.socket() as sock:
@@ -84,7 +84,7 @@ with isolated_profile() as root:
                               const arrow=getComputedStyle(select.closest('.ai-provider'),'::after');
                               const css=getComputedStyle(select);
                               const calls=[],model={desktopId:'demo',aiId:'test',locale:'ru',aiOpen:true,homeConnectorConfigured:false,state:{desktops:{items:[{id:'demo',name:'Test'}]}}};
-                              const N={platform:'win32',version:'6.0.146',onHomeAccess(){},homeAccess:async (a,b)=>{calls.push([a,b]);return {phase:'off',windows:[]}}};
+                              const N={platform:'win32',version:'6.0.147',onHomeAccess(){},homeAccess:async (a,b)=>{calls.push([a,b]);return {phase:'off',windows:[]}}};
                               const original=new Set(document.querySelectorAll('#home-access'));
                               const ctl=createMouseHomeAccess({N,model,selected:()=>({lane:'side',id:'test',url:'https://chatgpt.com/c/demo'}),layout(){}});
                               ctl.sync();
