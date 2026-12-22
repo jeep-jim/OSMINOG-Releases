@@ -1,24 +1,24 @@
 {
-  "source": "52fa3e2c60615b96140d8f5e50ea6c718d311ca1",
-  "run": 50829667836,
+  "source": "8b7f23e8c0df032cd53432cd716832e89ce820c7",
+  "run": 50957475555,
   "workflow": ".github/workflows/mouse117-mac.yml",
   "jobs": [
     "mac"
   ],
-  "id": 17450930554,
-  "artifact": "mouse147-mac-arm64",
-  "digest": "sha256:59e0b51c4ff1a15d61651da84f19c7d5524e768002917dfa36161c7ec0e8c923",
+  "id": 17505316018,
+  "artifact": "mouse148-mac-arm64",
+  "digest": "sha256:6cf99e51b80852a85a2071d88acd17587ca16abdc1529a3215b3dc8688415551",
   "files": {
-    "Mouse-Browser-6.0.147-mac-arm64.dmg": "sha256:6392a9835adaaca12debeda0309d2b6611a8dfbf447884bbe4253a49d6781fb9",
-    "Mouse-Browser-6.0.147-mac-arm64.zip": "sha256:8f5bc2156b5dc25bb16f21ae66c61c85e587e919d5b873c10af437dbd452c75c"
+    "Mouse-Browser-6.0.148-mac-arm64.dmg": "sha256:7df1cfa1fab4b758e4a6b9200ccec8c29f56857ba86ef3c84958ddda196d02df",
+    "Mouse-Browser-6.0.148-mac-arm64.zip": "sha256:35959cf47c1991a5d159c5ed8c305c7d6752194ac239330caf1b1de04f4fa830"
   },
   "platform": "darwin",
-  "previous": "6.0.146",
-  "previousDigest": "sha256:024665156f5d86d68e8946559617c99423612dcd94f805e754c3e73cc13bd1ec",
+  "previous": "6.0.147",
+  "previousDigest": "sha256:6392a9835adaaca12debeda0309d2b6611a8dfbf447884bbe4253a49d6781fb9",
   "feed": "channels/mouse/macos-arm64.json",
-  "tag": "quadro-macos-v6.0.147-arm64",
-  "notes": "Флэш — выбор и перетаскивание файлов, подключение по QR в обоих направлениях, сканер, история устройств и уведомления.",
-  "officeRun": 50829667699,
-  "mediaRun": 50829667653,
-  "nativeRun": 50829668382
+  "tag": "quadro-macos-v6.0.148-arm64",
+  "notes": "Флэш — отправка по ссылке и Mouse ID, QR, перетаскивание файлов, фото контактов и компактный итог. Жест масштабирования в Figma сохраняет размер окна.",
+  "officeRun": 50957475425,
+  "mediaRun": 50957475442,
+  "nativeRun": 50957475416
 }

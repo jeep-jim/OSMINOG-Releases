@@ -1,12 +1,12 @@
-name: Mouse 6.0.147 darwin verified publication
+name: Mouse 6.0.148 darwin verified publication
 on:
   push:
-    branches: [mouse/publish147-mac]
+    branches: [mouse/publish148-mac]
     paths: ['tools/mouse6117-pin.json','.github/workflows/release6117.yml','tools/release6117.py','tools/start6117.py']
 permissions:
   contents: read
 concurrency:
-  group: mouse147-publish-mac
+  group: mouse148-publish-mac
   cancel-in-progress: false
 jobs:
   install:
