@@ -1,0 +1,23 @@
+name: Mouse 6.0.151 and Connector 0.1.0 verified publication
+on:
+  push:
+    branches: [mouse/publish151-connector-mac]
+    paths: ['tools/publish-connector151.py','.github/workflows/publish-connector151.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse-macos-publish-151-connector
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Wait for exact source gates, verify bytes, publish both packages and advance only the selected feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish-connector151.py
