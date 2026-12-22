@@ -1,0 +1,44 @@
+name: Read Android 73 preparation evidence
+on:
+  push:
+    branches: [mouse/verify73-preparation]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Read immutable workflow artifacts and verify pinned members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p original
+          repo=repos/jeep-jim/OSMINOG-Releases
+          run="$repo/actions/runs/50980070055"
+          gh api "$run" >original/run.json
+          gh api "$run/jobs" >original/jobs.json
+          gh api "$run/artifacts" >original/artifacts.json
+          test "$(jq -r .conclusion original/run.json)" = success
+          sha="$(jq -r .head_sha original/run.json)"
+          path="$(jq -r .path original/run.json)"
+          gh api "$repo/contents/$path?ref=$sha" --jq .content | base64 --decode >original/workflow.yml
+          attempt="$(jq -r .run_attempt original/run.json)"
+          function fetch_archive {
+            number="$(jq -er --arg name "$1" '.artifacts[]|select(.name==$name and .expired==false)|.id' original/artifacts.json)"
+            gh api "$repo/actions/artifacts/$number/zip" >"original/$2.zip"
+          }
+          fetch_archive mouse-home73-signed-preflight-$attempt signed-preflight
+          python3 -B tools/mouse673-android-freeze-pin.py --phase preparation --pin tools/mouse673-android-test-prepare-pin.json --originals original --output verified.json
+          python3 - <<'PY'
+          import json,hashlib
+          pin = json.load(open('verified.json'))
+          for key in ['signedPreflight']:
+              value=json.dumps(pin[key],separators=(',',':'))
+              for start in range(0,len(value),2000): print('VERIFIED73',key,value[start:start+2000])
+          print('CHECK73',hashlib.sha256(json.dumps(pin,sort_keys=True).encode()).hexdigest())
+          PY
