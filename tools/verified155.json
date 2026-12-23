@@ -1,0 +1,25 @@
+{
+  "source": "5bfd61b58034985e65bf516a0e17c0b1058c3f3d",
+  "run": 51353219795,
+  "workflow": ".github/workflows/candidate155-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17670984776,
+  "artifact": "mouse155-linux-x64",
+  "digest": "sha256:36ccca35b8edefc2d63b3addcbe33bb5d3d129c3ed65636f6562af0c5510feac",
+  "files": {
+    "Mouse-Browser-6.0.155-Linux-x64.AppImage": "sha256:547a1d67b086f525bcfbb86f138429017d6078ae844eb8ee888d87a2b8662453",
+    "Mouse-Browser-6.0.155-Linux-x64.deb": "sha256:f6b6dd4a6c832b4ccf9920d207bcadaf9fc1171f0e9f65d7f31274aa47a3ab11"
+  },
+  "platform": "linux",
+  "previous": "6.0.148",
+  "previousSource": "78acf0ce91ad23c3176f482c8bdfd1181234feba",
+  "previousDigest": "sha256:f2baabe6178685a0f6264077320cc7cf78bb20d3bd3b88d305ede23ea66bda76",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.155-x64",
+  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается.",
+  "officeRun": 51353219775,
+  "mediaRun": 51353219751,
+  "nativeRun": 51353219741
+}
