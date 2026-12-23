@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.147",
+  "version": "6.0.148",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.147-x64/Mouse-Browser-6.0.147-Linux-x64.AppImage",
-  "size": 154084769,
-  "digest": "sha256:78518ea285808869c263c819f5113cbca72ed487dad124beb9d6e9097273fd7b",
-  "publishedAt": "2026-12-22T10:46:18Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.148-x64/Mouse-Browser-6.0.148-Linux-x64.AppImage",
+  "size": 154076460,
+  "digest": "sha256:f2baabe6178685a0f6264077320cc7cf78bb20d3bd3b88d305ede23ea66bda76",
+  "publishedAt": "2026-12-23T08:21:52Z",
   "prerelease": true,
-  "source": "b00c5a23786d23cd30a1ae3f9fe75c2cfdf3d233",
-  "sourceRun": 51036311623,
+  "source": "78acf0ce91ad23c3176f482c8bdfd1181234feba",
+  "sourceRun": 51275862393,
   "sourceAttempt": 1,
-  "publisher": "10047651f9c465de1d03688e17941d2f49a57f79",
+  "publisher": "33bed999a4d490d6ef9aae57aaf35e05c8fe5a17",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Открытое 13-е окно сохраняет чат, ширину, предпросмотр и состояние при смене комнат. Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
+  "notes": "Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Окно записи экрана оформлено как на Mac. Доступность форматов зависит от устройства.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.147-x64/Mouse-Browser-6.0.147-Linux-x64.AppImage",
-      "size": 154084769,
-      "digest": "sha256:78518ea285808869c263c819f5113cbca72ed487dad124beb9d6e9097273fd7b"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.148-x64/Mouse-Browser-6.0.148-Linux-x64.AppImage",
+      "size": 154076460,
+      "digest": "sha256:f2baabe6178685a0f6264077320cc7cf78bb20d3bd3b88d305ede23ea66bda76"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.147-x64/Mouse-Browser-6.0.147-Linux-x64.deb",
-      "size": 121535296,
-      "digest": "sha256:8bc8558eba3f62f24fe55a1fcc56bd4246c07d67a841e142fd01b30446b7a023"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.148-x64/Mouse-Browser-6.0.148-Linux-x64.deb",
+      "size": 121541992,
+      "digest": "sha256:68be3cabd7d116a73f0c4d4caa490c768f1fd56f9842fad219970fef8d56f1b1"
     }
   }
 }
