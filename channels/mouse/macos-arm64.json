@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.154",
+  "version": "6.0.155",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:ecaa2b5e0f51e41a74156e8450bb2df2ecdb190a28594e63d2cdc0f116251e20",
-  "size": 187126350,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.154-arm64/Mouse-Browser-6.0.154-mac-arm64.dmg",
-  "publishedAt": "2026-12-23T10:27:00Z",
+  "digest": "sha256:8a93411b262a6bdc4666bf9b2b6f341317c06e4c10078d6bb12ce728d1170da6",
+  "size": 188429043,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.155-arm64/Mouse-Browser-6.0.155-mac-arm64.dmg",
+  "publishedAt": "2026-12-23T14:46:01Z",
   "prerelease": true,
-  "source": "4affc700b2236be324a526dcdb88a0f1a75617d5",
-  "sourceRun": 51306586122,
+  "source": "44dfd99886053087958a179923257c3447c9cfb2",
+  "sourceRun": 51357432010,
   "sourceAttempt": 1,
-  "publisher": "91474619162f9c161c9af1644e27731273d05ceb",
+  "publisher": "6a0375eeba832cd5185d0bef2cd6cfff88a1dab4",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mac TEST: эксперимент веб-ИИ в 13-м окне; одна явная задача, подтверждение действий и Стоп. Личный ChatGPT и Connector без изменений. Реальная совместимость провайдеров проверяется владельцем."
+  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается."
 }
