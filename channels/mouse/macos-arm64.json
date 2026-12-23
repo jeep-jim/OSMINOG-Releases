@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.153",
+  "version": "6.0.154",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:3129c607bfb03cf5d304b6db32aa098affcc718e5e21ace2a736ac89c9bd1aeb",
-  "size": 187126861,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.153-arm64/Mouse-Browser-6.0.153-mac-arm64.dmg",
-  "publishedAt": "2026-12-23T08:19:05Z",
+  "digest": "sha256:ecaa2b5e0f51e41a74156e8450bb2df2ecdb190a28594e63d2cdc0f116251e20",
+  "size": 187126350,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.154-arm64/Mouse-Browser-6.0.154-mac-arm64.dmg",
+  "publishedAt": "2026-12-23T10:27:00Z",
   "prerelease": true,
-  "source": "cbfff6fedef7552eb2478414ee84d19c7940b3fc",
-  "sourceRun": 51276151366,
+  "source": "4affc700b2236be324a526dcdb88a0f1a75617d5",
+  "sourceRun": 51306586122,
   "sourceAttempt": 1,
-  "publisher": "8ee287231365d96fa8680fb4e7f35574a25a0d1b",
+  "publisher": "91474619162f9c161c9af1644e27731273d05ceb",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Улучшено исправление раскладки в тексте с отступами и символами."
+  "notes": "Mac TEST: эксперимент веб-ИИ в 13-м окне; одна явная задача, подтверждение действий и Стоп. Личный ChatGPT и Connector без изменений. Реальная совместимость провайдеров проверяется владельцем."
 }
