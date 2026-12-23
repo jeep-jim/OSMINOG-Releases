@@ -1,24 +1,24 @@
 {
-  "source": "ec4c27a9df8d24ea0a372e6dc370c80e7e6eba37",
-  "run": 51073025756,
-  "workflow": ".github/workflows/mouse149-windows.yml",
+  "source": "b214d02100de9288798ce96df9af0571443fb45a",
+  "run": 51275866240,
+  "workflow": ".github/workflows/home23-windows.yml",
   "jobs": [
     "windows"
   ],
-  "id": 17551969977,
-  "artifact": "mouse149-windows-x64",
-  "digest": "sha256:18fbaa322ab67c54b0f17cc27b9cca84f306b7198aebeac21e534d3e61a3b702",
+  "id": 17637414188,
+  "artifact": "mouse150-windows-x64",
+  "digest": "sha256:87b9d8f8413af00dc4fc4d71f611ac308ce266ff6eadd93207202fdde68b101e",
   "files": {
-    "Mouse-Browser-6.0.149-Windows-x64.exe": "sha256:e1b3973f11205cb6175dbf4778223598dff33ec7e5b025db332a88f4f21c134b"
+    "Mouse-Browser-6.0.150-Windows-x64.exe": "sha256:154edec9619e486fda46d96508dab3260d9476d4431b7f27a15e85e3d5ffaf8a"
   },
   "platform": "win32",
-  "previous": "6.0.148",
-  "previousDigest": "sha256:25012ff05e8443c368dfb3e270661dba004b9408b45e852c8fe14f3b5b84064f",
+  "previous": "6.0.149",
+  "previousDigest": "sha256:e1b3973f11205cb6175dbf4778223598dff33ec7e5b025db332a88f4f21c134b",
   "feed": "platforms/windows/mouse-x64/latest.json",
-  "tag": "mouse-windows-v6.0.149-x64",
-  "notes": "Автоисправление раскладки: подсказка внутри страницы без пульсации и потери фокуса; исправление первым нажатием, сохранение пробелов и курсора. Сохранены настройки, профиль, Windows MCP и ранее проверенные функции.",
-  "officeRun": 51073025943,
-  "mediaRun": 51073025811,
-  "nativeRun": 51073025801,
-  "previousSource": "303557505a5286d7b38c9690987350a90323e675"
+  "tag": "mouse-windows-v6.0.150-x64",
+  "notes": "Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Окно записи экрана оформлено как на Mac. Доступность форматов зависит от устройства.",
+  "officeRun": 51284593929,
+  "mediaRun": 51284593911,
+  "nativeRun": 51284593954,
+  "previousSource": "ec4c27a9df8d24ea0a372e6dc370c80e7e6eba37"
 }
