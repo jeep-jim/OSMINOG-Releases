@@ -36,6 +36,7 @@ def wait_checks():
 def get_artifact(name,expected):
     matches=[a for a in api(f'{BASE}/actions/runs/{RUN}/artifacts')['artifacts'] if a['name']==name and not a['expired']]
     require(len(matches)==1,'artifact missing/ambiguous '+name);a=matches[0];require(a['workflow_run']['id']==RUN and a['workflow_run']['head_sha']==SOURCE and re.fullmatch(r'sha256:[a-f0-9]{64}',a['digest'] or ''),'artifact identity')
+    require(a['id']==17650729238 and a['digest']=='sha256:08f44729cccbfa75fc30ea69000fd4b7aca084ea911c91484b4ffb2bf29575fe','pinned source artifact mismatch')
     archive=Path(name+'.outer.zip')
     with archive.open('xb') as out: subprocess.run(['gh','api',f"{BASE}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
     require(digest(archive)==a['digest'],'artifact archive digest mismatch');print('Verified artifact',a['id'],a['digest'])
@@ -83,13 +84,10 @@ def switch_feed(mac):
 
 wait_checks();old_feed('main')
 macfiles=get_artifact('mouse154-mac-arm64',[DMG,APP_ZIP])
-# Compare downloaded artifact bytes with the exact mounted-package shasum
-# logged by the pinned source job. Missing or conflicting receipts fail closed.
-log=subprocess.check_output(['gh','api',f'{BASE}/actions/jobs/158494693049/logs']).decode('utf-8')
-for name in (DMG,APP_ZIP):
-    observed=set(re.findall(r'(?:^|\s)([a-f0-9]{64})[ \t]+\*?dist-mouse/'+re.escape(name)+r'[ \t]*\r?$',log,re.M))
-    require(len(observed)==1,'missing/ambiguous pinned source shasum receipt: '+name)
-    require(macfiles[name]['digest']=='sha256:'+next(iter(observed)),'source-log/package digest mismatch: '+name)
+# Literal byte pins from the completed immutable source-run shasum receipts.
+PACKAGE_PINS={"Mouse-Browser-6.0.154-mac-arm64.dmg":"sha256:ecaa2b5e0f51e41a74156e8450bb2df2ecdb190a28594e63d2cdc0f116251e20","Mouse-Browser-6.0.154-mac-arm64.zip":"sha256:9936fc598fea43b53d6cc586017e24d4239b5b75423bac8b4d8d22f1997dcd16"}
+for name, expected in PACKAGE_PINS.items():
+    require(macfiles[name]['digest']==expected,'source-log/package digest mismatch: '+name)
 print('Package byte pins',json.dumps(macfiles))
 mid=draft_release(MAC_TAG,'Mouse 6.0.154 macOS',macfiles);old_feed('main')
 mr,mp=publish(MAC_TAG,mid,macfiles)
