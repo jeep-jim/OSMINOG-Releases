@@ -1,0 +1,23 @@
+name: Mouse 6.0.154 macOS verified publication
+on:
+  push:
+    branches: [mouse/publish-web-ai-preview154]
+    paths: ['tools/publish-web-ai154.py','.github/workflows/publish-web-ai154.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse-macos-publish-154-web-ai
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Wait for exact source gates, verify bytes, publish Mac only and advance the Mac channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish-web-ai154.py
