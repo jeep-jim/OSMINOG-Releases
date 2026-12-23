@@ -1,24 +1,25 @@
 {
-  "source": "b00c5a23786d23cd30a1ae3f9fe75c2cfdf3d233",
-  "run": 51036311623,
-  "workflow": ".github/workflows/mouse123-linux.yml",
+  "source": "78acf0ce91ad23c3176f482c8bdfd1181234feba",
+  "run": 51275862393,
+  "workflow": ".github/workflows/home23-linux.yml",
   "jobs": [
     "linux"
   ],
-  "id": 17536932881,
-  "artifact": "mouse147-linux-x64",
-  "digest": "sha256:b96370033e70d201e43faabc87f3b35d7f99d0f07c3c41221482341559ebd3ad",
+  "id": 17638832110,
+  "artifact": "mouse148-linux-x64",
+  "digest": "sha256:4c581d6c1da02af3839d6b4c72a0f3112b1415eb358626b00b09220116fb45e9",
   "files": {
-    "Mouse-Browser-6.0.147-Linux-x64.AppImage": "sha256:78518ea285808869c263c819f5113cbca72ed487dad124beb9d6e9097273fd7b",
-    "Mouse-Browser-6.0.147-Linux-x64.deb": "sha256:8bc8558eba3f62f24fe55a1fcc56bd4246c07d67a841e142fd01b30446b7a023"
+    "Mouse-Browser-6.0.148-Linux-x64.AppImage": "sha256:f2baabe6178685a0f6264077320cc7cf78bb20d3bd3b88d305ede23ea66bda76",
+    "Mouse-Browser-6.0.148-Linux-x64.deb": "sha256:68be3cabd7d116a73f0c4d4caa490c768f1fd56f9842fad219970fef8d56f1b1"
   },
   "platform": "linux",
-  "previous": "6.0.146",
-  "previousDigest": "sha256:af9eed8926e1b97a6ff44ed83392609173c0cf0af782fb137535f6d1dfc5cb4f",
+  "previous": "6.0.147",
+  "previousDigest": "sha256:78518ea285808869c263c819f5113cbca72ed487dad124beb9d6e9097273fd7b",
   "feed": "platforms/linux/mouse-x64/latest.json",
-  "tag": "mouse-linux-v6.0.147-x64",
-  "notes": "Открытое 13-е окно сохраняет чат, ширину, предпросмотр и состояние при смене комнат. Mouse Home — исправлена упаковка локального клиента MCP, отдельный запрос текста OCR, проверка актуальности кадра и многострочная вставка в редактор чата. Доступ по разрешению владельца.",
-  "officeRun": 51036311868,
-  "mediaRun": 51036311921,
-  "nativeRun": 51036312093
+  "tag": "mouse-linux-v6.0.148-x64",
+  "notes": "Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Окно записи экрана оформлено как на Mac. Доступность форматов зависит от устройства.",
+  "officeRun": 51284591726,
+  "mediaRun": 51284591705,
+  "nativeRun": 51284591722,
+  "previousSource": "b00c5a23786d23cd30a1ae3f9fe75c2cfdf3d233"
 }
