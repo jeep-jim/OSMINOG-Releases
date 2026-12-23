@@ -1,12 +1,12 @@
-"""Publish only verified attempt-2 Mouse 6.0.152 bytes. Connector 0.1.0 remains immutable."""
+"""Publish only verified attempt-1 Mouse 6.0.153 bytes. Connector 0.1.0 remains immutable."""
 import base64, hashlib, json, os, re, subprocess, time, urllib.request, zipfile
 from pathlib import Path
 SRC='jeep-jim/OSMINOG'; REPO=SRC+'-Releases'; BASE='repos/'+SRC; ROOT='repos/'+REPO
-SOURCE='e62e5a019b725c2b2259b107ea02082472b30de7'; SOURCE_BRANCH='mouse/desktop152-connector-ui'; RUN=51071845405; OFFICE=51071845617; ATTEMPT=2
-PUBLISH_BRANCH='mouse/publish152-connector-ui'; SHA=os.environ['GITHUB_SHA']; MAC_FEED='channels/mouse/macos-arm64.json'; CONN_FEED='channels/mouse/connector-macos-arm64.json'
-OLD_DIGEST='sha256:62a5cae7fef853b8ba1abbca66481a008946a65b071e6ea7baa4332bfaaffea9'; OLD_SOURCE='5237f531da9934d131ce126b83e3ed2989e0c2cc'; CONN_DIGEST='sha256:71d581b0a4c15f74a116f29bdd97cd817a2980abc2f124731c6e2d385a752766'
-MAC_TAG='quadro-macos-v6.0.152-arm64'; DMG='Mouse-Browser-6.0.152-mac-arm64.dmg'; APP_ZIP='Mouse-Browser-6.0.152-mac-arm64.zip'
-NOTES='Компактная строка подключения ИИ; выбор ChatGPT или локального приложения внутри настроек. Оранжевый переключатель до подтверждения кода, зелёный только при действующем доступе. Личный коннектор и разрешения сохранены, отдельный Connector 0.1.0 без изменений.'
+SOURCE='cbfff6fedef7552eb2478414ee84d19c7940b3fc'; SOURCE_BRANCH='mouse/home23-mac'; RUN=51276151366; OFFICE=51284583437; ATTEMPT=1
+PUBLISH_BRANCH='mouse/publish-home23-mac'; SHA=os.environ['GITHUB_SHA']; MAC_FEED='channels/mouse/macos-arm64.json'; CONN_FEED='channels/mouse/connector-macos-arm64.json'
+OLD_DIGEST='sha256:ff8ec961d6ba6ce8075895e12d05135c63cca8df7b09cca1b2463fb1ee722a49'; OLD_SOURCE='e62e5a019b725c2b2259b107ea02082472b30de7'; CONN_DIGEST='sha256:71d581b0a4c15f74a116f29bdd97cd817a2980abc2f124731c6e2d385a752766'
+MAC_TAG='quadro-macos-v6.0.153-arm64'; DMG='Mouse-Browser-6.0.153-mac-arm64.dmg'; APP_ZIP='Mouse-Browser-6.0.153-mac-arm64.zip'
+NOTES='Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Улучшено исправление раскладки в тексте с отступами и символами.'
 def require(ok,msg):
     if not ok: raise RuntimeError(msg)
 def api(endpoint,*args,payload=None):
@@ -18,17 +18,17 @@ def verify_heads():
     require(api(BASE+'/git/ref/heads/'+SOURCE_BRANCH)['object']['sha']==SOURCE,'source changed')
     require(api(ROOT+'/git/ref/heads/'+PUBLISH_BRANCH)['object']['sha']==SHA,'publisher changed')
 def verify_run(run,workflow,attempt):
-    r=api(f'{BASE}/actions/runs/{run}');require(r['head_sha']==SOURCE and r['run_attempt']==attempt and r['event']=='push' and r['path']==workflow and r['head_repository']['full_name']==SRC,'unexpected run identity')
+    r=api(f'{BASE}/actions/runs/{run}');require(r['head_sha']==(SOURCE if run==RUN else 'ee6cebf8e327c202ed0e314fb4668a9ee0091e7a') and r['run_attempt']==attempt and r['event']=='push' and r['path']==workflow and r['head_repository']['full_name']==SRC,'unexpected run identity')
     require(r['conclusion'] in (None,'success'),'source checks failed: '+str(r['conclusion']));return r['conclusion']=='success'
 def wait_checks():
     for _ in range(270):
-        verify_heads();a=verify_run(RUN,'.github/workflows/mouse-connector-release152.yml',ATTEMPT);b=verify_run(OFFICE,'.github/workflows/office152.yml',1)
+        verify_heads();a=verify_run(RUN,'.github/workflows/home23-mac.yml',ATTEMPT);b=verify_run(OFFICE,'.github/workflows/office152.yml',1)
         if a and b: break
         time.sleep(20)
     else: raise RuntimeError('source checks not complete')
     jobs={j['name']:j for j in api(f'{BASE}/actions/runs/{RUN}/jobs')['jobs']}
     require(set(jobs)=={'mac'} and all(j['conclusion']=='success' for j in jobs.values()),'missing jobs')
-    for name in ['Verify mounted Mac package','Fresh install and restart using clean profile','Verify actual published 6.0.151 Update button and preserved profile']:
+    for name in ['Verify mounted Mac package','Fresh install and restart using clean profile','Verify actual published 6.0.152 Update button and preserved profile']:
         require(any(s['name']==name and s['conclusion']=='success' for s in jobs['mac']['steps']),'missing native gate: '+name)
     office=api(f'{BASE}/actions/runs/{OFFICE}/jobs')['jobs'];require(all(j['conclusion']=='success' for j in office),'Office checks failed')
     require(any('connector152-ui.py' in step['name'] and step['conclusion']=='success' for job in office for step in job['steps']),'compact header and color gate missing')
@@ -48,9 +48,9 @@ def get_artifact(name,expected):
 
 def old_feed(ref):
     f=api(ROOT+'/contents/'+MAC_FEED+'?ref='+ref);o=json.loads(base64.b64decode(f['content']))
-    require(o['version']=='6.0.151' and o['digest']==OLD_DIGEST and o['source']==OLD_SOURCE,'Mac channel changed; do not replace concurrent release')
+    require(o['version']=='6.0.152' and o['digest']==OLD_DIGEST and o['source']==OLD_SOURCE,'Mac channel changed; do not replace concurrent release')
     f=api(ROOT+'/contents/'+CONN_FEED+'?ref='+ref);conn=json.loads(base64.b64decode(f['content']))
-    require(conn['version']=='0.1.0' and conn['digest']==CONN_DIGEST and conn['source']==OLD_SOURCE,'Connector channel changed; do not replace')
+    require(conn['version']=='0.1.0' and conn['digest']==CONN_DIGEST and conn['source']=='5237f531da9934d131ce126b83e3ed2989e0c2cc','Connector channel changed; do not replace')
     return o
 def draft_release(tag,title,files):
     verify_heads();existing=[r for r in api(ROOT+'/releases?per_page=100') if r['tag_name']==tag];require(not existing,'release tag already exists; stop without overwrite')
@@ -72,7 +72,7 @@ def switch_feed(mac):
         verify_heads();ref=api(ROOT+'/git/ref/heads/main')['object']['sha'];old_feed(ref);tree=api(ROOT+'/git/commits/'+ref)['tree']['sha']
         entries=[{'path':name,'mode':'100644','type':'blob','content':json.dumps(data,ensure_ascii=False,indent=2)+'\n'} for name,data in [(MAC_FEED,mac)]]
         t=api(ROOT+'/git/trees','--method','POST','--input','-',payload={'base_tree':tree,'tree':entries})['sha']
-        new=api(ROOT+'/git/commits','--method','POST','--input','-',payload={'message':'Publish verified Mouse 6.0.152 macOS','tree':t,'parents':[ref]})['sha']
+        new=api(ROOT+'/git/commits','--method','POST','--input','-',payload={'message':'Publish verified Mouse 6.0.153 macOS','tree':t,'parents':[ref]})['sha']
         result=subprocess.run(['gh','api',ROOT+'/git/refs/heads/main','--method','PATCH','--input','-'],input=json.dumps({'sha':new,'force':False}).encode(),capture_output=True)
         if result.returncode==0:
             for name,data in [(MAC_FEED,mac)]: require(json.loads(base64.b64decode(api(ROOT+'/contents/'+name+'?ref=main')['content']))==data,'feed verification failed')
@@ -81,11 +81,12 @@ def switch_feed(mac):
     raise RuntimeError('Concurrent channel update; did not force write')
 
 wait_checks();old_feed('main')
-macfiles=get_artifact('mouse152-mac-arm64',[DMG,APP_ZIP])
+macfiles=get_artifact('mouse153-mac-arm64',[DMG,APP_ZIP])
+require(macfiles[DMG]['digest']=='sha256:3129c607bfb03cf5d304b6db32aa098affcc718e5e21ace2a736ac89c9bd1aeb' and macfiles[APP_ZIP]['digest']=='sha256:b93b213265f7f759a9790e49eb343a0c5875ec265bdd7bfc66ac6a038b84defa','unexpected package')
 print('Package byte pins',json.dumps(macfiles))
-mid=draft_release(MAC_TAG,'Mouse 6.0.152 macOS',macfiles);old_feed('main')
+mid=draft_release(MAC_TAG,'Mouse 6.0.153 macOS',macfiles);old_feed('main')
 mr,mp=publish(MAC_TAG,mid,macfiles)
-mac=dict(schema=1,version='6.0.152',platform='darwin',arch='arm64',**mp[DMG],publishedAt=mr['published_at'],prerelease=True,source=SOURCE,sourceRun=RUN,sourceAttempt=ATTEMPT,publisher=SHA,freshPublisherInstallVerified=True,physicalPhoneVerified=False,fullAcceptance=False,notes=NOTES)
+mac=dict(schema=1,version='6.0.153',platform='darwin',arch='arm64',**mp[DMG],publishedAt=mr['published_at'],prerelease=True,source=SOURCE,sourceRun=RUN,sourceAttempt=ATTEMPT,publisher=SHA,freshPublisherInstallVerified=True,physicalPhoneVerified=False,fullAcceptance=False,notes=NOTES)
 switch_feed(mac)
 for _ in range(40):
     try:

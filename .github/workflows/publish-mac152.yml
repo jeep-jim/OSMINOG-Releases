@@ -1,12 +1,12 @@
-name: Mouse 6.0.152 macOS verified publication
+name: Mouse 6.0.153 macOS verified publication
 on:
   push:
-    branches: [mouse/publish152-connector-ui]
+    branches: [mouse/publish-home23-mac]
     paths: ['tools/publish-mac152.py','.github/workflows/publish-mac152.yml']
 permissions:
   contents: write
 concurrency:
-  group: mouse-macos-publish-152-ui
+  group: mouse-macos-publish-153-home
   cancel-in-progress: false
 jobs:
   publish:
