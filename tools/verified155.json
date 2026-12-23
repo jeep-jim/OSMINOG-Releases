@@ -1,0 +1,24 @@
+{
+  "source": "b7b9b7e527d869b97b2181a53a02801f8025ae1b",
+  "run": 51353216267,
+  "workflow": ".github/workflows/candidate155-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17671132363,
+  "artifact": "mouse155-windows-x64",
+  "digest": "sha256:b117c131978fee0e73ccb5b598508a842f35962620ba7ac7ef51504fd474755f",
+  "files": {
+    "Mouse-Browser-6.0.155-Windows-x64.exe": "sha256:51c487f76c528cd689bbdf6e7166a058cdbbe67eb2082a752ef969acf7e6c74b"
+  },
+  "platform": "win32",
+  "previous": "6.0.150",
+  "previousSource": "b214d02100de9288798ce96df9af0571443fb45a",
+  "previousDigest": "sha256:154edec9619e486fda46d96508dab3260d9476d4431b7f27a15e85e3d5ffaf8a",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.155-x64",
+  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается.",
+  "officeRun": 51353216208,
+  "mediaRun": 51353216510,
+  "nativeRun": 51353216183
+}
