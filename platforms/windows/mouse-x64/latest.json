@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.150",
+  "version": "6.0.155",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.150-x64/Mouse-Browser-6.0.150-Windows-x64.exe",
-  "size": 184123249,
-  "digest": "sha256:154edec9619e486fda46d96508dab3260d9476d4431b7f27a15e85e3d5ffaf8a",
-  "publishedAt": "2026-12-23T08:21:24Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.155-x64/Mouse-Browser-6.0.155-Windows-x64.exe",
+  "size": 184124568,
+  "digest": "sha256:51c487f76c528cd689bbdf6e7166a058cdbbe67eb2082a752ef969acf7e6c74b",
+  "publishedAt": "2026-12-23T14:32:07Z",
   "prerelease": true,
-  "source": "b214d02100de9288798ce96df9af0571443fb45a",
-  "sourceRun": 51275866240,
+  "source": "b7b9b7e527d869b97b2181a53a02801f8025ae1b",
+  "sourceRun": 51353216267,
   "sourceAttempt": 1,
-  "publisher": "fc99f112df72c40f56d34303cb9f15fe8c372fcd",
+  "publisher": "67f73a1597267407598c5c292a70b9b15a970bac",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Обновлены управление Домом, работа с заметками и документами, жесты Figma и настройки подключения ИИ. Окно записи экрана оформлено как на Mac. Доступность форматов зависит от устройства."
+  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается."
 }
