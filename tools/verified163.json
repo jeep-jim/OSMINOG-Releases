@@ -1,0 +1,25 @@
+{
+  "source": "17f0c7fa9fdc61f8232610c1bcf503135806fbd5",
+  "run": 51546283067,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17752510320,
+  "artifact": "mouse163-windows-x64",
+  "digest": "sha256:be5d64d80ae19f78701982875ddf850f00875ab3afefc3432917172457f36b05",
+  "files": {
+    "Mouse-Browser-6.0.163-Windows-x64.exe": "sha256:13c43e1760a047922c9a3f456a34796b687ba8aaced14d01034e88f9208cb628"
+  },
+  "platform": "windows",
+  "previous": "6.0.162",
+  "previousSource": "2eaf0700329f1c1a5eda8a949d625058c95d415a",
+  "previousDigest": "sha256:699af0611828873dd7b82d7eb24a4146ca19cc0a6471ba0a2e4808fa3c0c3870",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.163-x64",
+  "notes": "Mouse 6.0.163. Отступы пояснений доступа, закрытие инструментов повторным нажатием, смена города и почасовые значки погоды, кнопки Блокнота, значки уведомлений и карточки расширений.",
+  "officeRun": 51546426886,
+  "mediaRun": 51546426914,
+  "nativeRun": 51546427186,
+  "job": 159307134051
+}
