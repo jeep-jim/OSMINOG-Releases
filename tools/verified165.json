@@ -1,0 +1,26 @@
+{
+  "source": "b3198778b0c6b6f95df88f1b4173e8d2f8696d94",
+  "run": 51576148723,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17764482373,
+  "artifact": "mouse165-linux-x64",
+  "digest": "sha256:75d22789811734514300a26521aa4ec63fcb54e87c2b99a14ff7c863bfc0c4e4",
+  "files": {
+    "Mouse-Browser-6.0.165-Linux-x64.AppImage": "sha256:2b68b4122f571cdcd15ddac6d88c89fcd8e6eeb2a244b1ffefbf97dec5bc915e",
+    "Mouse-Browser-6.0.165-Linux-x64.deb": "sha256:9888966df1b6262dde11ccadddf69d146bb951b2e6dafbb1d75f713e120a7b7c"
+  },
+  "platform": "linux",
+  "previous": "6.0.163",
+  "previousSource": "640fb7a5ab8ad5d545d6c68f5a428856ab8a6e40",
+  "previousDigest": "sha256:ee743ef9f7f265f0874224dd087a56336544148f239d5379e8e49228e22e70ab",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.165-x64",
+  "notes": "Mouse 6.0.165. «Вынести за комнату» переносит открытую страницу во вкладку справа от «+» в Mouse. Для возврата нажмите «Вернуть в комнату».",
+  "officeRun": 51576173610,
+  "mediaRun": 51576173523,
+  "nativeRun": 51576173572,
+  "job": 159406531638
+}
