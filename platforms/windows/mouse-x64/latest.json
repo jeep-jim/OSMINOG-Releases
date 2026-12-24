@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.161",
+  "version": "6.0.162",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.161-x64/Mouse-Browser-6.0.161-Windows-x64.exe",
-  "size": 198282466,
-  "digest": "sha256:f5e3d778a8d505a05d5a4f3fb0f7f801c44c9ce42cab7a16f5fe22fd291b55cb",
-  "publishedAt": "2026-12-24T06:01:59Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.162-x64/Mouse-Browser-6.0.162-Windows-x64.exe",
+  "size": 198283227,
+  "digest": "sha256:699af0611828873dd7b82d7eb24a4146ca19cc0a6471ba0a2e4808fa3c0c3870",
+  "publishedAt": "2026-12-24T06:21:48Z",
   "prerelease": true,
-  "source": "160ff04fb3790f18893f0a2d33d11bf824574c7c",
-  "sourceRun": 51521333503,
+  "source": "2eaf0700329f1c1a5eda8a949d625058c95d415a",
+  "sourceRun": 51524192207,
   "sourceAttempt": 1,
-  "publisher": "250e797f5d6199495245ea9777f890e5bc8d8650",
+  "publisher": "42e2c4f5fb677ae691b4d70d2b7244cf7b8f2e35",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.161. Исправлено распознавание русских фраз в английской раскладке. В менеджере паролей доступны счётчик, обновление списка и импорт CSV после разблокировки."
+  "notes": "Mouse 6.0.162. Пароли сгруппированы по сайтам. Добавлены поиск по списку, значки и число аккаунтов. После первой разблокировки список сайтов доступен при входе в Mouse ID на устройствах с поддержкой защищённого системного хранилища."
 }
