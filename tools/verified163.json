@@ -1,0 +1,26 @@
+{
+  "source": "640fb7a5ab8ad5d545d6c68f5a428856ab8a6e40",
+  "run": 51546281431,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17752520529,
+  "artifact": "mouse163-linux-x64",
+  "digest": "sha256:08fafd5b810d63917b61016fbed3fff7112421a50d2e14af4a2911449cc22c01",
+  "files": {
+    "Mouse-Browser-6.0.163-Linux-x64.AppImage": "sha256:ee743ef9f7f265f0874224dd087a56336544148f239d5379e8e49228e22e70ab",
+    "Mouse-Browser-6.0.163-Linux-x64.deb": "sha256:cf6ca12c985767c87137870d1434c6a61b9e54d895431746edd986ac7334eb9b"
+  },
+  "platform": "linux",
+  "previous": "6.0.162",
+  "previousSource": "aa430217449360e136979c89e74e97fed00316ee",
+  "previousDigest": "sha256:6dff9fa5d80ef2873e40638056f2af55abda20626e80ad6b32c7d779657641a9",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.163-x64",
+  "notes": "Mouse 6.0.163. Отступы пояснений доступа, закрытие инструментов повторным нажатием, смена города и почасовые значки погоды, кнопки Блокнота, значки уведомлений и карточки расширений.",
+  "officeRun": 51546429830,
+  "mediaRun": 51546430051,
+  "nativeRun": 51546430055,
+  "job": 159307127966
+}
