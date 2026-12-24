@@ -1,0 +1,24 @@
+{
+  "source": "f1df58e51c086b96c8852d0a07e2b821376efdd7",
+  "run": 51516284034,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17739383203,
+  "artifact": "mouse160-windows-x64",
+  "digest": "sha256:50f319aba4c1f088c83c81c3062bf36b67f6a46c858b51bfb7b2cabef33a363f",
+  "files": {
+    "Mouse-Browser-6.0.160-Windows-x64.exe": "sha256:062767edf9dd45189527f368b4519f74f416375799101b0165fad927799c1664"
+  },
+  "platform": "windows",
+  "previous": "6.0.159",
+  "previousSource": "7c5ae084e1925b9741525450e184c91e290d9460",
+  "previousDigest": "sha256:c312d60de59d598400b6f98f4bd0fb62c4e97f473a8107e1a25464bd6ef9cbfc",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.160-x64",
+  "notes": "Mouse 6.0.160. Вынос окна за комнату по правой кнопке, настройка нижней панели, часы, календарь и погода. В Блокноте форматирование видно при вводе. Восстановленные вкладки ждут действия пользователя перед воспроизведением. У уведомлений появились значки сайтов и буквенные замены.",
+  "officeRun": 51516284016,
+  "mediaRun": 51516284098,
+  "nativeRun": 51516284062
+}
