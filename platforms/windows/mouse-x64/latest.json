@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.162",
+  "version": "6.0.163",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.162-x64/Mouse-Browser-6.0.162-Windows-x64.exe",
-  "size": 198283227,
-  "digest": "sha256:699af0611828873dd7b82d7eb24a4146ca19cc0a6471ba0a2e4808fa3c0c3870",
-  "publishedAt": "2026-12-24T06:21:48Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.163-x64/Mouse-Browser-6.0.163-Windows-x64.exe",
+  "size": 198283605,
+  "digest": "sha256:13c43e1760a047922c9a3f456a34796b687ba8aaced14d01034e88f9208cb628",
+  "publishedAt": "2026-12-24T08:42:56Z",
   "prerelease": true,
-  "source": "2eaf0700329f1c1a5eda8a949d625058c95d415a",
-  "sourceRun": 51524192207,
+  "source": "17f0c7fa9fdc61f8232610c1bcf503135806fbd5",
+  "sourceRun": 51546283067,
   "sourceAttempt": 1,
-  "publisher": "42e2c4f5fb677ae691b4d70d2b7244cf7b8f2e35",
+  "publisher": "9660fe08e04339ed1303d009fdb38db123990d39",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.162. Пароли сгруппированы по сайтам. Добавлены поиск по списку, значки и число аккаунтов. После первой разблокировки список сайтов доступен при входе в Mouse ID на устройствах с поддержкой защищённого системного хранилища."
+  "notes": "Mouse 6.0.163. Отступы пояснений доступа, закрытие инструментов повторным нажатием, смена города и почасовые значки погоды, кнопки Блокнота, значки уведомлений и карточки расширений."
 }
