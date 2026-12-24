@@ -1,0 +1,25 @@
+{
+  "source": "aa430217449360e136979c89e74e97fed00316ee",
+  "run": 51524425245,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17743450530,
+  "artifact": "mouse162-linux-x64",
+  "digest": "sha256:31846f2d7315ddb2c562414bf3bf24b0de755722cfcd17ce78b4c346978efd8d",
+  "files": {
+    "Mouse-Browser-6.0.162-Linux-x64.AppImage": "sha256:6dff9fa5d80ef2873e40638056f2af55abda20626e80ad6b32c7d779657641a9",
+    "Mouse-Browser-6.0.162-Linux-x64.deb": "sha256:1b7fe0179acf45d02a9f77046c96798ab6a9051cbf55f2560d601e8e28b997f5"
+  },
+  "platform": "linux",
+  "previous": "6.0.161",
+  "previousSource": "6e49cdaf56e62e630dfd7ecbf01ddbdcecbd10c2",
+  "previousDigest": "sha256:bb29fa8bb4ceb774f39e9075b02372089323dbab1a0612cdd65e8ce63d51599f",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.162-x64",
+  "notes": "Mouse 6.0.162. В разделе «Пароли и перенос» список открывается сразу. Сохранённые входы сгруппированы по сайтам, добавлены значки и количество аккаунтов.",
+  "officeRun": 51524425273,
+  "mediaRun": 51524425282,
+  "nativeRun": 51524425260
+}
