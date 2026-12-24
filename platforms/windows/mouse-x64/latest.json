@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.160",
+  "version": "6.0.161",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.160-x64/Mouse-Browser-6.0.160-Windows-x64.exe",
-  "size": 198282082,
-  "digest": "sha256:062767edf9dd45189527f368b4519f74f416375799101b0165fad927799c1664",
-  "publishedAt": "2026-12-24T05:26:15Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.161-x64/Mouse-Browser-6.0.161-Windows-x64.exe",
+  "size": 198282466,
+  "digest": "sha256:f5e3d778a8d505a05d5a4f3fb0f7f801c44c9ce42cab7a16f5fe22fd291b55cb",
+  "publishedAt": "2026-12-24T06:01:59Z",
   "prerelease": true,
-  "source": "f1df58e51c086b96c8852d0a07e2b821376efdd7",
-  "sourceRun": 51516284034,
+  "source": "160ff04fb3790f18893f0a2d33d11bf824574c7c",
+  "sourceRun": 51521333503,
   "sourceAttempt": 1,
-  "publisher": "16c2738e5d7cc6d77a347fed23dfa6b9e914b7c4",
+  "publisher": "250e797f5d6199495245ea9777f890e5bc8d8650",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.160. Вынос окна за комнату по правой кнопке, настройка нижней панели, часы, календарь и погода. В Блокноте форматирование видно при вводе. Восстановленные вкладки ждут действия пользователя перед воспроизведением. У уведомлений появились значки сайтов и буквенные замены."
+  "notes": "Mouse 6.0.161. Исправлено распознавание русских фраз в английской раскладке. В менеджере паролей доступны счётчик, обновление списка и импорт CSV после разблокировки."
 }
