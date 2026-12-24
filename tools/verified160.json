@@ -1,0 +1,25 @@
+{
+  "source": "457afa9f8fbbac7ca272230eb879e6990fb8edbd",
+  "run": 51516281182,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17740446304,
+  "artifact": "mouse160-linux-x64",
+  "digest": "sha256:a96639cf39aa9351d9f64608b1b9ed41d805767e75df422032ec9eef608137d1",
+  "files": {
+    "Mouse-Browser-6.0.160-Linux-x64.AppImage": "sha256:44deaadcee179d9e68eff9a95855ad1446921f278cad1cdb7c8cd46cad686a1d",
+    "Mouse-Browser-6.0.160-Linux-x64.deb": "sha256:954c449670fbf802131f67c2ff6805ac8bbc784858543c8a4d73cda56415c5ae"
+  },
+  "platform": "linux",
+  "previous": "6.0.159",
+  "previousSource": "23095562458ea589abbf9d971c47bdec806c4443",
+  "previousDigest": "sha256:e5f80d12501fc4386a5901d61b542742fd7ae0e01659c912497a9b4ad4473d05",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.160-x64",
+  "notes": "Mouse 6.0.160. Вынос окна за комнату по правой кнопке, настройка нижней панели, часы, календарь и погода. В Блокноте форматирование видно при вводе. Восстановленные вкладки ждут действия пользователя перед воспроизведением. У уведомлений появились значки сайтов и буквенные замены.",
+  "officeRun": 51516281181,
+  "mediaRun": 51516281192,
+  "nativeRun": 51516281225
+}
