@@ -1,0 +1,24 @@
+{
+  "source": "7c5ae084e1925b9741525450e184c91e290d9460",
+  "run": 51492106668,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17729839696,
+  "artifact": "mouse159-windows-x64",
+  "digest": "sha256:3fab276c3c353ed4c6d07e20192e8c8fb1280d5b7b98ba47664349bc4e1566cd",
+  "files": {
+    "Mouse-Browser-6.0.159-Windows-x64.exe": "sha256:c312d60de59d598400b6f98f4bd0fb62c4e97f473a8107e1a25464bd6ef9cbfc"
+  },
+  "platform": "windows",
+  "previous": "6.0.155",
+  "previousSource": "b7b9b7e527d869b97b2181a53a02801f8025ae1b",
+  "previousDigest": "sha256:51c487f76c528cd689bbdf6e7166a058cdbbe67eb2082a752ef969acf7e6c74b",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.159-x64",
+  "notes": "Mouse 6.0.159. Веб-коннектор Claude проверяет публичный адрес MCP до выдачи ссылки. Подтверждённая сессия работает без таймера Mouse в пределах выданных прав. При смене комнаты доступ Claude приостанавливается до возврата. Данные проходят через Cloudflare и Anthropic. После закрытия туннеля потребуется новая ссылка. Обновлены обработка событий GPT и панель подключения. Проверка с реальными аккаунтами продолжается.",
+  "officeRun": 51492106533,
+  "mediaRun": 51492106557,
+  "nativeRun": 51492106693
+}
