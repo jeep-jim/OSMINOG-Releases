@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.155",
+  "version": "6.0.159",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.155-x64/Mouse-Browser-6.0.155-Linux-x64.AppImage",
-  "size": 154080383,
-  "digest": "sha256:547a1d67b086f525bcfbb86f138429017d6078ae844eb8ee888d87a2b8662453",
-  "publishedAt": "2026-12-23T14:32:51Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.159-x64/Mouse-Browser-6.0.159-Linux-x64.AppImage",
+  "size": 174367664,
+  "digest": "sha256:e5f80d12501fc4386a5901d61b542742fd7ae0e01659c912497a9b4ad4473d05",
+  "publishedAt": "2026-12-24T02:38:45Z",
   "prerelease": true,
-  "source": "5bfd61b58034985e65bf516a0e17c0b1058c3f3d",
-  "sourceRun": 51353219795,
+  "source": "23095562458ea589abbf9d971c47bdec806c4443",
+  "sourceRun": 51492109930,
   "sourceAttempt": 1,
-  "publisher": "01d67dca62539d84c32c6217dee71d996eccde11",
+  "publisher": "131841178f7e7793ba3e016255e9331b4550c882",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается.",
+  "notes": "Mouse 6.0.159. Веб-коннектор Claude проверяет публичный адрес MCP до выдачи ссылки. Подтверждённая сессия работает без таймера Mouse в пределах выданных прав. При смене комнаты доступ Claude приостанавливается до возврата. Данные проходят через Cloudflare и Anthropic. После закрытия туннеля потребуется новая ссылка. Обновлены обработка событий GPT и панель подключения. Проверка с реальными аккаунтами продолжается.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.155-x64/Mouse-Browser-6.0.155-Linux-x64.AppImage",
-      "size": 154080383,
-      "digest": "sha256:547a1d67b086f525bcfbb86f138429017d6078ae844eb8ee888d87a2b8662453"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.159-x64/Mouse-Browser-6.0.159-Linux-x64.AppImage",
+      "size": 174367664,
+      "digest": "sha256:e5f80d12501fc4386a5901d61b542742fd7ae0e01659c912497a9b4ad4473d05"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.155-x64/Mouse-Browser-6.0.155-Linux-x64.deb",
-      "size": 121542824,
-      "digest": "sha256:f6b6dd4a6c832b4ccf9920d207bcadaf9fc1171f0e9f65d7f31274aa47a3ab11"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.159-x64/Mouse-Browser-6.0.159-Linux-x64.deb",
+      "size": 139826996,
+      "digest": "sha256:31a7663d0396b467fa498cc30404da74a12ba40ecbff45e528bf176fbc86f8d9"
     }
   }
 }
