@@ -1,0 +1,25 @@
+{
+  "source": "6e49cdaf56e62e630dfd7ecbf01ddbdcecbd10c2",
+  "run": 51521313766,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17741843194,
+  "artifact": "mouse161-linux-x64",
+  "digest": "sha256:de3f9678499614f32d3276c869658dfb70098a3ab61b5bd3e9c5da876aec1089",
+  "files": {
+    "Mouse-Browser-6.0.161-Linux-x64.AppImage": "sha256:bb29fa8bb4ceb774f39e9075b02372089323dbab1a0612cdd65e8ce63d51599f",
+    "Mouse-Browser-6.0.161-Linux-x64.deb": "sha256:b7b56634c928087dfd09afbe6190e6d14c5fa3c8891a66239e945ec0056ad661"
+  },
+  "platform": "linux",
+  "previous": "6.0.160",
+  "previousSource": "457afa9f8fbbac7ca272230eb879e6990fb8edbd",
+  "previousDigest": "sha256:44deaadcee179d9e68eff9a95855ad1446921f278cad1cdb7c8cd46cad686a1d",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.161-x64",
+  "notes": "Mouse 6.0.161. Исправлено распознавание русских фраз в английской раскладке. В менеджере паролей доступны счётчик, обновление списка и импорт CSV после разблокировки.",
+  "officeRun": 51521313772,
+  "mediaRun": 51521313863,
+  "nativeRun": 51521313754
+}
