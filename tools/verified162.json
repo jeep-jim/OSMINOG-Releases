@@ -1,0 +1,24 @@
+{
+  "source": "2eaf0700329f1c1a5eda8a949d625058c95d415a",
+  "run": 51524192207,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17743086834,
+  "artifact": "mouse162-windows-x64",
+  "digest": "sha256:0cbaf6488a06d2dfe344958f57f717268157d6b9ba136eebe31b8b4f0ccab9b1",
+  "files": {
+    "Mouse-Browser-6.0.162-Windows-x64.exe": "sha256:699af0611828873dd7b82d7eb24a4146ca19cc0a6471ba0a2e4808fa3c0c3870"
+  },
+  "platform": "windows",
+  "previous": "6.0.161",
+  "previousSource": "160ff04fb3790f18893f0a2d33d11bf824574c7c",
+  "previousDigest": "sha256:f5e3d778a8d505a05d5a4f3fb0f7f801c44c9ce42cab7a16f5fe22fd291b55cb",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.162-x64",
+  "notes": "Mouse 6.0.162. Пароли сгруппированы по сайтам. Добавлены поиск по списку, значки и число аккаунтов. После первой разблокировки список сайтов доступен при входе в Mouse ID на устройствах с поддержкой защищённого системного хранилища.",
+  "officeRun": 51524192072,
+  "mediaRun": 51524192205,
+  "nativeRun": 51524192208
+}
