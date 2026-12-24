@@ -1,0 +1,25 @@
+{
+  "source": "3029dc17f13baa61b52fd4fafa7752935a522262",
+  "run": 51576156139,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17764174273,
+  "artifact": "mouse165-windows-x64",
+  "digest": "sha256:ad28df678bb78ae609778ead7092e375d808603913a8f0ccbf4dc3e1c47e969d",
+  "files": {
+    "Mouse-Browser-6.0.165-Windows-x64.exe": "sha256:c804669a822d0593f4059751f84183c4808e6f2d960ee91a9f5893794c26b3cb"
+  },
+  "platform": "windows",
+  "previous": "6.0.163",
+  "previousSource": "17f0c7fa9fdc61f8232610c1bcf503135806fbd5",
+  "previousDigest": "sha256:13c43e1760a047922c9a3f456a34796b687ba8aaced14d01034e88f9208cb628",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.165-x64",
+  "notes": "Mouse 6.0.165. «Вынести за комнату» переносит открытую страницу во вкладку справа от «+» в Mouse. Для возврата нажмите «Вернуть в комнату».",
+  "officeRun": 51576176709,
+  "mediaRun": 51576176702,
+  "nativeRun": 51576176738,
+  "job": 159406552228
+}
