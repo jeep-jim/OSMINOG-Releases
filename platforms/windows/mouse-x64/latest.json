@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.155",
+  "version": "6.0.159",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.155-x64/Mouse-Browser-6.0.155-Windows-x64.exe",
-  "size": 184124568,
-  "digest": "sha256:51c487f76c528cd689bbdf6e7166a058cdbbe67eb2082a752ef969acf7e6c74b",
-  "publishedAt": "2026-12-23T14:32:07Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.159-x64/Mouse-Browser-6.0.159-Windows-x64.exe",
+  "size": 198275903,
+  "digest": "sha256:c312d60de59d598400b6f98f4bd0fb62c4e97f473a8107e1a25464bd6ef9cbfc",
+  "publishedAt": "2026-12-24T02:40:54Z",
   "prerelease": true,
-  "source": "b7b9b7e527d869b97b2181a53a02801f8025ae1b",
-  "sourceRun": 51353216267,
+  "source": "7c5ae084e1925b9741525450e184c91e290d9460",
+  "sourceRun": 51492106668,
   "sourceAttempt": 1,
-  "publisher": "67f73a1597267407598c5c292a70b9b15a970bac",
+  "publisher": "c26bb5b5caee076e430a854e885ec3b28eedc19e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.155. Для управления Домом доступны личный коннектор ChatGPT и локальный MCP для Claude. Другие ИИ открываются как обычные сайты. Экспериментальный Web AI убран. Исправлены повторное нажатие пробела в видеоплеере и возврат из полноэкранного видео в сетку комнаты. Проверка на устройствах пользователей продолжается."
+  "notes": "Mouse 6.0.159. Веб-коннектор Claude проверяет публичный адрес MCP до выдачи ссылки. Подтверждённая сессия работает без таймера Mouse в пределах выданных прав. При смене комнаты доступ Claude приостанавливается до возврата. Данные проходят через Cloudflare и Anthropic. После закрытия туннеля потребуется новая ссылка. Обновлены обработка событий GPT и панель подключения. Проверка с реальными аккаунтами продолжается."
 }
