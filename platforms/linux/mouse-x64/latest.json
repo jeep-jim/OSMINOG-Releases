@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.160",
+  "version": "6.0.161",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.160-x64/Mouse-Browser-6.0.160-Linux-x64.AppImage",
-  "size": 174388322,
-  "digest": "sha256:44deaadcee179d9e68eff9a95855ad1446921f278cad1cdb7c8cd46cad686a1d",
-  "publishedAt": "2026-12-24T05:25:23Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.161-x64/Mouse-Browser-6.0.161-Linux-x64.AppImage",
+  "size": 174388251,
+  "digest": "sha256:bb29fa8bb4ceb774f39e9075b02372089323dbab1a0612cdd65e8ce63d51599f",
+  "publishedAt": "2026-12-24T05:59:21Z",
   "prerelease": true,
-  "source": "457afa9f8fbbac7ca272230eb879e6990fb8edbd",
-  "sourceRun": 51516281182,
+  "source": "6e49cdaf56e62e630dfd7ecbf01ddbdcecbd10c2",
+  "sourceRun": 51521313766,
   "sourceAttempt": 1,
-  "publisher": "1cb46a99a378daa0d1ceb764460bbd1ea4054eb1",
+  "publisher": "263b25359f13a819fdfd65626a5ecf39a6989a72",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.160. Вынос окна за комнату по правой кнопке, настройка нижней панели, часы, календарь и погода. В Блокноте форматирование видно при вводе. Восстановленные вкладки ждут действия пользователя перед воспроизведением. У уведомлений появились значки сайтов и буквенные замены.",
+  "notes": "Mouse 6.0.161. Исправлено распознавание русских фраз в английской раскладке. В менеджере паролей доступны счётчик, обновление списка и импорт CSV после разблокировки.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.160-x64/Mouse-Browser-6.0.160-Linux-x64.AppImage",
-      "size": 174388322,
-      "digest": "sha256:44deaadcee179d9e68eff9a95855ad1446921f278cad1cdb7c8cd46cad686a1d"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.161-x64/Mouse-Browser-6.0.161-Linux-x64.AppImage",
+      "size": 174388251,
+      "digest": "sha256:bb29fa8bb4ceb774f39e9075b02372089323dbab1a0612cdd65e8ce63d51599f"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.160-x64/Mouse-Browser-6.0.160-Linux-x64.deb",
-      "size": 139839644,
-      "digest": "sha256:954c449670fbf802131f67c2ff6805ac8bbc784858543c8a4d73cda56415c5ae"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.161-x64/Mouse-Browser-6.0.161-Linux-x64.deb",
+      "size": 139839808,
+      "digest": "sha256:b7b56634c928087dfd09afbe6190e6d14c5fa3c8891a66239e945ec0056ad661"
     }
   }
 }
