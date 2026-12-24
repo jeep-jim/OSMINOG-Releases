@@ -1,0 +1,24 @@
+{
+  "source": "160ff04fb3790f18893f0a2d33d11bf824574c7c",
+  "run": 51521333503,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17741782368,
+  "artifact": "mouse161-windows-x64",
+  "digest": "sha256:5aa3c6f83c9dcba37b958c7d02750316467c970b33e2014b5fd03689ffd2be07",
+  "files": {
+    "Mouse-Browser-6.0.161-Windows-x64.exe": "sha256:f5e3d778a8d505a05d5a4f3fb0f7f801c44c9ce42cab7a16f5fe22fd291b55cb"
+  },
+  "platform": "windows",
+  "previous": "6.0.160",
+  "previousSource": "f1df58e51c086b96c8852d0a07e2b821376efdd7",
+  "previousDigest": "sha256:062767edf9dd45189527f368b4519f74f416375799101b0165fad927799c1664",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.161-x64",
+  "notes": "Mouse 6.0.161. Исправлено распознавание русских фраз в английской раскладке. В менеджере паролей доступны счётчик, обновление списка и импорт CSV после разблокировки.",
+  "officeRun": 51521333491,
+  "mediaRun": 51521333515,
+  "nativeRun": 51521333509
+}
