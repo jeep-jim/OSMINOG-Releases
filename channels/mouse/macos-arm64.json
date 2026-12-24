@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.156",
+  "version": "6.0.158",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:3dd60ab4f80d2cb80684dd8706e9d7ed1d10c4db945367e815c397e3c522fb8c",
-  "size": 188452908,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.156-arm64/Mouse-Browser-6.0.156-mac-arm64.dmg",
-  "publishedAt": "2026-12-23T15:38:13Z",
+  "digest": "sha256:aa94ad3b936b65653192b81e8c6b1e80c72347849c51bf96943f6f2252f3f4ee",
+  "size": 207068448,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.158-arm64/Mouse-Browser-6.0.158-mac-arm64.dmg",
+  "publishedAt": "2026-12-24T00:50:14Z",
   "prerelease": true,
-  "source": "071a0b23588dccf9b4db842b28e34735cdb71b4c",
-  "sourceRun": 51367808657,
+  "source": "a6bd52b05f2f9f0410cfb7d18c3a94a47cb90144",
+  "sourceRun": 51474947543,
   "sourceAttempt": 1,
-  "publisher": "1642f756057eba5d67ae0af6e5ba5718759dfe4e",
+  "publisher": "659380faeef20f3f05cc96208aa4a465a5c5d13f",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.156 для Mac. Жест разворота окна над панелями Figma, исправление открытия Google из Claude и обновлённое оформление кнопок, полей и подсказок."
+  "notes": "Mouse 6.0.158 для Mac. Тест подключения веб-версии Claude в 13-м окне без Claude Desktop. Только по запросу, через временный адрес Cloudflare и подтверждение кода. Данные проходят через Cloudflare и Anthropic. Для каждого сеанса нужна новая ссылка. Обновлены экран выбора ИИ, поиск и возврат из полноэкранного режима."
 }
