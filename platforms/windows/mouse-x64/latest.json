@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.163",
+  "version": "6.0.165",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.163-x64/Mouse-Browser-6.0.163-Windows-x64.exe",
-  "size": 198283605,
-  "digest": "sha256:13c43e1760a047922c9a3f456a34796b687ba8aaced14d01034e88f9208cb628",
-  "publishedAt": "2026-12-24T08:42:56Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.165-x64/Mouse-Browser-6.0.165-Windows-x64.exe",
+  "size": 198283547,
+  "digest": "sha256:c804669a822d0593f4059751f84183c4808e6f2d960ee91a9f5893794c26b3cb",
+  "publishedAt": "2026-12-24T11:43:43Z",
   "prerelease": true,
-  "source": "17f0c7fa9fdc61f8232610c1bcf503135806fbd5",
-  "sourceRun": 51546283067,
+  "source": "3029dc17f13baa61b52fd4fafa7752935a522262",
+  "sourceRun": 51576156139,
   "sourceAttempt": 1,
-  "publisher": "9660fe08e04339ed1303d009fdb38db123990d39",
+  "publisher": "c37d93bf11ce1bdefc5caa3c4ca2fa839da8dfa4",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.163. Отступы пояснений доступа, закрытие инструментов повторным нажатием, смена города и почасовые значки погоды, кнопки Блокнота, значки уведомлений и карточки расширений."
+  "notes": "Mouse 6.0.165. «Вынести за комнату» переносит открытую страницу во вкладку справа от «+» в Mouse. Для возврата нажмите «Вернуть в комнату»."
 }
