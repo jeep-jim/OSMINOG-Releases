@@ -1,0 +1,26 @@
+{
+  "source": "2794b25682a05dc1c069c627bc5e9ce4745220b9",
+  "run": 51753845126,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17836535251,
+  "artifact": "mouse167-linux-x64",
+  "digest": "sha256:9bdbbfaee3cd400b9ca1d7e8a67a5040b9b7dfb61cd7a9d3edd74592e8d028ac",
+  "files": {
+    "Mouse-Browser-6.0.167-Linux-x64.AppImage": "sha256:ed8c83e58fed2ef8ce587f2b6e4c0be1b28f5f820645ce2a790a9ee3f3bcdc84",
+    "Mouse-Browser-6.0.167-Linux-x64.deb": "sha256:9c08ef56076f084fdca9d141303f135c0f579b6f4dece333d7853154663dd9a2"
+  },
+  "platform": "linux",
+  "previous": "6.0.166",
+  "previousSource": "95ee4e4d6882cd691f4d41a595de881c9cd598eb",
+  "previousDigest": "sha256:180d6ba924c12cac91f6668f394bed548f5851a4074a416770f6ac8fbd096632",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.167-x64",
+  "notes": "Mouse 6.0.167. Исправлены клики по визуальному кадру, передача длинных черновиков, обработка переносов строк в Telegram и счётчиков непрочитанных сообщений. Проверьте результат перед повторной отправкой.",
+  "officeRun": 51761848500,
+  "mediaRun": 51761848551,
+  "nativeRun": 51761848574,
+  "job": 159992724905
+}
