@@ -1,0 +1,24 @@
+name: Mouse 6.0.167 mac test channel
+on:
+  push:
+    branches: [mouse/publish167-mac-2]
+    paths: ['.github/workflows/publish167-0.yml','tools/publish167-0.py']
+permissions:
+  contents: write
+concurrency:
+  group: mouse167-channel-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify matching artifacts and tests, publish Mouse, check public download and feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish167-0.py publish
+
