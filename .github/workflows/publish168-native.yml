@@ -1,0 +1,24 @@
+name: Mouse 6.0.168 mac verified native release
+on:
+  push:
+    branches: [mouse/publish168-native-verified]
+    paths: ['.github/workflows/publish168-native.yml','tools/publish168-native.py']
+permissions:
+  contents: write
+concurrency:
+  group: mouse168-channel-native
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify matching artifacts and tests, publish Mouse, check public download and feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish168-native.py publish
+
