@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.165",
+  "version": "6.0.166",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.165-x64/Mouse-Browser-6.0.165-Linux-x64.AppImage",
-  "size": 174392568,
-  "digest": "sha256:2b68b4122f571cdcd15ddac6d88c89fcd8e6eeb2a244b1ffefbf97dec5bc915e",
-  "publishedAt": "2026-12-24T11:42:09Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.166-x64/Mouse-Browser-6.0.166-Linux-x64.AppImage",
+  "size": 174412865,
+  "digest": "sha256:180d6ba924c12cac91f6668f394bed548f5851a4074a416770f6ac8fbd096632",
+  "publishedAt": "2026-12-25T03:30:01Z",
   "prerelease": true,
-  "source": "b3198778b0c6b6f95df88f1b4173e8d2f8696d94",
-  "sourceRun": 51576148723,
+  "source": "95ee4e4d6882cd691f4d41a595de881c9cd598eb",
+  "sourceRun": 51710799313,
   "sourceAttempt": 1,
-  "publisher": "9720aa7ee89560c24ac5ce682fcc776cc91aeee2",
+  "publisher": "0e7c62d730b27bfcb8a85f856673ae29711922c0",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.165. «Вынести за комнату» переносит открытую страницу во вкладку справа от «+» в Mouse. Для возврата нажмите «Вернуть в комнату».",
+  "notes": "Mouse 6.0.166. Визуальный кадр для ИИ, управление по изображению, правки PDF, погоды и значка загрузок. Доступ в пределах выданных разрешений.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.165-x64/Mouse-Browser-6.0.165-Linux-x64.AppImage",
-      "size": 174392568,
-      "digest": "sha256:2b68b4122f571cdcd15ddac6d88c89fcd8e6eeb2a244b1ffefbf97dec5bc915e"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.166-x64/Mouse-Browser-6.0.166-Linux-x64.AppImage",
+      "size": 174412865,
+      "digest": "sha256:180d6ba924c12cac91f6668f394bed548f5851a4074a416770f6ac8fbd096632"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.165-x64/Mouse-Browser-6.0.165-Linux-x64.deb",
-      "size": 139842952,
-      "digest": "sha256:9888966df1b6262dde11ccadddf69d146bb951b2e6dafbb1d75f713e120a7b7c"
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.166-x64/Mouse-Browser-6.0.166-Linux-x64.deb",
+      "size": 139856992,
+      "digest": "sha256:5b3cea0ecd36ad7dbe8537f0ccf4c0715a43970916a3042217c61536a3ddd755"
     }
   }
 }
