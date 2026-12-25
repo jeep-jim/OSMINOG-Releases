@@ -1,0 +1,26 @@
+{
+  "source": "95ee4e4d6882cd691f4d41a595de881c9cd598eb",
+  "run": 51710799313,
+  "workflow": ".github/workflows/candidate159-linux.yml",
+  "jobs": [
+    "linux"
+  ],
+  "id": 17819601177,
+  "artifact": "mouse166-linux-x64",
+  "digest": "sha256:e22c61587feb7a5ec28c718553f003adae0aeb31991cd4cb20b2ecfd873ee1a4",
+  "files": {
+    "Mouse-Browser-6.0.166-Linux-x64.AppImage": "sha256:180d6ba924c12cac91f6668f394bed548f5851a4074a416770f6ac8fbd096632",
+    "Mouse-Browser-6.0.166-Linux-x64.deb": "sha256:5b3cea0ecd36ad7dbe8537f0ccf4c0715a43970916a3042217c61536a3ddd755"
+  },
+  "platform": "linux",
+  "previous": "6.0.165",
+  "previousSource": "b3198778b0c6b6f95df88f1b4173e8d2f8696d94",
+  "previousDigest": "sha256:2b68b4122f571cdcd15ddac6d88c89fcd8e6eeb2a244b1ffefbf97dec5bc915e",
+  "feed": "platforms/linux/mouse-x64/latest.json",
+  "tag": "mouse-linux-v6.0.166-x64",
+  "notes": "Mouse 6.0.166. Визуальный кадр для ИИ, управление по изображению, правки PDF, погоды и значка загрузок. Доступ в пределах выданных разрешений.",
+  "officeRun": 51716679470,
+  "mediaRun": 51716679410,
+  "nativeRun": 51716679419,
+  "job": 159854239716
+}
