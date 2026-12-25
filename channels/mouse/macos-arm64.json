@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.169",
+  "version": "6.0.170",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:b0d0b204708a353ed78b3fc4fc6112eeba3fc7ef42f5772a02d6a061d37d6b75",
-  "size": 158796688,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.169-arm64/Mouse-Browser-6.0.169-mac-arm64.dmg",
-  "publishedAt": "2026-12-25T16:34:44Z",
+  "digest": "sha256:504e28470c2e3fd78f30f59d39d7ac6d14779e502617da26c15bec31aa5108d6",
+  "size": 158797875,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.170-arm64/Mouse-Browser-6.0.170-mac-arm64.dmg",
+  "publishedAt": "2026-12-25T17:01:28Z",
   "prerelease": true,
-  "source": "d663c209b6d6bee59089d9adb80f66661b03cc52",
-  "sourceRun": 51814130954,
+  "source": "8adb328b2c98ae834052f1709c28a216ee2c5716",
+  "sourceRun": 51816072791,
   "sourceAttempt": 1,
-  "publisher": "47ebcf5d77fc28e3f89985d8b9c0f00f512de3d2",
+  "publisher": "04685448ae1f6e6d4ce1635cfd7a06e79383cc0c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.169. Удалён экспериментальный Mouse AI и локальные модели. Восстановлена проверенная основа 6.0.167, сохранены существующие коннекторы ChatGPT и Claude, обновление с 6.0.168 сохраняет профиль. Новые облачные сервисы и платные API не добавлены."
+  "notes": "Mouse 6.0.170. Общий механизм обнаружения подписанных SVG-кнопок (лайки, комментарии, другие действия), текст и отдельная отправка комментария при пустом скрытом файловом поле. Проверки на Chromium: реальный PNG, координатный клик, изменённый кадр, защита от повтора, Telegram и ввод. Сохранены ChatGPT и Claude; экспериментальный AI отсутствует. Реальная сессия на устройстве пользователя ещё не проверена."
 }
