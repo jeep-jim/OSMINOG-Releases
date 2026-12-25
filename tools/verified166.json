@@ -1,0 +1,25 @@
+{
+  "source": "755fbb65d5a4e9ea1937102d659fc035afc64135",
+  "run": 51710792363,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17819034096,
+  "artifact": "mouse166-windows-x64",
+  "digest": "sha256:71b0a6d386cc9ab5a5ef512e500b7ccee2c39a1ae09b1669f9c5c51c29880944",
+  "files": {
+    "Mouse-Browser-6.0.166-Windows-x64.exe": "sha256:a46afb44934bd1d38b47f037d88ea94d14d262b48ee439b367c46ff67879947e"
+  },
+  "platform": "windows",
+  "previous": "6.0.165",
+  "previousSource": "3029dc17f13baa61b52fd4fafa7752935a522262",
+  "previousDigest": "sha256:c804669a822d0593f4059751f84183c4808e6f2d960ee91a9f5893794c26b3cb",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.166-x64",
+  "notes": "Mouse 6.0.166. Визуальный кадр для ИИ, управление по изображению, правки PDF, погоды и значка загрузок. Доступ в пределах выданных разрешений.",
+  "officeRun": 51716678171,
+  "mediaRun": 51716678169,
+  "nativeRun": 51716678176,
+  "job": 159854216184
+}
