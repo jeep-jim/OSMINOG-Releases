@@ -1,0 +1,25 @@
+{
+  "source": "60b8390cdcb778470261e71da1649e0317f3e238",
+  "run": 51753844463,
+  "workflow": ".github/workflows/candidate159-windows.yml",
+  "jobs": [
+    "windows"
+  ],
+  "id": 17836975094,
+  "artifact": "mouse167-windows-x64",
+  "digest": "sha256:40845ecd4dfd21d4028a92ada9a0300b820e27bad03f2256c65905eeeb7fc68b",
+  "files": {
+    "Mouse-Browser-6.0.167-Windows-x64.exe": "sha256:894d31308adfe6d2599599e46660d7bb2b280f5b6a42a0ce35ee5dc5b6499e50"
+  },
+  "platform": "windows",
+  "previous": "6.0.166",
+  "previousSource": "755fbb65d5a4e9ea1937102d659fc035afc64135",
+  "previousDigest": "sha256:a46afb44934bd1d38b47f037d88ea94d14d262b48ee439b367c46ff67879947e",
+  "feed": "platforms/windows/mouse-x64/latest.json",
+  "tag": "mouse-windows-v6.0.167-x64",
+  "notes": "Mouse 6.0.167. Исправлены клики по визуальному кадру, передача длинных черновиков, обработка переносов строк в Telegram и счётчиков непрочитанных сообщений. Проверьте результат перед повторной отправкой.",
+  "officeRun": 51761849906,
+  "mediaRun": 51761849845,
+  "nativeRun": 51761849847,
+  "job": 159992722610
+}
