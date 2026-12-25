@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.167",
+  "version": "6.0.168",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:12d5e0dd2dda3090d1aaabf678c64c8196b4b0c898dea10f4d07ee9670777faf",
-  "size": 208661951,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.167-arm64/Mouse-Browser-6.0.167-mac-arm64.dmg",
-  "publishedAt": "2026-12-25T09:21:17Z",
+  "digest": "sha256:4bdd1b21bfe6960dd0db4f93adcb44c4f53c1a986d85bdec9d648f1b7c8fd30f",
+  "size": 207166138,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.168-arm64/Mouse-Browser-6.0.168-mac-arm64.dmg",
+  "publishedAt": "2026-12-25T14:18:42Z",
   "prerelease": true,
-  "source": "3a99a58011ab7b5bcaaa4fe49e58d37e0ecddf50",
-  "sourceRun": 51754466205,
+  "source": "c0c5bd2f0d18b172e5bebc0e788a26aa584eca2a",
+  "sourceRun": 51796750655,
   "sourceAttempt": 1,
-  "publisher": "4c8af3e492cec468650472d967656d9cb17dee56",
+  "publisher": "9ab12d8ec4aea075568d18e6cb024a0a6c05794c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.167. Исправлены клики по визуальному кадру, передача длинных черновиков, обработка переносов строк в Telegram и счётчиков непрочитанных сообщений. Проверьте результат перед повторной отправкой."
+  "notes": "Mouse 6.0.168. Экспериментальный Mouse AI через системную локальную модель Apple Intelligence на macOS 26+ / Apple Silicon. Без отдельной загрузки моделей средствами Mouse. Русский диктант использует уже встроенный Vosk, озвучка — установленные системные голоса. Системная модель должна быть готова. Доступ через DOM, OCR и штатные инструменты Дома; зрение по изображению и универсальная русскоязычная модель не подтверждены. Действия подтверждаются. На сборочной машине модель Apple недоступна, нужен живой тест на Mac пользователя."
 }
