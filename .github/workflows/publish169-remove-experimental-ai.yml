@@ -1,0 +1,23 @@
+name: Mouse 6.0.169 verified removal of experimental AI
+on:
+  push:
+    branches: [mouse/publish169-remove-experimental-ai]
+    paths: ['.github/workflows/publish169-remove-experimental-ai.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse169-channel-clean
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify tested artifact and publish clean Mouse channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish169-remove-experimental-ai.py publish
