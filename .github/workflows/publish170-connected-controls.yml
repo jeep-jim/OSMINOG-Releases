@@ -1,0 +1,23 @@
+name: Mouse 6.0.170 verified connected controls
+on:
+  push:
+    branches: [mouse/publish170-connected-controls]
+    paths: ['.github/workflows/publish170-connected-controls.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse170-channel-clean
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify tested controls artifact and publish Mouse channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish170-connected-controls.py publish
