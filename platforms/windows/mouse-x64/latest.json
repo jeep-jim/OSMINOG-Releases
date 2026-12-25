@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.165",
+  "version": "6.0.166",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.165-x64/Mouse-Browser-6.0.165-Windows-x64.exe",
-  "size": 198283547,
-  "digest": "sha256:c804669a822d0593f4059751f84183c4808e6f2d960ee91a9f5893794c26b3cb",
-  "publishedAt": "2026-12-24T11:43:43Z",
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.166-x64/Mouse-Browser-6.0.166-Windows-x64.exe",
+  "size": 198295079,
+  "digest": "sha256:a46afb44934bd1d38b47f037d88ea94d14d262b48ee439b367c46ff67879947e",
+  "publishedAt": "2026-12-25T03:29:54Z",
   "prerelease": true,
-  "source": "3029dc17f13baa61b52fd4fafa7752935a522262",
-  "sourceRun": 51576156139,
+  "source": "755fbb65d5a4e9ea1937102d659fc035afc64135",
+  "sourceRun": 51710792363,
   "sourceAttempt": 1,
-  "publisher": "c37d93bf11ce1bdefc5caa3c4ca2fa839da8dfa4",
+  "publisher": "6f191105f6356075e979fd7525bb4a2a758e872e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.165. «Вынести за комнату» переносит открытую страницу во вкладку справа от «+» в Mouse. Для возврата нажмите «Вернуть в комнату»."
+  "notes": "Mouse 6.0.166. Визуальный кадр для ИИ, управление по изображению, правки PDF, погоды и значка загрузок. Доступ в пределах выданных разрешений."
 }
