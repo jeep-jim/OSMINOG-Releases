@@ -36,7 +36,8 @@ def wait_checks():
         for name in names:
             require(any(s['name']==name and s['conclusion']=='success' for s in jobs[job]['steps']),'missing required gate: '+name)
     # Read only the completed, pinned source job's shasum receipts. No guessed pins.
-    logs=subprocess.check_output(['gh','api',f"{BASE}/actions/jobs/{jobs['mac']['id']}/logs"],text=True)
+    logs=subprocess.check_output(['gh','api','--allow-escape-sequences',f"{BASE}/actions/jobs/{jobs['mac']['id']}/logs"],text=True)
+    logs=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',logs)
     require('BUNDLED_RUSSIAN_TTS_OK' in logs and 'BUNDLED_RUSSIAN_ASR_OK' in logs,'Russian voice did not pass')
     global NOTES
     if 'APPLE_REAL_MODEL_TOOL_SEQUENCE_OK' not in logs:
@@ -54,7 +55,7 @@ def get_artifact(name,expected):
     require(len(matches)==1,'artifact missing/ambiguous '+name);a=matches[0];require(a['workflow_run']['id']==RUN and a['workflow_run']['head_sha']==SOURCE and re.fullmatch(r'sha256:[a-f0-9]{64}',a['digest'] or ''),'artifact identity')
     require(isinstance(a['id'],int) and a['id']>0,'invalid immutable artifact identity')
     archive=Path(name+'.outer.zip')
-    with archive.open('xb') as out: subprocess.run(['gh','api',f"{BASE}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
+    with archive.open('xb') as out: subprocess.run(['gh','api','--allow-escape-sequences',f"{BASE}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
     require(digest(archive)==a['digest'],'artifact archive digest mismatch');print('Verified artifact',a['id'],a['digest'])
     files={}
     with zipfile.ZipFile(archive) as z:
