@@ -2,7 +2,7 @@
 import base64, hashlib, json, os, re, subprocess, time, urllib.request, zipfile
 from pathlib import Path
 SRC='jeep-jim/OSMINOG'; REPO=SRC+'-Releases'; BASE='repos/'+SRC; ROOT='repos/'+REPO
-SOURCE='e8d507d64f3656efe7bbc350581c4fa70bb8077a'; SOURCE_BRANCH='mouse/apple-system-168-20261225'; RUN=51795635193; ATTEMPT=1
+SOURCE='c0c5bd2f0d18b172e5bebc0e788a26aa584eca2a'; SOURCE_BRANCH='mouse/apple-system-168-20261225'; RUN=51796750655; ATTEMPT=1
 PUBLISH_BRANCH='mouse/publish168-apple-system'; SHA=os.environ['GITHUB_SHA']; MAC_FEED='channels/mouse/macos-arm64.json'; CONN_FEED='channels/mouse/connector-macos-arm64.json'
 OLD_DIGEST='sha256:12d5e0dd2dda3090d1aaabf678c64c8196b4b0c898dea10f4d07ee9670777faf'; OLD_SOURCE='3a99a58011ab7b5bcaaa4fe49e58d37e0ecddf50'; CONN_DIGEST='sha256:71d581b0a4c15f74a116f29bdd97cd817a2980abc2f124731c6e2d385a752766'
 MAC_TAG='quadro-macos-v6.0.168-arm64'; DMG='Mouse-Browser-6.0.168-mac-arm64.dmg'; APP_ZIP='Mouse-Browser-6.0.168-mac-arm64.zip'
