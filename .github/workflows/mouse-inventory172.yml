@@ -1,0 +1,15 @@
+name: Mouse desktop inventory
+on:
+  push:
+    branches: [mouse/release-inventory-172]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate 'repos/jeep-jim/OSMINOG-Releases/releases?per_page=100' --jq '.[] | select(.draft==false) | .tag_name as $tag | .assets[] | select(.name|startswith("Mouse-Browser-6.0.")) | ["MOUSEASSET",$tag,.id,.name,.size,.download_count]|@tsv'
+          gh api --paginate 'repos/jeep-jim/OSMINOG/actions/artifacts?per_page=100' --jq '.artifacts[]|select(.expired==false and (.name|test("^mouse[0-9]+-(mac-arm64|windows-x64|linux-x64)$")))|["MOUSECI",.name,.id,.size_in_bytes]|@tsv'
