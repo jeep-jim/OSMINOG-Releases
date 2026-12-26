@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.167",
+  "version": "6.0.171",
   "platform": "linux",
   "arch": "x64",
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.167-x64/Mouse-Browser-6.0.167-Linux-x64.AppImage",
-  "size": 174408924,
-  "digest": "sha256:ed8c83e58fed2ef8ce587f2b6e4c0be1b28f5f820645ce2a790a9ee3f3bcdc84",
-  "publishedAt": "2026-12-25T09:21:13Z",
+  "digest": "sha256:f7bbba4c2143caeb57a0cea5db5602db33ca1ab47b6b1847b9a2b133949ba748",
+  "size": 174433068,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.171-x64/Mouse-Browser-6.0.171-Linux-x64.AppImage",
+  "publishedAt": "2026-12-26T09:31:15Z",
   "prerelease": true,
-  "source": "2794b25682a05dc1c069c627bc5e9ce4745220b9",
-  "sourceRun": 51753845126,
+  "source": "df17a8e7e2d71339a23a56810128e1c22519f389",
+  "sourceRun": 51922886073,
   "sourceAttempt": 1,
-  "publisher": "50cfc1327a958e0ad309544209b007fc92ac93f4",
+  "publisher": "1c76b9e72caa57cefda4f3158d968eb00a39ebb5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.167. Исправлены клики по визуальному кадру, передача длинных черновиков, обработка переносов строк в Telegram и счётчиков непрочитанных сообщений. Проверьте результат перед повторной отправкой.",
+  "notes": "Mouse 6.0.171. Улучшены редактирование PDF и исправление раскладки. На Windows и Linux добавлено плавное обновление страницы жестом на тачпаде. Проверка на физических тачпадах и передача заданий между реальными чатами не завершены. Аудиовосприятие ИИ не включено.",
   "packages": {
     "appimage": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.167-x64/Mouse-Browser-6.0.167-Linux-x64.AppImage",
-      "size": 174408924,
-      "digest": "sha256:ed8c83e58fed2ef8ce587f2b6e4c0be1b28f5f820645ce2a790a9ee3f3bcdc84"
+      "digest": "sha256:f7bbba4c2143caeb57a0cea5db5602db33ca1ab47b6b1847b9a2b133949ba748",
+      "size": 174433068,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.171-x64/Mouse-Browser-6.0.171-Linux-x64.AppImage"
     },
     "deb": {
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.167-x64/Mouse-Browser-6.0.167-Linux-x64.deb",
-      "size": 139858940,
-      "digest": "sha256:9c08ef56076f084fdca9d141303f135c0f579b6f4dece333d7853154663dd9a2"
+      "digest": "sha256:592a7552ef471c7ae714e8d8230cd91afaf15fa5e0fa19bd2d161dd2ad3f19e6",
+      "size": 139868876,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.171-x64/Mouse-Browser-6.0.171-Linux-x64.deb"
     }
   }
 }

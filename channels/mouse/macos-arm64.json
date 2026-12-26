@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.170",
+  "version": "6.0.171",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:504e28470c2e3fd78f30f59d39d7ac6d14779e502617da26c15bec31aa5108d6",
-  "size": 158797875,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.170-arm64/Mouse-Browser-6.0.170-mac-arm64.dmg",
-  "publishedAt": "2026-12-25T17:01:28Z",
+  "digest": "sha256:43aba861e8e9e5091984f07f26b6c128a65fa662b098a1f68b9ecf80542bb552",
+  "size": 207154175,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.171-arm64/Mouse-Browser-6.0.171-mac-arm64.dmg",
+  "publishedAt": "2026-12-26T09:30:50Z",
   "prerelease": true,
-  "source": "8adb328b2c98ae834052f1709c28a216ee2c5716",
-  "sourceRun": 51816072791,
+  "source": "68bdcfdb32663afe62b1ff188492dda783b7c4d2",
+  "sourceRun": 51907002260,
   "sourceAttempt": 1,
-  "publisher": "04685448ae1f6e6d4ce1635cfd7a06e79383cc0c",
+  "publisher": "1c76b9e72caa57cefda4f3158d968eb00a39ebb5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.170. Общий механизм обнаружения подписанных SVG-кнопок (лайки, комментарии, другие действия), текст и отдельная отправка комментария при пустом скрытом файловом поле. Проверки на Chromium: реальный PNG, координатный клик, изменённый кадр, защита от повтора, Telegram и ввод. Сохранены ChatGPT и Claude; экспериментальный AI отсутствует. Реальная сессия на устройстве пользователя ещё не проверена."
+  "notes": "Mouse 6.0.171. Улучшены редактирование PDF и исправление раскладки. На Windows и Linux добавлено плавное обновление страницы жестом на тачпаде. Проверка на физических тачпадах и передача заданий между реальными чатами не завершены. Аудиовосприятие ИИ не включено."
 }
