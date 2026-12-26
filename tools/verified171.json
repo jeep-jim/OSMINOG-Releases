@@ -1,0 +1,64 @@
+[
+  {
+    "source": "68bdcfdb32663afe62b1ff188492dda783b7c4d2",
+    "branch": "mouse/171-mac-package-b",
+    "run": 51907002260,
+    "artifact": "mouse171-mac-arm64",
+    "id": 17895514277,
+    "digest": "sha256:82bbfd3a766f9289f7cfa3307e23231911e220e872a4eabeaa591a614b1b264c",
+    "files": {
+      "Mouse-Browser-6.0.171-mac-arm64.dmg": "sha256:43aba861e8e9e5091984f07f26b6c128a65fa662b098a1f68b9ecf80542bb552",
+      "Mouse-Browser-6.0.171-mac-arm64.zip": "sha256:89811f58cfed8224b25b21a613283b288a999de8dd6270fb1acf27b277e3adb4"
+    },
+    "feed": "channels/mouse/macos-arm64.json",
+    "previous": "6.0.170",
+    "oldDigest": "sha256:504e28470c2e3fd78f30f59d39d7ac6d14779e502617da26c15bec31aa5108d6",
+    "oldSource": "8adb328b2c98ae834052f1709c28a216ee2c5716",
+    "tag": "quadro-macos-v6.0.171-arm64",
+    "platform": "darwin",
+    "arch": "arm64",
+    "proof": 51907002260,
+    "proofSHA": "68bdcfdb32663afe62b1ff188492dda783b7c4d2"
+  },
+  {
+    "source": "716890c9d29cf1f0588ad2ccf01d48001802703e",
+    "branch": "mouse/171-windows-pull-a",
+    "run": 51921890271,
+    "artifact": "mouse171-windows-x64",
+    "id": 17902436362,
+    "digest": "sha256:c2b18b513013ca86be6ec915eedaf1ae681ed45638c47f1254cbc7fa1ba194de",
+    "files": {
+      "Mouse-Browser-6.0.171-Windows-x64.exe": "sha256:4f874e0b91697c5820001636f6756077a47e22085ec7c7006ee5dec0b7cd4037"
+    },
+    "feed": "platforms/windows/mouse-x64/latest.json",
+    "previous": "6.0.167",
+    "oldDigest": "sha256:894d31308adfe6d2599599e46660d7bb2b280f5b6a42a0ce35ee5dc5b6499e50",
+    "oldSource": "60b8390cdcb778470261e71da1649e0317f3e238",
+    "tag": "mouse-windows-v6.0.171-x64",
+    "platform": "win32",
+    "arch": "x64",
+    "proof": 51922742492,
+    "proofSHA": "f43f9c1f3f99aaa15d67198404cd7bff993a755f"
+  },
+  {
+    "source": "df17a8e7e2d71339a23a56810128e1c22519f389",
+    "branch": "mouse/171-linux-pull-b",
+    "run": 51922886073,
+    "artifact": "mouse171-linux-x64",
+    "id": 17902217095,
+    "digest": "sha256:af1e8459245707b99b03d2127d486e7655d7d75f5cbc347bdd7f8e8b1df8fec5",
+    "files": {
+      "Mouse-Browser-6.0.171-Linux-x64.AppImage": "sha256:f7bbba4c2143caeb57a0cea5db5602db33ca1ab47b6b1847b9a2b133949ba748",
+      "Mouse-Browser-6.0.171-Linux-x64.deb": "sha256:592a7552ef471c7ae714e8d8230cd91afaf15fa5e0fa19bd2d161dd2ad3f19e6"
+    },
+    "feed": "platforms/linux/mouse-x64/latest.json",
+    "previous": "6.0.167",
+    "oldDigest": "sha256:ed8c83e58fed2ef8ce587f2b6e4c0be1b28f5f820645ce2a790a9ee3f3bcdc84",
+    "oldSource": "2794b25682a05dc1c069c627bc5e9ce4745220b9",
+    "tag": "mouse-linux-v6.0.171-x64",
+    "platform": "linux",
+    "arch": "x64",
+    "proof": 51923308861,
+    "proofSHA": "a38acad70d086911fe06804f6d4561add5c7b59e"
+  }
+]
