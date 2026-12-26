@@ -1,0 +1,22 @@
+name: Mouse 171 public download verification
+on:
+  push:
+    branches: [mouse/check-site-171-all]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - run: |
+          set -eu
+          curl -sSL --max-time 25 -o catalog -w '%{http_code}\n' https://mouse.black/downloads.json
+          grep -oE 'Mouse-Browser-[a-zA-Z0-9.-]+' catalog | head -20 || true
+          check() {
+            curl -fsSL --max-time 220 --retry 1 -o "$1" -w "$1 %{http_code} %{size_download}\n" "https://mouse.black/downloads/$1" || return 1
+            echo "$2  $1" | sha256sum -c -
+          }
+          check Mouse-Browser-6.0.171-mac-arm64.dmg 43aba861e8e9e5091984f07f26b6c128a65fa662b098a1f68b9ecf80542bb552 & p0=$!
+          check Mouse-Browser-6.0.171-Windows-x64.exe 4f874e0b91697c5820001636f6756077a47e22085ec7c7006ee5dec0b7cd4037 & p1=$!
+          check Mouse-Browser-6.0.171-Linux-x64.AppImage f7bbba4c2143caeb57a0cea5db5602db33ca1ab47b6b1847b9a2b133949ba748 & p2=$!
+          wait $p0 && wait $p1 && wait $p2
