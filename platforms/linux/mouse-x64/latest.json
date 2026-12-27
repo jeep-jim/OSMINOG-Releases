@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.172",
+  "version": "6.0.173",
   "platform": "linux",
   "arch": "x64",
-  "digest": "sha256:ecb06b4b0c38faad8a5d002e999227249d9561bc2763621d745097e908599855",
-  "size": 174437232,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.172-x64/Mouse-Browser-6.0.172-Linux-x64.AppImage",
-  "publishedAt": "2026-12-27T02:27:49Z",
+  "digest": "sha256:e59f71b6d3b1949e1222171591dfb3cbea64fe3cbd4b9e7b0b6f3bb34ef1e36e",
+  "size": 174437163,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.173-x64/Mouse-Browser-6.0.173-Linux-x64.AppImage",
+  "publishedAt": "2026-12-27T04:05:16Z",
   "prerelease": true,
-  "source": "bcb35a71839f812a6e3837051c921c0449c8d75e",
-  "sourceRun": 51981422194,
+  "source": "abd00d40f9760a076e4d0e0de5d6c1e7531669e9",
+  "sourceRun": 52053075233,
   "sourceAttempt": 1,
-  "publisher": "24720abf88c5536330fa8219c42f710243a1fb33",
+  "publisher": "613ca886f4e0160b2fffcbe43b2eca25566d4a0e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.172. Блокнот — отмена и повтор, сброс форматирования, ссылки, вставка изображений и изменение размера окна. Сборка для тестирования.",
+  "notes": "Mouse 6.0.173. На новой вкладке можно отдельно включить открытые окна и историю через «Настроить страницу». По умолчанию оба раздела выключены. В «Комнатах» убраны режимы, плюс и крестик в шапке. Тестовый выпуск.",
   "packages": {
     "appimage": {
-      "digest": "sha256:ecb06b4b0c38faad8a5d002e999227249d9561bc2763621d745097e908599855",
-      "size": 174437232,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.172-x64/Mouse-Browser-6.0.172-Linux-x64.AppImage"
+      "digest": "sha256:e59f71b6d3b1949e1222171591dfb3cbea64fe3cbd4b9e7b0b6f3bb34ef1e36e",
+      "size": 174437163,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.173-x64/Mouse-Browser-6.0.173-Linux-x64.AppImage"
     },
     "deb": {
-      "digest": "sha256:61541926bbf20b7336c75d6859f54a54ff607fcf10b94861640f85fb6502968e",
-      "size": 139871164,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.172-x64/Mouse-Browser-6.0.172-Linux-x64.deb"
+      "digest": "sha256:26fb1483de4f34b4c84c8d6687e3f8385b052173ef7c22a6ec7ba02f51d9355e",
+      "size": 139871760,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.173-x64/Mouse-Browser-6.0.173-Linux-x64.deb"
     }
   }
 }
