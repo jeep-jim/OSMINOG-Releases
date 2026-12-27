@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.174",
+  "version": "6.0.175",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:75b0cc55bc1af3580859e158afb8304b2ba198be194757ec88e958cb1dcd42b5",
-  "size": 207152300,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.174-arm64/Mouse-Browser-6.0.174-mac-arm64.dmg",
-  "publishedAt": "2026-12-27T04:27:14Z",
+  "digest": "sha256:b000527700df2b944ef3a5c683028897bf9faddf9130135f46f60608af57d842",
+  "size": 207154401,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.175-arm64/Mouse-Browser-6.0.175-mac-arm64.dmg",
+  "publishedAt": "2026-12-27T06:14:53Z",
   "prerelease": true,
-  "source": "f3b825a75c4adef80ffac1f4a9b531f4db5bcdc4",
-  "sourceRun": 52055302168,
+  "source": "8a4ae9af01bf212707b4208eaf69b8c4dd629ca9",
+  "sourceRun": 52066235095,
   "sourceAttempt": 1,
-  "publisher": "a981c2bad2c6785736daabf74e9588025b04ef06",
+  "publisher": "aaec39b0b9d93d4097fd0f448686f154856f4e09",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.174. Пробел переключает паузу и воспроизведение видео. Сохранены настройки новой вкладки и изменения в Комнатах. Тестовый выпуск."
+  "notes": "Mouse 6.0.175. Личная витрина Mouse Store, избранное и запуск из норки. Упрощён выбор языка при первом запуске. Тестовый выпуск."
 }
