@@ -1,0 +1,14 @@
+name: Store mobile paths
+on:
+  push:
+    branches: [mouse/175-release-files]
+permissions:
+  contents: read
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          git ls-files | grep -Ei 'android.*(test|publish)|mouse67[23]|pin.*android|home.*pin' | tail -100
