@@ -1,0 +1,34 @@
+name: retire-old-desktop172
+on:
+  push:
+    branches: [mouse/retire-old-desktop172]
+    paths: [.github/workflows/retire-old-desktop172.yml]
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import subprocess,json,re,time
+          root='repos/jeep-jim/OSMINOG-Releases/'
+          def inventory():
+            pages=json.loads(subprocess.check_output(['gh','api','--paginate','--slurp',root+'releases?per_page=100']))
+            for page in pages:
+              for a in [a for r in page if not r['draft'] for a in r['assets']]:
+                n=a['name']
+                if re.search('nvidia|nemotron|parakeet|canary|safetensors',n,re.I):print('MODEL?',n)
+                m=re.fullmatch(r'Mouse-Browser-6\.0\.([0-9]+)-(?:mac-arm64\.(?:dmg|zip)|Windows-x64\.exe|Linux-x64\.(?:AppImage|deb))',n)
+                if m and 0<int(m[1])<171 and not a.get('expired'):yield a
+          items=list(inventory())
+          print('OLD',len(items),flush=True)
+          total=count=0
+          for a in items:
+            if subprocess.call(['gh','api','-X','DELETE',root+'releases/assets/'+str(a['id'])])==0:
+              count+=1
+              total+=a['size']
+            time.sleep(.45)
+          print('REMOVED',count,total,'LEFT',len(list(inventory())))
