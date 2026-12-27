@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           mkdir -p original
           repo=repos/jeep-jim/OSMINOG
-          run="$repo/actions/runs/52143364520"
+          run="$repo/actions/runs/52146447342"
           gh api "$run" >original/run.json
           gh api "$run/jobs" >original/jobs.json
           gh api "$run/artifacts" >original/artifacts.json
