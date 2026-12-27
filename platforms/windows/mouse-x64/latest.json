@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.173",
+  "version": "6.0.174",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:20829c88db5c88e3d1348f3d8d7babf2f658b0ff46fa003d36b900b393d95276",
-  "size": 198308783,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.173-x64/Mouse-Browser-6.0.173-Windows-x64.exe",
-  "publishedAt": "2026-12-27T04:05:05Z",
+  "digest": "sha256:dd432c9aba5f2bc36841a1c10eab2b3e61e60232e8b79a2facd8d38aa114d62f",
+  "size": 198309768,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.174-x64/Mouse-Browser-6.0.174-Windows-x64.exe",
+  "publishedAt": "2026-12-27T04:27:24Z",
   "prerelease": true,
-  "source": "130d3aed021a91e3f02d30c38bf32de6b90b49ee",
-  "sourceRun": 52053073697,
+  "source": "9f45717314687105edb7fa5c8a82d0c782996d11",
+  "sourceRun": 52055303341,
   "sourceAttempt": 1,
-  "publisher": "613ca886f4e0160b2fffcbe43b2eca25566d4a0e",
+  "publisher": "a981c2bad2c6785736daabf74e9588025b04ef06",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.173. На новой вкладке можно отдельно включить открытые окна и историю через «Настроить страницу». По умолчанию оба раздела выключены. В «Комнатах» убраны режимы, плюс и крестик в шапке. Тестовый выпуск."
+  "notes": "Mouse 6.0.174. Пробел переключает паузу и воспроизведение видео. Сохранены настройки новой вкладки и изменения в Комнатах. Тестовый выпуск."
 }

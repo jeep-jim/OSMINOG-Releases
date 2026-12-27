@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.173",
+  "version": "6.0.174",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:fe476dd2ff5fc0d2ab2848ee6a766fee879e91a6cf11682a8920f6266a55cfb8",
-  "size": 207151780,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.173-arm64/Mouse-Browser-6.0.173-mac-arm64.dmg",
-  "publishedAt": "2026-12-27T04:04:48Z",
+  "digest": "sha256:75b0cc55bc1af3580859e158afb8304b2ba198be194757ec88e958cb1dcd42b5",
+  "size": 207152300,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.174-arm64/Mouse-Browser-6.0.174-mac-arm64.dmg",
+  "publishedAt": "2026-12-27T04:27:14Z",
   "prerelease": true,
-  "source": "13e5498bbf32b8c7b077c7be01740393d19adfd4",
-  "sourceRun": 52053072035,
+  "source": "f3b825a75c4adef80ffac1f4a9b531f4db5bcdc4",
+  "sourceRun": 52055302168,
   "sourceAttempt": 1,
-  "publisher": "613ca886f4e0160b2fffcbe43b2eca25566d4a0e",
+  "publisher": "a981c2bad2c6785736daabf74e9588025b04ef06",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.173. На новой вкладке можно отдельно включить открытые окна и историю через «Настроить страницу». По умолчанию оба раздела выключены. В «Комнатах» убраны режимы, плюс и крестик в шапке. Тестовый выпуск."
+  "notes": "Mouse 6.0.174. Пробел переключает паузу и воспроизведение видео. Сохранены настройки новой вкладки и изменения в Комнатах. Тестовый выпуск."
 }
