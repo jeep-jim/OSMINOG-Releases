@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.175",
+  "version": "6.0.176",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:b000527700df2b944ef3a5c683028897bf9faddf9130135f46f60608af57d842",
-  "size": 207154401,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.175-arm64/Mouse-Browser-6.0.175-mac-arm64.dmg",
-  "publishedAt": "2026-12-27T06:14:53Z",
+  "digest": "sha256:5697d028245cf7c5f3f01691307a94cd0b1d9a6dc4f429a2539bd6a56ab9c47c",
+  "size": 207154901,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.176-arm64/Mouse-Browser-6.0.176-mac-arm64.dmg",
+  "publishedAt": "2026-12-27T07:33:58Z",
   "prerelease": true,
-  "source": "8a4ae9af01bf212707b4208eaf69b8c4dd629ca9",
-  "sourceRun": 52066235095,
+  "source": "e36d489649ec10462137078eab041462d30ad69b",
+  "sourceRun": 52074004573,
   "sourceAttempt": 1,
-  "publisher": "aaec39b0b9d93d4097fd0f448686f154856f4e09",
+  "publisher": "ddd37b566b0868d9773c411427c95e7226fb56f2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.175. Личная витрина Mouse Store, избранное и запуск из норки. Упрощён выбор языка при первом запуске. Тестовый выпуск."
+  "notes": "Mouse 6.0.176. Активное окно за комнатой выделено светлым фоном и синей линией. Тестовый выпуск."
 }
