@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.175",
+  "version": "6.0.176",
   "platform": "linux",
   "arch": "x64",
-  "digest": "sha256:00fe46e9673598f5ef98df302d767e9218e1a20ba1d91e60f95cd5e1a1a7418b",
-  "size": 174441546,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.175-x64/Mouse-Browser-6.0.175-Linux-x64.AppImage",
-  "publishedAt": "2026-12-27T06:06:39Z",
+  "digest": "sha256:1835d86af2a21954f3ed4c40bb7f35f95dc8a5bd64924a4f55f1785247f05738",
+  "size": 174445657,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.176-x64/Mouse-Browser-6.0.176-Linux-x64.AppImage",
+  "publishedAt": "2026-12-27T07:28:47Z",
   "prerelease": true,
-  "source": "3c43f8ee1bcafd53c9282c49cd396a2927b3592c",
-  "sourceRun": 52065597353,
+  "source": "183e4a15b6fda9e1674c032bac641df5e90934eb",
+  "sourceRun": 52074007669,
   "sourceAttempt": 1,
-  "publisher": "83c14b47957663d392208a124974464060c08a31",
+  "publisher": "351ce38dc0c1d3f56b16f321cf62c56760a25ac1",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.175. Личная витрина Mouse Store, избранное и запуск из норки. Упрощён выбор языка при первом запуске. Тестовый выпуск.",
+  "notes": "Mouse 6.0.176. Активное окно за комнатой выделено светлым фоном и синей линией. Тестовый выпуск.",
   "packages": {
     "appimage": {
-      "digest": "sha256:00fe46e9673598f5ef98df302d767e9218e1a20ba1d91e60f95cd5e1a1a7418b",
-      "size": 174441546,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.175-x64/Mouse-Browser-6.0.175-Linux-x64.AppImage"
+      "digest": "sha256:1835d86af2a21954f3ed4c40bb7f35f95dc8a5bd64924a4f55f1785247f05738",
+      "size": 174445657,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.176-x64/Mouse-Browser-6.0.176-Linux-x64.AppImage"
     },
     "deb": {
-      "digest": "sha256:16052edc802f8967018f6746912e17294984d36a6891fc5ea36b2e03a84ae14f",
-      "size": 139875368,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.175-x64/Mouse-Browser-6.0.175-Linux-x64.deb"
+      "digest": "sha256:0dba7a1b274ff362eda0e82bd8cd1adea0dffba541c3604c4f6063b012c84b68",
+      "size": 139876452,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.176-x64/Mouse-Browser-6.0.176-Linux-x64.deb"
     }
   }
 }

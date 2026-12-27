@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.175",
+  "version": "6.0.176",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:f45e6e4b3318c92ed9d3429ad12f5bbb145ea2ae9d5a0e16feb59d60031e3a68",
-  "size": 198314561,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.175-x64/Mouse-Browser-6.0.175-Windows-x64.exe",
-  "publishedAt": "2026-12-27T06:06:34Z",
+  "digest": "sha256:3ae0d2d872d79e8e1d1cd62f7e29b0864886e3d398b038ca0b308281d337354d",
+  "size": 198314840,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.176-x64/Mouse-Browser-6.0.176-Windows-x64.exe",
+  "publishedAt": "2026-12-27T07:28:42Z",
   "prerelease": true,
-  "source": "3940279a8f9c1a5d9ee95d1cb41aa28fa9081826",
-  "sourceRun": 52065597048,
+  "source": "e6e3603af26ced636cc68f944c3e3eb7ecc3b3c6",
+  "sourceRun": 52074005618,
   "sourceAttempt": 1,
-  "publisher": "83c14b47957663d392208a124974464060c08a31",
+  "publisher": "351ce38dc0c1d3f56b16f321cf62c56760a25ac1",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.175. Личная витрина Mouse Store, избранное и запуск из норки. Упрощён выбор языка при первом запуске. Тестовый выпуск."
+  "notes": "Mouse 6.0.176. Активное окно за комнатой выделено светлым фоном и синей линией. Тестовый выпуск."
 }
