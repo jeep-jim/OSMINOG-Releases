@@ -345,7 +345,7 @@ def api(endpoint, method='GET', payload=None, missing=False):
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
     if missing and result.returncode and 'HTTP 404' in result.stderr:
         return None
-    require(result.returncode == 0, 'GitHub request failed: ' + endpoint)
+    require(result.returncode == 0, 'GitHub request failed: ' + endpoint + ' ' + result.stderr[:350])
     return json.loads(result.stdout)
 
 
