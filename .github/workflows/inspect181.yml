@@ -1,0 +1,17 @@
+name: Mouse Nora desktop interaction
+on:
+  push:
+    branches: ['mouse/inspect181']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          ls channels/mouse
+          ls .github/workflows | sort -V | tail -40
