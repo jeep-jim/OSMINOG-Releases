@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.179",
+  "version": "6.0.180",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:dee112f8e8c13fa6af4ceea5e7963b4db16cc8e8bb8695068bdcab28b667e36e",
-  "size": 208630125,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.179-arm64/Mouse-Browser-6.0.179-mac-arm64.dmg",
-  "publishedAt": "2026-12-28T07:23:00Z",
+  "digest": "sha256:d8d9a2c01e88596d2b469aece973d0138fbada6aed5a74ea6d1caacdd9dc123a",
+  "size": 208630414,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.180-arm64/Mouse-Browser-6.0.180-mac-arm64.dmg",
+  "publishedAt": "2026-12-28T09:17:48Z",
   "prerelease": true,
-  "source": "354a23d061163f00b5262912952854a4266e0931",
-  "sourceRun": 52245776346,
+  "source": "56604b0a4db120977522bcc1b3c1f034c7755c13",
+  "sourceRun": 52262545882,
   "sourceAttempt": 1,
-  "publisher": "f48f82147004306b94c142085efb1e840c380079",
+  "publisher": "f670d4054e33c702318b44d7dfa456f0f2feb651",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.179. Обновлены вкладки, списки и поля ввода. В Доме появились жесты и выбор иконки сайта. Исправлены подсказки раскладки и повторные загрузки при запуске. Тестовый выпуск для Mac."
+  "notes": "Mouse 6.0.180. В Доме рядом с поиском появились фильтры «Все», «Локальные» и «Chrome Web Store». Убрали «из папки» из названий расширений."
 }
