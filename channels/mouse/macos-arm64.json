@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.176",
+  "version": "6.0.177",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:5697d028245cf7c5f3f01691307a94cd0b1d9a6dc4f429a2539bd6a56ab9c47c",
-  "size": 207154901,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.176-arm64/Mouse-Browser-6.0.176-mac-arm64.dmg",
-  "publishedAt": "2026-12-27T07:33:58Z",
+  "digest": "sha256:c2a3172bdac928521dcaa9ccd1ea9a0b29d00040e04133bdc06de1222aead992",
+  "size": 208619332,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.177-arm64/Mouse-Browser-6.0.177-mac-arm64.dmg",
+  "publishedAt": "2026-12-28T02:16:57Z",
   "prerelease": true,
-  "source": "e36d489649ec10462137078eab041462d30ad69b",
-  "sourceRun": 52074004573,
+  "source": "d40a708a3bfd730bfcea7ae023d0d57b2fbf424c",
+  "sourceRun": 52206967086,
   "sourceAttempt": 1,
-  "publisher": "ddd37b566b0868d9773c411427c95e7226fb56f2",
+  "publisher": "348780697a0dbf018e4a56aac9ecc007c60a8c53",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.176. Активное окно за комнатой выделено светлым фоном и синей линией. Тестовый выпуск."
+  "notes": "Mouse 6.0.177. Разворачиваемая норка с поиском и категориями. При просмотре окон приложения скрываются. Активная вкладка без нижней тени, крестик виден при наведении. Тестовый выпуск для Mac."
 }
