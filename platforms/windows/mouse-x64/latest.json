@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.182",
+  "version": "6.0.183",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:9c1f1c62aabbb9dd572350ecbe70058401e0d14c235cb5130b7ad68318a4a0ee",
-  "size": 198322887,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.182-x64/Mouse-Browser-6.0.182-Windows-x64.exe",
-  "publishedAt": "2026-12-28T13:17:10Z",
+  "digest": "sha256:0582ccf1969aa6981000f21f688df217074061824ec5be32bb664745286b7fcf",
+  "size": 198323190,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.183-x64/Mouse-Browser-6.0.183-Windows-x64.exe",
+  "publishedAt": "2026-12-28T14:01:16Z",
   "prerelease": true,
-  "source": "48dad58471ab1804dcca355ef3bf45f3d20225e7",
-  "sourceRun": 52300974883,
+  "source": "3b9fb91ccb307fc662d98cd3342712c3ea298db1",
+  "sourceRun": 52308164544,
   "sourceAttempt": 1,
-  "publisher": "8c356d287ad2893a759fd0b349cdc8d0651868f1",
+  "publisher": "32e8c974c02cb99bd092c9416946d97a4ada1ff5",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.182. Выровняли текст в фильтрах Дома и на кнопках добавления и сохранения приложений."
+  "notes": "Mouse 6.0.183. В переключателе темы на нижней панели оставили светлый и тёмный режимы. Выровняли текст в фильтрах Дома и на кнопках добавления и сохранения приложений."
 }
