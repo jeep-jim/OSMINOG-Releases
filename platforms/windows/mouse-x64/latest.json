@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.185",
+  "version": "6.0.186",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:d3c35a462e6f1593f97ace7b4e93eb040e0b3de8cc2834566285157fbd8e6802",
-  "size": 198327468,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.185-x64/Mouse-Browser-6.0.185-Windows-x64.exe",
-  "publishedAt": "2026-12-29T10:13:22Z",
+  "digest": "sha256:31859da650413a492679cff087c750fa39370c6d1c8c4d3114e96a2996a30af3",
+  "size": 198328498,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.186-x64/Mouse-Browser-6.0.186-Windows-x64.exe",
+  "publishedAt": "2026-12-29T15:20:53Z",
   "prerelease": true,
-  "source": "9596e6504f822a1cd039f9263384f069ed05e3a6",
-  "sourceRun": 52496767087,
+  "source": "5965d180ebb30b551f163ccbb7e1547ea66676d9",
+  "sourceRun": 52548844551,
   "sourceAttempt": 1,
-  "publisher": "59303de47cd1086e4661640329c5f6cd49a715de",
+  "publisher": "1db060b690f008b7c90296323fdbf7b15796b79c",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.185. Избранное занимает до трёх рядов. Все закладки открываются в отдельном окне. Переработаны поиск, настройки справа, значки и превью. Оптимизирован захват окон."
+  "notes": "Mouse 6.0.186. Убрали внутреннюю рамку поиска, исправили расположение боковой панели и цвет значка Mouse. Добавили переключатели рекомендаций и выбор более чётких значков расширений."
 }
