@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.183",
+  "version": "6.0.184",
   "platform": "linux",
   "arch": "x64",
-  "digest": "sha256:ec48323b936e11128096318101200fc64a0caee37b87e186cd0246e4bd30ddab",
-  "size": 174457793,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.183-x64/Mouse-Browser-6.0.183-Linux-x64.AppImage",
-  "publishedAt": "2026-12-28T13:56:06Z",
+  "digest": "sha256:b32eec6a58799498067a62da775a3516b50d9e4769617867cecf7d20fb68d6ec",
+  "size": 174457628,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.184-x64/Mouse-Browser-6.0.184-Linux-x64.AppImage",
+  "publishedAt": "2026-12-29T08:49:16Z",
   "prerelease": true,
-  "source": "b5c88d31f80c8249fdf3ae2b6bbee36b2ed25d8c",
-  "sourceRun": 52308169953,
+  "source": "d8aadb40bed9f4597f5393072da6b880b7243cfc",
+  "sourceRun": 52483784130,
   "sourceAttempt": 1,
-  "publisher": "890e615fce89d1dcdf90685f60c331e2a41792b2",
+  "publisher": "a9cd6b966aab92ce822a85d68e04168f2c6dc1e6",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.183. В переключателе темы на нижней панели оставили светлый и тёмный режимы. Выровняли текст в фильтрах Дома и на кнопках добавления и сохранения приложений.",
+  "notes": "Mouse 6.0.184. На новой вкладке появились инструменты Дома, категории сайтов, образцы фонов и выбор между иконками и превью избранного.",
   "packages": {
     "appimage": {
-      "digest": "sha256:ec48323b936e11128096318101200fc64a0caee37b87e186cd0246e4bd30ddab",
-      "size": 174457793,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.183-x64/Mouse-Browser-6.0.183-Linux-x64.AppImage"
+      "digest": "sha256:b32eec6a58799498067a62da775a3516b50d9e4769617867cecf7d20fb68d6ec",
+      "size": 174457628,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.184-x64/Mouse-Browser-6.0.184-Linux-x64.AppImage"
     },
     "deb": {
-      "digest": "sha256:1d1176a992411ff2e95f69f3b32ecd272d73093c488fad22e4ace4c6824e80e0",
-      "size": 139884808,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.183-x64/Mouse-Browser-6.0.183-Linux-x64.deb"
+      "digest": "sha256:f6ae7ef9f8e782a73fc90400ea6cd774b6f525e70204cfc3edcde31f83365e26",
+      "size": 139887748,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.184-x64/Mouse-Browser-6.0.184-Linux-x64.deb"
     }
   }
 }
