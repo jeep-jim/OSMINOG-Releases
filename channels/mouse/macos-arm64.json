@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.182",
+  "version": "6.0.184",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:1c5590cd18390952cb52951eb70b72264879648ce5b854497091105f1e9d1bac",
-  "size": 208654251,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.182-arm64/Mouse-Browser-6.0.182-mac-arm64.dmg",
-  "publishedAt": "2026-12-28T14:01:09Z",
+  "digest": "sha256:74e95e1a3ed1610f094995c6e5f509e33e7dc9968a3e487dc0e89a9685f0d9c0",
+  "size": 208682125,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.184-arm64/Mouse-Browser-6.0.184-mac-arm64.dmg",
+  "publishedAt": "2026-12-29T08:53:18Z",
   "prerelease": true,
-  "source": "de00121cc6b88548aa749788c698d220f3a103ac",
-  "sourceRun": 52308158410,
+  "source": "5f9e04067cb038c98ea7fe900e600475ca5933f5",
+  "sourceRun": 52483786340,
   "sourceAttempt": 1,
-  "publisher": "f073686794881e3649ad33d6759922239591f4df",
+  "publisher": "b6181e44ecb8dd63901cb04fb9318831116e4ebd",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.182. В переключателе темы на нижней панели оставили светлый и тёмный режимы. Выровняли текст в фильтрах Дома и на кнопках добавления и сохранения приложений."
+  "notes": "Mouse 6.0.184. На новой вкладке появились инструменты Дома, категории сайтов, образцы фонов и выбор между иконками и превью избранного."
 }
