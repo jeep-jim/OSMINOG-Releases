@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.186",
+  "version": "6.0.188",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:31859da650413a492679cff087c750fa39370c6d1c8c4d3114e96a2996a30af3",
-  "size": 198328498,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.186-x64/Mouse-Browser-6.0.186-Windows-x64.exe",
-  "publishedAt": "2026-12-29T15:20:53Z",
+  "digest": "sha256:f4f9fa70f2fc96da5e3fc68fbcd1a32facdc1913c989e493392d86dd1a759b8b",
+  "size": 198328856,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.188-x64/Mouse-Browser-6.0.188-Windows-x64.exe",
+  "publishedAt": "2026-12-30T04:27:16Z",
   "prerelease": true,
-  "source": "5965d180ebb30b551f163ccbb7e1547ea66676d9",
-  "sourceRun": 52548844551,
+  "source": "c689406157dfe59e32c6130fdb3e6e88867ca117",
+  "sourceRun": 52676568882,
   "sourceAttempt": 1,
-  "publisher": "1db060b690f008b7c90296323fdbf7b15796b79c",
+  "publisher": "26cd187edf3fc041b181022a4a24c3e6bf4604da",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.186. Убрали внутреннюю рамку поиска, исправили расположение боковой панели и цвет значка Mouse. Добавили переключатели рекомендаций и выбор более чётких значков расширений."
+  "notes": "Mouse 6.0.188. Убрали зазоры панели настроек и рамки полей. Вернули разделитель перед часами и обновили счётчик окон."
 }
