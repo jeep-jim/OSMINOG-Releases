@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.188",
+  "version": "6.0.189",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:f4f9fa70f2fc96da5e3fc68fbcd1a32facdc1913c989e493392d86dd1a759b8b",
-  "size": 198328856,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.188-x64/Mouse-Browser-6.0.188-Windows-x64.exe",
-  "publishedAt": "2026-12-30T04:27:16Z",
+  "digest": "sha256:a5b79015c0278fa98e82673ad3f7cf1be788901fe5afbf3244f4d8c7fb4ea60c",
+  "size": 198331248,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.189-x64/Mouse-Browser-6.0.189-Windows-x64.exe",
+  "publishedAt": "2026-12-30T10:56:06Z",
   "prerelease": true,
-  "source": "c689406157dfe59e32c6130fdb3e6e88867ca117",
-  "sourceRun": 52676568882,
+  "source": "d6826aefeb1b50516dc7bdb785dff677365ac6a4",
+  "sourceRun": 52733495101,
   "sourceAttempt": 1,
-  "publisher": "26cd187edf3fc041b181022a4a24c3e6bf4604da",
+  "publisher": "fd21d100d15784b07d78ec17c6f54f8c90ec72ee",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.188. Убрали зазоры панели настроек и рамки полей. Вернули разделитель перед часами и обновили счётчик окон."
+  "notes": "Mouse 6.0.189. Оплата Developer из профиля Mouse ID, баланс сыра и срок доступа. Обновлён раздел «Мои пароли». Уточнены границы рабочих областей при переключении комнат."
 }
