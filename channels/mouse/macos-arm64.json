@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.188",
+  "version": "6.0.189",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:1cb85453c52001de59f15951ba598e03b75ee848fb8b0ae614e02152a808de9c",
-  "size": 208655314,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.188-arm64/Mouse-Browser-6.0.188-mac-arm64.dmg",
-  "publishedAt": "2026-12-30T04:27:16Z",
+  "digest": "sha256:0844a41f8680c1acba9c4e9a5dc99b0a67de31a125b6e84cbe56526bc24c9b9f",
+  "size": 207150034,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.189-arm64/Mouse-Browser-6.0.189-mac-arm64.dmg",
+  "publishedAt": "2026-12-30T11:05:04Z",
   "prerelease": true,
-  "source": "d1fec887c20e7b8f040d91fdd0fd9ce799519151",
-  "sourceRun": 52676563698,
+  "source": "1cae35a0054a9249a9c467f54435c4170174bc0d",
+  "sourceRun": 52734589443,
   "sourceAttempt": 1,
-  "publisher": "c6441145f3106f8f0564a12abb06191838156ebe",
+  "publisher": "0f2107e920e2339082243ef0945c76ac69a0e948",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.188. Убрали зазоры у панели настроек новой вкладки и рамки полей и кнопки выбора фона. Вернули разделитель перед часами. Обновили подпись «Окна • количество»."
+  "notes": "Mouse 6.0.189. Оплата Developer из профиля Mouse ID, баланс сыра и срок доступа. Обновлён раздел «Мои пароли»."
 }
