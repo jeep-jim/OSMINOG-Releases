@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.189",
+  "version": "6.0.190",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:a5b79015c0278fa98e82673ad3f7cf1be788901fe5afbf3244f4d8c7fb4ea60c",
-  "size": 198331248,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.189-x64/Mouse-Browser-6.0.189-Windows-x64.exe",
-  "publishedAt": "2026-12-30T10:56:06Z",
+  "digest": "sha256:fe9598dab299c3f0387e51c1b30523ef74e11025ea036184aef9c3a3c5ff48e7",
+  "size": 198334374,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.190-x64/Mouse-Browser-6.0.190-Windows-x64.exe",
+  "publishedAt": "2026-12-30T16:32:02Z",
   "prerelease": true,
-  "source": "d6826aefeb1b50516dc7bdb785dff677365ac6a4",
-  "sourceRun": 52733495101,
+  "source": "6e60e17d81415660852c79ed399ad4cf45b8d8de",
+  "sourceRun": 52790508390,
   "sourceAttempt": 1,
-  "publisher": "fd21d100d15784b07d78ec17c6f54f8c90ec72ee",
+  "publisher": "a6bb7c5db9c094e92b41cc5c620f9f772f5ebca2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.189. Оплата Developer из профиля Mouse ID, баланс сыра и срок доступа. Обновлён раздел «Мои пароли». Уточнены границы рабочих областей при переключении комнат."
+  "notes": "Mouse 6.0.190. Баланс сыра, годовой доступ Developer и отправка продуктов на модерацию в Mouse Store."
 }
