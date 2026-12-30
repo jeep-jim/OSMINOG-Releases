@@ -1,0 +1,19 @@
+name: Mouse desktop release inventory
+on:
+  push:
+    branches: [mouse/inventory188]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate 'repos/jeep-jim/OSMINOG-Releases/releases?per_page=100' --jq '.[] | [.tag_name, (.assets|length),([.assets[].size]|add),.draft] | @tsv' > inv
+          grep -Ei 'mouse|quadro' inv | cut -f1 | sed -E 's/[0-9]+/N/g' | sort | uniq -c | head -60
+          head -16 inv
+          gh api 'repos/jeep-jim/OSMINOG-Releases/git/trees/main?recursive=1' --jq '.tree[].path' | grep -Ei 'mouse.*json|workflow.*(sync|clean|site|deploy)' | head -40
+          curl -fsSL https://mouse.black/downloads.json | grep -oE 'Mouse-Browser-[a-zA-Z0-9.-]+' | sort -u | head -20
+          for v in 186 185 180; do curl -sIL -o /dev/null -w "$v %{http_code}\n" "https://mouse.black/downloads/Mouse-Browser-6.0.$v-mac-arm64.dmg"; done
