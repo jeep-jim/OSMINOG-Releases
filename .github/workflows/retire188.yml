@@ -1,0 +1,47 @@
+name: Retire obsolete Mouse desktop installers
+on:
+  push:
+    branches: [mouse/retire188]
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, re, subprocess, collections, time
+          repo='repos/jeep-jim/OSMINOG-Releases'
+          def api(path,*args):
+              return subprocess.check_output(['gh','api',repo+path,*args])
+          def inventory():
+              for page in json.loads(api('/releases?per_page=100','--paginate','--slurp')):
+                  for r in page:
+                      m=re.fullmatch(r'(quadro-macos|mouse-linux|mouse-windows)-v6\.0\.(\d+)-(arm64|x64)',r['tag_name'])
+                      if m and int(m[2])<188 and not r['draft']:
+                          for a in r['assets']:
+                              yield r,a
+          def verify():
+              for path in ['channels/mouse/macos-arm64.json','platforms/windows/mouse-x64/latest.json','platforms/linux/mouse-x64/latest.json']:
+                  d=json.loads(api('/contents/'+path+'?ref=main','-H','Accept: application/vnd.github.raw+json'))
+                  assert d['version']=='6.0.188'
+                  rel=json.loads(api('/releases/tags/'+d['url'].split('/')[-2]))
+                  assert any(a['browser_download_url']==d['url'] and a['digest']==d['digest'] for a in rel['assets'])
+          def old():
+              for r,a in inventory():
+                  if re.fullmatch(r'(?:Mouse|Quadro)-Browser-6\.0\.\d+-(?:mac-arm64\.(?:dmg|zip)|Windows-x64\.exe|Linux-x64\.(?:AppImage|deb))',a['name']):
+                      assert a['name'].split('-')[2]==r['tag_name'].split('-v')[1].split('-')[0]
+                      yield a
+                  elif a['name'].lower().endswith(('.dmg','.appimage','.deb','.exe','.msi')): print('OTHER',a['name'])
+          verify()
+          items=list(old())
+          print('RETIRE',len(items),sum(a['size'] for a in items),flush=True)
+          for i,a in enumerate(items):
+              if i%50==0: verify()
+              api('/releases/assets/'+str(a['id']),'-X','DELETE')
+              time.sleep(1.05)
+          verify()
+          assert not list(old())
+          print('RETIRED',len(items))
