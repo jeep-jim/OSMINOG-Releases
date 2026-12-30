@@ -1,0 +1,28 @@
+name: Inspect historical Mouse installers
+on:
+  push:
+    branches: [mouse/assets188-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, re, subprocess, collections, time
+          repo='repos/jeep-jim/OSMINOG-Releases'
+          def api(path,*args):
+              return subprocess.check_output(['gh','api',repo+path,*args])
+          def inventory():
+              for page in json.loads(api('/releases?per_page=100','--paginate','--slurp')):
+                  for r in page:
+                      m=re.fullmatch(r'(quadro-macos|mouse-linux|mouse-windows)-v6\.0\.(\d+)-(arm64|x64)',r['tag_name'])
+                      if m and int(m[2])<188 and not r['draft']:
+                          for a in r['assets']:
+                              yield r,a
+          items=list(inventory())
+          print('BYTES',sum(a['size'] for _,a in items))
+          for name,n in collections.Counter(re.sub(r'\d+','N',a['name']) for _,a in items).most_common(30):print('ITEM',n,name)
