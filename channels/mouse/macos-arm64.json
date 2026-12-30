@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.189",
+  "version": "6.0.190",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:0844a41f8680c1acba9c4e9a5dc99b0a67de31a125b6e84cbe56526bc24c9b9f",
-  "size": 207150034,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.189-arm64/Mouse-Browser-6.0.189-mac-arm64.dmg",
-  "publishedAt": "2026-12-30T11:05:04Z",
+  "digest": "sha256:7876b3f789c2a3295135653dfd618bee8d2a1c381c802b041cba21d079aa378b",
+  "size": 208623051,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.190-arm64/Mouse-Browser-6.0.190-mac-arm64.dmg",
+  "publishedAt": "2026-12-30T16:50:49Z",
   "prerelease": true,
-  "source": "1cae35a0054a9249a9c467f54435c4170174bc0d",
-  "sourceRun": 52734589443,
+  "source": "56492869a8620bc15400b5ef2aba6a2f3fa214f4",
+  "sourceRun": 52793028890,
   "sourceAttempt": 1,
-  "publisher": "0f2107e920e2339082243ef0945c76ac69a0e948",
+  "publisher": "d49440d8622178d60101f4726cff93c3af812559",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.189. Оплата Developer из профиля Mouse ID, баланс сыра и срок доступа. Обновлён раздел «Мои пароли»."
+  "notes": "Mouse 6.0.190. Баланс сыра, годовой доступ Developer и отправка продуктов на модерацию в Mouse Store."
 }
