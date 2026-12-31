@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.190",
+  "version": "6.0.191",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:fe9598dab299c3f0387e51c1b30523ef74e11025ea036184aef9c3a3c5ff48e7",
-  "size": 198334374,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.190-x64/Mouse-Browser-6.0.190-Windows-x64.exe",
-  "publishedAt": "2026-12-30T16:32:02Z",
+  "digest": "sha256:4086b1a115d24cb6b95a9df71bf0bf39c1b6e21701c26a814d1d7cc96196b1a9",
+  "size": 198336133,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.191-x64/Mouse-Browser-6.0.191-Windows-x64.exe",
+  "publishedAt": "2026-12-31T06:06:03Z",
   "prerelease": true,
-  "source": "6e60e17d81415660852c79ed399ad4cf45b8d8de",
-  "sourceRun": 52790508390,
+  "source": "3f0c0d5bffef6c24bae813f34fa1efa80dee3857",
+  "sourceRun": 52912136120,
   "sourceAttempt": 1,
-  "publisher": "a6bb7c5db9c094e92b41cc5c620f9f772f5ebca2",
+  "publisher": "c7a9fcd4279c8781dc35252e7587e9477d6c9858",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.190. Баланс сыра, годовой доступ Developer и отправка продуктов на модерацию в Mouse Store."
+  "notes": "Mouse 6.0.191. Жесты на пустой вкладке и при открытой боковой панели. Подборка сайтов по категориям на новой вкладке."
 }
