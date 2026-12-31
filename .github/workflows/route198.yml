@@ -1,0 +1,17 @@
+name: Mobile channel audit
+on:
+  push:
+    branches: [mouse/mobile198-routing]
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          ls tools/*674*
+          git grep -l 'mouse-iphone-xcode-preview' | head -15 || true
+          curl -fsSL https://mouse.black/ | grep -oE '.{0,45}(iphone|iPhone|Xcode).{0,80}' | head -12 || true
+          curl -fsSL https://mouse.black/downloads.json | python -c 'import json,sys;print(list(json.load(sys.stdin)))'
