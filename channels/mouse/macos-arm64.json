@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.192",
+  "version": "6.0.193",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:4f8c0ea9fd092710513c99bedf4b7c887c479d8f1b37364a9395d37dfa58551c",
-  "size": 208628963,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.192-arm64/Mouse-Browser-6.0.192-mac-arm64.dmg",
-  "publishedAt": "2026-12-31T06:52:58Z",
+  "digest": "sha256:35190ac00a094201c4e68038706b4aa30869fc117cae6045365ef293938e42ec",
+  "size": 208634351,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.193-arm64/Mouse-Browser-6.0.193-mac-arm64.dmg",
+  "publishedAt": "2026-12-31T07:33:54Z",
   "prerelease": true,
-  "source": "3dea0cc42c4799e8bebd4ebaed98ddd7a98a3483",
-  "sourceRun": 52917802235,
+  "source": "58e2e581beb545a18f59f2a0d54f4ed340cc2f24",
+  "sourceRun": 52922901703,
   "sourceAttempt": 1,
-  "publisher": "c064099958a2cf39a7c01ff1d1829f2793d71a0a",
+  "publisher": "eaeda466343fa006eaf4c1ab0d78088e32d53aa7",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.192. В разделе Приватность можно собрать список сайтов для прямого подключения и скопировать правила или профиль для импорта в Happ."
+  "notes": "Mouse 6.0.193. Личный список исключений без предустановленных сайтов, открытие профиля в Happ и системное копирование."
 }
