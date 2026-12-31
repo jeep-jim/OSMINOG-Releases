@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.192",
+  "version": "6.0.193",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:2e5db0438014b0ef3369695b1c60a08b50c4f6a43757ce24435c63a4aa616e37",
-  "size": 198337712,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.192-x64/Mouse-Browser-6.0.192-Windows-x64.exe",
-  "publishedAt": "2026-12-31T06:44:27Z",
+  "digest": "sha256:8efa09e27a97d8306be04cd06a9f4c073ef44a5ec207c5b1f2cb457f0aef3fed",
+  "size": 198338233,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.193-x64/Mouse-Browser-6.0.193-Windows-x64.exe",
+  "publishedAt": "2026-12-31T07:33:27Z",
   "prerelease": true,
-  "source": "a03d7373ae605aab7d2f7055f6da5fb8201fceb8",
-  "sourceRun": 52916851019,
+  "source": "3051f46256253890cd405021e49d77044228ae01",
+  "sourceRun": 52922895304,
   "sourceAttempt": 1,
-  "publisher": "3be58dbc96679da5e43ce2ec4d975f4f9bb4f3f9",
+  "publisher": "a990e32e797525af018aede9be12362d632afb2d",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.192. В разделе Приватность можно собрать список сайтов для прямого подключения и скопировать правила или профиль для импорта в Happ."
+  "notes": "Mouse 6.0.193. Личный список исключений без предустановленных сайтов, открытие профиля в Happ и системное копирование."
 }
