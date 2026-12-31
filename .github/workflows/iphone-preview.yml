@@ -1,7 +1,7 @@
 name: Mouse iPhone preview project
 on:
   push:
-    branches: [mouse/publish-iphone176]
+    branches: [mouse/publish-iphone198]
 permissions:
   contents: write
 jobs:
@@ -17,22 +17,22 @@ jobs:
           from pathlib import Path
           def gh(*args):return s.check_output(['gh',*args])
           src='repos/jeep-jim/OSMINOG/actions/'
-          run=json.loads(gh('api',src+'runs/52074211604'))
-          assert run['conclusion']=='success' and run['head_sha']=='bda43acea75a33c41388be644e1a5e91d047d4ce'
-          data=gh('api',src+'artifacts/17961798721/zip')
-          digest='81b96ac5d1bec6e0e0b8131808c7ebb8e7ebdead59a2fa6f2181d650779321e5'
+          run=json.loads(gh('api',src+'runs/53011349676'))
+          assert run['conclusion']=='success' and run['head_sha']=='2338d44ece94a61c1b3c4c49e7819818ce41f34c'
+          data=gh('api',src+'artifacts/18349012203/zip')
+          digest='90be25a2ced5af4e7b29c25bcc4b4baf897e31263f9ec115c18af44f804f02ee'
           assert hashlib.sha256(data).hexdigest()==digest
           filename='Mouse-iPhone-Xcode.zip'
           Path(filename).write_bytes(data)
           with zipfile.ZipFile(filename) as z:
               names=set(z.namelist())
               print(sorted(names))
-              required={'Mouse/Home.swift','Mouse/Words.swift','Mouse/words.json','Mouse.xcodeproj/project.pbxproj','README.ru.md','project.yml'}
+              required={'Mouse/PocketStore.swift','Mouse/picks.json','Mouse/Home.swift','Mouse/Words.swift','Mouse/words.json','Mouse.xcodeproj/project.pbxproj','README.ru.md','project.yml'}
               assert required<=names and len(names)==len(z.namelist())
               assert names<=required|{'Mouse.xcodeproj/project.xcworkspace/contents.xcworkspacedata','Mouse.xcodeproj/xcshareddata/xcschemes/Mouse.xcscheme','Mouse.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist'}
               assert len(json.loads(z.read('Mouse/words.json')))==72
               assert b'PBXShellScriptBuildPhase' not in z.read('Mouse.xcodeproj/project.pbxproj')
-          tag='mouse-iphone-xcode-preview-176'
+          tag='mouse-iphone-xcode-preview-198'
           gh('release','create',tag,filename,'-R',os.environ['GITHUB_REPOSITORY'],'--target',os.environ['GITHUB_SHA'],'--prerelease','--latest=false','--title','Mouse for iPhone · Xcode preview','--notes','iOS 17+ · Mac + Xcode · README.ru.md. Simulator tested. Requires personal signing. No signed IPA.')
           url='https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/download/'+tag+'/'+filename
           assert hashlib.sha256(urllib.request.urlopen(url,timeout=60).read()).hexdigest()==digest
