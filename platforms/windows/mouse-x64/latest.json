@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.193",
+  "version": "6.0.194",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:8efa09e27a97d8306be04cd06a9f4c073ef44a5ec207c5b1f2cb457f0aef3fed",
-  "size": 198338233,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.193-x64/Mouse-Browser-6.0.193-Windows-x64.exe",
-  "publishedAt": "2026-12-31T07:33:27Z",
+  "digest": "sha256:1bdfefb61692030ba8885defa5e6c64c1af48303298e3edbb40f4fb9639bdcf9",
+  "size": 198339263,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.194-x64/Mouse-Browser-6.0.194-Windows-x64.exe",
+  "publishedAt": "2026-12-31T07:48:58Z",
   "prerelease": true,
-  "source": "3051f46256253890cd405021e49d77044228ae01",
-  "sourceRun": 52922895304,
+  "source": "e395f680628174aa8a072a0e106c40b97dba22bb",
+  "sourceRun": 52924630531,
   "sourceAttempt": 1,
-  "publisher": "a990e32e797525af018aede9be12362d632afb2d",
+  "publisher": "80337cfdda262a44eb1cf6d40bfbd505bc259b57",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.193. Личный список исключений без предустановленных сайтов, открытие профиля в Happ и системное копирование."
+  "notes": "Mouse 6.0.194. Подстановка сохранённой пары при нажатии на пустое поле входа для одного совпадающего аккаунта."
 }
