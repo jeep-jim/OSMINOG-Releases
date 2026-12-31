@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "6.0.191",
+  "version": "6.0.192",
   "platform": "linux",
   "arch": "x64",
-  "digest": "sha256:3da21211915c09d50798513d65b74c8f482e72ebf30044aa6c5e80f6859c1fe6",
-  "size": 174461888,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.191-x64/Mouse-Browser-6.0.191-Linux-x64.AppImage",
-  "publishedAt": "2026-12-31T06:04:43Z",
+  "digest": "sha256:3331dae9e59dff9d8392d773d4146144ca6d9ae307257b278dcd9d8af1bfb9cf",
+  "size": 174465873,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.192-x64/Mouse-Browser-6.0.192-Linux-x64.AppImage",
+  "publishedAt": "2026-12-31T06:43:13Z",
   "prerelease": true,
-  "source": "7e6f9dfeea814c4e8f22675abca47df298b32aee",
-  "sourceRun": 52912138783,
+  "source": "f0cfd8209a404fec0b1ca6d40a17e3a4ececd639",
+  "sourceRun": 52916848597,
   "sourceAttempt": 1,
-  "publisher": "5434987ed8e44c01847418868dcd715ac7783930",
+  "publisher": "c277e8cf635b20f4a8a4739fde4a5b74eacbcf68",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.191. Жесты на пустой вкладке и при открытой боковой панели. Подборка сайтов по категориям на новой вкладке.",
+  "notes": "Mouse 6.0.192. В разделе Приватность можно собрать список сайтов для прямого подключения и скопировать правила или профиль для импорта в Happ.",
   "packages": {
     "appimage": {
-      "digest": "sha256:3da21211915c09d50798513d65b74c8f482e72ebf30044aa6c5e80f6859c1fe6",
-      "size": 174461888,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.191-x64/Mouse-Browser-6.0.191-Linux-x64.AppImage"
+      "digest": "sha256:3331dae9e59dff9d8392d773d4146144ca6d9ae307257b278dcd9d8af1bfb9cf",
+      "size": 174465873,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.192-x64/Mouse-Browser-6.0.192-Linux-x64.AppImage"
     },
     "deb": {
-      "digest": "sha256:2d0b35945d5f48c1bf49e174ea5f0dce692e92f971900dc5084887d0f1e57f0b",
-      "size": 139899384,
-      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.191-x64/Mouse-Browser-6.0.191-Linux-x64.deb"
+      "digest": "sha256:bfdee1bc8bc287c66b2719bae78f8b756cc6a1f40d0d4d34ec4a59f9ff8a9575",
+      "size": 139900924,
+      "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-linux-v6.0.192-x64/Mouse-Browser-6.0.192-Linux-x64.deb"
     }
   }
 }
