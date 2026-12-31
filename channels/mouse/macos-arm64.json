@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.196",
+  "version": "6.0.197",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:1dad41a2302f193851632044edb9dc604878159b93bb30a3afff87216c946296",
-  "size": 166231329,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.196-arm64/Mouse-Browser-6.0.196-mac-arm64.dmg",
-  "publishedAt": "2026-12-31T16:00:42Z",
+  "digest": "sha256:32299fc124385fb43e3807b76bc79cdf9a56bb1bc7deb2ba294a2b543e776ede",
+  "size": 165046053,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.197-arm64/Mouse-Browser-6.0.197-mac-arm64.dmg",
+  "publishedAt": "2026-12-31T17:16:22Z",
   "prerelease": true,
-  "source": "4efbdae9eb0e69aaa9ffa58b45d2c981724c0155",
-  "sourceRun": 52991936219,
+  "source": "1d5576e182693a1b81de30d433369bde7c61ba0b",
+  "sourceRun": 53004702864,
   "sourceAttempt": 1,
-  "publisher": "b859032215584d046fac2d67af480653baa19184",
+  "publisher": "c3f7204f5d57c7f11d32c033a6870553d2840348",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.196. Новый первый запуск с выбором языка и необязательной регистрацией Mouse ID. Встроенное голосовое управление удалено."
+  "notes": "Mouse 6.0.197. Выбор 72 языков в настройках, встроенные иконки сайтов, удаление расширений с плитки, руководство для разработчиков и управление региональным каталогом."
 }
