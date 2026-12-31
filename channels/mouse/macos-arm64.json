@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.194",
+  "version": "6.0.195",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:229201ef5bcb6777597f52b4c65625ee5da731abfff707702723c70b714fde3a",
-  "size": 208630697,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.194-arm64/Mouse-Browser-6.0.194-mac-arm64.dmg",
-  "publishedAt": "2026-12-31T07:47:59Z",
+  "digest": "sha256:478221ab7855da694d0a99a78dde0695af45f8fe064eb87c933c80617dfbbf77",
+  "size": 212007677,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.195-arm64/Mouse-Browser-6.0.195-mac-arm64.dmg",
+  "publishedAt": "2026-12-31T14:58:55Z",
   "prerelease": true,
-  "source": "2b51e1f369c69156bfbd8f8588b0897018a4c82a",
-  "sourceRun": 52924633854,
+  "source": "237f74d836307cd4ee125bf6bc2a0e883f630663",
+  "sourceRun": 52984356575,
   "sourceAttempt": 1,
-  "publisher": "de94dab96e244f9b56a663bb5050020fbb8077a1",
+  "publisher": "b8e44e4e8ce10feea6668382ac2c4df6303196d2",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.194. Подстановка сохранённой пары при нажатии на пустое поле входа для одного совпадающего аккаунта."
+  "notes": "Mouse 6.0.195. Интерфейс на 72 языках, встроенный каталог приложений и постепенная загрузка карточек."
 }
