@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.190",
+  "version": "6.0.191",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:7876b3f789c2a3295135653dfd618bee8d2a1c381c802b041cba21d079aa378b",
-  "size": 208623051,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.190-arm64/Mouse-Browser-6.0.190-mac-arm64.dmg",
-  "publishedAt": "2026-12-30T16:50:49Z",
+  "digest": "sha256:65efe45bb169c9e33656f4461f1fc63a2fda6b5857578a87feaf82ddd82db373",
+  "size": 208628003,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.191-arm64/Mouse-Browser-6.0.191-mac-arm64.dmg",
+  "publishedAt": "2026-12-31T06:07:55Z",
   "prerelease": true,
-  "source": "56492869a8620bc15400b5ef2aba6a2f3fa214f4",
-  "sourceRun": 52793028890,
+  "source": "4ac271b5c4c69ab90fd58ba55c143990118651f3",
+  "sourceRun": 52912141057,
   "sourceAttempt": 1,
-  "publisher": "d49440d8622178d60101f4726cff93c3af812559",
+  "publisher": "7ce48819732db7f2a93ca863a5a98765c71b9e8b",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.190. Баланс сыра, годовой доступ Developer и отправка продуктов на модерацию в Mouse Store."
+  "notes": "Mouse 6.0.191. Жесты на пустой вкладке и при открытой боковой панели. Подборка сайтов по категориям на новой вкладке."
 }
