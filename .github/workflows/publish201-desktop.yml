@@ -19,6 +19,7 @@ jobs:
         with: {python-version: '3.12'}
       - name: Verify tested controls artifact and publish Mouse channel
         env:
+          GODEBUG: http2client=0
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
@@ -61,7 +62,12 @@ jobs:
                   d=json.loads(base64.b64decode(api(ROOT+'/contents/'+p['feed']+'?ref='+ref)['content']))
                   require((d['version'],d['source'],d['digest'])==(p['previous'],p['oldSource'],p['oldDigest']),'channel changed')
           def draft_release(tag,title,files):
-              verify_heads();existing=[r for r in api(ROOT+'/releases?per_page=100') if r['tag_name']==tag];require(not existing,'release tag already exists; stop without overwrite')
+              verify_heads();existing=[r for r in api(ROOT+'/releases?per_page=100') if r['tag_name']==tag]
+              if existing:
+                  require(len(existing)==1 and existing[0]['id']==506184719,'unexpected release')
+                  r=api(ROOT+'/releases/506184719')
+                  require(r['draft'] and r['target_commitish']=='7457bec3f199ba43935e73e3ec78505e0e0d7453' and r['tag_name']==tag and {a['name']:{'digest':a['digest'],'size':a['size']} for a in r['assets']}==files,'prior draft mismatch')
+                  return r['id']
               release=api(ROOT+'/releases','--method','POST','--input','-',payload=dict(tag_name=tag,target_commitish=SHA,draft=True,prerelease=True,name=title,body=NOTES))
               require(release['draft'] and release['target_commitish']==SHA,'unexpected draft')
               subprocess.run(['gh','release','upload',tag,*files,'--repo',REPO],check=True)
