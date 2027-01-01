@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.201",
+  "version": "6.0.202",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:c9fbd7ee6d263d493c0f28754f91713c6866dc0eac7087116b4d7b0f5a02cb55",
-  "size": 169516204,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.201-arm64/Mouse-Browser-6.0.201-mac-arm64.dmg",
-  "publishedAt": "2027-01-01T06:11:23Z",
+  "digest": "sha256:e1924f169123a67a8cfbfa3f5942c140977267465e9311ee659e911d53d561e5",
+  "size": 169536854,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.202-arm64/Mouse-Browser-6.0.202-mac-arm64.dmg",
+  "publishedAt": "2027-01-01T08:04:00Z",
   "prerelease": true,
-  "source": "66953aa7a1527690307dd1b7ae7e7e787796e5bc",
-  "sourceRun": 53097439039,
+  "source": "aebba88a636932c7fb2022d9451691d808b9fd78",
+  "sourceRun": 53109433517,
   "sourceAttempt": 1,
-  "publisher": "ad1a93dc576719a758bdb14a4aa7385665523f7a",
+  "publisher": "fa9fde687475a3aab193f5ed3a4c6d35a6fc4db3",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.201. Обновлены окно Mouse Control, отчёты по странам и статистика, переключатель фона и значки сайтов."
+  "notes": "Mouse 6.0.202. Отдельное окно Mouse Control, поиск и предварительный просмотр предложений, исправления переводов."
 }

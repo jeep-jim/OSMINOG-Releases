@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.201",
+  "version": "6.0.202",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:3e7a4f62a81171c6dee4368a5c9aa15a01d78c36dced4961603f84a46c1e4b1c",
-  "size": 158970853,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.201-x64/Mouse-Browser-6.0.201-Windows-x64.exe",
-  "publishedAt": "2027-01-01T06:13:24Z",
+  "digest": "sha256:0c4bb3031d678ab2a023c9a7f74858cf2dd0e2cdc5453b3330803c472f4752c4",
+  "size": 158973683,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.202-x64/Mouse-Browser-6.0.202-Windows-x64.exe",
+  "publishedAt": "2027-01-01T08:04:09Z",
   "prerelease": true,
-  "source": "4fa73708cc9610b067b1c1a3b022e3cf814313ba",
-  "sourceRun": 53097439998,
+  "source": "46a0181fdf43a1c776efdeda19e45ed27e6548a4",
+  "sourceRun": 53109442948,
   "sourceAttempt": 1,
-  "publisher": "ad1a93dc576719a758bdb14a4aa7385665523f7a",
+  "publisher": "fa9fde687475a3aab193f5ed3a4c6d35a6fc4db3",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.201. Обновлены окно Mouse Control, отчёты по странам и статистика, переключатель фона и значки сайтов."
+  "notes": "Mouse 6.0.202. Отдельное окно Mouse Control, поиск и предварительный просмотр предложений, исправления переводов."
 }
