@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.203",
+  "version": "6.0.204",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:25bbadcdac012c67f200ae2143a65ac9d48ea4df9811ac5e6127ec5c966b9802",
-  "size": 159506265,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.203-x64/Mouse-Browser-6.0.203-Windows-x64.exe",
-  "publishedAt": "2027-01-01T11:00:40Z",
+  "digest": "sha256:fd92aa35bda450e7a30143df39ae0bc2814737210985e168f9702e74503ab229",
+  "size": 159510398,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.204-x64/Mouse-Browser-6.0.204-Windows-x64.exe",
+  "publishedAt": "2027-01-01T13:20:32Z",
   "prerelease": true,
-  "source": "701eda3489a71c291eb687c1c20163675dbafd56",
-  "sourceRun": 53127423013,
+  "source": "21917e171a9686dbc80a09c3ff44c021cfd1026f",
+  "sourceRun": 53142811134,
   "sourceAttempt": 1,
-  "publisher": "94fdcb60c2dc05371dedca7b79a760ed2ca2a5fb",
+  "publisher": "1b70706a672064b01343fc66c6ad1e6fbafc393e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.203. Предпросмотр справа, фон новой вкладки, перевод инструментов и подсказки. Внешние рекомендации отфильтрованы по партнёрскому признаку."
+  "notes": "Mouse 6.0.204. Страницы продуктов и разработчиков в общем каталоге, отзывы, обновлённое руководство и переводы инструментов."
 }

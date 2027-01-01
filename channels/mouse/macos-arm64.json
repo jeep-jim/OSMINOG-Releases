@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.203",
+  "version": "6.0.204",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:1b090800809f5d266f4cb2a1769a251233803614e17657cc80f9fdf9c525fe69",
-  "size": 170075297,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.203-arm64/Mouse-Browser-6.0.203-mac-arm64.dmg",
-  "publishedAt": "2027-01-01T11:00:25Z",
+  "digest": "sha256:2f3d57c8acb634caae7f8f01ce629a0ae6cd89137a49575c698ad576baef7b53",
+  "size": 170089021,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.204-arm64/Mouse-Browser-6.0.204-mac-arm64.dmg",
+  "publishedAt": "2027-01-01T13:20:20Z",
   "prerelease": true,
-  "source": "dc2c3cde6ebf5a2ef5f29bb256f06835bea83420",
-  "sourceRun": 53127375263,
+  "source": "08dc11a96f796f08af7a56fbe32c9596a6a6cc34",
+  "sourceRun": 53142815931,
   "sourceAttempt": 1,
-  "publisher": "94fdcb60c2dc05371dedca7b79a760ed2ca2a5fb",
+  "publisher": "1b70706a672064b01343fc66c6ad1e6fbafc393e",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.203. Предпросмотр справа, фон новой вкладки, перевод инструментов и подсказки. Внешние рекомендации отфильтрованы по партнёрскому признаку."
+  "notes": "Mouse 6.0.204. Страницы продуктов и разработчиков в общем каталоге, отзывы, обновлённое руководство и переводы инструментов."
 }
