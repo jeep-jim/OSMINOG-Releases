@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.200",
+  "version": "6.0.201",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:1bea6aeec0ba211334acaa102aa681de0701982ca0b9c4033b461cbbe8121779",
-  "size": 154561976,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.200-x64/Mouse-Browser-6.0.200-Windows-x64.exe",
-  "publishedAt": "2027-01-01T04:55:33Z",
+  "digest": "sha256:3e7a4f62a81171c6dee4368a5c9aa15a01d78c36dced4961603f84a46c1e4b1c",
+  "size": 158970853,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.201-x64/Mouse-Browser-6.0.201-Windows-x64.exe",
+  "publishedAt": "2027-01-01T06:13:24Z",
   "prerelease": true,
-  "source": "49ce42f92d3f90e7fe34c02d322593e78892311d",
-  "sourceRun": 53089908708,
+  "source": "4fa73708cc9610b067b1c1a3b022e3cf814313ba",
+  "sourceRun": 53097439998,
   "sourceAttempt": 1,
-  "publisher": "49b3922004e3b5e973a5e25ee2555c92f0e880e7",
+  "publisher": "ad1a93dc576719a758bdb14a4aa7385665523f7a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.200. Отдельное окно управления для владельца Mouse ID 1. Сеанс продлевается при работе в Mouse. В разделе офферов можно опубликовать подходящие предложения для всех стран одновременно. Переключатель своего фона сохраняет изображение. Из настроек новой вкладки убраны открытые окна и история."
+  "notes": "Mouse 6.0.201. Обновлены окно Mouse Control, отчёты по странам и статистика, переключатель фона и значки сайтов."
 }

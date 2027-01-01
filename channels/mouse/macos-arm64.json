@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.200",
+  "version": "6.0.201",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:1a65376a479a4373edf37670d2d92e0f96d0691b84651f0fde191a6d14114d61",
-  "size": 165069410,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.200-arm64/Mouse-Browser-6.0.200-mac-arm64.dmg",
-  "publishedAt": "2027-01-01T04:55:26Z",
+  "digest": "sha256:c9fbd7ee6d263d493c0f28754f91713c6866dc0eac7087116b4d7b0f5a02cb55",
+  "size": 169516204,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.201-arm64/Mouse-Browser-6.0.201-mac-arm64.dmg",
+  "publishedAt": "2027-01-01T06:11:23Z",
   "prerelease": true,
-  "source": "861c1fde2357ae7d0e54afb067c2c7aefeb8fa8c",
-  "sourceRun": 53089910814,
+  "source": "66953aa7a1527690307dd1b7ae7e7e787796e5bc",
+  "sourceRun": 53097439039,
   "sourceAttempt": 1,
-  "publisher": "49b3922004e3b5e973a5e25ee2555c92f0e880e7",
+  "publisher": "ad1a93dc576719a758bdb14a4aa7385665523f7a",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.200. Отдельное окно управления для владельца Mouse ID 1. Сеанс продлевается при работе в Mouse. В разделе офферов можно опубликовать подходящие предложения для всех стран одновременно. Переключатель своего фона сохраняет изображение. Из настроек новой вкладки убраны открытые окна и история."
+  "notes": "Mouse 6.0.201. Обновлены окно Mouse Control, отчёты по странам и статистика, переключатель фона и значки сайтов."
 }
