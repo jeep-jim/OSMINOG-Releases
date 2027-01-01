@@ -1,0 +1,128 @@
+name: Mouse 6.0.201 desktop release
+on:
+  push:
+    branches: [mouse/publish201-desktop]
+    paths: ['.github/workflows/publish201-desktop.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mouse201-mac-channel
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify tested controls artifact and publish Mouse channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, hashlib, json, os, re, subprocess, time, urllib.request, zipfile
+          from pathlib import Path
+          SRC='jeep-jim/OSMINOG'; REPO=SRC+'-Releases'; BASE='repos/'+SRC; ROOT='repos/'+REPO
+          PUBLISH_BRANCH='mouse/publish201-desktop'; SHA=os.environ['GITHUB_SHA']
+          NOTES='Mouse 6.0.201. Обновлены окно Mouse Control, отчёты по странам и статистика, переключатель фона и значки сайтов.'
+          pins=json.loads("[{\"feed\":\"channels/mouse/macos-arm64.json\",\"platform\":\"darwin\",\"arch\":\"arm64\",\"tag\":\"quadro-macos-v6.0.201-arm64\",\"artifact\":\"mouse201-mac-arm64\",\"files\":{\"Mouse-Browser-6.0.201-mac-arm64.dmg\":\"sha256:c9fbd7ee6d263d493c0f28754f91713c6866dc0eac7087116b4d7b0f5a02cb55\",\"Mouse-Browser-6.0.201-mac-arm64.zip\":\"sha256:ad242ac5e44ac4217e8455399427cf78c3135ca459384d267f9017c2cab9551f\"},\"source\":\"66953aa7a1527690307dd1b7ae7e7e787796e5bc\",\"run\":53097439039,\"branch\":\"mouse/201-mac-arm64\",\"id\":18384749343,\"digest\":\"sha256:90763607841037de3f73bba0785023eead15ae9ba90987fbb4190875018b016e\",\"previous\":\"6.0.200\",\"oldDigest\":\"sha256:1a65376a479a4373edf37670d2d92e0f96d0691b84651f0fde191a6d14114d61\",\"oldSource\":\"861c1fde2357ae7d0e54afb067c2c7aefeb8fa8c\",\"proof\":53097439039,\"proofSHA\":\"66953aa7a1527690307dd1b7ae7e7e787796e5bc\",\"attempt\":1},{\"source\":\"4fa73708cc9610b067b1c1a3b022e3cf814313ba\",\"run\":53097439998,\"branch\":\"mouse/201-windows-package\",\"artifact\":\"mouse201-windows-x64\",\"id\":18383914058,\"digest\":\"sha256:593054b1ba0ffbb3de49b227ee9ee42f22132c3e19907cf92cc0d97021038fda\",\"files\":{\"Mouse-Browser-6.0.201-Windows-x64.exe\":\"sha256:3e7a4f62a81171c6dee4368a5c9aa15a01d78c36dced4961603f84a46c1e4b1c\"},\"feed\":\"platforms/windows/mouse-x64/latest.json\",\"previous\":\"6.0.200\",\"oldDigest\":\"sha256:1bea6aeec0ba211334acaa102aa681de0701982ca0b9c4033b461cbbe8121779\",\"oldSource\":\"49ce42f92d3f90e7fe34c02d322593e78892311d\",\"tag\":\"mouse-windows-v6.0.201-x64\",\"platform\":\"win32\",\"arch\":\"x64\",\"proof\":53098181080,\"proofSHA\":\"c70fda907049d2a2d4fa39bec176275ba33eea90\",\"attempt\":1},{\"source\":\"04d3761f48a8feecb4cfdbddfb401b70b653f1c5\",\"run\":53097441715,\"branch\":\"mouse/201-linux-package\",\"artifact\":\"mouse201-linux-x64\",\"id\":18385162009,\"digest\":\"sha256:4a2f71622ad2696366a8206f0a236335e1cd72fc6e9385369bcdb9d5add32603\",\"files\":{\"Mouse-Browser-6.0.201-Linux-x64.AppImage\":\"sha256:dabd2ba67da4c6bfae18ec6b207f3ff97e4823c0cab36f32cc413253a0088b11\",\"Mouse-Browser-6.0.201-Linux-x64.deb\":\"sha256:df95a785aa5813c8e3ec1ae3b77644aa88a9617a6ff8f3e917135255bb42f0c9\"},\"feed\":\"platforms/linux/mouse-x64/latest.json\",\"previous\":\"6.0.200\",\"oldDigest\":\"sha256:9a577afc1cae16e67629ac89423d942d00ef3b5eaaec842446b86c3071ac1926\",\"oldSource\":\"94d0c4b0bbe5898b748e2d3f87ea39a87c4146da\",\"tag\":\"mouse-linux-v6.0.201-x64\",\"platform\":\"linux\",\"arch\":\"x64\",\"proof\":53097969352,\"proofSHA\":\"582ab6ff878c34c92d5b730ad766bbbc7cd55cc1\",\"attempt\":1}]")
+          def require(ok,msg):
+              if not ok: raise RuntimeError(msg)
+          def api(endpoint,*args,payload=None):
+              return json.loads(subprocess.check_output(['gh','api',endpoint,*args],input=json.dumps(payload).encode() if payload is not None else None))
+          def digest(file):
+              with open(file,'rb') as f: return 'sha256:'+hashlib.file_digest(f,'sha256').hexdigest()
+          def verify_heads():
+              require(os.environ['GITHUB_REPOSITORY']==REPO,'wrong repository')
+              for p in pins: require(api(BASE+'/git/ref/heads/'+p['branch'])['object']['sha']==p['source'],'source changed')
+              require(api(ROOT+'/git/ref/heads/'+PUBLISH_BRANCH)['object']['sha']==SHA,'publisher changed')
+          
+          def get_artifact(name,expected):
+              matches=[a for a in api(f'{BASE}/actions/runs/{RUN}/artifacts')['artifacts'] if a['name']==name and not a['expired']]
+              require(len(matches)==1,'artifact missing/ambiguous '+name);a=matches[0];require(a['workflow_run']['id']==RUN and a['workflow_run']['head_sha']==SOURCE and re.fullmatch(r'sha256:[a-f0-9]{64}',a['digest'] or ''),'artifact identity')
+              require(isinstance(a['id'],int) and a['id']>0,'invalid immutable artifact identity')
+              require(a['id']==p['id'] and a['digest']==p['digest'],'artifact changed')
+              archive=Path(name+'.outer.zip')
+              with archive.open('xb') as out: subprocess.run(['gh','api','--allow-escape-sequences',f"{BASE}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
+              require(digest(archive)==a['digest'],'artifact archive digest mismatch');print('Verified artifact',a['id'],a['digest'])
+              files={}
+              with zipfile.ZipFile(archive) as z:
+                  require(sorted(z.namelist())==sorted(expected),'unexpected artifact contents: '+str(z.namelist()))
+                  for n in expected:
+                      require(Path(n).name==n and 0<z.getinfo(n).file_size<512*1024**2,'unexpected member')
+                      z.extract(n);files[n]={'digest':digest(n),'size':Path(n).stat().st_size}
+              return files
+          
+          
+          def old_feed(ref):
+              for p in pins:
+                  d=json.loads(base64.b64decode(api(ROOT+'/contents/'+p['feed']+'?ref='+ref)['content']))
+                  require((d['version'],d['source'],d['digest'])==(p['previous'],p['oldSource'],p['oldDigest']),'channel changed')
+          def draft_release(tag,title,files):
+              verify_heads();existing=[r for r in api(ROOT+'/releases?per_page=100') if r['tag_name']==tag];require(not existing,'release tag already exists; stop without overwrite')
+              release=api(ROOT+'/releases','--method','POST','--input','-',payload=dict(tag_name=tag,target_commitish=SHA,draft=True,prerelease=True,name=title,body=NOTES))
+              require(release['draft'] and release['target_commitish']==SHA,'unexpected draft')
+              subprocess.run(['gh','release','upload',tag,*files,'--repo',REPO],check=True)
+              r=api(ROOT+'/releases/'+str(release['id']));require(r['draft'] and {a['name']:{'digest':a['digest'],'size':a['size']} for a in r['assets']}==files,'draft bytes mismatch');return r['id']
+          
+          def publish(tag,id,files):
+              verify_heads();r=api(ROOT+'/releases/'+str(id),'--method','PATCH','--input','-',payload=dict(target_commitish=SHA,draft=False,prerelease=True,make_latest='false'));require(not r['draft'] and r['tag_name']==tag and r['target_commitish']==SHA,'release mismatch');out={}
+              for a in r['assets']:
+                  n=a['name'];url=f'https://github.com/{REPO}/releases/download/{tag}/{n}';require(a['browser_download_url']==url,'unexpected download URL')
+                  subprocess.run(['curl','-fsSL','--retry','4','--output','verified-public.bin',url],check=True)
+                  require(digest('verified-public.bin')==files[n]['digest'] and Path('verified-public.bin').stat().st_size==files[n]['size'],'public bytes mismatch');out[n]={**files[n],'url':url}
+              require(set(out)==set(files),'public assets mismatch');return r,out
+          
+          def switch_feed(mac):
+              for _ in range(6):
+                  verify_heads();ref=api(ROOT+'/git/ref/heads/main')['object']['sha'];old_feed(ref);tree=api(ROOT+'/git/commits/'+ref)['tree']['sha']
+                  entries=[{'path':name,'mode':'100644','type':'blob','content':json.dumps(data,ensure_ascii=False,indent=2)+'\n'} for name,data in mac.items()]
+                  t=api(ROOT+'/git/trees','--method','POST','--input','-',payload={'base_tree':tree,'tree':entries})['sha']
+                  new=api(ROOT+'/git/commits','--method','POST','--input','-',payload={'message':'Publish verified Mouse 6.0.201 desktop','tree':t,'parents':[ref]})['sha']
+                  result=subprocess.run(['gh','api',ROOT+'/git/refs/heads/main','--method','PATCH','--input','-'],input=json.dumps({'sha':new,'force':False}).encode(),capture_output=True)
+                  if result.returncode==0:
+                      for name,data in mac.items(): require(json.loads(base64.b64decode(api(ROOT+'/contents/'+name+'?ref=main')['content']))==data,'feed verification failed')
+                      print('Verified feeds commit',new);return
+                  time.sleep(3)
+              raise RuntimeError('Concurrent channel update; did not force write')
+          
+          
+          verify_heads(); old_feed('main')
+          for p in pins:
+              RUN=p['run'];SOURCE=p['source']
+              for rid,commit in [(RUN,SOURCE),(p['proof'],p['proofSHA'])]:
+                  r=api(f'{BASE}/actions/runs/{rid}')
+                  require(r['head_sha']==commit and r['conclusion']=='success' and r['run_attempt']==p.get('attempt',1) and r['event']=='push' and r['head_repository']['full_name']==SRC,'run mismatch '+str(rid))
+              if RUN!=p['proof']:
+                  spec=base64.b64decode(api(BASE+'/contents/.github/workflows/upgrade159.yml?ref='+p['proofSHA'])['content']).decode()
+                  require(all(x in spec for x in [SOURCE,p['digest'],str(p['id'])]),'upgrade pins')
+              files=get_artifact(p['artifact'],list(p['files']))
+              require({n:v['digest'] for n,v in files.items()}==p['files'],'package bytes mismatch')
+              p['verified']=files
+          for p in pins:
+              p['draft']=draft_release(p['tag'],'Mouse 6.0.201 '+p['platform'],p['verified'])
+              print('Verified draft',p['draft'])
+          old_feed('main');feeds={}
+          for p in pins:
+              r,packages=publish(p['tag'],p['draft'],p['verified'])
+              primary=next(iter(p['files']))
+              data=dict(schema=1,version='6.0.201',platform=p['platform'],arch=p['arch'],**packages[primary],publishedAt=r['published_at'],prerelease=True,source=p['source'],sourceRun=p['run'],sourceAttempt=p.get('attempt',1),publisher=SHA,freshPublisherInstallVerified=True,physicalPhoneVerified=False,fullAcceptance=False,notes=NOTES)
+              if p['platform']=='linux': data['packages']={k.split('.')[-1].lower():v for k,v in packages.items()}
+              feeds[p['feed']]=data
+              print('Public downloads verified',p['tag'])
+          switch_feed(feeds)
+          pending={next(iter(p['files'])):p['files'][next(iter(p['files']))] for p in pins}
+          for _ in range(40):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request('https://mouse.black/downloads.json',headers={'Cache-Control':'no-cache','User-Agent':'Mouse175-public-verifier'}),timeout=15) as f: catalog=f.read().decode()
+                  for name in list(pending):
+                      if '/downloads/'+name not in catalog:continue
+                      subprocess.run(['curl','-fsSL','--retry','3','--output','site.bin','https://mouse.black/downloads/'+name],check=True)
+                      require(digest('site.bin')==pending[name],'site mismatch '+name)
+                      print('Verified site package',name);del pending[name]
+                  if not pending:break
+              except OSError:pass
+              time.sleep(15)
+          require(not pending,'site pending '+str(pending))
