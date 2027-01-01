@@ -1,0 +1,13 @@
+name: Android release checks
+on:
+  push:
+    branches: [mouse/mobile198-publisher-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 -B -m unittest discover -s tools -p 'test_mouse798_android_*.py' -v
