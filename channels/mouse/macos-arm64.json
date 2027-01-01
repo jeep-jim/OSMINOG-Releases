@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.199",
+  "version": "6.0.200",
   "platform": "darwin",
   "arch": "arm64",
-  "digest": "sha256:30644cf74623899586d89f58ae2c0be3790938fa42517fc01b558e1605f5c50a",
-  "size": 165052224,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.199-arm64/Mouse-Browser-6.0.199-mac-arm64.dmg",
-  "publishedAt": "2027-01-01T03:12:38Z",
+  "digest": "sha256:1a65376a479a4373edf37670d2d92e0f96d0691b84651f0fde191a6d14114d61",
+  "size": 165069410,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/quadro-macos-v6.0.200-arm64/Mouse-Browser-6.0.200-mac-arm64.dmg",
+  "publishedAt": "2027-01-01T04:55:26Z",
   "prerelease": true,
-  "source": "a8868a29b4445b624fe0957d452507af396e2871",
-  "sourceRun": 53079364269,
+  "source": "861c1fde2357ae7d0e54afb067c2c7aefeb8fa8c",
+  "sourceRun": 53089910814,
   "sourceAttempt": 1,
-  "publisher": "712411d314d3dfce560d06fef72da88071379113",
+  "publisher": "49b3922004e3b5e973a5e25ee2555c92f0e880e7",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.199. Блокнот открывается рядом с настройками. При переходе к заметке панель Mouse ID остаётся открытой. Выделенный текст можно перетащить в поле ввода, сохранив оригинал в заметке."
+  "notes": "Mouse 6.0.200. Отдельное окно управления для владельца Mouse ID 1. Сеанс продлевается при работе в Mouse. В разделе офферов можно опубликовать подходящие предложения для всех стран одновременно. Переключатель своего фона сохраняет изображение. Из настроек новой вкладки убраны открытые окна и история."
 }

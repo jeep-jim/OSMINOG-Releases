@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.199",
+  "version": "6.0.200",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:74be67d5adf3f3e803c67fe189a6c5fe0e3bc01724a7fe7ef0208955b8e8c47d",
-  "size": 154561057,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.199-x64/Mouse-Browser-6.0.199-Windows-x64.exe",
-  "publishedAt": "2027-01-01T03:12:50Z",
+  "digest": "sha256:1bea6aeec0ba211334acaa102aa681de0701982ca0b9c4033b461cbbe8121779",
+  "size": 154561976,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.200-x64/Mouse-Browser-6.0.200-Windows-x64.exe",
+  "publishedAt": "2027-01-01T04:55:33Z",
   "prerelease": true,
-  "source": "1c29d52044ce627fd5ab3a7839661908430409af",
-  "sourceRun": 53079366435,
+  "source": "49ce42f92d3f90e7fe34c02d322593e78892311d",
+  "sourceRun": 53089908708,
   "sourceAttempt": 1,
-  "publisher": "712411d314d3dfce560d06fef72da88071379113",
+  "publisher": "49b3922004e3b5e973a5e25ee2555c92f0e880e7",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.199. Блокнот открывается рядом с настройками. При переходе к заметке панель Mouse ID остаётся открытой. Выделенный текст можно перетащить в поле ввода, сохранив оригинал в заметке."
+  "notes": "Mouse 6.0.200. Отдельное окно управления для владельца Mouse ID 1. Сеанс продлевается при работе в Mouse. В разделе офферов можно опубликовать подходящие предложения для всех стран одновременно. Переключатель своего фона сохраняет изображение. Из настроек новой вкладки убраны открытые окна и история."
 }
