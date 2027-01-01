@@ -28,7 +28,7 @@ def ready_tree(message='Allow updates from Mouse in Android settings, then tap I
     tree = ET.Element('hierarchy')
     viewport = node(tree, scrollable='true', bounds='[0,100][1080,2400]')
     status = node(viewport, text=message, **{'resource-id': 'update_status',
-                  'class': 'android.widget.TextView', 'bounds': '[42,2032][1038,20198]'})
+                  'class': 'android.widget.TextView', 'bounds': '[42,2032][1038,2074]'})
     action = node(viewport, clickable='true', **{'resource-id': 'update_install',
                   'class': 'android.view.View', 'bounds': '[42,2096][1038,2222]'})
     return tree, status, action

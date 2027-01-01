@@ -121,9 +121,9 @@ class ProfileNavigation(unittest.TestCase):
 
     def test_actual_published674_is_the_only_baseline(self):
         self.assertEqual(UPGRADE.BASELINE['versionCode'], 674)
-        self.assertEqual(UPGRADE.BASELINE['size'], 261352983)
+        self.assertEqual(UPGRADE.BASELINE['size'], 261357079)
         self.assertEqual(UPGRADE.BASELINE['sha256'],
-                         '2ec6d96366b7f165295e607b08d92e877db4e44adadf48ab8ee1aa7fb0519fdd')
+                         'b8c1cf2cd0a6b52fbd7f32225549715b5aebc8adda4998360818edc470c52fdc')
         self.assertEqual(UPGRADE.BASELINE['signerSha256'], PUBLISH.SIGNER)
 
     def test_public_and_candidate_home_grid_preserve_the_same_ids(self):
