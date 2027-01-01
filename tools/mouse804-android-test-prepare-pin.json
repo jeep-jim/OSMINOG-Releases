@@ -1,0 +1,98 @@
+{
+ "schema": "mouse-home204-test-pin/v1",
+ "scope": "android-only",
+ "template": true,
+ "enabled": false,
+ "readiness": false,
+ "version": "6.0.204",
+ "source": "f28a9b0628067e37c9cc20c25cbc57403e769b34",
+ "run": 53142068353,
+ "attempt": 1,
+ "workflowSha256": "d0546902f0dbe7401b1151ee5d81420cc3c3423ff945d88be1e8fe7a360f6128",
+ "debugApkSha256": "a84f59ab5ee3d90ee0929b9aebf82d700f3958d6355a53c378e024b2d6bc5591",
+ "artifacts": {
+  "unsigned": {
+   "job": 164561861376,
+   "id": 18403213206,
+   "size": 260939088,
+   "sha256": "73004584639ba4b42ed7314c4eceebd5c66441201b1e316917690f6e2fbf364e",
+   "files": {
+    "Mouse-Home-6.0.204-Android-unsigned.apk": {
+     "size": 262315044,
+     "sha256": "4a0b332cd1078ef48a1de42c0a75f8eafc73d9d6d8a89de95824f02b20db3019"
+    },
+    "SHA256SUMS.txt": {
+     "size": 106,
+     "sha256": "a5a23e0a854035fa15b7d947be91623ee9d6fc88c314267ef8c2d8b798e23e13"
+    },
+    "badging.txt": {
+     "size": 6694,
+     "sha256": "1277b5dd86579f2f670eb967ed473dbb1a6a4787e31188dab8c7de8f2b2d61b8"
+    },
+    "build.json": {
+     "size": 1207,
+     "sha256": "5acb57dbc4933c421b8d1f5cc08dd542d3d040561ba17bc59f71b15c46be7b82"
+    },
+    "manifest.txt": {
+     "size": 82981,
+     "sha256": "b44c6fad5b2459d0aaf3d0bec12c9daf2161ed2e75f33da95df91d883f21b1f6"
+    },
+    "test-scope.json": {
+     "size": 11589,
+     "sha256": "dde9c82cc3ce645909592e47657854cee786a5de1257dec9b0ed4ca6bed70d86"
+    }
+   }
+  },
+  "native": null
+ },
+ "existingFeed": {
+  "path": "channels/mouse/home-android.json",
+  "gitBlobSha": "9196a4476d9c6817ed12d61db9260a79e5f04936",
+  "size": 1099,
+  "sha256": "26c64950f6500757879cc8a3625af4801e112251ff2880eef69240e10eaae0ba",
+  "version": "6.0.203",
+  "versionCode": 803,
+  "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+ },
+ "upgradeBaseline": {
+  "applicationId": "black.mouse.home",
+  "version": "6.0.203",
+  "versionCode": 803,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-home-android-v6.0.203/Mouse-Home-6.0.203-Android.apk",
+  "size": 262332668,
+  "sha256": "45e8efad3427307c7803800205cf4b6699f32963f6e518dddc36824092f89318",
+  "signerSha256": "d0f552cda0525bb67de53c8dabd5452f3ad84afe5f0bc2746d506f310f4497bf"
+ },
+ "signedPreflight": null,
+ "physicalPhoneVerified": false,
+ "fullAcceptance": false,
+ "changes": [
+  "Тестовая версия 6.0.204 для Android.",
+  "В Mouse Store обновлены поиск, оформление и значки приложений. Убрана плитка QR. Увеличен отступ в режиме инкогнито."
+ ],
+ "releaseMode": "test",
+ "engine": {
+  "aar": {
+   "size": 237876828,
+   "sha256": "abf7cc0a6b329c69e20b75337ebb048c7f4b7ab870afc2ae0ad2b88443bf2ce1"
+  },
+  "coordinate": "black.mouse.geckoview:geckoview-rgba:161.0.20261227124412-mouse-rgba1",
+  "kind": "diagnostic-custom-rgba",
+  "provenance": {
+   "aarMember": "black/mouse/geckoview/geckoview-rgba/161.0.20261227124412-mouse-rgba1/geckoview-rgba-161.0.20261227124412-mouse-rgba1.aar",
+   "artifact": {
+    "id": 17989308188,
+    "name": "mouse63-test-gecko-maven-52140970711-1",
+    "size": 240238400,
+    "sha256": "34ec9833af94d8f0efedeb4bdf4a925f7b206be2f161488779ae6d5c1e62db22"
+   },
+   "attempt": 1,
+   "job": 161229605511,
+   "repository": "jeep-jim/OSMINOG",
+   "run": 52140970711,
+   "source": "ba2c7710bb9b0c0acd7c131a6b3929567bc21c30"
+  }
+ },
+ "customEngine": true,
+ "productionQualified": false
+}
