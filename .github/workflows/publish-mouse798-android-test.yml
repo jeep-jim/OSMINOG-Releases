@@ -80,7 +80,7 @@ jobs:
       run: '"${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
     - name: Restore and reverify the exact signed preparation without rebuilding
       run: python3 -B tools/mouse798-android-test-publish.py --phase publication-prepare --output "$HOME198_STAGE"
-    - name: Publish prepared bytes and advance only the reviewed Android74 feed
+    - name: Publish prepared bytes after checking mobile services and the reviewed Android 6.0.74 feed
       run: python3 -B tools/mouse798-android-test-publish.py --phase publish --output "$HOME198_STAGE"
     - name: Preserve signed candidate and publication evidence even on failure
       id: publisher_evidence
