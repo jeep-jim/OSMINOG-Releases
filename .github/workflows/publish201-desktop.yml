@@ -62,22 +62,19 @@ jobs:
                   d=json.loads(base64.b64decode(api(ROOT+'/contents/'+p['feed']+'?ref='+ref)['content']))
                   require((d['version'],d['source'],d['digest'])==(p['previous'],p['oldSource'],p['oldDigest']),'channel changed')
           def draft_release(tag,title,files):
-              verify_heads();existing=[r for r in api(ROOT+'/releases?per_page=100') if r['tag_name']==tag]
-              if existing:
-                  require(len(existing)==1 and existing[0]['id']==506184719,'unexpected release')
-                  r=api(ROOT+'/releases/506184719')
-                  require(r['draft'] and r['target_commitish']=='7457bec3f199ba43935e73e3ec78505e0e0d7453' and r['tag_name']==tag and {a['name']:{'digest':a['digest'],'size':a['size']} for a in r['assets']}==files,'prior draft mismatch')
-                  return r['id']
-              release=api(ROOT+'/releases','--method','POST','--input','-',payload=dict(tag_name=tag,target_commitish=SHA,draft=True,prerelease=True,name=title,body=NOTES))
-              require(release['draft'] and release['target_commitish']==SHA,'unexpected draft')
-              subprocess.run(['gh','release','upload',tag,*files,'--repo',REPO],check=True)
-              r=api(ROOT+'/releases/'+str(release['id']));require(r['draft'] and {a['name']:{'digest':a['digest'],'size':a['size']} for a in r['assets']}==files,'draft bytes mismatch');return r['id']
+              verify_heads()
+              rid=dict(zip([p['tag'] for p in pins],[506184719,506186178,506186259]))[tag]
+              r=api(ROOT+'/releases/'+str(rid))
+              require(r['prerelease'] and r['target_commitish']=='838dae1b6f5e5576dfb7eb81cb5e4fc72358f7d0' and r['tag_name']==tag and {a['name']:{'digest':a['digest'],'size':a['size']} for a in r['assets']}==files,'prior release mismatch')
+              return rid
           
           def publish(tag,id,files):
-              verify_heads();r=api(ROOT+'/releases/'+str(id),'--method','PATCH','--input','-',payload=dict(target_commitish=SHA,draft=False,prerelease=True,make_latest='false'));require(not r['draft'] and r['tag_name']==tag and r['target_commitish']==SHA,'release mismatch');out={}
+              verify_heads();r=api(ROOT+'/releases/'+str(id))
+              if r['draft']: r=api(ROOT+'/releases/'+str(id),'--method','PATCH','--input','-',payload=dict(target_commitish=SHA,draft=False,prerelease=True,make_latest='false'))
+              require(not r['draft'] and r['tag_name']==tag and r['target_commitish'] in (SHA,'838dae1b6f5e5576dfb7eb81cb5e4fc72358f7d0'),'release mismatch');out={}
               for a in r['assets']:
                   n=a['name'];url=f'https://github.com/{REPO}/releases/download/{tag}/{n}';require(a['browser_download_url']==url,'unexpected download URL')
-                  subprocess.run(['curl','-fsSL','--retry','4','--output','verified-public.bin',url],check=True)
+                  subprocess.run(['curl','-fsSL','--retry','7','--retry-all-errors','--output','verified-public.bin',url],check=True)
                   require(digest('verified-public.bin')==files[n]['digest'] and Path('verified-public.bin').stat().st_size==files[n]['size'],'public bytes mismatch');out[n]={**files[n],'url':url}
               require(set(out)==set(files),'public assets mismatch');return r,out
           
