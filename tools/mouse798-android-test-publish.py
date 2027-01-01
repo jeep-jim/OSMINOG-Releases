@@ -430,8 +430,8 @@ def verify_signed_acceptance(pin, out, sdk):
     return UI.verify_signed_observations(pin, out, verify_signed(pin, out, sdk), SimpleNamespace(**globals()))
 
 
-def verify_release(release, publisher, files, notes, draft):
-    require(release.get('tag_name') == TAG and release.get('target_commitish') == publisher and release.get('draft') is draft
+def verify_release(release, channel_revision, files, notes, draft):
+    require(release.get('tag_name') == TAG and release.get('target_commitish') == channel_revision and release.get('draft') is draft
             and release.get('prerelease') is True and release.get('body') == notes and release.get('name') == RELEASE_NAME,
             'Exact test release identity and disclosure required')
     assets = release['assets']
@@ -526,15 +526,18 @@ def publish(pin, out, sdk):
     receipt = {'schema': 'mouse-home198-test-publication/v1', 'source': pin['source'], 'publisher': publisher, 'files': files,
                'releaseMode': 'test', 'productionQualified': False, 'published': False, 'feedAdvanced': False}
     write_json(out / 'receipt.json', receipt)
-    created = api(f'{base}/releases', 'POST', {'tag_name': TAG, 'target_commitish': publisher, 'name': RELEASE_NAME, 'body': notes,
+    # Tag the exact pre-update channel revision. The publisher and application
+    # commits are separately pinned by verification.json and the release receipt.
+    notes += '\n\nSource: ' + pin['source'] + '\nPublisher: ' + publisher + '\nChannel base: ' + parent
+    created = api(f'{base}/releases', 'POST', {'tag_name': TAG, 'target_commitish': parent, 'name': RELEASE_NAME, 'body': notes,
                                            'draft': True, 'prerelease': True, 'make_latest': 'false'})
     receipt['releaseId'] = created['id']; write_json(out / 'receipt.json', receipt)
     for name in sorted(PAYLOAD_FILES):
         BASE.upload(created['id'], release_dir / name)
-    verify_release(api(f'{base}/releases/{created["id"]}'), publisher, files, notes, True)
+    verify_release(api(f'{base}/releases/{created["id"]}'), parent, files, notes, True)
     api(f'{base}/releases/{created["id"]}', 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
-    release = api(f'{base}/releases/{created["id"]}'); verify_release(release, publisher, files, notes, False)
-    require(api(f'{base}/git/ref/tags/{TAG}')['object']['sha'] == publisher, 'Immutable test release tag differs')
+    release = api(f'{base}/releases/{created["id"]}'); verify_release(release, parent, files, notes, False)
+    require(api(f'{base}/git/ref/tags/{TAG}')['object']['sha'] == parent, 'Immutable test release tag differs')
     receipt['published'] = True; receipt['publicReadback'] = {}; write_json(out / 'receipt.json', receipt)
     for asset in release['assets']:
         observed, _ = public_get(asset['browser_download_url'], files[asset['name']]['size'])

@@ -158,3 +158,5 @@ jobs:
 # Verify updater refusal cases against future version 6.0.198.
 
 # Report GitHub release API errors for this exact preparation.
+
+# Tag the pinned main channel snapshot; preserve source and publisher in release evidence.
