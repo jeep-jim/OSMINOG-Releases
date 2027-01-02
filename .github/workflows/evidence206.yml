@@ -18,7 +18,7 @@ jobs:
             return subprocess.check_output(['gh','api','repos/jeep-jim/OSMINOG-Releases/actions/'+path])
           r=json.loads(get('runs/53246572782'))
           assert r['head_sha']=='941321ed83b52a63ef6442aa03ffa41296fc9628' and r['conclusion']=='success'
-          for a in json.loads(get('runs/53244637717/artifacts'))['artifacts']:
+          for a in json.loads(get('runs/53246572782/artifacts'))['artifacts']:
             if a['name'] not in ['mouse-home206-signed-preflight-1']: continue
             data=get('artifacts/'+str(a['id'])+'/zip')
             assert 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
