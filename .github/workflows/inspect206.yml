@@ -1,0 +1,15 @@
+name: Inventory Android acceptance scripts
+on:
+  push:
+    branches: [mouse/inspect206-android]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          git ls-files | grep -E '(804|204|pin.*android|android.*pin.*py)' | head -60
+          git grep -n 'debugApkSha256' -- tools/mouse804-android-test-publish.py
