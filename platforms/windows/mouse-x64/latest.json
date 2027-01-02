@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "6.0.205",
+  "version": "6.0.206",
   "platform": "win32",
   "arch": "x64",
-  "digest": "sha256:f17a4dc604e83dafa6db620aa4724483e53874fa863ae90dfbd07236aa01b942",
-  "size": 159511776,
-  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.205-x64/Mouse-Browser-6.0.205-Windows-x64.exe",
-  "publishedAt": "2027-01-02T02:34:49Z",
+  "digest": "sha256:c37f174936e3ed3392938182607cf6411f5c68e43a9ed18f4a066205fe91cba5",
+  "size": 159516419,
+  "url": "https://github.com/jeep-jim/OSMINOG-Releases/releases/download/mouse-windows-v6.0.206-x64/Mouse-Browser-6.0.206-Windows-x64.exe",
+  "publishedAt": "2027-01-02T04:10:34Z",
   "prerelease": true,
-  "source": "cc45aba14b2b99d1a8335ea1178a420077c2ec50",
-  "sourceRun": 53233818917,
+  "source": "2a0efdd2e18c250a62d726b84a7181651742c7f7",
+  "sourceRun": 53244593539,
   "sourceAttempt": 1,
-  "publisher": "4c4b133ed3254e2a56b246796ce089deb6264a63",
+  "publisher": "922701e02d49880f3f0b4489a6b0cad382c5bb50",
   "freshPublisherInstallVerified": true,
   "physicalPhoneVerified": false,
   "fullAcceptance": false,
-  "notes": "Mouse 6.0.205. Русскоязычная база знаний и примеры API в Mouse Store, обновлённая форма входа, размытие окон комнаты. Отдельный сеанс магазина до 12 часов."
+  "notes": "Mouse 6.0.206. Mouse Control открывается внутри комнаты. Выровнены поля, кнопки и строки офферов, обновлено отображение статистики."
 }
