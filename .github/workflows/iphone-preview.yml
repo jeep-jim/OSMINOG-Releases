@@ -1,7 +1,7 @@
 name: Mouse iPhone preview project
 on:
   push:
-    branches: [mouse/publish-iphone204]
+    branches: [mouse/publish-iphone206]
 permissions:
   contents: write
 jobs:
@@ -17,10 +17,10 @@ jobs:
           from pathlib import Path
           def gh(*args):return s.check_output(['gh',*args])
           src='repos/jeep-jim/OSMINOG/actions/'
-          run=json.loads(gh('api',src+'runs/53142457555'))
-          assert run['conclusion']=='success' and run['head_sha']=='6e513cc45cc4b7f7096564fedf777b24feedff5a'
-          data=gh('api',src+'artifacts/18403267285/zip')
-          digest='5c61e788e63118bcc0e9ca200f8b3cdba3fe2a4137faec80b2cba039e2e2c12a'
+          run=json.loads(gh('api',src+'runs/53244490594'))
+          assert run['conclusion']=='success' and run['head_sha']=='eae6579ffc77517d11349d5fa9d02ab1dafd85c4'
+          data=gh('api',src+'artifacts/18442734308/zip')
+          digest='261568e1652fa056c0cd5a0b437febdc45a3fdf8723f83eb7f8bafffcb8677c4'
           assert hashlib.sha256(data).hexdigest()==digest
           filename='Mouse-iPhone-Xcode.zip'
           Path(filename).write_bytes(data)
@@ -32,7 +32,7 @@ jobs:
               assert names<=required|{'Mouse.xcodeproj/project.xcworkspace/contents.xcworkspacedata','Mouse.xcodeproj/xcshareddata/xcschemes/Mouse.xcscheme','Mouse.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist'}
               assert len(json.loads(z.read('Mouse/words.json')))==72
               assert b'PBXShellScriptBuildPhase' not in z.read('Mouse.xcodeproj/project.pbxproj')
-          tag='mouse-iphone-xcode-preview-204'
+          tag='mouse-iphone-xcode-preview-206'
           gh('release','create',tag,filename,'-R',os.environ['GITHUB_REPOSITORY'],'--target',os.environ['GITHUB_SHA'],'--prerelease','--latest=false','--title','Mouse for iPhone · Xcode preview','--notes','iOS 17+ · Mac + Xcode · README.ru.md. Simulator tested. Requires personal signing. No signed IPA.')
           url='https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/download/'+tag+'/'+filename
           assert hashlib.sha256(urllib.request.urlopen(url,timeout=60).read()).hexdigest()==digest
